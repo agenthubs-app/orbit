@@ -14,7 +14,7 @@ const screenSource = nsSource + readFileSync(join(repoRoot, "src/screens/ai/AiCo
 
 test("NS conversation imports the original controller instead of owning a second transport", () => {
   assert.match(nsSource, /import \{ useAiConversationController,.*from "\.\.\/\.\.\/\.\.\/screens\/ai\/AiConversationScreen"/u);
-  assert.match(nsSource, /useAiConversationController\(props\)/u);
+  assert.match(nsSource, /useAiConversationController\(\{ \.\.\.props,/u);
   assert.doesNotMatch(nsSource, /useOrbitApiClient|useApiResource|function submitRequest/u);
 });
 

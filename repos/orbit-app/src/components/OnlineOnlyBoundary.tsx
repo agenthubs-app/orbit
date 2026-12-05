@@ -1,16 +1,15 @@
-import { useRouter } from "expo-router";
 import { useCallback, useEffect, useRef, useState, type ComponentType, type ReactNode } from "react";
-import { ScrollView, StyleSheet, View } from "react-native";
+import { StyleSheet, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import { useOrbitApiBaseUrl } from "../api/ApiBaseUrlProvider";
 import { ORBIT_API_ENDPOINTS } from "../api/endpoints";
 import { serverReachability, type ServerReachabilityState } from "../api/server-reachability";
 import { createThemedStyles } from "../design/theme";
-import { layout, spacing, textStyles } from "../design/tokens";
+import { layout, spacing } from "../design/tokens";
 import { useOrbitApiClient } from "../hooks/useOrbitApiClient";
 import { useOrbitLocale } from "../i18n/OrbitLocaleContext";
-import { Button } from "./ui/Button";
+import { NsRouteFailureScreen } from "../ns/pages/global-states/NsRouteFailureScreen";
 import { RetryCard } from "./ui/States";
 
 /** A cold open decides from the page's own first read: an unreachable answer this soon after opening means offline. */
@@ -94,18 +93,7 @@ export function OnlineOnlyBoundary({ children, probeOnOpen = false }: { children
 }
 
 function NeedsNetworkPage({ onRetry, retrying }: { onRetry: () => void; retrying: boolean }) {
-  const locale = useOrbitLocale();
-  const router = useRouter();
-  const { styles } = useStyles();
-  return (
-    <SafeAreaView edges={["top", "left", "right"]} style={styles.screen}>
-      <ScrollView contentContainerStyle={styles.content}>
-        {/* R04: drawn with the component library (Button, RetryCard). */}
-        {router.canGoBack() ? <Button icon="left" label={locale.t("common.back")} onPress={() => router.back()} variant="ghost" /> : null}
-        <RetryCard title={locale.t("sync.needsNetwork")} message={locale.t("sync.needsNetworkBody")} onRetry={onRetry} retrying={retrying} />
-      </ScrollView>
-    </SafeAreaView>
-  );
+  return <NsRouteFailureScreen kind="onlineOnly" onRetry={onRetry} retrying={retrying} />;
 }
 
 export function withOnlineOnlyRoute<Props extends object>(Screen: ComponentType<Props>, options: { probeOnOpen?: boolean } = {}): ComponentType<Props> {
@@ -117,8 +105,6 @@ export function withOnlineOnlyRoute<Props extends object>(Screen: ComponentType<
 }
 
 const useStyles = createThemedStyles((colors) => StyleSheet.create({
-  screen: { flex: 1, backgroundColor: colors.surface },
   probeScreen: { flex: 1, backgroundColor: colors.surface },
   probeNotice: { paddingHorizontal: layout.pageInset, paddingTop: spacing.sm },
-  content: { paddingHorizontal: layout.pageInset, paddingTop: spacing.lg, paddingBottom: spacing.xl, gap: spacing.md },
 }));

@@ -1,0 +1,463 @@
+{
+  "attribution": "global-states-attribution.json",
+  "views": [
+    {
+      "id": "global-31",
+      "design": "overlays-settings-mobile.html",
+      "board": "b31",
+      "path": "/showcase/ns/global-states?board=31",
+      "wait": 2400,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            44,
+            435
+          ],
+          "app": [
+            47,
+            435
+          ]
+        }
+      ]
+    },
+    {
+      "id": "global-31-stack",
+      "design": "overlays-settings-mobile.html",
+      "board": "b31",
+      "path": "/showcase/ns/global-states?board=31&y=50",
+      "wait": 2400,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "toast",
+          "design": [
+            524,
+            195
+          ],
+          "app": [
+            477,
+            195
+          ]
+        },
+        {
+          "name": "pageEnd",
+          "design": [
+            479,
+            45
+          ],
+          "app": [
+            432,
+            45
+          ]
+        },
+        {
+          "name": "dock",
+          "design": [
+            737,
+            44
+          ],
+          "app": [
+            690,
+            44
+          ]
+        },
+        {
+          "name": "tab",
+          "design": [
+            787,
+            62
+          ],
+          "app": [
+            740,
+            62
+          ]
+        }
+      ]
+    },
+    {
+      "id": "global-32",
+      "design": "overlays-settings-mobile.html",
+      "board": "b32",
+      "path": "/showcase/ns/global-states?board=32",
+      "wait": 2400,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            44,
+            610
+          ],
+          "app": [
+            47,
+            610
+          ]
+        },
+        {
+          "name": "offline",
+          "design": [
+            686,
+            72
+          ],
+          "app": [
+            678,
+            72
+          ]
+        },
+        {
+          "name": "compose",
+          "design": [
+            764,
+            54
+          ],
+          "app": [
+            756,
+            54
+          ]
+        }
+      ]
+    },
+    {
+      "id": "global-33",
+      "design": "overlays-settings-mobile.html",
+      "board": "b33",
+      "path": "/showcase/ns/global-states?board=33",
+      "wait": 2400,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            44,
+            603
+          ],
+          "app": [
+            47,
+            603
+          ]
+        }
+      ]
+    },
+    {
+      "id": "global-33-status",
+      "design": "overlays-settings-mobile.html",
+      "board": "b33",
+      "path": "/showcase/ns/global-states?board=33&y=74",
+      "wait": 2400,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "status",
+          "design": [
+            647,
+            164
+          ],
+          "app": [
+            576,
+            164
+          ]
+        },
+        {
+          "name": "tab",
+          "design": [
+            811,
+            62
+          ],
+          "app": [
+            740,
+            62
+          ]
+        }
+      ]
+    },
+    {
+      "id": "global-34",
+      "design": "overlays-settings-mobile.html",
+      "board": "b34",
+      "path": "/showcase/ns/global-states?board=34",
+      "wait": 2400,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            44,
+            585
+          ],
+          "app": [
+            47,
+            585
+          ]
+        }
+      ]
+    },
+    {
+      "id": "global-34-status",
+      "design": "overlays-settings-mobile.html",
+      "board": "b34",
+      "path": "/showcase/ns/global-states?board=34&y=70",
+      "wait": 2400,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "status",
+          "design": [
+            629.1875,
+            178
+          ],
+          "app": [
+            562.3333333333,
+            178
+          ]
+        },
+        {
+          "name": "tab",
+          "design": [
+            807.1875,
+            62
+          ],
+          "app": [
+            740.3333333333,
+            62
+          ]
+        }
+      ]
+    },
+    {
+      "id": "global-35",
+      "design": "overlays-settings-mobile.html",
+      "board": "b35",
+      "path": "/showcase/ns/global-states?board=35",
+      "wait": 2400,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            44,
+            690
+          ],
+          "app": [
+            47,
+            690
+          ]
+        }
+      ]
+    },
+    {
+      "id": "global-35-end",
+      "design": "overlays-settings-mobile.html",
+      "board": "b35",
+      "path": "/showcase/ns/global-states?board=35&y=36",
+      "wait": 2400,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "end",
+          "design": [
+            680,
+            97
+          ],
+          "app": [
+            647,
+            97
+          ]
+        },
+        {
+          "name": "tab",
+          "design": [
+            778,
+            62
+          ],
+          "app": [
+            740,
+            62
+          ]
+        }
+      ]
+    },
+    {
+      "id": "global-36",
+      "design": "overlays-settings-mobile.html",
+      "board": "b36",
+      "path": "/showcase/ns/global-states?board=36",
+      "wait": 2400,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            44,
+            690
+          ],
+          "app": [
+            47,
+            690
+          ]
+        }
+      ]
+    },
+    {
+      "id": "global-36-end",
+      "design": "overlays-settings-mobile.html",
+      "board": "b36",
+      "path": "/showcase/ns/global-states?board=36&y=91",
+      "wait": 2400,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "end",
+          "design": [
+            680.1875,
+            145
+          ],
+          "app": [
+            592,
+            145
+          ]
+        },
+        {
+          "name": "tab",
+          "design": [
+            828.1875,
+            62
+          ],
+          "app": [
+            740.3333333333,
+            62
+          ]
+        }
+      ]
+    },
+    {
+      "id": "global-37",
+      "design": "overlays-settings-mobile.html",
+      "board": "b37",
+      "path": "/showcase/ns/global-states?board=37",
+      "wait": 2400,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            44,
+            650
+          ],
+          "app": [
+            47,
+            650
+          ]
+        },
+        {
+          "name": "tab",
+          "design": [
+            768,
+            62
+          ],
+          "app": [
+            740,
+            62
+          ]
+        }
+      ]
+    },
+    {
+      "id": "global-38",
+      "design": "overlays-settings-mobile.html",
+      "board": "b38",
+      "path": "/showcase/ns/global-states?board=38",
+      "wait": 2400,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            44,
+            650
+          ],
+          "app": [
+            47,
+            650
+          ]
+        },
+        {
+          "name": "tab",
+          "design": [
+            768,
+            62
+          ],
+          "app": [
+            740,
+            62
+          ]
+        }
+      ]
+    },
+    {
+      "id": "global-39",
+      "design": "overlays-settings-mobile.html",
+      "board": "b39",
+      "path": "/showcase/ns/global-states?board=39",
+      "wait": 2400,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            44,
+            650
+          ],
+          "app": [
+            47,
+            650
+          ]
+        },
+        {
+          "name": "tab",
+          "design": [
+            768,
+            62
+          ],
+          "app": [
+            740,
+            62
+          ]
+        }
+      ]
+    },
+    {
+      "id": "global-40",
+      "design": "overlays-settings-mobile.html",
+      "board": "b40",
+      "path": "/showcase/ns/global-states?board=40",
+      "wait": 2400,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            44,
+            502
+          ],
+          "app": [
+            47,
+            502
+          ]
+        },
+        {
+          "name": "menu",
+          "design": [
+            592,
+            295
+          ],
+          "app": [
+            549,
+            295
+          ]
+        }
+      ]
+    }
+  ]
+}

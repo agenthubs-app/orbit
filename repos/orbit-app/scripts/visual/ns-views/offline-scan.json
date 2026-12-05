@@ -1,0 +1,79 @@
+{
+  "attribution": "offline-scan-attribution.json",
+  "views": [
+    {
+      "id": "offline-8",
+      "design": "app-diff-mobile.html",
+      "board": "b8",
+      "path": "/showcase/ns/offline-scan?board=8",
+      "wait": 2400,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "pending-row",
+          "design": [
+            299.2,
+            60
+          ],
+          "app": [
+            302.2,
+            60
+          ]
+        },
+        {
+          "name": "status",
+          "design": [
+            710,
+            44
+          ],
+          "app": [
+            684,
+            44
+          ]
+        }
+      ]
+    },
+    {
+      "id": "offline-18",
+      "design": "app-diff-mobile.html",
+      "board": "b18",
+      "path": "/showcase/ns/offline-scan?board=18",
+      "wait": 2400,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "sheet",
+          "design": [
+            493,
+            351
+          ],
+          "app": [
+            493,
+            351
+          ]
+        }
+      ]
+    },
+    {
+      "id": "offline-19",
+      "design": "app-diff-mobile.html",
+      "board": "b19",
+      "path": "/showcase/ns/offline-scan?board=19",
+      "wait": 2400,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "failure-row",
+          "design": [
+            299.2,
+            60
+          ],
+          "app": [
+            302.2,
+            60
+          ]
+        }
+      ]
+    }
+  ]
+}

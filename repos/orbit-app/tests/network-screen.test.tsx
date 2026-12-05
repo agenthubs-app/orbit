@@ -250,6 +250,7 @@ test("add tiles open the add flows; rows open the contact; the shell opens Âèó‰ø
   await page.getByTestId("ns-row-c-ito").click();
   await page.getByTestId("ns-shell-inbox").click();
   await page.getByTestId("ns-shell-me").click();
+  await page.getByTestId("ns-avatar-profile").click();
   assert.deepEqual(await navigation(page), ["/contacts/new/scan", "/contacts/new/invite", "/contacts/c-ito", "/inbox", "/profile"]);
 });
 

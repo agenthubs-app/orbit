@@ -1,0 +1,2150 @@
+{
+  "method": "1170 px 宽 3× 原图。按门禁的画板与屏幕裁区对齐，在各文字或控件裁区内用 ±4 原始像素 RGB 绝对差重找最小偏移。",
+  "evidence": [
+    {
+      "key": "iorbit-state-8-light-page",
+      "band": 2,
+      "y": "60-90",
+      "mismatch": 0.0378,
+      "cause": "iOrbit 标题与月剩余标签的 Inter/Noto 栅格",
+      "maxOffset": 1,
+      "measurements": [
+        {
+          "rect": [
+            72,
+            318,
+            285,
+            414
+          ],
+          "dx": 0,
+          "dy": 1,
+          "remainingColorDistance": "0.45"
+        },
+        {
+          "rect": [
+            762,
+            330,
+            1074,
+            405
+          ],
+          "dx": -1,
+          "dy": 0,
+          "remainingColorDistance": "0.53"
+        }
+      ]
+    },
+    {
+      "key": "iorbit-state-8-dark-page",
+      "band": 2,
+      "y": "60-90",
+      "mismatch": 0.0324,
+      "cause": "iOrbit 标题与月剩余标签的 Inter/Noto 栅格",
+      "maxOffset": 1,
+      "measurements": [
+        {
+          "rect": [
+            72,
+            318,
+            285,
+            414
+          ],
+          "dx": 0,
+          "dy": 1,
+          "remainingColorDistance": "0.45"
+        },
+        {
+          "rect": [
+            762,
+            330,
+            1074,
+            405
+          ],
+          "dx": -1,
+          "dy": 0,
+          "remainingColorDistance": "0.90"
+        }
+      ]
+    },
+    {
+      "key": "iorbit-state-8-dark-page",
+      "band": 15,
+      "y": "450-480",
+      "mismatch": 0.0265,
+      "cause": "能力卡事件和计划说明的日文栅格",
+      "maxOffset": 0,
+      "measurements": [
+        {
+          "rect": [
+            102,
+            1476,
+            537,
+            1587
+          ],
+          "dx": 0,
+          "dy": 0,
+          "remainingColorDistance": "1.00"
+        },
+        {
+          "rect": [
+            612,
+            1476,
+            1068,
+            1587
+          ],
+          "dx": 0,
+          "dy": 0,
+          "remainingColorDistance": "1.00"
+        }
+      ]
+    },
+    {
+      "key": "iorbit-state-9-light-sheet",
+      "band": 1,
+      "y": "30-60",
+      "mismatch": 0.0246,
+      "cause": "会話名的拉丁字形、时间和关闭图标轮廓取整",
+      "maxOffset": 0,
+      "measurements": [
+        {
+          "rect": [
+            66,
+            1479,
+            780,
+            1560
+          ],
+          "dx": 0,
+          "dy": 0,
+          "remainingColorDistance": "1.00"
+        },
+        {
+          "rect": [
+            66,
+            1563,
+            300,
+            1611
+          ],
+          "dx": 0,
+          "dy": 0,
+          "remainingColorDistance": "1.00"
+        },
+        {
+          "rect": [
+            1023,
+            1509,
+            1104,
+            1593
+          ],
+          "dx": 0,
+          "dy": 0,
+          "remainingColorDistance": "1.00"
+        }
+      ]
+    },
+    {
+      "key": "iorbit-state-9-dark-sheet",
+      "band": 1,
+      "y": "30-60",
+      "mismatch": 0.0238,
+      "cause": "会話名的拉丁字形、时间和关闭图标轮廓取整",
+      "maxOffset": 1,
+      "measurements": [
+        {
+          "rect": [
+            66,
+            1479,
+            780,
+            1560
+          ],
+          "dx": 0,
+          "dy": 0,
+          "remainingColorDistance": "1.00"
+        },
+        {
+          "rect": [
+            66,
+            1563,
+            300,
+            1611
+          ],
+          "dx": 0,
+          "dy": 0,
+          "remainingColorDistance": "1.00"
+        },
+        {
+          "rect": [
+            1023,
+            1509,
+            1104,
+            1593
+          ],
+          "dx": -1,
+          "dy": -1,
+          "remainingColorDistance": "0.35"
+        }
+      ]
+    },
+    {
+      "key": "iorbit-state-10-light-page",
+      "band": 16,
+      "y": "480-510",
+      "mismatch": 0.03,
+      "cause": "旧会话列表中活动标题的日文和数字栅格",
+      "maxOffset": 1,
+      "measurements": [
+        {
+          "rect": [
+            78,
+            1575,
+            690,
+            1650
+          ],
+          "dx": -1,
+          "dy": 0,
+          "remainingColorDistance": "0.33"
+        }
+      ]
+    },
+    {
+      "key": "iorbit-state-10-dark-page",
+      "band": 16,
+      "y": "480-510",
+      "mismatch": 0.0285,
+      "cause": "旧会话列表中活动标题的日文和数字栅格",
+      "maxOffset": 1,
+      "measurements": [
+        {
+          "rect": [
+            78,
+            1575,
+            690,
+            1650
+          ],
+          "dx": -1,
+          "dy": 0,
+          "remainingColorDistance": "0.34"
+        }
+      ]
+    },
+    {
+      "key": "iorbit-state-11-light-page",
+      "band": 16,
+      "y": "480-510",
+      "mismatch": 0.03,
+      "cause": "旧会话列表中活动标题的日文和数字栅格",
+      "maxOffset": 1,
+      "measurements": [
+        {
+          "rect": [
+            78,
+            1575,
+            690,
+            1650
+          ],
+          "dx": -1,
+          "dy": 0,
+          "remainingColorDistance": "0.32"
+        }
+      ]
+    },
+    {
+      "key": "iorbit-state-11-light-sheet",
+      "band": 3,
+      "y": "90-120",
+      "mismatch": 0.046,
+      "cause": "会話标题、时间和末尾省略号的混排栅格",
+      "maxOffset": 1,
+      "measurements": [
+        {
+          "rect": [
+            222,
+            1938,
+            780,
+            2001
+          ],
+          "dx": -1,
+          "dy": 0,
+          "remainingColorDistance": "0.48"
+        },
+        {
+          "rect": [
+            222,
+            2007,
+            774,
+            2055
+          ],
+          "dx": 0,
+          "dy": 0,
+          "remainingColorDistance": "1.00"
+        },
+        {
+          "rect": [
+            780,
+            2007,
+            1038,
+            2070
+          ],
+          "dx": 0,
+          "dy": 0,
+          "remainingColorDistance": "1.00"
+        }
+      ]
+    },
+    {
+      "key": "iorbit-state-11-light-sheet",
+      "band": 7,
+      "y": "210-240",
+      "mismatch": 0.0242,
+      "cause": "确认按钮内日文基线及笔画栅格",
+      "maxOffset": 1,
+      "measurements": [
+        {
+          "rect": [
+            204,
+            2358,
+            444,
+            2421
+          ],
+          "dx": -1,
+          "dy": 0,
+          "remainingColorDistance": "0.99"
+        },
+        {
+          "rect": [
+            738,
+            2358,
+            939,
+            2421
+          ],
+          "dx": 0,
+          "dy": 0,
+          "remainingColorDistance": "1.00"
+        }
+      ]
+    },
+    {
+      "key": "iorbit-state-11-dark-page",
+      "band": 16,
+      "y": "480-510",
+      "mismatch": 0.0285,
+      "cause": "旧会话列表中活动标题的日文和数字栅格",
+      "maxOffset": 1,
+      "measurements": [
+        {
+          "rect": [
+            78,
+            1575,
+            690,
+            1650
+          ],
+          "dx": -1,
+          "dy": 0,
+          "remainingColorDistance": "0.34"
+        }
+      ]
+    },
+    {
+      "key": "iorbit-state-11-dark-sheet",
+      "band": 3,
+      "y": "90-120",
+      "mismatch": 0.0494,
+      "cause": "会話标题、时间和末尾省略号的混排栅格",
+      "maxOffset": 1,
+      "measurements": [
+        {
+          "rect": [
+            222,
+            1938,
+            780,
+            2001
+          ],
+          "dx": -1,
+          "dy": 0,
+          "remainingColorDistance": "0.48"
+        },
+        {
+          "rect": [
+            222,
+            2007,
+            774,
+            2055
+          ],
+          "dx": 0,
+          "dy": 0,
+          "remainingColorDistance": "1.00"
+        },
+        {
+          "rect": [
+            780,
+            2007,
+            1038,
+            2070
+          ],
+          "dx": 0,
+          "dy": 0,
+          "remainingColorDistance": "1.00"
+        }
+      ]
+    },
+    {
+      "key": "iorbit-state-11-dark-sheet",
+      "band": 7,
+      "y": "210-240",
+      "mismatch": 0.0212,
+      "cause": "确认按钮内日文基线及笔画栅格",
+      "maxOffset": 1,
+      "measurements": [
+        {
+          "rect": [
+            204,
+            2358,
+            444,
+            2421
+          ],
+          "dx": -1,
+          "dy": 0,
+          "remainingColorDistance": "0.99"
+        },
+        {
+          "rect": [
+            738,
+            2358,
+            939,
+            2421
+          ],
+          "dx": 0,
+          "dy": 0,
+          "remainingColorDistance": "1.00"
+        }
+      ]
+    },
+    {
+      "key": "iorbit-state-12-light-sheet",
+      "band": 3,
+      "y": "90-120",
+      "mismatch": 0.0318,
+      "cause": "分类标签的字形与轨道取整",
+      "maxOffset": 1,
+      "measurements": [
+        {
+          "rect": [
+            87,
+            981,
+            246,
+            1047
+          ],
+          "dx": 0,
+          "dy": 0,
+          "remainingColorDistance": "1.00"
+        },
+        {
+          "rect": [
+            288,
+            981,
+            438,
+            1047
+          ],
+          "dx": 1,
+          "dy": 0,
+          "remainingColorDistance": "0.01"
+        },
+        {
+          "rect": [
+            471,
+            981,
+            639,
+            1047
+          ],
+          "dx": 1,
+          "dy": 0,
+          "remainingColorDistance": "0.01"
+        },
+        {
+          "rect": [
+            696,
+            981,
+            804,
+            1047
+          ],
+          "dx": 1,
+          "dy": 0,
+          "remainingColorDistance": "0.02"
+        },
+        {
+          "rect": [
+            843,
+            981,
+            933,
+            1047
+          ],
+          "dx": 1,
+          "dy": 0,
+          "remainingColorDistance": "0.03"
+        },
+        {
+          "rect": [
+            993,
+            981,
+            1125,
+            1047
+          ],
+          "dx": 1,
+          "dy": 0,
+          "remainingColorDistance": "0.01"
+        }
+      ]
+    },
+    {
+      "key": "iorbit-state-12-light-sheet",
+      "band": 13,
+      "y": "390-420",
+      "mismatch": 0.0257,
+      "cause": "予定候选图标和名称的日文字体栅格",
+      "maxOffset": 0,
+      "measurements": [
+        {
+          "rect": [
+            147,
+            1878,
+            258,
+            1950
+          ],
+          "dx": 0,
+          "dy": 0,
+          "remainingColorDistance": "1.00"
+        },
+        {
+          "rect": [
+            267,
+            1890,
+            789,
+            1968
+          ],
+          "dx": 0,
+          "dy": 0,
+          "remainingColorDistance": "1.00"
+        }
+      ]
+    },
+    {
+      "key": "iorbit-state-12-light-sheet",
+      "band": 16,
+      "y": "480-510",
+      "mismatch": 0.0204,
+      "cause": "To-do 候选名称的日文与 DD 混排栅格",
+      "maxOffset": 1,
+      "measurements": [
+        {
+          "rect": [
+            144,
+            2151,
+            255,
+            2232
+          ],
+          "dx": -1,
+          "dy": -1,
+          "remainingColorDistance": "0.29"
+        },
+        {
+          "rect": [
+            267,
+            2154,
+            882,
+            2235
+          ],
+          "dx": 0,
+          "dy": 0,
+          "remainingColorDistance": "1.00"
+        }
+      ]
+    },
+    {
+      "key": "iorbit-state-12-dark-page",
+      "band": 2,
+      "y": "60-90",
+      "mismatch": 0.0224,
+      "cause": "iOrbit 标题与月剩余标签的 Inter/Noto 栅格",
+      "maxOffset": 1,
+      "measurements": [
+        {
+          "rect": [
+            72,
+            318,
+            285,
+            414
+          ],
+          "dx": 0,
+          "dy": 1,
+          "remainingColorDistance": "0.46"
+        },
+        {
+          "rect": [
+            762,
+            330,
+            1074,
+            405
+          ],
+          "dx": -1,
+          "dy": 0,
+          "remainingColorDistance": "0.55"
+        }
+      ]
+    },
+    {
+      "key": "iorbit-state-12-dark-sheet",
+      "band": 3,
+      "y": "90-120",
+      "mismatch": 0.0404,
+      "cause": "分类标签的字形与轨道取整",
+      "maxOffset": 1,
+      "measurements": [
+        {
+          "rect": [
+            87,
+            981,
+            246,
+            1047
+          ],
+          "dx": 0,
+          "dy": 0,
+          "remainingColorDistance": "1.00"
+        },
+        {
+          "rect": [
+            288,
+            981,
+            438,
+            1047
+          ],
+          "dx": 1,
+          "dy": 0,
+          "remainingColorDistance": "0.25"
+        },
+        {
+          "rect": [
+            471,
+            981,
+            639,
+            1047
+          ],
+          "dx": 1,
+          "dy": 0,
+          "remainingColorDistance": "0.22"
+        },
+        {
+          "rect": [
+            696,
+            981,
+            804,
+            1047
+          ],
+          "dx": 1,
+          "dy": 0,
+          "remainingColorDistance": "0.31"
+        },
+        {
+          "rect": [
+            843,
+            981,
+            933,
+            1047
+          ],
+          "dx": 1,
+          "dy": 0,
+          "remainingColorDistance": "0.33"
+        },
+        {
+          "rect": [
+            993,
+            981,
+            1125,
+            1047
+          ],
+          "dx": 1,
+          "dy": 0,
+          "remainingColorDistance": "0.27"
+        }
+      ]
+    },
+    {
+      "key": "iorbit-state-12-dark-sheet",
+      "band": 13,
+      "y": "390-420",
+      "mismatch": 0.0244,
+      "cause": "予定候选图标和名称的日文字体栅格",
+      "maxOffset": 0,
+      "measurements": [
+        {
+          "rect": [
+            147,
+            1878,
+            258,
+            1950
+          ],
+          "dx": 0,
+          "dy": 0,
+          "remainingColorDistance": "1.00"
+        },
+        {
+          "rect": [
+            267,
+            1890,
+            789,
+            1968
+          ],
+          "dx": 0,
+          "dy": 0,
+          "remainingColorDistance": "1.00"
+        }
+      ]
+    },
+    {
+      "key": "iorbit-state-13-light-page",
+      "band": 6,
+      "y": "180-210",
+      "mismatch": 0.0208,
+      "cause": "问句气泡文字的混排栅格",
+      "maxOffset": 1,
+      "measurements": [
+        {
+          "rect": [
+            267,
+            663,
+            711,
+            726
+          ],
+          "dx": 0,
+          "dy": 0,
+          "remainingColorDistance": "1.00"
+        },
+        {
+          "rect": [
+            711,
+            663,
+            1104,
+            726
+          ],
+          "dx": -1,
+          "dy": 0,
+          "remainingColorDistance": "0.37"
+        },
+        {
+          "rect": [
+            267,
+            726,
+            660,
+            798
+          ],
+          "dx": -1,
+          "dy": 0,
+          "remainingColorDistance": "0.66"
+        }
+      ]
+    },
+    {
+      "key": "iorbit-state-13-light-page",
+      "band": 8,
+      "y": "240-270",
+      "mismatch": 0.0359,
+      "cause": "回答日文及行内粗体的字形轮廓",
+      "maxOffset": 1,
+      "measurements": [
+        {
+          "rect": [
+            36,
+            879,
+            432,
+            945
+          ],
+          "dx": 0,
+          "dy": 0,
+          "remainingColorDistance": "1.00"
+        },
+        {
+          "rect": [
+            426,
+            879,
+            531,
+            945
+          ],
+          "dx": 0,
+          "dy": 0,
+          "remainingColorDistance": "1.00"
+        },
+        {
+          "rect": [
+            525,
+            879,
+            1122,
+            945
+          ],
+          "dx": -1,
+          "dy": 0,
+          "remainingColorDistance": "0.16"
+        }
+      ]
+    },
+    {
+      "key": "iorbit-state-13-light-sheet",
+      "band": 2,
+      "y": "60-90",
+      "mismatch": 0.0318,
+      "cause": "分类标签的字形与轨道取整",
+      "maxOffset": 1,
+      "measurements": [
+        {
+          "rect": [
+            87,
+            1662,
+            246,
+            1728
+          ],
+          "dx": 0,
+          "dy": 0,
+          "remainingColorDistance": "1.00"
+        },
+        {
+          "rect": [
+            288,
+            1662,
+            438,
+            1728
+          ],
+          "dx": 1,
+          "dy": 0,
+          "remainingColorDistance": "0.02"
+        },
+        {
+          "rect": [
+            471,
+            1662,
+            639,
+            1728
+          ],
+          "dx": 1,
+          "dy": 0,
+          "remainingColorDistance": "0.01"
+        },
+        {
+          "rect": [
+            696,
+            1662,
+            804,
+            1728
+          ],
+          "dx": 1,
+          "dy": 0,
+          "remainingColorDistance": "0.02"
+        },
+        {
+          "rect": [
+            843,
+            1662,
+            933,
+            1728
+          ],
+          "dx": 1,
+          "dy": 0,
+          "remainingColorDistance": "0.03"
+        },
+        {
+          "rect": [
+            993,
+            1662,
+            1125,
+            1728
+          ],
+          "dx": 1,
+          "dy": 0,
+          "remainingColorDistance": "0.02"
+        }
+      ]
+    },
+    {
+      "key": "iorbit-state-13-light-sheet",
+      "band": 6,
+      "y": "180-210",
+      "mismatch": 0.0349,
+      "cause": "空态标题的假名和汉字栅格",
+      "maxOffset": 1,
+      "measurements": [
+        {
+          "rect": [
+            348,
+            2007,
+            822,
+            2076
+          ],
+          "dx": -1,
+          "dy": 0,
+          "remainingColorDistance": "0.71"
+        }
+      ]
+    },
+    {
+      "key": "iorbit-state-13-dark-page",
+      "band": 2,
+      "y": "60-90",
+      "mismatch": 0.0224,
+      "cause": "iOrbit 标题与月剩余标签的 Inter/Noto 栅格",
+      "maxOffset": 1,
+      "measurements": [
+        {
+          "rect": [
+            72,
+            318,
+            285,
+            414
+          ],
+          "dx": 0,
+          "dy": 1,
+          "remainingColorDistance": "0.46"
+        },
+        {
+          "rect": [
+            762,
+            330,
+            1074,
+            405
+          ],
+          "dx": -1,
+          "dy": 0,
+          "remainingColorDistance": "0.55"
+        }
+      ]
+    },
+    {
+      "key": "iorbit-state-13-dark-page",
+      "band": 6,
+      "y": "180-210",
+      "mismatch": 0.0203,
+      "cause": "问句气泡文字的混排栅格",
+      "maxOffset": 1,
+      "measurements": [
+        {
+          "rect": [
+            267,
+            663,
+            711,
+            726
+          ],
+          "dx": 0,
+          "dy": 0,
+          "remainingColorDistance": "1.00"
+        },
+        {
+          "rect": [
+            711,
+            663,
+            1104,
+            726
+          ],
+          "dx": -1,
+          "dy": 0,
+          "remainingColorDistance": "0.41"
+        },
+        {
+          "rect": [
+            267,
+            726,
+            660,
+            798
+          ],
+          "dx": -1,
+          "dy": 0,
+          "remainingColorDistance": "0.73"
+        }
+      ]
+    },
+    {
+      "key": "iorbit-state-13-dark-page",
+      "band": 8,
+      "y": "240-270",
+      "mismatch": 0.0395,
+      "cause": "回答日文及行内粗体的字形轮廓",
+      "maxOffset": 1,
+      "measurements": [
+        {
+          "rect": [
+            36,
+            879,
+            432,
+            945
+          ],
+          "dx": 0,
+          "dy": 0,
+          "remainingColorDistance": "1.00"
+        },
+        {
+          "rect": [
+            426,
+            879,
+            531,
+            945
+          ],
+          "dx": 0,
+          "dy": 0,
+          "remainingColorDistance": "1.00"
+        },
+        {
+          "rect": [
+            525,
+            879,
+            1122,
+            945
+          ],
+          "dx": -1,
+          "dy": 0,
+          "remainingColorDistance": "0.16"
+        }
+      ]
+    },
+    {
+      "key": "iorbit-state-13-dark-page",
+      "band": 9,
+      "y": "270-300",
+      "mismatch": 0.0211,
+      "cause": "回答第二行数字与日语的边缘栅格",
+      "maxOffset": 1,
+      "measurements": [
+        {
+          "rect": [
+            39,
+            942,
+            561,
+            1026
+          ],
+          "dx": 0,
+          "dy": 0,
+          "remainingColorDistance": "1.00"
+        },
+        {
+          "rect": [
+            555,
+            942,
+            1107,
+            1026
+          ],
+          "dx": -1,
+          "dy": 0,
+          "remainingColorDistance": "0.27"
+        }
+      ]
+    },
+    {
+      "key": "iorbit-state-13-dark-page",
+      "band": 13,
+      "y": "390-411",
+      "mismatch": 0.0205,
+      "cause": "第二项附件露出的头像圆边与标题栅格",
+      "maxOffset": 1,
+      "measurements": [
+        {
+          "rect": [
+            75,
+            1317,
+            186,
+            1362
+          ],
+          "dx": 0,
+          "dy": -1,
+          "remainingColorDistance": "0.51"
+        },
+        {
+          "rect": [
+            192,
+            1317,
+            774,
+            1362
+          ],
+          "dx": 0,
+          "dy": -1,
+          "remainingColorDistance": "0.64"
+        }
+      ]
+    },
+    {
+      "key": "iorbit-state-13-dark-sheet",
+      "band": 2,
+      "y": "60-90",
+      "mismatch": 0.0405,
+      "cause": "分类标签的字形与轨道取整",
+      "maxOffset": 1,
+      "measurements": [
+        {
+          "rect": [
+            87,
+            1662,
+            246,
+            1728
+          ],
+          "dx": 0,
+          "dy": 0,
+          "remainingColorDistance": "1.00"
+        },
+        {
+          "rect": [
+            288,
+            1662,
+            438,
+            1728
+          ],
+          "dx": 1,
+          "dy": 0,
+          "remainingColorDistance": "0.25"
+        },
+        {
+          "rect": [
+            471,
+            1662,
+            639,
+            1728
+          ],
+          "dx": 1,
+          "dy": 0,
+          "remainingColorDistance": "0.22"
+        },
+        {
+          "rect": [
+            696,
+            1662,
+            804,
+            1728
+          ],
+          "dx": 1,
+          "dy": 0,
+          "remainingColorDistance": "0.31"
+        },
+        {
+          "rect": [
+            843,
+            1662,
+            933,
+            1728
+          ],
+          "dx": 1,
+          "dy": 0,
+          "remainingColorDistance": "0.33"
+        },
+        {
+          "rect": [
+            993,
+            1662,
+            1125,
+            1728
+          ],
+          "dx": 1,
+          "dy": 0,
+          "remainingColorDistance": "0.27"
+        }
+      ]
+    },
+    {
+      "key": "iorbit-state-13-dark-sheet",
+      "band": 6,
+      "y": "180-210",
+      "mismatch": 0.0332,
+      "cause": "空态标题的假名和汉字栅格",
+      "maxOffset": 1,
+      "measurements": [
+        {
+          "rect": [
+            348,
+            2007,
+            822,
+            2076
+          ],
+          "dx": -1,
+          "dy": 0,
+          "remainingColorDistance": "0.71"
+        }
+      ]
+    },
+    {
+      "key": "iorbit-state-14-light-page",
+      "band": 2,
+      "y": "60-90",
+      "mismatch": 0.0378,
+      "cause": "iOrbit 标题与月剩余标签的 Inter/Noto 栅格",
+      "maxOffset": 1,
+      "measurements": [
+        {
+          "rect": [
+            72,
+            318,
+            285,
+            414
+          ],
+          "dx": 0,
+          "dy": 1,
+          "remainingColorDistance": "0.45"
+        },
+        {
+          "rect": [
+            762,
+            330,
+            1074,
+            405
+          ],
+          "dx": -1,
+          "dy": 0,
+          "remainingColorDistance": "0.53"
+        }
+      ]
+    },
+    {
+      "key": "iorbit-state-14-light-page",
+      "band": 4,
+      "y": "120-150",
+      "mismatch": 0.0279,
+      "cause": "会话标题与开始时间的日文、数字混排栅格",
+      "maxOffset": 0,
+      "measurements": [
+        {
+          "rect": [
+            78,
+            477,
+            672,
+            540
+          ],
+          "dx": 0,
+          "dy": 0,
+          "remainingColorDistance": "1.00"
+        },
+        {
+          "rect": [
+            78,
+            540,
+            453,
+            600
+          ],
+          "dx": 0,
+          "dy": 0,
+          "remainingColorDistance": "1.00"
+        }
+      ]
+    },
+    {
+      "key": "iorbit-state-14-light-page",
+      "band": 6,
+      "y": "180-210",
+      "mismatch": 0.0821,
+      "cause": "问句气泡文字的混排栅格",
+      "maxOffset": 1,
+      "measurements": [
+        {
+          "rect": [
+            267,
+            663,
+            711,
+            726
+          ],
+          "dx": -1,
+          "dy": 0,
+          "remainingColorDistance": "0.23"
+        },
+        {
+          "rect": [
+            711,
+            663,
+            1104,
+            726
+          ],
+          "dx": -1,
+          "dy": 0,
+          "remainingColorDistance": "0.13"
+        },
+        {
+          "rect": [
+            267,
+            726,
+            660,
+            798
+          ],
+          "dx": -1,
+          "dy": 0,
+          "remainingColorDistance": "0.72"
+        }
+      ]
+    },
+    {
+      "key": "iorbit-state-14-light-page",
+      "band": 8,
+      "y": "240-270",
+      "mismatch": 0.0441,
+      "cause": "文脈标签文字和圆角线的栅格残差",
+      "maxOffset": 0,
+      "measurements": [
+        {
+          "rect": [
+            120,
+            882,
+            477,
+            963
+          ],
+          "dx": 0,
+          "dy": 0,
+          "remainingColorDistance": "1.00"
+        },
+        {
+          "rect": [
+            480,
+            882,
+            801,
+            963
+          ],
+          "dx": 0,
+          "dy": 0,
+          "remainingColorDistance": "1.00"
+        }
+      ]
+    },
+    {
+      "key": "iorbit-state-14-dark-page",
+      "band": 2,
+      "y": "60-90",
+      "mismatch": 0.0409,
+      "cause": "iOrbit 标题与月剩余标签的 Inter/Noto 栅格",
+      "maxOffset": 1,
+      "measurements": [
+        {
+          "rect": [
+            72,
+            318,
+            285,
+            414
+          ],
+          "dx": 0,
+          "dy": 1,
+          "remainingColorDistance": "0.45"
+        },
+        {
+          "rect": [
+            762,
+            330,
+            1074,
+            405
+          ],
+          "dx": -1,
+          "dy": 0,
+          "remainingColorDistance": "0.55"
+        }
+      ]
+    },
+    {
+      "key": "iorbit-state-14-dark-page",
+      "band": 4,
+      "y": "120-150",
+      "mismatch": 0.0332,
+      "cause": "会话标题与开始时间的日文、数字混排栅格",
+      "maxOffset": 0,
+      "measurements": [
+        {
+          "rect": [
+            78,
+            477,
+            672,
+            540
+          ],
+          "dx": 0,
+          "dy": 0,
+          "remainingColorDistance": "1.00"
+        },
+        {
+          "rect": [
+            78,
+            540,
+            453,
+            600
+          ],
+          "dx": 0,
+          "dy": 0,
+          "remainingColorDistance": "1.00"
+        }
+      ]
+    },
+    {
+      "key": "iorbit-state-14-dark-page",
+      "band": 6,
+      "y": "180-210",
+      "mismatch": 0.0812,
+      "cause": "问句气泡文字的混排栅格",
+      "maxOffset": 1,
+      "measurements": [
+        {
+          "rect": [
+            267,
+            663,
+            711,
+            726
+          ],
+          "dx": -1,
+          "dy": 0,
+          "remainingColorDistance": "0.23"
+        },
+        {
+          "rect": [
+            711,
+            663,
+            1104,
+            726
+          ],
+          "dx": -1,
+          "dy": 0,
+          "remainingColorDistance": "0.13"
+        },
+        {
+          "rect": [
+            267,
+            726,
+            660,
+            798
+          ],
+          "dx": -1,
+          "dy": 0,
+          "remainingColorDistance": "0.72"
+        }
+      ]
+    },
+    {
+      "key": "iorbit-state-14-dark-page",
+      "band": 8,
+      "y": "240-270",
+      "mismatch": 0.0441,
+      "cause": "文脈标签文字和圆角线的栅格残差",
+      "maxOffset": 0,
+      "measurements": [
+        {
+          "rect": [
+            120,
+            882,
+            477,
+            963
+          ],
+          "dx": 0,
+          "dy": 0,
+          "remainingColorDistance": "1.00"
+        },
+        {
+          "rect": [
+            480,
+            882,
+            801,
+            963
+          ],
+          "dx": 0,
+          "dy": 0,
+          "remainingColorDistance": "1.00"
+        }
+      ]
+    },
+    {
+      "key": "iorbit-state-15-light-page",
+      "band": 2,
+      "y": "60-90",
+      "mismatch": 0.0378,
+      "cause": "iOrbit 标题与月剩余标签的 Inter/Noto 栅格",
+      "maxOffset": 1,
+      "measurements": [
+        {
+          "rect": [
+            72,
+            318,
+            285,
+            414
+          ],
+          "dx": 0,
+          "dy": 1,
+          "remainingColorDistance": "0.45"
+        },
+        {
+          "rect": [
+            762,
+            330,
+            1074,
+            405
+          ],
+          "dx": -1,
+          "dy": 0,
+          "remainingColorDistance": "0.53"
+        }
+      ]
+    },
+    {
+      "key": "iorbit-state-15-light-page",
+      "band": 6,
+      "y": "180-210",
+      "mismatch": 0.0367,
+      "cause": "问题文本固定行高内的设备像素栅格",
+      "maxOffset": 1,
+      "measurements": [
+        {
+          "rect": [
+            663,
+            657,
+            1104,
+            723
+          ],
+          "dx": -1,
+          "dy": 0,
+          "remainingColorDistance": "0.02"
+        }
+      ]
+    },
+    {
+      "key": "iorbit-state-15-light-page",
+      "band": 8,
+      "y": "240-270",
+      "mismatch": 0.0481,
+      "cause": "回答两行内姓名粗体和数字的混排栅格",
+      "maxOffset": 1,
+      "measurements": [
+        {
+          "rect": [
+            36,
+            813,
+            309,
+            876
+          ],
+          "dx": 0,
+          "dy": 0,
+          "remainingColorDistance": "1.00"
+        },
+        {
+          "rect": [
+            306,
+            813,
+            525,
+            876
+          ],
+          "dx": -1,
+          "dy": 0,
+          "remainingColorDistance": "0.70"
+        },
+        {
+          "rect": [
+            522,
+            813,
+            1122,
+            876
+          ],
+          "dx": 0,
+          "dy": 0,
+          "remainingColorDistance": "1.00"
+        },
+        {
+          "rect": [
+            39,
+            876,
+            513,
+            945
+          ],
+          "dx": -1,
+          "dy": 0,
+          "remainingColorDistance": "0.48"
+        }
+      ]
+    },
+    {
+      "key": "iorbit-state-15-light-page",
+      "band": 11,
+      "y": "330-360",
+      "mismatch": 0.0203,
+      "cause": "附件任务名称和日文、DD 混排栅格",
+      "maxOffset": 0,
+      "measurements": [
+        {
+          "rect": [
+            72,
+            1125,
+            189,
+            1218
+          ],
+          "dx": 0,
+          "dy": 0,
+          "remainingColorDistance": "1.00"
+        },
+        {
+          "rect": [
+            195,
+            1125,
+            822,
+            1194
+          ],
+          "dx": 0,
+          "dy": 0,
+          "remainingColorDistance": "1.00"
+        },
+        {
+          "rect": [
+            195,
+            1194,
+            858,
+            1257
+          ],
+          "dx": 0,
+          "dy": 0,
+          "remainingColorDistance": "1.00"
+        }
+      ]
+    },
+    {
+      "key": "iorbit-state-15-light-page",
+      "band": 15,
+      "y": "450-480",
+      "mismatch": 0.0513,
+      "cause": "根拠时间轴日期与说明的 Inter/Noto 栅格",
+      "maxOffset": 0,
+      "measurements": [
+        {
+          "rect": [
+            75,
+            1404,
+            357,
+            1527
+          ],
+          "dx": 0,
+          "dy": 0,
+          "remainingColorDistance": "1.00"
+        },
+        {
+          "rect": [
+            648,
+            1404,
+            930,
+            1527
+          ],
+          "dx": 0,
+          "dy": 0,
+          "remainingColorDistance": "1.00"
+        },
+        {
+          "rect": [
+            1002,
+            1404,
+            1104,
+            1485
+          ],
+          "dx": 0,
+          "dy": 0,
+          "remainingColorDistance": "1.00"
+        }
+      ]
+    },
+    {
+      "key": "iorbit-state-15-light-page",
+      "band": 16,
+      "y": "480-510",
+      "mismatch": 0.0358,
+      "cause": "根拠消息行标题、日期和图标笔画栅格",
+      "maxOffset": 0,
+      "measurements": [
+        {
+          "rect": [
+            75,
+            1560,
+            183,
+            1656
+          ],
+          "dx": 0,
+          "dy": 0,
+          "remainingColorDistance": "1.00"
+        },
+        {
+          "rect": [
+            186,
+            1554,
+            831,
+            1620
+          ],
+          "dx": 0,
+          "dy": 0,
+          "remainingColorDistance": "1.00"
+        },
+        {
+          "rect": [
+            189,
+            1620,
+            945,
+            1692
+          ],
+          "dx": 0,
+          "dy": 0,
+          "remainingColorDistance": "1.00"
+        }
+      ]
+    },
+    {
+      "key": "iorbit-state-15-light-page",
+      "band": 21,
+      "y": "630-640",
+      "mismatch": 0.0259,
+      "cause": "附件脚按钮开头的圆边和阴影取整",
+      "maxOffset": 1,
+      "measurements": [
+        {
+          "rect": [
+            291,
+            2022,
+            576,
+            2049
+          ],
+          "dx": 0,
+          "dy": -1,
+          "remainingColorDistance": "0.32"
+        },
+        {
+          "rect": [
+            576,
+            2022,
+            822,
+            2049
+          ],
+          "dx": 0,
+          "dy": -1,
+          "remainingColorDistance": "0.33"
+        },
+        {
+          "rect": [
+            825,
+            2022,
+            1098,
+            2049
+          ],
+          "dx": 0,
+          "dy": -1,
+          "remainingColorDistance": "0.17"
+        }
+      ]
+    },
+    {
+      "key": "iorbit-state-15-dark-page",
+      "band": 2,
+      "y": "60-90",
+      "mismatch": 0.0409,
+      "cause": "iOrbit 标题与月剩余标签的 Inter/Noto 栅格",
+      "maxOffset": 1,
+      "measurements": [
+        {
+          "rect": [
+            72,
+            318,
+            285,
+            414
+          ],
+          "dx": 0,
+          "dy": 1,
+          "remainingColorDistance": "0.45"
+        },
+        {
+          "rect": [
+            762,
+            330,
+            1074,
+            405
+          ],
+          "dx": -1,
+          "dy": 0,
+          "remainingColorDistance": "0.55"
+        }
+      ]
+    },
+    {
+      "key": "iorbit-state-15-dark-page",
+      "band": 6,
+      "y": "180-210",
+      "mismatch": 0.0367,
+      "cause": "问题文本固定行高内的设备像素栅格",
+      "maxOffset": 1,
+      "measurements": [
+        {
+          "rect": [
+            663,
+            657,
+            1104,
+            723
+          ],
+          "dx": -1,
+          "dy": 0,
+          "remainingColorDistance": "0.00"
+        }
+      ]
+    },
+    {
+      "key": "iorbit-state-15-dark-page",
+      "band": 8,
+      "y": "240-270",
+      "mismatch": 0.0536,
+      "cause": "回答两行内姓名粗体和数字的混排栅格",
+      "maxOffset": 1,
+      "measurements": [
+        {
+          "rect": [
+            36,
+            813,
+            309,
+            876
+          ],
+          "dx": 0,
+          "dy": 0,
+          "remainingColorDistance": "1.00"
+        },
+        {
+          "rect": [
+            306,
+            813,
+            525,
+            876
+          ],
+          "dx": -1,
+          "dy": 0,
+          "remainingColorDistance": "0.70"
+        },
+        {
+          "rect": [
+            522,
+            813,
+            1122,
+            876
+          ],
+          "dx": 0,
+          "dy": 0,
+          "remainingColorDistance": "1.00"
+        },
+        {
+          "rect": [
+            39,
+            876,
+            513,
+            945
+          ],
+          "dx": -1,
+          "dy": 0,
+          "remainingColorDistance": "0.47"
+        }
+      ]
+    },
+    {
+      "key": "iorbit-state-15-dark-page",
+      "band": 11,
+      "y": "330-360",
+      "mismatch": 0.0201,
+      "cause": "附件任务名称和日文、DD 混排栅格",
+      "maxOffset": 0,
+      "measurements": [
+        {
+          "rect": [
+            72,
+            1125,
+            189,
+            1218
+          ],
+          "dx": 0,
+          "dy": 0,
+          "remainingColorDistance": "1.00"
+        },
+        {
+          "rect": [
+            195,
+            1125,
+            822,
+            1194
+          ],
+          "dx": 0,
+          "dy": 0,
+          "remainingColorDistance": "1.00"
+        },
+        {
+          "rect": [
+            195,
+            1194,
+            858,
+            1257
+          ],
+          "dx": 0,
+          "dy": 0,
+          "remainingColorDistance": "1.00"
+        }
+      ]
+    },
+    {
+      "key": "iorbit-state-15-dark-page",
+      "band": 16,
+      "y": "480-510",
+      "mismatch": 0.0367,
+      "cause": "根拠消息行标题、日期和图标笔画栅格",
+      "maxOffset": 0,
+      "measurements": [
+        {
+          "rect": [
+            75,
+            1560,
+            183,
+            1656
+          ],
+          "dx": 0,
+          "dy": 0,
+          "remainingColorDistance": "1.00"
+        },
+        {
+          "rect": [
+            186,
+            1554,
+            831,
+            1620
+          ],
+          "dx": 0,
+          "dy": 0,
+          "remainingColorDistance": "1.00"
+        },
+        {
+          "rect": [
+            189,
+            1620,
+            945,
+            1692
+          ],
+          "dx": 0,
+          "dy": 0,
+          "remainingColorDistance": "1.00"
+        }
+      ]
+    },
+    {
+      "key": "iorbit-state-15-dark-page",
+      "band": 21,
+      "y": "630-640",
+      "mismatch": 0.0246,
+      "cause": "附件脚按钮开头的圆边和阴影取整",
+      "maxOffset": 1,
+      "measurements": [
+        {
+          "rect": [
+            291,
+            2022,
+            576,
+            2049
+          ],
+          "dx": 0,
+          "dy": -1,
+          "remainingColorDistance": "0.02"
+        },
+        {
+          "rect": [
+            576,
+            2022,
+            822,
+            2049
+          ],
+          "dx": 0,
+          "dy": -1,
+          "remainingColorDistance": "0.03"
+        },
+        {
+          "rect": [
+            825,
+            2022,
+            1098,
+            2049
+          ],
+          "dx": 0,
+          "dy": -1,
+          "remainingColorDistance": "0.02"
+        }
+      ]
+    },
+    {
+      "key": "iorbit-state-15-scroll-light-answer-end",
+      "band": 3,
+      "y": "90-120",
+      "mismatch": 0.0707,
+      "cause": "附件脚按钮内日语笔画及主按钮阴影",
+      "maxOffset": 1,
+      "measurements": [
+        {
+          "rect": [
+            291,
+            2022,
+            576,
+            2121
+          ],
+          "dx": 0,
+          "dy": -1,
+          "remainingColorDistance": "0.04"
+        },
+        {
+          "rect": [
+            576,
+            2022,
+            822,
+            2121
+          ],
+          "dx": 0,
+          "dy": -1,
+          "remainingColorDistance": "0.05"
+        },
+        {
+          "rect": [
+            825,
+            2022,
+            1101,
+            2121
+          ],
+          "dx": 0,
+          "dy": -1,
+          "remainingColorDistance": "0.05"
+        }
+      ]
+    },
+    {
+      "key": "iorbit-state-15-scroll-light-answer-end",
+      "band": 5,
+      "y": "150-169",
+      "mismatch": 0.0217,
+      "cause": "引用摘要内数字及复制图标的笔画栅格",
+      "maxOffset": 1,
+      "measurements": [
+        {
+          "rect": [
+            39,
+            2181,
+            189,
+            2241
+          ],
+          "dx": 0,
+          "dy": 0,
+          "remainingColorDistance": "1.00"
+        },
+        {
+          "rect": [
+            192,
+            2181,
+            615,
+            2241
+          ],
+          "dx": 0,
+          "dy": 0,
+          "remainingColorDistance": "1.00"
+        },
+        {
+          "rect": [
+            618,
+            2181,
+            930,
+            2241
+          ],
+          "dx": 0,
+          "dy": 0,
+          "remainingColorDistance": "1.00"
+        },
+        {
+          "rect": [
+            1053,
+            2175,
+            1125,
+            2244
+          ],
+          "dx": -1,
+          "dy": -1,
+          "remainingColorDistance": "0.65"
+        }
+      ]
+    },
+    {
+      "key": "iorbit-state-15-scroll-dark-answer-end",
+      "band": 3,
+      "y": "90-120",
+      "mismatch": 0.0671,
+      "cause": "附件脚按钮内日语笔画及主按钮阴影",
+      "maxOffset": 1,
+      "measurements": [
+        {
+          "rect": [
+            291,
+            2022,
+            576,
+            2121
+          ],
+          "dx": 0,
+          "dy": -1,
+          "remainingColorDistance": "0.02"
+        },
+        {
+          "rect": [
+            576,
+            2022,
+            822,
+            2121
+          ],
+          "dx": 0,
+          "dy": -1,
+          "remainingColorDistance": "0.02"
+        },
+        {
+          "rect": [
+            825,
+            2022,
+            1101,
+            2121
+          ],
+          "dx": 0,
+          "dy": -1,
+          "remainingColorDistance": "0.01"
+        }
+      ]
+    },
+    {
+      "key": "iorbit-state-15-scroll-dark-answer-end",
+      "band": 5,
+      "y": "150-169",
+      "mismatch": 0.0291,
+      "cause": "引用摘要内数字及复制图标的笔画栅格",
+      "maxOffset": 1,
+      "measurements": [
+        {
+          "rect": [
+            39,
+            2181,
+            189,
+            2241
+          ],
+          "dx": 0,
+          "dy": 0,
+          "remainingColorDistance": "1.00"
+        },
+        {
+          "rect": [
+            192,
+            2181,
+            615,
+            2241
+          ],
+          "dx": 0,
+          "dy": 0,
+          "remainingColorDistance": "1.00"
+        },
+        {
+          "rect": [
+            618,
+            2181,
+            930,
+            2241
+          ],
+          "dx": 0,
+          "dy": 0,
+          "remainingColorDistance": "1.00"
+        },
+        {
+          "rect": [
+            1053,
+            2175,
+            1125,
+            2244
+          ],
+          "dx": -1,
+          "dy": -1,
+          "remainingColorDistance": "0.51"
+        }
+      ]
+    }
+  ]
+}

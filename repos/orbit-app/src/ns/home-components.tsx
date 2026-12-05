@@ -84,21 +84,32 @@ export interface NsMiniStat {
   onPress?: (() => void) | undefined;
 }
 
+export type NsMiniStatSlot = NsMiniStat | { pending: true; key: string; label: string };
+
 /** .mw-mini.q2：两列小数字卡（标签 · 22 数字 + 单位 · 18 高迷你柱 · 一行）。 */
-export function NsMiniStats({ items, compact = false }: { items: readonly NsMiniStat[]; /** G2b 編集モード：只画标签 + 数字（不画迷你柱与下行）。 */ compact?: boolean }) {
-  const { s } = useStyles();
-  const rows: NsMiniStat[][] = [];
+export function NsMiniStats({ items, compact = false, charts = true }: { items: readonly NsMiniStatSlot[]; /** G2b 編集モード：只画标签 + 数字（不画迷你柱与下行）。 */ compact?: boolean; charts?: boolean }) {
+  const { s, c } = useStyles();
+  const rows: NsMiniStatSlot[][] = [];
   for (let i = 0; i < items.length; i += 2) rows.push(items.slice(i, i + 2));
   return (
     <View style={s.mini}>
       {rows.map((row, r) => {
         // 有涨跌胶囊的格：胶囊按基线放进 20 的行，行盒撑到 20.5（Chrome 实测），同一行的格一起拉高。
         // 第一行 117.5 高时第二行落在 x.5：Chrome 把第二行的卡对齐到下一个整点、高度少 0.5（总高不变），这里照做。
-        const pill = !compact && row.some((it) => it.sub.kind === "up");
-        const afterHalf = !compact && r > 0 && rows[r - 1]!.some((it) => it.sub.kind === "up");
+        const pill = !compact && row.some((it) => "sub" in it && it.sub.kind === "up");
+        const afterHalf = !compact && r > 0 && rows[r - 1]!.some((it) => "sub" in it && it.sub.kind === "up");
         return (
           <View key={r} style={[s.miniRow, afterHalf && { marginTop: 0.5 }]}>
-            {row.map((it) => (
+            {row.map((it) => "pending" in it ? (
+              <View key={it.key} style={s.miniCell}>
+                <View style={s.line20}><NsText numberOfLines={1} style={s.small2}>{it.label}</NsText></View>
+                <View style={s.miniValue}><View style={{ width: 40, height: 22, borderRadius: 6, backgroundColor: c.well }} /></View>
+                {compact ? null : <>
+                  {charts ? <View style={[s.mbars, { borderRadius: 6, backgroundColor: c.well }]} /> : null}
+                  <View style={[s.miniSub, { borderRadius: 6, backgroundColor: c.well }, pill && !afterHalf && { height: 20.5 }]} />
+                </>}
+              </View>
+            ) : (
               <UiPressable key={it.key} testID={`ns-home-kpi-${it.key}`} accessibilityRole={it.onPress ? "button" : "text"} accessibilityLabel={`${it.label} ${it.value}${it.unit}`}
                 disabled={!it.onPress} onPress={it.onPress ?? (() => undefined)} style={s.miniCell}>
                 <View style={s.line20}><NsText maxFontSizeMultiplier={1} numberOfLines={1} style={s.small2}>{it.label}</NsText></View>
@@ -107,7 +118,7 @@ export function NsMiniStats({ items, compact = false }: { items: readonly NsMini
                   <NsText maxFontSizeMultiplier={1} style={s.miniNum}>{it.value}</NsText>
                   {it.unit ? <NsText maxFontSizeMultiplier={1} style={s.miniUnit}>{it.unit}</NsText> : null}
                 </View>
-                {compact ? null : <NsMiniBars values={it.bars} />}
+                {compact || !charts ? null : <NsMiniBars values={it.bars} />}
                 {compact ? null : <View style={[s.miniSub, pill && !afterHalf && { height: 20.5 }]}>
                   {it.sub.kind === "up"
                     ? <><NsDeltaPill value={it.sub.n} />{it.sub.tail ? <NsText maxFontSizeMultiplier={1} numberOfLines={1} style={[s.small2, s.pillTail]}>{it.sub.tail}</NsText> : null}</>

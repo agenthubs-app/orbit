@@ -60,7 +60,7 @@ test("offline without a copy: the action centre says it is not on this device ye
 
 test("online-only boundary: a cold open whose first read finds no server shows 需要联网 (no error page); retry opens the page", async (t) => {
   const page = await harness.open(t, { screen: "boundary", online: false });
-  await page.getByText("这个页面要连上 Orbit 服务器才能使用。联网后点「重试」。").waitFor();
+  await page.getByText("此页面需要联网").waitFor();
   assert.equal(await page.getByText("probe page content").count(), 0);
   assert.equal(await page.getByText("页面暂时无法加载").count(), 0);
   assert.deepEqual(await requestsOf(page), ["get:/api/probe-page"], "no extra request: the page's own read decided");
@@ -71,7 +71,7 @@ test("online-only boundary: a cold open whose first read finds no server shows �
 
 test("online-only boundary: already unreachable when the page opens shows 需要联网 before any request", async (t) => {
   const page = await harness.open(t, { screen: "boundary", online: false, startUnreachable: true });
-  await page.getByText("这个页面要连上 Orbit 服务器才能使用。联网后点「重试」。").waitFor();
+  await page.getByText("此页面需要联网").waitFor();
   assert.deepEqual(await requestsOf(page), []);
 });
 

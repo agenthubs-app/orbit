@@ -1,0 +1,306 @@
+{
+  "attribution": "iorbit-states-attribution.json",
+  "views": [
+    {
+      "id": "iorbit-state-8",
+      "design": "overlays-settings-mobile.html",
+      "board": "b8",
+      "path": "/showcase/ns/iorbit-states?board=8",
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            44,
+            605
+          ],
+          "app": [
+            47,
+            605
+          ]
+        },
+        {
+          "name": "dock",
+          "design": [
+            684,
+            78
+          ],
+          "app": [
+            656,
+            78
+          ]
+        },
+        {
+          "name": "tab",
+          "design": [
+            768,
+            62
+          ],
+          "app": [
+            740,
+            62
+          ]
+        }
+      ],
+      "designSnap": true
+    },
+    {
+      "id": "iorbit-state-9",
+      "design": "overlays-settings-mobile.html",
+      "board": "b9",
+      "path": "/showcase/ns/iorbit-states?board=9",
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            44,
+            416
+          ],
+          "app": [
+            47,
+            416
+          ]
+        },
+        {
+          "name": "sheet",
+          "design": [
+            466,
+            378
+          ],
+          "app": [
+            466,
+            378
+          ]
+        }
+      ],
+      "designSnap": true
+    },
+    {
+      "id": "iorbit-state-10",
+      "design": "overlays-settings-mobile.html",
+      "board": "b10",
+      "path": "/showcase/ns/iorbit-states?board=10",
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            44,
+            591
+          ],
+          "app": [
+            47,
+            591
+          ]
+        },
+        {
+          "name": "sheet",
+          "design": [
+            643,
+            201
+          ],
+          "app": [
+            643,
+            201
+          ]
+        }
+      ],
+      "designSnap": true
+    },
+    {
+      "id": "iorbit-state-11",
+      "design": "overlays-settings-mobile.html",
+      "board": "b11",
+      "path": "/showcase/ns/iorbit-states?board=11",
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            44,
+            513
+          ],
+          "app": [
+            47,
+            513
+          ]
+        },
+        {
+          "name": "sheet",
+          "design": [
+            566,
+            278
+          ],
+          "app": [
+            566,
+            278
+          ]
+        }
+      ],
+      "designSnap": true
+    },
+    {
+      "id": "iorbit-state-12",
+      "design": "overlays-settings-mobile.html",
+      "board": "b12",
+      "path": "/showcase/ns/iorbit-states?board=12",
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            44,
+            165
+          ],
+          "app": [
+            47,
+            165
+          ]
+        },
+        {
+          "name": "sheet",
+          "design": [
+            236,
+            627
+          ],
+          "app": [
+            217,
+            627
+          ]
+        }
+      ],
+      "designSnap": true
+    },
+    {
+      "id": "iorbit-state-13",
+      "design": "overlays-settings-mobile.html",
+      "board": "b13",
+      "path": "/showcase/ns/iorbit-states?board=13",
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            44,
+            411
+          ],
+          "app": [
+            47,
+            411
+          ]
+        },
+        {
+          "name": "sheet",
+          "design": [
+            486,
+            377
+          ],
+          "app": [
+            467,
+            377
+          ]
+        }
+      ],
+      "designSnap": true
+    },
+    {
+      "id": "iorbit-state-14",
+      "design": "overlays-settings-mobile.html",
+      "board": "b14",
+      "path": "/showcase/ns/iorbit-states?board=14",
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            44,
+            425
+          ],
+          "app": [
+            47,
+            425
+          ]
+        },
+        {
+          "name": "dock",
+          "design": [
+            718,
+            44
+          ],
+          "app": [
+            690,
+            44
+          ]
+        },
+        {
+          "name": "tab",
+          "design": [
+            768,
+            62
+          ],
+          "app": [
+            740,
+            62
+          ]
+        }
+      ],
+      "designSnap": true
+    },
+    {
+      "id": "iorbit-state-15",
+      "design": "overlays-settings-mobile.html",
+      "board": "b15",
+      "path": "/showcase/ns/iorbit-states?board=15",
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            44,
+            640
+          ],
+          "app": [
+            47,
+            640
+          ]
+        }
+      ],
+      "designSnap": true
+    },
+    {
+      "id": "iorbit-state-15-scroll",
+      "design": "overlays-settings-mobile.html",
+      "board": "b15",
+      "path": "/showcase/ns/iorbit-states?board=15&y=100",
+      "regions": [
+        {
+          "name": "answer-end",
+          "design": [
+            580,
+            169
+          ],
+          "app": [
+            483,
+            169
+          ]
+        },
+        {
+          "name": "dock",
+          "design": [
+            855,
+            44
+          ],
+          "app": [
+            690,
+            44
+          ]
+        },
+        {
+          "name": "tab",
+          "design": [
+            905,
+            62
+          ],
+          "app": [
+            740,
+            62
+          ]
+        }
+      ],
+      "designSnap": true
+    }
+  ]
+}

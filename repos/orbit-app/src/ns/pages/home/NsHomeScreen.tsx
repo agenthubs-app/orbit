@@ -53,7 +53,7 @@ import { coverUri } from "../../../screens/events/v2/event-cover";
 import { useOrbitTimeZone } from "../../../time/OrbitTimeZoneProvider";
 import { localContactCardSummary } from "../../../view-models/contacts-local";
 import type { NsIllKind } from "../../components";
-import type { NsMiniStat } from "../../home-components";
+import type { NsMiniStat, NsMiniStatSlot } from "../../home-components";
 import type { NsDecisionRowData, NsMoveButton } from "../../task-components";
 import { NsHomeView } from "./NsHomeView";
 import { eventWhen, eventsStat, homeCard, homeEvents, homeNudges, homeTodo, homeVenue, networkStat, zonedParts, type HomeT } from "./ns-home-model";
@@ -172,10 +172,14 @@ export function NsHomeScreen() {
     if (isTabPageHref(href)) openMainTab(router, href); else router.push(href as Href);
   };
 
-  const kpis: NsMiniStat[] = [
-    ...(summary ? [{ ...networkStat(summary, addedAt, nowMs, tt), onPress: () => go("/contacts") }] : []),
-    ...(past ? [{ ...eventsStat(past, nowMs, timeZone, tt), onPress: () => go("/events") }] : []),
+  const contactsLoading = local.available ? local.freshness.loading : summaryRead.kind === "loading";
+  const kpiSlots: NsMiniStatSlot[] = [
+    ...(summary ? [{ ...networkStat(summary, addedAt, nowMs, tt), onPress: () => go("/contacts") }]
+      : contactsLoading ? [{ pending: true as const, key: "network", label: t("home.ns.kpiNetwork") }] : []),
+    ...(past ? [{ ...eventsStat(past, nowMs, timeZone, tt), onPress: () => go("/events") }]
+      : pastRead.kind === "loading" ? [{ pending: true as const, key: "events", label: t("home.ns.kpiEvents") }] : []),
   ];
+  const kpis = kpiSlots.filter((kpi): kpi is NsMiniStat => !("pending" in kpi));
   const eventIndex = useMemo(() => {
     const map = new Map<string, { title: string; startsAt: string; coverUrl?: string | null | undefined }>();
     for (const e of [...(upcoming?.items ?? []), ...(discover?.all ?? [])]) map.set(e.eventId, { ...e, coverUrl: coverUri(e.coverUrl, server.baseUrl) });
@@ -300,11 +304,12 @@ export function NsHomeScreen() {
       sub={displayName ? t("home.ns.sub", { date, name: displayName }) : date}
       venue={venue ? { pre: venue.pre, cover: coverUri(venue.cover, server.baseUrl), sub: venue.sub } : null}
       guide={showGuide ? { done: guideDone } : null}
-      kpis={kpis}
+      kpis={kpis} kpiSlots={kpiSlots}
       // 首次读取保留三行同高骨架；读取失败仍沿用原来的隐藏处理。
       todo={todoView ?? { count: 0, rows: [] }}
       hasContacts={(summary?.total ?? 0) > 0}
       events={events ? { ...events, items: events.items.map((e) => ({ ...e, cover: coverUri(e.cover, server.baseUrl) })) } : null}
+      eventsLoading={!events && discoverRead.kind === "loading"} matchSkeletonContent
       nudge={nudge}
       moreNudges={nudges.length > 1}
       card={card}

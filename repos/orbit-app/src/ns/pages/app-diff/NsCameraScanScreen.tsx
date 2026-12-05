@@ -18,6 +18,7 @@ import { useAddApi } from "../../../screens/add/add-api";
 import { newAddKey } from "../../../screens/add/manual-model";
 import { addShot, cardCount, EMPTY_TRAY, remainingShots, removeShot, SCAN_MAX_PHOTOS, trayImages, type ShotTray } from "../../../screens/add/scan-capture-model";
 import { CardCamera, openAppSettings, prepareCameraShot, uploadNative, useCameraAccess, type CardCameraHandle } from "../../../screens/add/scan-media";
+import { useOfflineScanCapture } from "../../../screens/add/scan-offline-session";
 import { runScanUpload, startScanUpload, subscribeScanUpload, type ScanUploadState } from "../../../screens/add/scan-upload-queue";
 import { NsButton, NsSheet } from "../../controls";
 import { NsText } from "../../NsText";
@@ -26,6 +27,7 @@ import { writeNsActiveBatch } from "../network-add/ns-network-add-storage";
 import { nsPairPrevious, nsUnpairCard } from "../network-add/ns-network-add-model";
 import { NsCameraPermissionSheet } from "./NsCameraPermissionSheet";
 import { NsCameraScanView } from "./NsCameraScanView";
+import { NsOfflineStateBar } from "../global-states/NsStatusBar";
 import { adCopy, nsCameraPanel, nsPhotosHref } from "./ns-app-diff-model";
 
 export function NsCameraScanScreen() {
@@ -35,8 +37,10 @@ export function NsCameraScanScreen() {
   const cp = (key: Parameters<typeof adCopy>[1], p?: Record<string, string | number>) => adCopy(language, key, p);
   const ownerId = useOrbitAuthSession().actorId ?? null;
   const base = useOrbitApiBaseUrl();
-  const params = useLocalSearchParams<{ returnTo?: string | string[] }>();
+  const params = useLocalSearchParams<{ returnTo?: string | string[]; retake?: string }>();
   const returnTo = appGuideReturnTo(params.returnTo);
+  const retake = typeof params.retake === "string" ? params.retake : undefined;
+  const local = useOfflineScanCapture(base.baseUrl, ownerId, retake);
   const { access, request } = useCameraAccess();
   const panel = nsCameraPanel(access);
   const camera = useRef<CardCameraHandle>(null);
@@ -51,26 +55,48 @@ export function NsCameraScanScreen() {
   const starting = useRef(false);
   const mounted = useRef(true);
   const unwatch = useRef<(() => void) | null>(null);
-  useEffect(() => () => { mounted.current = false; unwatch.current?.(); }, []);
+  useEffect(() => {
+    mounted.current = true;
+    return () => { mounted.current = false; unwatch.current?.(); };
+  }, []);
 
   const leave = () => (router.canGoBack() ? router.back() : router.replace("/contacts" as Href));
-  const photos = () => router.replace(nsPhotosHref(returnTo) as Href);
+  const photos = () => {
+    const href = nsPhotosHref(returnTo);
+    router.replace((retake ? `${href}&retake=${encodeURIComponent(retake)}` : href) as Href);
+  };
   const open = (id: string) => router.replace(appendAppGuideReturnTo(`/contacts/new/scan/${encodeURIComponent(id)}`, returnTo) as Href);
+  const full = retake ? tray.shots.length >= 1 : remainingShots(tray) === 0;
+  async function updateTray(next: ShotTray, at?: number) {
+    await local.stage(next, at);
+    if (mounted.current) setTray(next);
+  }
+
+  async function saveOffline() {
+    try {
+      await local.finish(tray);
+      if (mounted.current) router.replace("/contacts" as Href);
+    } catch {
+      if (mounted.current) setNotice(cp("offlineSaveFailed"));
+    } finally {
+      starting.current = false;
+      if (mounted.current) setBusy(false);
+    }
+  }
 
   async function shoot() {
-    if (shooting || busy || remainingShots(tray) === 0) return;
+    if (shooting || busy || full) return;
     setShooting(true);
     setNotice(null);
     try {
       const uri = await camera.current?.takePhoto();
       if (!uri) { setNotice(t("add.scan.cameraFailed")); return; }
+      const at = Date.now();
       const image = await prepareCameraShot(uri);
       if (!mounted.current) return;
-      setTray((current) => {
-        const next = addShot(current, image, newAddKey("shot"));
-        if (remainingShots(next) === 0) setNotice(t("add.scan.limitReached", { max: SCAN_MAX_PHOTOS }));
-        return next;
-      });
+      const next = addShot(tray, image, newAddKey("shot"));
+      await updateTray(next, at);
+      if (remainingShots(next) === 0 && mounted.current) setNotice(t("add.scan.limitReached", { max: SCAN_MAX_PHOTOS }));
     } catch {
       if (mounted.current) setNotice(t("add.scan.cameraFailed"));
     } finally {
@@ -84,6 +110,7 @@ export function NsCameraScanScreen() {
     starting.current = true;
     setBusy(true);
     setNotice(null);
+    if (local.wantsLocal()) { await saveOffline(); return; }
     let intent: CreationAttempt;
     try {
       intent = creationAttempt(trayImages(tray), attempt.current, () => newAddKey("batch"));
@@ -96,6 +123,7 @@ export function NsCameraScanScreen() {
     attempt.current = intent;
     const result = await api.createBatch(intent);
     if (!result.ok) {
+      if (result.failure.kind === "network" && local.wantsLocal()) { await saveOffline(); return; }
       if (mounted.current) {
         setBusy(false);
         setNotice(result.failure.kind === "quota"
@@ -141,7 +169,7 @@ export function NsCameraScanScreen() {
 
   const count = tray.shots.length;
   const last = tray.shots[count - 1];
-  const hint = busy && progress ? cp("cameraUploading", { done: progress.done, n: progress.total }) : notice ?? cp("cameraHint");
+  const hint = busy && progress ? cp("cameraUploading", { done: progress.done, n: progress.total }) : notice ?? cp(local.offline ? "offlineCameraHint" : "cameraHint");
   return (
     <NsCameraScanView
       title={cp("cameraTitle")}
@@ -154,8 +182,8 @@ export function NsCameraScanScreen() {
       shutterLabel={cp("cameraShutter")}
       pickLabel={cp("cameraPick")}
       trayLabel={cp("cameraShots", { n: cardCount(tray) })}
-      shutterDisabled={panel !== "camera" || shooting || busy || remainingShots(tray) === 0}
-      doneDisabled={!count || busy}
+      shutterDisabled={panel !== "camera" || shooting || busy || full}
+      doneDisabled={!count || busy || shooting}
       onClose={() => (count && !batchId.current ? setSheet("discard") : leave())}
       onShutter={() => void shoot()}
       onDone={() => void start()}
@@ -163,17 +191,22 @@ export function NsCameraScanScreen() {
       onTray={() => setSheet("tray")}
       preview={panel === "camera" ? <CardCamera ref={camera} style={StyleSheet.absoluteFill} /> : null}
     >
+      {local.offline && panel === "camera" ? <View style={scanStyles.status}><NsOfflineStateBar offline pending={0} /></View> : null}
       {panel === "explain" || panel === "denied" ? (
         <NsCameraPermissionSheet state={panel} onLater={leave} onContinue={() => void request()} onOpenSettings={openAppSettings} onPickPhotos={photos} />
       ) : null}
       <NsSheet visible={sheet === "discard"} testID="ns-camera-discard" onClose={() => setSheet(null)} title={cp("discardTitle", { n: count })} closeLabel={cp("close")}
-        footer={<><NsButton label={cp("keepShooting")} onPress={() => setSheet(null)} /><NsButton primary label={cp("discard")} onPress={() => { setSheet(null); leave(); }} /></>}>
+        footer={<><NsButton label={cp("keepShooting")} onPress={() => setSheet(null)} /><NsButton primary label={cp("discard")} onPress={() => {
+          void updateTray(EMPTY_TRAY).then(() => { setSheet(null); leave(); }, () => { setSheet(null); setNotice(cp("offlineSaveFailed")); });
+        }} /></>}>
         <View />
       </NsSheet>
-      <TraySheet visible={sheet === "tray"} tray={tray} onTray={setTray} onClose={() => setSheet(null)} language={language} />
+      <TraySheet visible={sheet === "tray"} tray={tray} onTray={(next) => { void updateTray(next).catch(() => setNotice(cp("offlineSaveFailed"))); }} onClose={() => setSheet(null)} language={language} />
     </NsCameraScanView>
   );
 }
+
+const scanStyles = StyleSheet.create({ status: { position: "absolute", bottom: 126, left: 14, right: 14 } });
 
 /** 托盘（点缩略叠）：每张名片一行 = 序号 · 表面 / 裏面あり；「前の名刺の裏面にする」「裏面をはずす」「削除」（同旧页托盘 + A3 配对）。 */
 function TraySheet({ visible, tray, onTray, onClose, language }: { visible: boolean; tray: ShotTray; onTray: (tray: ShotTray) => void; onClose: () => void; language: "ja" | "zh" | "en" }) {

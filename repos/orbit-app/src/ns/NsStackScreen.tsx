@@ -20,12 +20,12 @@ export const NS_STACK_HEADER_HEIGHT = nsSize.top + NAV_H;
 export interface NsNavAction { key: string; icon: IconName; label: string; onPress: () => void; on?: boolean; testID?: string }
 
 /** .mw-nav：‹ 返回（灰字）· 空 · 右侧 .ib3（36 浮起控件；.on = 图标主色，面板开着时）。 */
-export function NsNavBar({ backLabel, onBack, actions = [] }: { backLabel: string; onBack: () => void; actions?: readonly NsNavAction[] }) {
+export function NsNavBar({ backLabel, onBack, actions = [], backIcon }: { backLabel: string; onBack: () => void; actions?: readonly NsNavAction[]; backIcon?: ReactNode }) {
   const { s, c, dark } = useStyles();
   return (
     <View style={s.nav}>
       <UiPressable testID="ns-nav-back" accessibilityRole="button" accessibilityLabel={backLabel} onPress={onBack} hitSlop={4} style={s.bk}>
-        <Icon name="left" size={18 as IconSize} color={c.ink2} />
+        {backIcon ?? <Icon name="left" size={18 as IconSize} color={c.ink2} />}
         <NsText maxFontSizeMultiplier={1} numberOfLines={1} style={s.bkText}>{backLabel}</NsText>
       </UiPressable>
       <View style={s.grow} />
@@ -40,7 +40,7 @@ export function NsNavBar({ backLabel, onBack, actions = [] }: { backLabel: strin
 }
 
 export function NsStackScreen({ nav, children, testID, initialOffset = 0, scrollEnabled = true, refreshControl }: {
-  nav: { backLabel: string; onBack: () => void; actions?: readonly NsNavAction[] };
+  nav: Parameters<typeof NsNavBar>[0];
   children: ReactNode; testID?: string;
   /** 像素门禁（showcase）用：一打开就滚到这个位置。 */
   initialOffset?: number;

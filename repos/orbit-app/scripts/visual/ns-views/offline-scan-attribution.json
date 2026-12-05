@@ -1,0 +1,22 @@
+{
+  "offline-8-light-pending-row": {
+    "0": "[raster] scan 图标栅格和标题字符次像素排布。3x 原图带 0（y 0–90 设备像素），逐段墨迹对齐最大 1 设备像素。测量见 offline-scan-raster-3x.json。",
+    "1": "[raster] 副标题中日文与 Inter 标点之间的次像素排布。3x 原图带 1（y 90–180 设备像素），逐段墨迹对齐最大 1 设备像素。测量见 offline-scan-raster-3x.json。"
+  },
+  "offline-8-dark-pending-row": {
+    "0": "[raster] scan 图标栅格和标题字符次像素排布。3x 原图带 0（y 0–90 设备像素），逐段墨迹对齐最大 1 设备像素。测量见 offline-scan-raster-3x.json。",
+    "1": "[raster] 副标题中日文与 Inter 标点之间的次像素排布。3x 原图带 1（y 90–180 设备像素），逐段墨迹对齐最大 1 设备像素。测量见 offline-scan-raster-3x.json。"
+  },
+  "offline-8-light-status": {
+    "0": "[raster] flag 图标抗锯齿和中点后的文字次像素排布。3x 原图带 0（y 0–90 设备像素），逐段墨迹对齐最大 1 设备像素。测量见 offline-scan-raster-3x.json。"
+  },
+  "offline-8-dark-status": {
+    "0": "[raster] flag 图标抗锯齿和中点后的文字次像素排布。3x 原图带 0（y 0–90 设备像素），逐段墨迹对齐最大 1 设备像素。测量见 offline-scan-raster-3x.json。"
+  },
+  "offline-19-light-failure-row": {
+    "0": "[raster] 标题数字和 JP 字形混排行进宽度的次像素差。3x 原图带 0（y 0–90 设备像素），逐段墨迹对齐最大 1 设备像素。测量见 offline-scan-raster-3x.json。"
+  },
+  "offline-19-dark-failure-row": {
+    "0": "[raster] 标题数字和 JP 字形混排行进宽度的次像素差。3x 原图带 0（y 0–90 设备像素），逐段墨迹对齐最大 1 设备像素。测量见 offline-scan-raster-3x.json。"
+  }
+}

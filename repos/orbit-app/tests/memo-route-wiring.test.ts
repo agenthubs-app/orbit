@@ -48,9 +48,9 @@ function opened(pathname: string, params: Record<string, string> = {}): string {
     if (name.endsWith("/AuthSessionProvider")) return { useOrbitAuthSession: () => ({ ready: true, signedIn: true, actorId: "actor:test", cookieHeader: "cookie" }) };
     if (name.endsWith("/LegacyTaskRedirect")) return { LegacyTaskRedirect: legacy };
     if (name.endsWith("/OrbitRouteAccessBoundary")) return { withOrbitPrivateRoute: (Screen: ComponentType) => () => createElement("section", { "data-private-route": "true" }, createElement(Screen)) };
-    for (const screenName of ["MemoListScreen", "NewMemoScreen", "MemoDetailScreen", "EditMemoScreen"]) {
-      if (name.endsWith(`/memo/${screenName}`)) return { [screenName]: screen(screenName) };
-    }
+    if (name.endsWith("/task-memo/NsMemoListScreen")) return { NsMemoListScreen: screen("NsMemoListScreen") };
+    if (name.endsWith("/task-memo/NsMemoDetailScreen")) return { NsMemoDetailScreen: screen("NsMemoDetailScreen") };
+    if (name.endsWith("/task-memo/NsMemoEditScreen")) return { NsNewMemoScreen: screen("NsNewMemoScreen"), NsEditMemoScreen: screen("NsEditMemoScreen") };
     throw new Error(`Unexpected route dependency ${name}`);
   });
   return renderToHtml(createElement(route));
@@ -63,16 +63,16 @@ test("legacy Memo URLs render their destination and keep contact and note identi
   assert.doesNotMatch(global, /data-memo-screen/u);
 
   const scoped = opened("/notes", { contactId: "contact:one" });
-  assert.match(scoped, /data-memo-screen="MemoListScreen"/u);
+  assert.match(scoped, /data-memo-screen="NsMemoListScreen"/u);
   assert.match(scoped, /data-contact="contact:one"/u);
   assert.doesNotMatch(scoped, /data-redirect/u);
 
-  for (const [path, name] of [["/notes/new", "NewMemoScreen"], ["/notes/note%3Aone", "MemoDetailScreen"], ["/notes/note%3Aone/edit", "EditMemoScreen"]]) {
+  for (const [path, name] of [["/notes/new", "NsNewMemoScreen"], ["/notes/note%3Aone", "NsMemoDetailScreen"], ["/notes/note%3Aone/edit", "NsEditMemoScreen"]]) {
     const html = opened(path!, { contactId: "contact:one", id: "note:one" });
     assert.match(html, /data-private-route="true"/u);
     assert.ok(html.includes(`data-memo-screen="${name}"`), html);
     assert.match(html, /data-contact="contact:one"/u);
-    if (name !== "NewMemoScreen") assert.match(html, /data-note="note:one"/u);
+    if (name !== "NsNewMemoScreen") assert.match(html, /data-note="note:one"/u);
     assert.doesNotMatch(html, /data-redirect/u);
   }
 });

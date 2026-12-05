@@ -85,6 +85,7 @@ test("NS home: the shell avatar opens 我的, and the sub line uses the profile 
   await page.getByText(/· 程川/u).waitFor();
   await page.getByText("你的介绍名片").waitFor();
   await page.getByRole("button", { name: "我的" }).click();
+  await page.getByTestId("ns-avatar-profile").press("Enter");
   assert.ok((await fixtureValue<string[]>(page, "navigation")).includes("/profile"));
 });
 

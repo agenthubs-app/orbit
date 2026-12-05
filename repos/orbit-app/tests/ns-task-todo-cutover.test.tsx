@@ -24,6 +24,7 @@ export const Redirect=()=>null;
 export const Stack={Screen:()=>null};
 export const useOrbitTimeZone=()=>({timeZone:'Asia/Tokyo',canSave:true});
 export const useToast=()=>({error(text){(window.errors??=[]).push(text);},success(text){window.toast=text;},info(){}});
+export const useSyncCoordinatorSession=()=>null;
 const empty=[];
 export const useSyncedCollection=()=>{const f=useFixture();return {records:(f.tasks??empty).map(t=>({id:t.id,revision:'1',deletedAt:null,payload:t})),refresh:async()=>{},status:'fresh'};};
 export const useOfflineTaskOutbox=()=>({queuedMutations:empty,enqueueOfflineMutation:async()=>{}});
@@ -47,11 +48,13 @@ export default {async getItem(key){return window.stored?.[key]??null;},async set
 export const TaskScreen=()=> <output data-testid='legacy-segment'/>;
 export const TodoSuggestionsPage=()=> <output data-testid='legacy-suggestions'/>;
 export const NsTaskCalendarScreen=()=> <output data-testid='calendar'/>;
+export const NsTaskPlanScreen=()=> <output data-testid='ns-plan'/>;
+export const NsMemoListScreen=()=> <output data-testid='ns-memo'/>;
 export const randomUUID=()=>Math.random().toString(36).slice(2);
 export const setStringAsync=async()=>{};
 `;
 const boundary:Plugin={name:'c3-cutover-boundaries',setup(plugin){
- plugin.onResolve({filter:/^@react-native-async-storage\/async-storage$|^c3-fixture$|^expo-router$|^expo-crypto$|^expo-clipboard$|\/(AuthSessionProvider|ApiBaseUrlProvider|OnboardingGateProvider|OrbitTimeZoneProvider|Toast|useSyncedCollection|useOfflineTaskOutbox|task-list-source-mirror|useTodoPage|useNsTaskFollowups|useContactLabels|useLocalContacts|self-avatar|useRelationshipInboxBadgeCount|useApiResource|usePageCopyResource|useOrbitApiClient|TaskScreen|TodoScreen|NsTaskCalendarScreen)$/},()=>({path:'fixture',namespace:'c3-cutover'}));
+ plugin.onResolve({filter:/^@react-native-async-storage\/async-storage$|^c3-fixture$|^expo-router$|^expo-crypto$|^expo-clipboard$|\/(AuthSessionProvider|ApiBaseUrlProvider|OnboardingGateProvider|OrbitTimeZoneProvider|Toast|useSyncedCollection|useOfflineTaskOutbox|task-list-source-mirror|useTodoPage|useNsTaskFollowups|useContactLabels|useLocalContacts|self-avatar|useRelationshipInboxBadgeCount|useApiResource|usePageCopyResource|useOrbitApiClient|TaskScreen|TodoScreen|NsTaskCalendarScreen|NsTaskPlanScreen|NsMemoListScreen)$/},()=>({path:'fixture',namespace:'c3-cutover'}));
  plugin.onLoad({filter:/.*/,namespace:'c3-cutover'},()=>({contents:fixture,loader:'tsx',resolveDir:process.cwd()}));
  plugin.onResolve({filter:/^react-native-safe-area-context$/},()=>({path:process.cwd()+'/tests/helpers/stubs/react-native-safe-area-context.js'}));
 }};

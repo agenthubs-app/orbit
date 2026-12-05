@@ -3,42 +3,75 @@ import { Animated, StyleSheet, View } from "react-native";
 
 import { useOrbitTheme } from "../../design/theme";
 import { useStandardCopy } from "../../i18n/standard-copy";
+import { NsToastStack } from "../../ns/pages/global-states/NsToastStack";
+import { NsToastSurfaceContext } from "../../ns/pages/global-states/toast-surface";
 import { Icon, type IconName } from "./Icon";
 import { durations, useReducedMotion } from "./motion";
 import { UiPressable } from "./Pressable";
 import { createToast, disarmOwner, mixHex, toastBottom, type ToastInput, type ToastState } from "./toast-model";
 import { UiText } from "./Text";
 
-type ToastApi = { show: (input: ToastInput, owner: number) => void; dismiss: () => void; release: (owner: number) => void; bar: (delta: 1 | -1) => void };
+type ToastApi = {
+  show: (input: ToastInput, owner: number) => void;
+  dismiss: () => void;
+  release: (owner: number) => void;
+  bar: (delta: 1 | -1) => void;
+  registerNsSurface: (bottom: number) => () => void;
+};
 const ToastContext = createContext<ToastApi | null>(null);
 let nextOwner = 1;
 
 // Mount once at the root, OUTSIDE UiPortalHost: the toast then renders after the
 // portal layer, so it stays visible above an open dialog or sheet (R04 review M1).
 // `hasTabBar` places the toast above the floating tab bar; a page with its own bottom bar declares it with usePageBottomBar().
-export function ToastProvider({ children, hasTabBar = false }: { children: ReactNode; hasTabBar?: boolean }) {
-  const [current, setCurrent] = useState<ToastState | null>(null);
+export function ToastProvider({ children, hasTabBar = false, presentation }: {
+  children: ReactNode; hasTabBar?: boolean; presentation?: "ns";
+}) {
+  const [toasts, setToasts] = useState<ToastState[]>([]);
   const [pageBars, setPageBars] = useState(0);
-  const [pendingAction, setPendingAction] = useState<{ toastId: number; run: () => void } | null>(null);
+  const [nsSurfaces, setNsSurfaces] = useState<ReadonlyMap<symbol, number>>(() => new Map());
+  const ns = presentation === "ns" || nsSurfaces.size > 0;
+  const nsEnabled = useRef(ns);
+  nsEnabled.current = ns;
+  const [pendingActions, setPendingActions] = useState<{ toastId: number; run: () => void }[]>([]);
+  const close = useCallback((id: number) => setToasts(values => values.filter(toast => toast.id !== id)), []);
   const dismissWithAction = useCallback((toastId: number, run: () => void) => {
-    setPendingAction({ toastId, run });
-    setCurrent((value) => value?.id === toastId ? null : value);
-  }, []);
+    setPendingActions(actions => actions.some(action => action.toastId === toastId) ? actions : [...actions, { toastId, run }]);
+    close(toastId);
+  }, [close]);
   useEffect(() => {
-    if (!pendingAction || current?.id === pendingAction.toastId) return;
-    setPendingAction(null);
-    pendingAction.run();
-  }, [current, pendingAction]);
+    const ready = pendingActions.filter(action => !toasts.some(toast => toast.id === action.toastId));
+    if (!ready.length) return;
+    setPendingActions(actions => actions.filter(action => !ready.includes(action)));
+    for (const action of ready) action.run();
+  }, [toasts, pendingActions]);
   const api = useMemo<ToastApi>(() => ({
-    show: (input, owner) => setCurrent(createToast(input, owner)),
-    dismiss: () => setCurrent(null),
-    release: (owner) => setCurrent((value) => disarmOwner(value, owner)),
+    show: (input, owner) => {
+      const toast = createToast(input, owner);
+      const useStack = nsEnabled.current;
+      if (useStack && (toast.undo || toast.kind === "error")) toast.autoDismissMs = null;
+      setToasts(values => useStack ? [...values.slice(-2), toast] : [toast]);
+    },
+    dismiss: () => setToasts(values => values.slice(0, -1)),
+    release: (owner) => setToasts(values => values.map(toast => disarmOwner(toast, owner) ?? toast)),
     bar: (delta) => setPageBars((count) => Math.max(0, count + delta)),
+    registerNsSurface: (bottom) => {
+      const id = Symbol();
+      setNsSurfaces(values => new Map(values).set(id, bottom));
+      return () => setNsSurfaces(values => {
+        const next = new Map(values);
+        next.delete(id);
+        return next;
+      });
+    },
   }), []);
+  const current = toasts.at(-1);
+  const bottom = toastBottom(hasTabBar, pageBars);
   return (
     <ToastContext.Provider value={api}>
-      {children}
-      {current ? <ToastView key={current.id} toast={current} bottom={toastBottom(hasTabBar, pageBars)} onClose={api.dismiss} onAction={(run) => dismissWithAction(current.id, run)} /> : null}
+      <NsToastSurfaceContext.Provider value={api.registerNsSurface}>{children}</NsToastSurfaceContext.Provider>
+      {ns ? <NsToastStack toasts={toasts} bottom={Math.max(bottom, ...nsSurfaces.values())} onClose={close} onAction={dismissWithAction} />
+        : current ? <ToastView key={current.id} toast={current} bottom={bottom} onClose={api.dismiss} onAction={(run) => dismissWithAction(current.id, run)} /> : null}
     </ToastContext.Provider>
   );
 }

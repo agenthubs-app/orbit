@@ -14,8 +14,9 @@ import { createNsStyles } from "./theme";
 import { nsSize } from "./tokens";
 import type { NsTaskDetailData } from "./pages/task-detail/ns-task-detail-model";
 
-export function NsTaskDetailFrame({ backLabel, title, sub, onBack, children, bar, initialOffset = 0, refreshControl }: {
-  backLabel: string; title: string; sub: string; onBack: () => void; children: ReactNode; bar?: ReactNode; initialOffset?: number; refreshControl?: ReactElement<RefreshControlProps> | undefined;
+export function NsTaskDetailFrame({ backLabel, backIcon, title, sub, onBack, children, bar, initialOffset = 0, refreshControl, titleOffsetX, button }: {
+  backLabel: string; backIcon?: ReactNode; title: string; sub: string; titleOffsetX?: number; onBack: () => void; children: ReactNode; bar?: ReactNode; initialOffset?: number; refreshControl?: ReactElement<RefreshControlProps> | undefined;
+  button?: Parameters<typeof NsContextNav>[0]["button"];
 }) {
   const { s, c, dark } = useStyles();
   const insets = useSafeAreaInsets();
@@ -34,7 +35,7 @@ export function NsTaskDetailFrame({ backLabel, title, sub, onBack, children, bar
         {Platform.OS === "web" ? null : <BlurView intensity={30} tint={dark ? "dark" : "light"} style={StyleSheet.absoluteFill} />}
         <View style={[StyleSheet.absoluteFill, { backgroundColor: c.topBarBg, boxShadow: `0 1px 0 0 ${c.line}` }]} />
       </View> : null}
-      <NsContextNav title={title} sub={sub} back={{ label: backLabel, onPress: onBack }} />
+      <NsContextNav title={title} sub={sub} titleOffsetX={titleOffsetX} back={{ label: backLabel, onPress: onBack, icon: backIcon }} button={button} />
     </View>
     {bar ? <View style={[s.bar, { paddingBottom: Math.max(26, insets.bottom + 8) }]}>{bar}</View> : null}
   </View>;

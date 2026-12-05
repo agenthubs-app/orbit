@@ -5,6 +5,7 @@ import type {PlanGoalKind,PlanPendingDecisionResult,PlanCommandResult,PlanGoalLi
 import {planDoneHref,planDraftEditHref,planLegacyHref,planNewGoalHref,planReviewHref,planTaskSegmentHref,planTypeHref} from '../../../api/compute/plan-href';
 import {useOrbitAuthSession} from '../../../api/AuthSessionProvider';
 import {useOrbitApiBaseUrl} from '../../../api/ApiBaseUrlProvider';
+import {currentCoveredTab,setCoveredTab} from '../../../components/tab-bar-cover';
 import {useToast} from '../../../components/ui/Toast';
 import {useOrbitLocale} from '../../../i18n/OrbitLocaleContext';
 import {usePlanApi,type PlanResult} from '../../../screens/plan/plan-api';
@@ -54,6 +55,12 @@ function PlanSession(){const api=usePlanApi(),auth=useOrbitAuthSession(),server=
  const poll=useRef({planId:'',count:0});
  useEffect(()=>{const d=data.detail;if(!ready||d?.home?.state!=='pending'){poll.current={planId:d?.planId??'',count:0};return;}if(poll.current.planId!==d.planId)poll.current={planId:d.planId,count:0};if(poll.current.count>=10)return;const timer=setTimeout(()=>{poll.current.count++;void load(true);},3000);return()=>clearTimeout(timer);},[ready,data.detail,load]);
  const detail=data.detail,body=detail?nsPlanBody(detail,data.goals):null;
+ const fullForm=focused&&Boolean((overlay==='prep'&&prep)||(overlay==='edit'&&body&&edit));
+ useEffect(()=>{
+  if(!fullForm)return;
+  setCoveredTab('task');
+  return()=>{if(currentCoveredTab()==='task')setCoveredTab(null);};
+ },[fullForm]);
  const vm:NsPlanVM={designOnly:false,state:data.state,plan:body,side:null,legacy:Boolean(data.legacy.length),none:data.state==='none'?{savedGoal,newGoalsLeft:data.intakes?.newGoalsLeftThisMonth??null,activeLimit:data.intakes?.activeGoalLimit??2}:null};
  const showAward=usePlanAwardToast(detail?.planId??'',()=>void load(true));
  useEffect(()=>{if(overlay!=='prep'||!detail||!prep)return;const latest=nsPlanBody(detail,data.goals).actions.find(a=>a.key===prep.actionKey)?.prep;if(latest)setPrep(latest);},[detail,overlay]);

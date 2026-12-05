@@ -1,4 +1,4 @@
-# 同事机进度（App 新风格）· 截至 2026-12-04 18:00
+# 同事机进度（App 新风格）· 截至 2026-12-05 06:00
 
 > 同事机 = 另一台 Mac mini 上的协调会话（Claude 协调 + Codex 执行 + Claude 独立复核）。范围和顺序以 `COLLEAGUE-HANDOFF-2026-12-03.md` §2 / §2b 为准。
 > 本文件每批做完更新一次。环境：Xcode 26.6 / iOS 26.4 模拟器（iPhone 16e，ja-JP），没有 iOS 27。
@@ -20,12 +20,13 @@
 | E3c 封面拖动调位置（ISSUES #6） | auth-host 44–46（像素不变） | 24/24 + 主催列表回归 28/28，≤1px | 建活动手选新封面可上下拖，上传带 focusY | 286f5e8cf · c46d34191 |
 | N1 共用省略号根修 + C3 六板 + 首页 / Events 收尾 | auth-host 外：task-detail、home、events 等 31 套 | 31 套 910 区：784 → 815 PASS，新增失败 0；首页 24/24、Events 20/20、C3 28/28 | `/task?view=suggestions`、`?entry=`、`?section=decisions` 切到 NS To-do | deab75d76 · a80164ceb · 45887135d · d48edac1e · 复核提交 |
 | E4d 主催者ページ在 App 开放编辑（用户 12-04） | auth-host 77 | 8/8 + 主催列表 28/28、运营台 26/26、公开页 20/20 | `/events/center/profiles`、`/profiles/[id]` 切到原生编辑页 | 8bd636551 · 8b809e810 · f14553fc5 · 581d58923 |
+| C4 Task プラン 22–36 + メモ 45–48 | task-detail 22–36、45–48 | プラン 78/78、メモ 22/22；全量回归无新增失败 | `/task?seg=plan`、`?seg=memo`、`/plans/[planId]/{done,next,types/[itemId]}`、`/notes/**` 已切 | dc1af2706 · ef4c88600 · b7f1dac8c · 0c7c783e0 · 607f07b30 · 复核提交 |
 
 各批复核细节见 `reports/E1-REPORT.md`、`E2-REPORT.md`、`E3-REPORT.md` 末尾「协调者复核」。
 
 ## 进行中
 
-- **C4 Task プラン・メモ续做**（普通档）。
+- **D1 全局状态 overlays**（普通档），之后 D2b。
 
 ## 已定的产品决定
 

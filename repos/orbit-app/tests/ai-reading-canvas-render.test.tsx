@@ -109,13 +109,13 @@ test("user messages have a distinct readable surface without shrinking reply tex
   assert.deepEqual(controls(dark), controls(light), "both themes expose the same content and controls");
 });
 
-test("assistant record references render actionable detail entries", () => {
+test("assistant record references offer an evidence expander", () => {
   conversation.messages = [
     { ...aiConversationPayload.messages[1], conversationId: "reading-test", messageId: "reply", role: "assistant", content: "查看 [交流会](https://orbit.test/app/events/event-one) 与 orbit://contacts/person-one" }
   ];
   const html = renderToHtml(<AiConversationScreen />);
-  assert.match(html, /aria-label="打开活动详情：event-one"/u);
-  assert.match(html, /aria-label="打开人脉详情：person-one"/u);
+  assert.match(html, /aria-label="查看依据"/u);
+  assert.doesNotMatch(html, /role="link"/u);
 });
 
 test("a persisted foreign session uses not-on-device when the readable mirror is offline and the server read fails", () => {
@@ -185,12 +185,10 @@ test("a draft deep link reopens its actor-scoped pending card in the selected se
   assert.match(renderToHtml(<AiConversationScreen />), /无法查看草稿，请重试/u);
 });
 
-test("same-kind record links are visibly distinct and unsupported links explain the boundary", () => {
+test("unsupported record links explain the boundary even with evidence collapsed", () => {
   conversation.messages = [{ ...aiConversationPayload.messages[1], conversationId: "reading-test", messageId: "reply", role: "assistant", content: "[一](https://orbit.test/app/events/one) [二](https://orbit.test/app/events/two) [其他](https://elsewhere.test/app/events/three)" }];
   const html = renderToHtml(<AiConversationScreen />);
   const visible = html.replace(/<[^>]*>/gu, " ").replace(/\s+/gu, " ");
-  assert.match(visible, /活动详情 · one/u);
-  assert.match(visible, /活动详情 · two/u);
+  assert.match(visible, /查看依据/u);
   assert.match(visible, /详情入口仅支持当前服务的记录/u);
-  assert.doesNotMatch(html, /aria-label="打开活动详情：three"/u);
 });

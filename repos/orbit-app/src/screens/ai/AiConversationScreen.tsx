@@ -49,6 +49,8 @@ import { createControlStyles } from "../../design/controls";
 import { createThemedStyles } from "../../design/theme";
 import { iorbitBrandMark } from "../../design/iorbit-brand";
 import { useApiResource } from "../../hooks/useApiResource";
+import type { OrbitApiClient } from "../../api/client";
+import { aiRunPath } from "../../api/endpoints";
 import { useOrbitApiClient } from "../../hooks/useOrbitApiClient";
 import { useOrbitLocale } from "../../i18n/OrbitLocaleContext";
 import { iorbitR21Copy } from "../../i18n/iorbitR21";
@@ -61,7 +63,7 @@ import { useMobileViewport } from "../../platform/use-mobile-viewport";
 import { atPickerQuery, ContactMentionPicker, referenceKey, useGoneReferences } from "./ContactMentionPicker";
 import { ContactReferenceChip, MarkedDraft, ReferenceChip } from "./ContactReferenceChip";
 import { bindingHolds, insertReference, reconcileBindings, referenceChipHint, referencesForSend, removeBinding, sameNamedKeys, type ReferenceBinding, type ReferenceLanguage } from "../../api/compute/agent-references";
-import type { AgentReferenceCandidateContract } from "../../api/contract/agent-v1";
+import type { AgentAnswerContract, AgentReferenceCandidateContract } from "../../api/contract/agent-v1";
 import { AiEntityCardList } from "./cards/AiEntityCard";
 import { sessionContactArtifacts, sessionEntityCardTurns } from "../../view-models/ai-artifacts";
 import { aiSessionArtifactRecoverySchema } from "../../api/schema/ai-artifacts";
@@ -208,8 +210,12 @@ function rawSessionThread(session: AiSession, recovery: unknown, translate: Orbi
   };
 }
 
-export function useAiConversationController({ scopeKey, isScopeCurrent = () => true, claimInitialPrompt, allowInitialPrompt = true, initialDraft, initialReferences = [], journal: providedJournal, sessionOrigin }: {
-  scopeKey?: string; isScopeCurrent?: () => boolean; claimInitialPrompt?: () => boolean; allowInitialPrompt?: boolean; initialDraft?: string; initialReferences?: readonly AiSessionReferenceContract[]; journal?: AiConversationJournal; sessionOrigin?: AiSessionOriginInputContract;
+type RenderAgentProgress = (input: { queued: boolean; online: boolean; client: OrbitApiClient; sessionId: string; requestId: string; onStop: () => Promise<boolean> }) => React.ReactNode;
+
+type RenderAgentEvidence = (answer: AgentAnswerContract, openHref: (href: string) => void) => React.ReactNode;
+
+export function useAiConversationController({ scopeKey, isScopeCurrent = () => true, claimInitialPrompt, allowInitialPrompt = true, initialDraft, initialReferences = [], journal: providedJournal, sessionOrigin, renderAgentEvidence, renderAgentProgress }: {
+  scopeKey?: string; isScopeCurrent?: () => boolean; claimInitialPrompt?: () => boolean; allowInitialPrompt?: boolean; initialDraft?: string; initialReferences?: readonly AiSessionReferenceContract[]; journal?: AiConversationJournal; sessionOrigin?: AiSessionOriginInputContract; renderAgentEvidence?: RenderAgentEvidence; renderAgentProgress?: RenderAgentProgress;
 } = {}) {
   const locale = useOrbitLocale();
   const auth = useOrbitAuthSession();
@@ -978,9 +984,22 @@ export function useAiConversationController({ scopeKey, isScopeCurrent = () => t
     onResolveEntityDraft: resolveEntityDraft,
     thread: acceptedTaskId && thread.taskInteraction ? { ...thread, taskInteraction: { ...thread.taskInteraction, taskId: acceptedTaskId } } : thread,
     v1Turn: protocolV3 ? (messageId) => {
-        const requestId = requestIdOfAssistantMessage(messageId);
-        return requestId ? <AgentV1Turn key={messageId} gone={v1Gone} requestId={requestId} turns={v1} online={v1Online} pendingTargets={cardEdits.pendingTargets} language={locale.language} onOpenHref={openHref} /> : null;
-      } : undefined,
+      const requestId = requestIdOfAssistantMessage(messageId);
+      if (!requestId) return null;
+      const renderProgress = renderAgentProgress && v1Session ? (queued: boolean) => renderAgentProgress({
+        queued, online: v1Online, client, sessionId: v1Session.id, requestId,
+        onStop: async () => {
+          if (!owns()) return false;
+          const result = await client.post<unknown>(aiRunPath(requestId) + "/transition", { body: { action: "cancel" } });
+          if (!owns()) return false;
+          if (result.success) v1.refresh();
+          return result.success;
+        },
+      }) : undefined;
+      return <AgentV1Turn key={messageId} gone={v1Gone} requestId={requestId} turns={v1} online={v1Online}
+        pendingTargets={cardEdits.pendingTargets} language={locale.language} onOpenHref={openHref}
+        renderAgentEvidence={renderAgentEvidence} renderProgress={renderProgress} />;
+    } : undefined,
   } satisfies Parameters<typeof ConversationThread>[0] };
 }
 
@@ -1409,7 +1428,7 @@ function QuickRouteDock({
  * for the one before), then the basis line, the answer without the part that stands for the card, the options under a
  * question and the confirmation card. Offline the card shows only the count (D7: the answer text stays).
  */
-function AgentV1Turn({ requestId, turns, online, pendingTargets, language, onOpenHref, gone }: { requestId: string; turns: AgentV1TurnsState; online: boolean; pendingTargets: readonly string[]; language: "en" | "ja" | "zh"; onOpenHref: (href: string) => void; gone: ReadonlySet<string> }) {
+function AgentV1Turn({ requestId, turns, online, pendingTargets, language, onOpenHref, gone, renderAgentEvidence, renderProgress }: { requestId: string; turns: AgentV1TurnsState; online: boolean; pendingTargets: readonly string[]; language: "en" | "ja" | "zh"; onOpenHref: (href: string) => void; gone: ReadonlySet<string>; renderAgentEvidence?: RenderAgentEvidence | undefined; renderProgress?: ((queued: boolean) => React.ReactNode) | undefined }) {
   const { colors, styles } = useStyles();
   const [picking, setPicking] = useState(false);
   const document = turns.documents.get(requestId);
@@ -1420,16 +1439,18 @@ function AgentV1Turn({ requestId, turns, online, pendingTargets, language, onOpe
   // AG19: the answer in blocks (an older document has none and is shown as text, in the new type size).
   const blocks = !running && document ? answerBlocksOf(document, Boolean(card)) : null;
   const hasCards = Boolean(blocks?.some((block) => block.type === "records"));
+  const evidence = !running && document?.answer ? renderAgentEvidence?.(document.answer, onOpenHref) : null;
   return (
     <View style={styles.r21Assistant} testID={`agent-turn-${requestId}`}>
       <View style={styles.r21AssistantIcon}><UiIcon name="sparkle" size={16} color={colors.accentText} /></View>
       <View style={styles.r21Message}>
-        {running ? <AgentProgress language={language} queued={document?.status === "queued"} /> : null}
-        {!running && document?.answer?.basis ? <AgentBasisLine basis={document.answer.basis} language={language} onOpenHref={onOpenHref} cardsBelow={hasCards} /> : null}
+        {running ? renderProgress?.(document?.status === "queued") ?? <AgentProgress language={language} queued={document?.status === "queued"} /> : null}
+        {!evidence && !running && document?.answer?.basis ? <AgentBasisLine basis={document.answer.basis} language={language} onOpenHref={onOpenHref} cardsBelow={hasCards} /> : null}
         {/* AG14 (board 5, D4): the memory chips right after the basis chip. */}
         {!running && document?.answer?.memoryUse?.length ? <AgentMemoryChips memoryUse={document.answer.memoryUse} language={language} onOpenHref={onOpenHref} /> : null}
         {blocks ? <AgentAnswerBlocks blocks={blocks} gone={gone} language={language} onOpenHref={onOpenHref} /> : null}
         {!running && !blocks && text ? <AgentAnswerText text={text} /> : null}
+        {evidence}
         {!running && document?.clarifications?.length ? <AgentQuestionOptions clarifications={document.clarifications} language={language} disabled={picking || !online} onSelect={(set, optionId) => {
           setPicking(true);
           void turns.select(requestId, set.clarificationId, optionId).finally(() => setPicking(false));

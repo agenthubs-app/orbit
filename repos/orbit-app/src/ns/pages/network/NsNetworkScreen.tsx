@@ -27,9 +27,11 @@ import { useNetworkMerge } from "../../../screens/network/useNetworkMerge";
 import type { NsIllKind } from "../../components";
 import { NsNetworkFilterSheet, type NsFilterGroup } from "./NsNetworkFilterSheet";
 import { NsNetworkView } from "./NsNetworkView";
-import { NsNetworkDeleteToast, NsNetworkEmptyState, NsNetworkSkeletonView } from "../network-detail/NsNetworkDetailView";
+import { NsNetworkDeleteToast, NsNetworkEmptyState } from "../network-detail/NsNetworkDetailView";
+import { NsNetworkLoadingState } from "../global-states/NsLoadingStates";
 import { nsMonthly, nsNetworkRow, nsStrength, nsStrengthCounts, type NsStrength } from "./ns-network-model";
 import { useNsSelfAvatar } from "../../self-avatar";
+import { useNsNetworkScanQueue } from "./useNsNetworkScanQueue";
 
 const PAGE = 30;
 const MET_COPY = { event: "network.metEvent", referral: "network.metReferral", visit: "network.metVisit", other: "network.metOther" } as const;
@@ -66,6 +68,7 @@ export function NsNetworkScreen({ scopeKey, now = () => Date.now() }: { scopeKey
   const directoryQuery = useMemo(() => networkDirectoryQuery({ query, tab, filters, summary: facets, merge: { goalIds: merge.goalIds, followUpIds: merge.followUpIds, monthStart } }),
     [query, tab, filters, facets, merge.goalIds, merge.followUpIds, monthStart]);
   const list = useNetworkList(directoryQuery);
+  const scans = useNsNetworkScanQueue(list.refresh);
   const summary = list.summary ?? facets;
   useEffect(() => { if (list.summary && JSON.stringify(list.summary) !== JSON.stringify(facets)) setFacets(list.summary); }, [list.summary]); // eslint-disable-line react-hooks/exhaustive-deps
   const deleted = useDeletedContacts();
@@ -135,15 +138,19 @@ export function NsNetworkScreen({ scopeKey, now = () => Date.now() }: { scopeKey
     ? <NsNetworkEmptyState conditions={conditions} onClear={() => { clear(); setQuery(""); }} /> : undefined;
   return (
     <>
-      {list.status === "loading" && !rows.length ? <NsNetworkSkeletonView shell={shell} onAdd={(kind) => router.push(addHref[kind] as Href)} query={query} onQuery={setQuery} onFilter={() => setFilterOpen(true)} /> : <NsNetworkView shell={shell}
+      {list.status === "loading" && !rows.length && !scans.hasCards ? <NsNetworkLoadingState shell={shell} onAdd={(kind) => router.push(addHref[kind] as Href)}
+        query={query} onQuery={setQuery} onFilter={() => setFilterOpen(true)} onRetry={list.refresh} firstMonth={monthly.firstMonth} lastMonth={monthly.lastMonth} /> : <NsNetworkView shell={shell}
         total={total} addedThisMonth={header?.added ?? 0} monthly={monthly.monthly} firstMonth={monthly.firstMonth} lastMonth={monthly.lastMonth}
         strength={unlocked && strengthCounts ? strengthCounts : null}
         onAnalysis={unlocked ? () => router.push("/contacts/dashboard" as Href) : undefined}
         unlockRemaining={unlocked ? null : NETWORK_ANALYSIS_UNLOCK_CONTACTS - total} unlockAt={NETWORK_ANALYSIS_UNLOCK_CONTACTS}
-        emptyState={emptyState} rows={rows} loadingMore={hasMore || (list.status === "loading" && rows.length === 0)} onEndReached={hasMore ? loadMore : undefined} filterCount={filterCount}
+        emptyState={emptyState} rows={rows} pendingScan={scans.pendingScan} scanFailures={scans.scanFailures}
+        loadingMore={hasMore || (list.status === "loading" && rows.length === 0)} onEndReached={hasMore ? loadMore : undefined} filterCount={filterCount}
         onRefresh={list.refresh} onAdd={(kind) => router.push(addHref[kind] as Href)} query={query} onQuery={(text) => { setQuery(text); setShown(PAGE); }} onFilter={() => setFilterOpen(true)} filterOpen={filterOpen}
         onOpen={(id) => router.push(`/contacts/${encodeURIComponent(id)}` as Href)} />}
       {deleted.notice ? <NsNetworkDeleteToast name={deleted.notice.name} queued={deleted.notice.queued} onUndo={deleted.undo} /> : null}
+      {scans.banner}
+      {scans.sheet}
       <NsNetworkFilterSheet visible={filterOpen} onClose={() => setFilterOpen(false)} groups={groups} selected={selected} onToggle={onToggle}
         matched={cards.length} total={total} onClear={clear} onApply={() => setFilterOpen(false)} />
     </>

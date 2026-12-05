@@ -17,6 +17,7 @@ import { emitMessageStateInvalidation, MESSAGE_STATE_FOREGROUND_REFRESH_MS, rela
 import { inboxDeliveryPreferencesSchema } from "../../../api/schema/notification-delivery-policy";
 import { copyMessageText } from "../../../components/RelationshipOutboxViews";
 import { UiPressable } from "../../../components/ui/Pressable";
+import { useNsToastSurface } from "../global-states/toast-surface";
 import { useLocalRelationshipThread } from "../../../hooks/useLocalRelationshipMessages";
 import { useRelationshipMessageOutbox, type RelationshipMessageOutbox } from "../../../hooks/useRelationshipMessageOutbox";
 import { useOrbitLocale } from "../../../i18n/OrbitLocaleContext";
@@ -33,6 +34,8 @@ import { NsAppointmentCard } from "./NsAppointmentCard";
 import { useNsConversationContacts } from "./NsInboxScreen";
 import { NsInboxThreadView, type NsThreadDay } from "./NsInboxThreadView";
 import { NsOfflineLine, NsReplyBar } from "../../inbox-components";
+import { NsOfflineStateBar } from "../global-states/NsStatusBar";
+import { useGlobalStatesCopy } from "../global-states/copy";
 import { nsBubbleTime, nsDayKey, nsDayLabel, nsInitial } from "./ns-inbox-model";
 
 export function NsInboxThreadScreen() {
@@ -195,7 +198,7 @@ function ScopedNsThread({ actorId, conversationId, scopeKey, appointmentId, onBa
         {page && summary && !valid ? <Line alert text={t("inbox.invalidMessageState")} /> : null}
         {readError ? <Line alert text={readError} /> : null}
         {/* 离线：本机副本「截至 …」的说明（旧页同一组件；设计稿没画离线态）。 */}
-        {offline ? <NsOfflineLine lastSyncedAt={localThread.freshness.lastSyncedAt} queued={outbox.enabled} t={t as never} language={language} /> : null}
+        {offline && !retainedDelivery.current ? <NsOfflineLine lastSyncedAt={localThread.freshness.lastSyncedAt} queued={outbox.enabled} t={t as never} language={language} /> : null}
         {historyCursor ? <DayLink label={t("inbox.ns.latest")} onPress={refresh} /> : valid && page?.nextCursor ? <DayLink label={t("inbox.ns.earlier")} onPress={() => setHistoryCursor(page.nextCursor)} /> : null}
       </>}
       days={days}
@@ -211,7 +214,9 @@ function ScopedNsThread({ actorId, conversationId, scopeKey, appointmentId, onBa
       reply={null}
       // 读过一次就留着回复条（同旧页 retainedDetail）：回前台重读、刷新、一时读不到时，没发出的字不丢；读到对不上的内容时藏起来、不可发。
       actbar={retainedDelivery.current ? <View style={valid ? null : { display: "none" }}><ThreadReply key={conversationId} conversationId={conversationId} clientGet={clientGet} clientPost={clientPost} clientPut={clientPut} isCurrent={isCurrent}
-        delivery={retainedDelivery.current} offline={offline} queueReply={valid ? queueReply : undefined} placeholder={placeholder} toastBottom={insets.bottom + 150} /></View> : null}
+        delivery={retainedDelivery.current} offline={offline} queueReply={valid ? queueReply : undefined} placeholder={placeholder} toastBottom={insets.bottom + 150}
+        status={<NsOfflineStateBar offline={offline} pending={queuedHere.filter(message => message.status === "pending").length}
+          syncBlocked={queuedHere.some(message => message.status === "failed")} />} /></View> : null}
     />
     <NsNotificationThreadSheet visible={muteOpen && valid && !offline && mute.ready} onClose={() => setMuteOpen(false)} who={name ? { initial: nsInitial(name), seed: contactId || conversationId, name, sub: known?.sub || null } : null} muted={mute.muted} busy={mute.busy} onToggle={() => void mute.toggle()} />
     </>
@@ -248,9 +253,10 @@ function QueuedBubble({ text, status, me, pendingLabel, unsentLabel, retryLabel,
 
 /** 旧 ReplyComposer 的状态机（真发 / 进发件箱 / 服务器草稿 / iOrbit 选版回填），去掉旧界面。 */
 /** 底部回复条（旧 ReplyComposer 的状态机：真发 / 进发件箱 / 服务器草稿 / iOrbit 选版回填）+ 保存 / 发送结果的 Toast。 */
-function ThreadReply({ conversationId, clientGet, clientPost, clientPut, isCurrent, delivery, offline, queueReply, placeholder, toastBottom }: {
+function ThreadReply({ conversationId, clientGet, clientPost, clientPut, isCurrent, delivery, offline, queueReply, placeholder, toastBottom, status }: {
   conversationId: string; clientGet: ClientGet; clientPost: ClientPost; clientPut: ClientPut; isCurrent: () => boolean;
   delivery: { actorId: string; qualificationVersion: string }; offline: boolean; queueReply: RelationshipMessageOutbox | undefined; placeholder: string; toastBottom: number;
+  status?: React.ReactNode;
 }) {
   const { t } = useOrbitLocale();
   const [body, setBodyState] = useState("");
@@ -324,6 +330,7 @@ function ThreadReply({ conversationId, clientGet, clientPost, clientPut, isCurre
   }
   // QA-C4：iOrbit 里「この版を使う」选的版本，回到这里时放进回复框。
   const focused = useIsFocused();
+  useNsToastSurface(focused, toastBottom);
   useEffect(() => {
     if (!focused) return;
     const chosen = takeReplyPolish(conversationId);
@@ -342,9 +349,11 @@ function ThreadReply({ conversationId, clientGet, clientPost, clientPut, isCurre
     else setToast((current) => (current === failText ? null : current));
   }, [sendFailed, offline, showToast, t]);
   const busy = sending || Boolean(attempt.current);
+  const globalCopy = useGlobalStatesCopy();
   return (
     <>
-      <NsReplyBar value={body} onChangeText={setBody} placeholder={placeholder} editable={!busy}
+      <NsReplyBar inline value={body} onChangeText={setBody} placeholder={placeholder} editable={!busy}
+        status={status} note={offline && !queueReply && body.trim() ? globalCopy["globalStatesNs.offlineMessage"] : null}
         saveLabel={offline ? `${t("inbox.ns.saveDraft")} · ${t("sync.needsNetwork")}` : t(draftSaveInFlight ? "inbox.ns.saving" : "inbox.ns.saveDraft")} onSave={() => void saveDraft()}
         saveDisabled={offline || busy || draftSaveInFlight}
         sendLabel={t(sending ? "inbox.ns.sending" : sendFailed && !offline ? "inbox.ns.retrySend" : "inbox.ns.send")} onSend={() => void send()}
