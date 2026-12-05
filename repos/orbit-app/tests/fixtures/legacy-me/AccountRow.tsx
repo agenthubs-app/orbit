@@ -1,7 +1,9 @@
+import React from "react";
+
 import { StyleSheet, View } from "react-native";
-import { Icon, UiPressable, UiText, type IconName } from "../../../components/ui";
-import { createThemedStyles } from "../../../design/theme";
-import { spacing, typography } from "../../../design/tokens";
+import { Icon, UiPressable, UiText, type IconName } from "../../../src/components/ui";
+import { createThemedStyles } from "../../../src/design/theme";
+import { spacing, typography } from "../../../src/design/tokens";
 import type { ReactNode } from "react";
 
 // b5 .sgroup .srow; page-private until the component library supports this row.

@@ -26,7 +26,15 @@ export const usePathname = () => "/settings";
 export const useLocalSearchParams = () => ({});
 export const useIsFocused = () => true;
 export const useAccountProfile = () => ({ data: { profile: { displayName: "程川", handles: { email: "cheng@example.test" } } }, path: "/profile" });
-export const useAccountPermissions = () => ({ rows: [], failed: false });
+export const useApiResource = () => ({ kind: "loading" });
+export const useOrbitTimeZone = () => ({ timeZone: "Asia/Tokyo" });
+export const useNsSelfAvatar = () => null;
+export const useNsSaveSelfAvatar = () => async () => true;
+export const NsAvatarPickerSheet = () => null;
+export const usePageCopyResource = () => ({ kind: "loading" });
+export const useOrbitApiClient = () => ({});
+export const useAccountEditor = () => ({});
+export const MY_PAGE_HOST_FRESH_MS = 10 * 60_000;
 export const clearProfileEditSession = () => { state.calls.push("clear-edit-session"); };
 export const SafeAreaView = ({ edges, style, ...props }) => React.createElement("div", props);
 export const useSafeAreaInsets = () => ({ top: 0, right: 0, bottom: 0, left: 0 });
@@ -37,16 +45,16 @@ import React from "react";
 test.before(async () => {
   const result = await build({
     stdin: { contents: `import React from "react"; import { createRoot } from "react-dom/client";
-import { AccountSettingsScreen } from "./src/screens/me/AccountSettingsScreen";
+import { NsSettingsIndexScreen } from "./src/ns/pages/settings/NsSettingsProfileScreens";
 import { ToastProvider, UiFeedbackHost, UiPortalHost } from "./src/components/ui";
-createRoot(document.getElementById("root")).render(<ToastProvider><UiPortalHost><AccountSettingsScreen /><UiFeedbackHost /></UiPortalHost></ToastProvider>);`, loader: "tsx", resolveDir: process.cwd() },
+createRoot(document.getElementById("root")).render(<ToastProvider><UiPortalHost><NsSettingsIndexScreen /><UiFeedbackHost /></UiPortalHost></ToastProvider>);`, loader: "tsx", resolveDir: process.cwd() },
     bundle: true, write: false, format: "iife", jsx: "automatic", resolveExtensions: [".web.tsx", ".web.ts", ".web.js", ".tsx", ".ts", ".jsx", ".js", ".json"],
     define: { __ORBIT_LEGACY_TEST_LANGUAGE__: '"zh"', "process.env.NODE_ENV": '"test"', "process.env": "{}", __DEV__: "false" },
     plugins: [{ name: "settings-sign-out", setup(plugin) {
       plugin.onResolve({ filter: /^react-native$/ }, () => ({ path: "native", namespace: "settings-native" }));
       plugin.onResolve({ filter: /^react-native-web$/ }, () => ({ path: require.resolve("react-native-web") }));
       plugin.onLoad({ filter: /.*/, namespace: "settings-native" }, () => ({ contents: 'import * as RNW from "react-native-web"; export * from "react-native-web"; export const findNodeHandle = instance => instance ?? null; export const AccessibilityInfo = { ...RNW.AccessibilityInfo, isReduceMotionEnabled: async () => false, addEventListener: () => ({ remove() {} }), setAccessibilityFocus() {} };', resolveDir: process.cwd(), loader: "js" }));
-      plugin.onResolve({ filter: /^(fixture|expo-router|@expo\/vector-icons|react-native-safe-area-context)$|\/(AuthSessionProvider|useSyncedCollection|ApiBaseUrlProvider|useAccountProfile|useAccountPermissions|profile-edit-session)$/ }, () => ({ path: "fixture", namespace: "settings-sign-out" }));
+      plugin.onResolve({ filter: /^(fixture|expo-router|@expo\/vector-icons|react-native-safe-area-context)$|\/(AuthSessionProvider|useSyncedCollection|ApiBaseUrlProvider|useAccountProfile|useApiResource|self-avatar|avatar-picker|usePageCopyResource|useOrbitApiClient|useAccountEditor|useMyPageSummaries|profile-edit-session|OrbitTimeZoneProvider)$/ }, () => ({ path: "fixture", namespace: "settings-sign-out" }));
       plugin.onLoad({ filter: /.*/, namespace: "settings-sign-out" }, () => ({ contents: fixture, loader: "jsx", resolveDir: process.cwd() }));
     } }, nativeUiStubs],
   });
@@ -70,7 +78,7 @@ const fx = (page: Page) => page.evaluate(() => { const s = (window as any).fixtu
 
 test("退出登录 asks first; 取消 keeps the session and the page", async t => {
   const page = await open(t);
-  await page.getByRole("button", { name: "退出登录", exact: true }).click();
+  await page.getByTestId("ns-settings-index-logout").click();
   await page.getByText("退出登录？", { exact: true }).waitFor();
   await page.getByRole("button", { name: "取消", exact: true }).click();
   await page.getByText("退出登录？", { exact: true }).waitFor({ state: "detached" });
@@ -79,7 +87,7 @@ test("退出登录 asks first; 取消 keeps the session and the page", async t =
 
 test("confirming signs out, then login replaces the whole stack", async t => {
   const page = await open(t);
-  await page.getByRole("button", { name: "退出登录", exact: true }).click();
+  await page.getByTestId("ns-settings-index-logout").click();
   await page.getByText("退出登录？", { exact: true }).waitFor();
   const buttons = page.getByRole("button", { name: "退出登录", exact: true });
   await buttons.last().click();
@@ -91,7 +99,7 @@ test("confirming signs out, then login replaces the whole stack", async t => {
 
 test("a failed sign-out stays on settings and says so", async t => {
   const page = await open(t, { logoutFailure: true });
-  await page.getByRole("button", { name: "退出登录", exact: true }).click();
+  await page.getByTestId("ns-settings-index-logout").click();
   await page.getByText("退出登录？", { exact: true }).waitFor();
   await page.getByRole("button", { name: "退出登录", exact: true }).last().click();
   await page.getByText("退出未完成，请重试。", { exact: true }).waitFor();
@@ -100,7 +108,7 @@ test("a failed sign-out stays on settings and says so", async t => {
 
 test("SC-0145-02: with unsynced writes the pending-writes sheet is the only prompt, and 先同步再退出 runs one sync round", async t => {
   const page = await open(t, { pendingWrites: 2 });
-  await page.getByRole("button", { name: "退出登录", exact: true }).click();
+  await page.getByTestId("ns-settings-index-logout").click();
   await page.waitForFunction(() => (window as any).fixture.navigation.length > 0);
   assert.equal(await page.getByText("退出登录？", { exact: true }).count(), 0, "no generic confirm before the sheet");
   const { calls, navigation } = await fx(page);

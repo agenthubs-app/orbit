@@ -1,15 +1,17 @@
+import React from "react";
+
 import type { ReactNode } from "react";
 import { StyleSheet, View } from "react-native";
-import { Avatar, Button, Card, Chip, Icon, IconButton, RingChart, UiPressable, UiText } from "../../components/ui";
-import { createThemedStyles } from "../../design/theme";
-import { radius, spacing, typography } from "../../design/tokens";
-import type { MessageKey, OrbitTranslator } from "../../i18n/messages";
+import { Avatar, Button, Card, Chip, Icon, IconButton, RingChart, UiPressable, UiText } from "../../../src/components/ui";
+import { createThemedStyles } from "../../../src/design/theme";
+import { radius, spacing, typography } from "../../../src/design/tokens";
+import type { MessageKey, OrbitTranslator } from "../../../src/i18n/messages";
 import { accountCardCompleteness } from "./account-model";
-import { AccountRow } from "./parts/AccountRow";
-import { MatchFieldsView } from "../profile/match/MatchFieldsGroup";
+import { AccountRow } from "./AccountRow";
+import { MatchFieldsView } from "../../../src/screens/profile/match/MatchFieldsGroup";
 
-import type { AccountProfileData } from "../../account/account-response";
-export type { AccountProfileData } from "../../account/account-response";
+import type { AccountProfileData } from "../../../src/account/account-response";
+export type { AccountProfileData } from "../../../src/account/account-response";
 const fieldLabels: Record<string, MessageKey> = { companyRole: "me.companyRole", offering: "me.offeringField", seeking: "me.seeking", intro: "me.intro" };
 
 export function MyPageContent({ data, t, candidates, unread, going, hostEntry, onOpen, onCandidate }: {

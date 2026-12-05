@@ -1,4 +1,4 @@
-import { aiLimitParams } from "../../api/ai-limit";
+import { aiLimitParams } from "../../../src/api/ai-limit";
 import * as Crypto from "expo-crypto";
 import * as DocumentPicker from "expo-document-picker";
 import * as ImagePicker from "expo-image-picker";
@@ -6,19 +6,19 @@ import { File } from "expo-file-system";
 import { useRouter, type Href } from "expo-router";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Platform } from "react-native";
-import { AppScreen } from "../../components/AppScreen";
-import { Button, Card, OfflineBar, Skeleton, TextField, UiText, presentActionSheet } from "../../components/ui";
-import { encodeDirectScanImage } from "../../api/batch-images";
-import { scanOwnBusinessCard } from "../../api/profile-onboarding";
-import { useOrbitApiClient } from "../../hooks/useOrbitApiClient";
-import { useToast } from "../../components/ui/Toast";
-import { useOrbitTheme } from "../../design/theme";
-import { useOrbitLocale } from "../../i18n/OrbitLocaleContext";
-import { AccountSuggestionsContent } from "../../account/AccountSuggestionsContent";
-import { createAccountSuggestionsApi } from "../../account/suggestions-api";
-import { accountExtractionSuggestion, accountLiveSuggestions, type AccountSuggestionCard, type AccountSuggestionSource } from "../../account/suggestions-model";
-import { useAccountDesign } from "../../account/useAccountDesign";
-import { useAccountEditor } from "../../account/useAccountEditor";
+import { AppScreen } from "../../../src/components/AppScreen";
+import { Button, Card, OfflineBar, Skeleton, TextField, UiText, presentActionSheet } from "../../../src/components/ui";
+import { encodeDirectScanImage } from "../../../src/api/batch-images";
+import { scanOwnBusinessCard } from "../../../src/api/profile-onboarding";
+import { useOrbitApiClient } from "../../../src/hooks/useOrbitApiClient";
+import { useToast } from "../../../src/components/ui/Toast";
+import { useOrbitTheme } from "../../../src/design/theme";
+import { useOrbitLocale } from "../../../src/i18n/OrbitLocaleContext";
+import { AccountSuggestionsContent } from "../../../src/account/AccountSuggestionsContent";
+import { createAccountSuggestionsApi } from "../../../src/account/suggestions-api";
+import { accountExtractionSuggestion, accountLiveSuggestions, type AccountSuggestionCard, type AccountSuggestionSource } from "../../../src/account/suggestions-model";
+import { useAccountDesign } from "../../../src/account/useAccountDesign";
+import { useAccountEditor } from "../../../src/account/useAccountEditor";
 
 export function AccountSuggestionsScreen() {
   const state = useAccountEditor(); const { colors } = useOrbitTheme(); const toast = useToast(); const { t, language } = useOrbitLocale(); const router = useRouter(); const design = useAccountDesign(); const designMode = state.path.includes("?design=");

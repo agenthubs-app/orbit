@@ -2,19 +2,25 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { bundleScenarios, launch, openScenario } from "./helpers/ui-harness";
 
-async function accountControllerScript(screen: "Iorbit" | "Suggestions" | "Integrations" | "MyPage" = "Iorbit") {
-  const component = screen === "MyPage" ? "MyPageScreen" : `Account${screen}Screen`;
-  const directory = screen === "Iorbit" ? "account" : "screens/me";
+async function accountControllerScript(screen: "Iorbit" | "Suggestions" | "LegacySuggestions" | "Integrations" | "MyPage" = "Iorbit") {
+  const [component, path] = {
+    Iorbit: ["AccountIorbitScreen", "./src/account/AccountIorbitScreen"],
+    Suggestions: ["NsSuggestionsScreen", "./src/ns/pages/network-add/NsSuggestionsScreen"],
+    LegacySuggestions: ["AccountSuggestionsScreen", "./tests/fixtures/legacy-me/AccountSuggestionsScreen"],
+    Integrations: ["NsIntegrationsScreen", "./src/ns/pages/settings/NsSettingsScreens"],
+    MyPage: ["MyPageScreen", "./tests/fixtures/legacy-me/MyPageScreen"],
+  }[screen];
   return bundleScenarios(`
     import React from "react"; import {createRoot} from "react-dom/client"; import {Platform} from "react-native";
-    import {${component}} from "./src/${directory}/${component}";
+    import {${component}} from "${path}";
     if(window.uiFixture.native)Platform.OS="ios";
     const active=()=>true;
     createRoot(document.getElementById("root")).render(<${component} scopeKey="test" isScopeCurrent={active}/>);
   `, [{ name: "r18a-controller-boundaries", setup(plugin) {
     // AG14: the memory part opens a bottom sheet, which reads the safe-area insets (the shared test stand-in).
+    plugin.onResolve({ filter: /^zod$/ }, () => ({ path: require.resolve("zod") }));
     plugin.onResolve({ filter: /^react-native-safe-area-context$/ }, () => ({ path: `${process.cwd()}/tests/helpers/stubs/react-native-safe-area-context.js` }));
-    plugin.onResolve({ filter: /\/useAccountEditor$|\/useAccountSettingsApi$|\/useMyPageSummaries$|\/useAccountDesign$|\/useAccountProfile$|\/useOrbitApiClient$|\/ApiBaseUrlProvider$|\/(suggestions|account)-api$|\/AppScreen$|^expo-router$|^expo-(crypto|document-picker|image-picker|file-system|web-browser)$|^@react-native-async-storage\/async-storage$/ }, () => ({ path: "fixture", namespace: "r18a-state" }));
+    plugin.onResolve({ filter: /\/AuthSessionProvider$|\/useAccountEditor$|\/useAccountSettingsApi$|\/useMyPageSummaries$|\/useAccountDesign$|\/useAccountProfile$|\/useOrbitApiClient$|\/ApiBaseUrlProvider$|\/(suggestions|account)-api$|\/AppScreen$|^expo-router$|^expo-(crypto|document-picker|image-picker|file-system|web-browser)$|^@react-native-async-storage\/async-storage$/ }, () => ({ path: "fixture", namespace: "r18a-state" }));
     plugin.onLoad({ filter: /.*/, namespace: "r18a-state" }, () => ({ loader: "jsx", resolveDir: process.cwd(), contents: `
       import React from "react";
       import {UiFeedbackHost} from "./src/components/ui/feedback-host";
@@ -28,6 +34,10 @@ async function accountControllerScript(screen: "Iorbit" | "Suggestions" | "Integ
       api.disconnect=async provider=>{(window.disconnectCalls??=[]).push(provider);window.gmailRevoked=true;return true;};
       api.removeMemory=async id=>{(window.memoryDeleteCalls??=[]).push(id);return true;};
       api.acceptCandidate=async(profile,value)=>{const next=structuredClone(demoAccountProfiles.regular);next.profile.seeking=[value];next.profile.updatedAt="2026-10-08T00:00:00.000Z";next.completeness.card.score=75;next.completeness.card.items.find(item=>item.key==="seeking").done=true;return next;};
+      let actor = "a"; const authListeners = new Set();
+      window.switchActor = () => { actor = "b"; for(const listener of authListeners) listener(); };
+      const subscribeActor = listener => { authListeners.add(listener); return () => authListeners.delete(listener); };
+      export function useOrbitAuthSession(){const id=React.useSyncExternalStore(subscribeActor,()=>actor);return {actorId:id,cookieHeader:id,offline:false};}
       const nextApi={...api,memories:()=>new Promise(resolve=>{window.resolveNextMemories=resolve;}),list:()=>new Promise(resolve=>{window.resolveNextSuggestions=resolve;})};
       const state={path:"/api/profile",baseProfile:{id:"p1",displayName:"佐藤",updatedAt:"2026-10-01"},session:{draft:{bio:"紹介"}},copy:null,resource:{kind:"success"},feedback:null,saving:false,offline:false,canSave:false,patch(){},refresh(){},save:async()=>false};
       const designState={...state,path:"/api/profile?design=50"};
@@ -77,23 +87,23 @@ test("R18a suggestions never restore previous-account cards after the next scope
 });
 
 test("R18a failed suggestion reads show retry, not a successful empty queue", { timeout: 15000 }, async t => {
-  const script = await accountControllerScript("Suggestions");
+  const script = await accountControllerScript("LegacySuggestions");
   const browser = await launch(); t.after(() => browser.close());
   const page = await openScenario(browser, script, { listFailure: true }); t.after(() => page.close());
   await page.getByRole("button", { name: "再試行", exact: true }).waitFor({ timeout: 3000 });
   assert.equal(await page.getByText("登録内容のちがいを見つけたら、ここに届きます", { exact: true }).count(), 0);
 });
 
-test("R18a integrations do not retain an old scope's pending OAuth busy state", { timeout: 15000 }, async t => {
+test("NS integrations clear the previous account's pending OAuth state", { timeout: 15000 }, async t => {
   const script = await accountControllerScript("Integrations");
   const browser = await launch(); t.after(() => browser.close());
   const page = await openScenario(browser, script, {}); t.after(() => page.close());
-  const connect = page.getByRole("button", { name: "接続する", exact: true });
+  const connect = page.getByRole("button", { name: "接続", exact: true });
   await connect.click({ timeout: 3000 });
   await page.waitForFunction(() => Boolean((window as unknown as { resolveBrowser?: unknown }).resolveBrowser));
   assert.equal(await connect.isDisabled(), true);
-  await page.evaluate(() => (window as unknown as { switchAccountApi: () => void }).switchAccountApi());
-  await page.waitForFunction(() => [...document.querySelectorAll("button")].some(button => button.getAttribute("aria-label") === "接続する" && !button.disabled), null, { timeout: 3000 });
+  await page.evaluate(() => (window as unknown as { switchActor: () => void }).switchActor());
+  await connect.click({ trial: true, timeout: 3000 });
   assert.equal(await connect.isDisabled(), false);
 });
 
@@ -122,28 +132,35 @@ test("R18a native connection opens Web settings and rereads provider state on br
   const browser = await launch(); t.after(() => browser.close());
   const page = await openScenario(browser, await accountControllerScript("Integrations"), { native: true }); t.after(() => page.close());
   page.setDefaultTimeout(3000);
-  await page.getByRole("button", { name: "接続する", exact: true }).click();
+  await page.getByText("接続済み", { exact: true }).waitFor();
+  await page.getByText("準備中", { exact: true }).waitFor();
+  for (const text of ["メールの件名・相手・日時", "メールの本文", "添付ファイル · 予定の本文", "Google 連絡先"]) {
+    await page.getByText(text, { exact: true }).first().waitFor();
+  }
+  for (const text of ["同期の履歴", "最終同期", "下書きを Gmail"]) assert.equal(await page.getByText(text).count(), 0);
+  await page.getByRole("button", { name: "接続", exact: true }).click();
   assert.deepEqual(await page.evaluate("window.openedBrowserUrls"), ["http://fixture/app/settings/integrations"]);
   await page.evaluate("window.uiFixture.providerConnected=true;window.resolveBrowser();undefined");
-  await page.waitForFunction(() => ![...document.querySelectorAll("button")].some(button => button.textContent === "接続する"));
+  await page.getByText("接続済み", { exact: true }).nth(1).waitFor();
   assert.equal(await page.getByText("接続済み", { exact: true }).count(), 2);
-  await page.screenshot({ path: "/Users/xzhao/orbit-sprint-evidence/redesign/R18a/run-01/app-functional-native-fallback-after.png", fullPage: true });
 });
 
 test("R18a actual integration controller requires confirmation before disconnect and refreshes the row", { timeout: 15000 }, async t => {
   const browser = await launch(); t.after(() => browser.close());
   const page = await openScenario(browser, await accountControllerScript("Integrations"), {}); t.after(() => page.close());
   page.setDefaultTimeout(3000);
-  await page.getByRole("button", { name: "解除", exact: true }).click();
-  await page.getByRole("alert").getByText("連携を解除しますか？", { exact: true }).waitFor();
+  const disconnect = page.getByRole("button", { name: "連携を解除", exact: true });
+  await disconnect.click();
+  const prompt = page.getByText("この連携を解除しますか？", { exact: true });
+  await prompt.waitFor();
   assert.deepEqual(await page.evaluate("window.disconnectCalls??[]"), []);
-  await page.waitForFunction(() => Number(getComputedStyle(document.querySelector('[role="alert"]')!).opacity) === 1);
-  await page.screenshot({ path: "/Users/xzhao/orbit-sprint-evidence/redesign/R18a/run-01/app-functional-disconnect-confirm.png", fullPage: true });
-  await page.getByRole("alert").getByRole("button", { name: "キャンセル", exact: true }).click();
+  await page.getByRole("button", { name: "キャンセル", exact: true }).click();
+  await prompt.waitFor({ state: "hidden" });
   assert.deepEqual(await page.evaluate("window.disconnectCalls??[]"), []);
-  await page.getByRole("button", { name: "解除", exact: true }).click();
-  await page.getByRole("alert").getByRole("button", { name: "解除", exact: true }).click();
-  await page.waitForFunction(() => [...document.querySelectorAll("button")].filter(button => button.textContent === "接続する").length === 2);
+  await disconnect.click();
+  await prompt.waitFor();
+  await disconnect.last().click();
+  await page.getByRole("button", { name: "接続", exact: true }).nth(1).waitFor();
   assert.deepEqual(await page.evaluate("window.disconnectCalls"), ["gmail"]);
 });
 
@@ -158,7 +175,6 @@ test("R18a actual memory controller confirms deletion and removes only the ackno
   await page.getByRole("alert").getByText("この記憶を削除しますか？", { exact: true }).waitFor();
   assert.deepEqual(await page.evaluate("window.memoryDeleteCalls??[]"), []);
   await page.waitForFunction(() => Number(getComputedStyle(document.querySelector('[role="alert"]')!).opacity) === 1);
-  await page.screenshot({ path: "/Users/xzhao/orbit-sprint-evidence/redesign/R18a/run-01/app-functional-memory-confirm.png", fullPage: true });
   await page.getByRole("alert").getByRole("button", { name: "削除", exact: true }).click();
   await page.waitForFunction(() => !document.querySelector('[data-testid="memory-row-demo-memory-1"]'));
   assert.deepEqual(await page.evaluate("window.memoryDeleteCalls"), ["demo-memory-1"]);

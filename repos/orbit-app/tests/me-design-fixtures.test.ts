@@ -35,7 +35,12 @@ test("R18a fixture runtime is isolated behind the App development guard", () => 
   const source = readFileSync("src/account/useAccountDesign.ts", "utf8");
   assert.ok(source.indexOf('!__DEV__') < source.indexOf('import("../../fixtures/account-design")'));
   assert.ok(source.includes('!path.includes("?design=")'));
-  for (const file of ["src/screens/me/MyPageScreen.tsx", "src/account/AccountIorbitScreen.tsx", "src/screens/me/AccountIntegrationsScreen.tsx"]) assert.ok(!readFileSync(file, "utf8").includes('from "./design-fixtures"'));
+  for (const file of [
+    "src/account/AccountIorbitScreen.tsx",
+    "src/ns/pages/settings/NsSettingsProfileScreens.tsx",
+    "src/ns/pages/settings/NsSettingsScreens.tsx",
+    "src/ns/pages/network-add/NsSuggestionsScreen.tsx",
+  ]) assert.doesNotMatch(readFileSync(file, "utf8"), /from ["'][^"']*(?:design-fixtures|fixtures\/account-design)/u, file);
 });
 test("R18a Metro production folding removes the fixture dependency before graph collection", () => {
   const require = createRequire(import.meta.url);

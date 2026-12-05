@@ -125,7 +125,7 @@ function surfaceFrom([consumerFile, method, endpointTemplate]: SurfaceKey): Read
     || endpointTemplate.startsWith('/api/agent/references')
     // agent-design AG15: scheduled tasks and their results are online-only pages (page inventory); nothing is kept on the device.
     || endpointTemplate.startsWith('/api/agent/automations')
-    || ((consumerFile.startsWith('src/account/') || consumerFile.startsWith('src/screens/me/')) && ['/api/events/center', '/api/search/global', '/api/agent/plans/v2/summary'].includes(endpointTemplate))
+    || ((consumerFile.startsWith('src/account/') || consumerFile.startsWith('src/account/')) && ['/api/events/center', '/api/search/global', '/api/agent/plans/v2/summary'].includes(endpointTemplate))
     || endpointTemplate.startsWith('/api/auth/') || endpointTemplate.startsWith('/api/devices/')
     // Private portraits remain network-only until trusted grant/epoch invalidation is available.
     || endpointTemplate === '/api/events/:id/registration/portrait'
@@ -302,10 +302,6 @@ const surfaceKeys: readonly SurfaceKey[] = [
   ["src/ns/pages/home-edit/home-decide.ts","POST","/api/agent/plans/v2/pending/:id/dismiss"],
   ["src/ns/pages/home-edit/home-decide.ts","POST","/api/task-suggestions/:id/accept"],
   ["src/ns/pages/home-edit/home-decide.ts","POST","/api/task-suggestions/:id/dismiss"],
-  ["src/screens/me/AccountSettingsScreen.tsx","GET","/api/profile"],
-  ["src/screens/me/MyPageScreen.tsx","GET","/api/events/center"],
-  ["src/screens/me/MyPageScreen.tsx","GET","/api/events/mine"],
-  ["src/screens/me/MyPageScreen.tsx","GET","/api/profile"],
   ["src/account/account-api.ts","POST","/api/profile/seek-suggestions"],
   ["src/account/useMyPageSummaries.ts","GET","/api/events/center"],
   ["src/account/useMyPageSummaries.ts","GET","/api/events/mine"],

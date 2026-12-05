@@ -1,18 +1,18 @@
 import * as Crypto from "expo-crypto";
 import { useRouter, type Href } from "expo-router";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { AppScreen } from "../../components/AppScreen";
-import { Button, Card, IconButton, Skeleton, UiText } from "../../components/ui";
-import { useOrbitApiClient } from "../../hooks/useOrbitApiClient";
-import { useOrbitLocale } from "../../i18n/OrbitLocaleContext";
-import { HostEventsRow } from "../host/HostEventsRow";
-import { accountDestination, createAccountApi } from "../../account/account-api";
+import { AppScreen } from "../../../src/components/AppScreen";
+import { Button, Card, IconButton, Skeleton, UiText } from "../../../src/components/ui";
+import { useOrbitApiClient } from "../../../src/hooks/useOrbitApiClient";
+import { useOrbitLocale } from "../../../src/i18n/OrbitLocaleContext";
+import { HostEventsRow } from "../../../src/screens/host/HostEventsRow";
+import { accountDestination, createAccountApi } from "../../../src/account/account-api";
 import { MyPageContent, type AccountProfileData } from "./MyPageContent";
-import { useAccountProfile } from "../../account/useAccountProfile";
-import { useAccountDesign } from "../../account/useAccountDesign";
-import { AccountCopyNotice } from "../../account/AccountCopyNotice";
-import { accountCompletionDestination } from "../../account/account-response";
-import { useMyPageSummaries } from "../../account/useMyPageSummaries";
+import { useAccountProfile } from "../../../src/account/useAccountProfile";
+import { useAccountDesign } from "../../../src/account/useAccountDesign";
+import { AccountCopyNotice } from "../../../src/account/AccountCopyNotice";
+import { accountCompletionDestination } from "../../../src/account/account-response";
+import { useMyPageSummaries } from "../../../src/account/useMyPageSummaries";
 
 export function MyPageScreen({ scopeKey, isScopeCurrent, completionNext }: { scopeKey: string; isScopeCurrent: () => boolean; completionNext?: string | null }) {
   const router = useRouter();

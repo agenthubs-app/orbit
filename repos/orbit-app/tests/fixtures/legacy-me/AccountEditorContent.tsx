@@ -1,18 +1,20 @@
+import React from "react";
+
 import { useState } from "react";
-import { PROFILE_CONTACT_METHODS, type ProfileContactMethod } from "../../api/compute/profile-contact-methods";
+import { PROFILE_CONTACT_METHODS, type ProfileContactMethod } from "../../../src/api/compute/profile-contact-methods";
 import { StyleSheet, View } from "react-native";
-import { Avatar, Button, Card, Chip, Icon, ListRow, TextField, Toggle, UiText } from "../../components/ui";
-import { profileBioLimit, profileVisibleLength } from "../../api/schema/profile-bio";
-import type { ProfileEditDraft } from "../../data/profile-edit-session";
-import { createThemedStyles } from "../../design/theme";
-import { spacing, typography } from "../../design/tokens";
-import type { OrbitTranslator } from "../../i18n/messages";
-import { useOrbitLocale } from "../../i18n/OrbitLocaleContext";
-import { useOrbitTimeZone } from "../../time/OrbitTimeZoneProvider";
-import { isValidProfileBirthDate } from "../../view-models/profile-onboarding";
-import { PersonalScheduleDateTimePicker } from "../schedule/PersonalScheduleDateTimePicker";
-import { MatchFieldsGroup } from "../profile/match/MatchFieldsGroup";
-import { EMPTY_MATCH } from "../../view-models/profile-match-fields";
+import { Avatar, Button, Card, Chip, Icon, ListRow, TextField, Toggle, UiText } from "../../../src/components/ui";
+import { profileBioLimit, profileVisibleLength } from "../../../src/api/schema/profile-bio";
+import type { ProfileEditDraft } from "../../../src/data/profile-edit-session";
+import { createThemedStyles } from "../../../src/design/theme";
+import { spacing, typography } from "../../../src/design/tokens";
+import type { OrbitTranslator } from "../../../src/i18n/messages";
+import { useOrbitLocale } from "../../../src/i18n/OrbitLocaleContext";
+import { useOrbitTimeZone } from "../../../src/time/OrbitTimeZoneProvider";
+import { isValidProfileBirthDate } from "../../../src/view-models/profile-onboarding";
+import { PersonalScheduleDateTimePicker } from "../../../src/screens/schedule/PersonalScheduleDateTimePicker";
+import { MatchFieldsGroup } from "../../../src/screens/profile/match/MatchFieldsGroup";
+import { EMPTY_MATCH } from "../../../src/view-models/profile-match-fields";
 
 function localToday(): string {
   const now = new Date();

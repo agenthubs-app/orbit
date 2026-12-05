@@ -5,12 +5,6 @@ import { renderToHtml } from "./helpers/render";
 import { createTranslator } from "../src/i18n/messages";
 const MEMORY = (over: Record<string, unknown>) => ({ appliesTo: ["event.recommend"], category: "preference", content: "memo", createdAt: "2026-10-01T00:00:00.000Z", memoryId: "m1", revision: 1, source: "manual", sourceMessageRef: null, status: "active", structured: null, updatedAt: "2026-10-01T00:00:00.000Z", validFrom: null, validUntil: null, ...over }) as never;
 const LIST = (memories: unknown[]) => ({ memories, ruleLimit: 20, settings: { allowConversationLearning: true, enabled: true, updatedAt: "" } }) as never;
-test("R18a integrations render truthful connected/preparing states without unsupported sync history", async () => {
-  const module = await import("../src/screens/me/AccountIntegrationsContent").catch(() => null); assert.ok(module);
-  const html = renderToHtml(createElement(module.AccountIntegrationsContent, { t: createTranslator("ja"), records: [{ provider: "gmail", status: "active", healthStatus: "healthy" }, { provider: "google_calendar", status: "pending", healthStatus: "not_checked" }], busy: false, onConnect: () => {}, onDisconnect: () => {} }));
-  for (const text of ["接続済み", "接続する", "件名・相手・日時", "メール本文・添付ファイル", "Google 連絡先", "準備中"]) assert.ok(html.includes(text), text);
-  for (const text of ["同期の履歴", "最終同期", "下書きを Gmail", "知らせる"]) assert.ok(!html.includes(text));
-});
 // AG14 (approved draft board 6, D7–D9): two switches, the groups with 「使う場面」, a row opens the sheet (no delete button
 // on the row); the source and the date of saving are not shown any more (D8).
 test("AG14 iOrbit memory: switches, groups, 使う場面 on each row, no per-row delete; semantic preference still capability-gated", async () => {

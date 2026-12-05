@@ -27,11 +27,10 @@ test("account screen links to the native permissions center", () => {
 // Server-settings availability, order before login and its actual destination
 // are exercised on the rendered guest screen in ink-signal-settings-account.
 
-test("R18a account permissions route redirects to inline settings permissions", () => {
+test("the permissions route has a private NS entry", () => {
   assert.equal(existsSync(screenPath), false);
   assert.equal(existsSync(routePath), true);
 
   const routeSource = readFileSync(routePath, "utf8");
-  assert.match(routeSource, /Redirect/u);
-  assert.match(routeSource, /href="\/settings"/u);
+  assert.match(routeSource, /withOrbitPrivateRoute\(NsPermissionsSettingsScreen\)/u);
 });
