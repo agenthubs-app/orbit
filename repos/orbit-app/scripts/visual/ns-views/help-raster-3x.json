@@ -88,6 +88,182 @@
       "raw": 0.055,
       "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E2-2/help",
       "cause": "无结果标题、说明字形的栅格化"
+    },
+    {
+      "key": "settings-help-light-page",
+      "band": 10,
+      "bandY": [
+        300,
+        330
+      ],
+      "designDeviceY": [
+        1032,
+        1122
+      ],
+      "appDeviceY": [
+        1041,
+        1131
+      ],
+      "dxDevicePixels": -1,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 1,
+      "raw": 0.0697,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/10a-r2/help",
+      "cause": "Gmail 问句和行内日文答句的字形栅格化"
+    },
+    {
+      "key": "settings-help-light-page",
+      "band": 11,
+      "bandY": [
+        330,
+        360
+      ],
+      "designDeviceY": [
+        1122,
+        1212
+      ],
+      "appDeviceY": [
+        1131,
+        1221
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 0,
+      "raw": 0.0232,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/10a-r2/help",
+      "cause": "第二条答句末尾和名刺问句的字形栅格化"
+    },
+    {
+      "key": "settings-help-light-page",
+      "band": 12,
+      "bandY": [
+        360,
+        390
+      ],
+      "designDeviceY": [
+        1212,
+        1302
+      ],
+      "appDeviceY": [
+        1221,
+        1311
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 0,
+      "raw": 0.0306,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/10a-r2/help",
+      "cause": "名刺答句的字形栅格化"
+    },
+    {
+      "key": "settings-help-light-page",
+      "band": 14,
+      "bandY": [
+        420,
+        450
+      ],
+      "designDeviceY": [
+        1392,
+        1482
+      ],
+      "appDeviceY": [
+        1401,
+        1491
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": -1,
+      "maxAxisOffset": 1,
+      "raw": 0.0263,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/10a-r2/help",
+      "cause": "联系按钮内信封和文字的亚像素栅格化"
+    },
+    {
+      "key": "settings-help-dark-page",
+      "band": 10,
+      "bandY": [
+        300,
+        330
+      ],
+      "designDeviceY": [
+        1032,
+        1122
+      ],
+      "appDeviceY": [
+        1041,
+        1131
+      ],
+      "dxDevicePixels": -1,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 1,
+      "raw": 0.0679,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/10a-r2/help",
+      "cause": "Gmail 问句和行内日文答句的字形栅格化"
+    },
+    {
+      "key": "settings-help-dark-page",
+      "band": 11,
+      "bandY": [
+        330,
+        360
+      ],
+      "designDeviceY": [
+        1122,
+        1212
+      ],
+      "appDeviceY": [
+        1131,
+        1221
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 0,
+      "raw": 0.0232,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/10a-r2/help",
+      "cause": "第二条答句末尾和名刺问句的字形栅格化"
+    },
+    {
+      "key": "settings-help-dark-page",
+      "band": 12,
+      "bandY": [
+        360,
+        390
+      ],
+      "designDeviceY": [
+        1212,
+        1302
+      ],
+      "appDeviceY": [
+        1221,
+        1311
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 0,
+      "raw": 0.0315,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/10a-r2/help",
+      "cause": "名刺答句的字形栅格化"
+    },
+    {
+      "key": "settings-help-dark-page",
+      "band": 14,
+      "bandY": [
+        420,
+        450
+      ],
+      "designDeviceY": [
+        1392,
+        1482
+      ],
+      "appDeviceY": [
+        1401,
+        1491
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": -1,
+      "maxAxisOffset": 1,
+      "raw": 0.025,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/10a-r2/help",
+      "cause": "联系按钮内信封和文字的亚像素栅格化"
     }
   ]
 }

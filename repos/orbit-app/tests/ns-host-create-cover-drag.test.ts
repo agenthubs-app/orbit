@@ -36,6 +36,8 @@ export const usePathname = () => "/events/center/new";
 export const Redirect = () => null;
 export const rootStackScreenOptions = () => ({});
 export const Stack = View;
+export const openMainTab = (router, href) => router.push(href);
+export const resetStackTo = (router, href) => router.replace(href);
 export const useOrbitAuthSession = () => ({ ready: true, signedIn: true, actorId: "actor1", cookieHeader: "fake" });
 export const useOnboardingGate = () => ({ status: "done" });
 export const useOrbitApiBaseUrl = () => ({ baseUrl: "https://orbit.example.test", ready: true });

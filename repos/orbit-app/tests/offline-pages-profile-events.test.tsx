@@ -12,7 +12,7 @@ test("R18a my page and public preview retain the timestamped offline copy withou
   const { profilePayload } = await import("./helpers/profile-detail-fixtures");
   const profiles = await startOfflinePageHarness([
     { name: "profile", importPath: "./tests/helpers/me-offline-consumers", exportName: "MeOfflineConsumer" },
-    { name: "preview", importPath: "./src/screens/me/AccountPreviewScreen", exportName: "AccountPreviewScreen" },
+    { name: "preview", importPath: "./src/account/AccountPreviewScreen", exportName: "AccountPreviewScreen" },
   ]);
   t.after(() => profiles.close());
   for (const screen of ["profile", "preview"]) {

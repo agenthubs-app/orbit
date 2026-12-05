@@ -17,7 +17,7 @@ import type {
 import type { EventOverviewResponse } from "../../../api/contract/event-overview";
 import { useToast } from "../../../components/ui";
 import { useOrbitLocale } from "../../../i18n/OrbitLocaleContext";
-import { useAccountProfile } from "../../../screens/me/useAccountProfile";
+import { useAccountProfile } from "../../../account/useAccountProfile";
 import { useOrbitApiClient } from "../../../hooks/useOrbitApiClient";
 import { createEventRegistrationSubmit } from "./event-registration-submit";
 import { useCoverUri } from "../../../screens/events/v2/event-cover";

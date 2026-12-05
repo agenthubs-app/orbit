@@ -6,7 +6,14 @@ import {
   type Href,
 } from "expo-router";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { AppState } from "react-native";
+import { AppState, StyleSheet, View } from "react-native";
+import type { EventAttendeeProfile } from "../../../api/contract/event-attendee-profile";
+import { useOrbitApiClient } from "../../../hooks/useOrbitApiClient";
+import { useBackHandler } from "../../../components/ui/useBackHandler";
+import { read } from "../../../screens/events/v2/events-api";
+import { createRecordApi } from "../events-venue-record/ns-events-venue-record-model";
+import { NsVenuePersonView } from "./NsVenuePersonView";
+import { venuePersonDetail } from "./venue-person-model";
 import { useOrbitApiBaseUrl } from "../../../api/ApiBaseUrlProvider";
 import { useOrbitAuthSession } from "../../../api/AuthSessionProvider";
 import type { EventVenueResponse } from "../../../api/contract/event-venue";
@@ -36,8 +43,14 @@ function VenueContent({ onRecord }: { onRecord?: (() => void) | undefined }) {
   const eventId = eventRouteParam(params.id),
     router = useRouter(),
     api = useJourneyApi(),
+    client = useOrbitApiClient(),
+    { offline: authOffline } = useOrbitAuthSession(),
     { language, t } = useOrbitLocale(),
     toast = useToast();
+  const [person, setPerson] = useState<EventAttendeeProfile | null>(null);
+  const [adding, setAdding] = useState(false);
+  const personRequest = useRef(0), addBusy = useRef(false);
+  const legacyPersonOpened = useRef<string | null>(null);
   const base = `/events/${encodeURIComponent(eventId)}`;
   const copy = useKeyedPageCopy<EventVenueResponse>(
     "event-venue",
@@ -111,22 +124,39 @@ function VenueContent({ onRecord }: { onRecord?: (() => void) | undefined }) {
       };
     }, [load]),
   );
+  const openPerson = useCallback(async (id: string, legacy = false) => {
+    const seq = ++personRequest.current;
+    const result = await api.attendee(eventId, id);
+    if (!mounted.current || seq !== personRequest.current) return;
+    if (result.ok && result.data.attendeeId === id) {
+      setPerson(result.data);
+      return;
+    }
+    const href = (base + "/people?person=" + encodeURIComponent(id)) as Href;
+    if (legacy) router.replace(href);
+    else router.push(href);
+  }, [api, base, eventId, router]);
+  const legacyPersonId = params.person && data && (data.state === "checked_in" || data.state === "before_check_in") && !devMeeting
+    ? venuePersonId(data, params.person) : null;
   useEffect(() => {
-    if (
-      params.person &&
-      data &&
-      (data.state === "checked_in" || data.state === "before_check_in") &&
-      !devMeeting
-    )
-      router.replace(
-        `${base}/people?person=${encodeURIComponent(venuePersonId(data, params.person))}` as Href,
-      );
-  }, [params.person, data, base, devMeeting, router]);
+    if (legacyPersonId && legacyPersonOpened.current !== legacyPersonId) {
+      legacyPersonOpened.current = legacyPersonId;
+      void openPerson(legacyPersonId, true);
+    } else if (!legacyPersonId) legacyPersonOpened.current = null;
+  }, [legacyPersonId, openPerson]);
+  const closePerson = () => {
+    ++personRequest.current;
+    setPerson(null);
+    if (params.person) router.setParams({ person: undefined });
+  };
+  useBackHandler(!!person, closePerson);
   useEffect(() => {
     if (data?.state === "ended") onRecord?.();
   }, [data?.state, onRecord]);
-  const back = () =>
-    router.canGoBack() ? router.back() : router.replace(base as Href);
+  const back = () => {
+    ++personRequest.current;
+    return router.canGoBack() ? router.back() : router.replace(base as Href);
+  };
   if (data?.state === "not_registered")
     return (
       <NsEventStateView
@@ -163,15 +193,37 @@ function VenueContent({ onRecord }: { onRecord?: (() => void) | undefined }) {
     !meetingClosed && selected && data.meetingSlots?.length
       ? { person: selected, slots: data.meetingSlots }
       : undefined;
-  return (
+  const offline = Boolean(offlineAt || authOffline);
+  const addPerson = async (attendeeId: string) => {
+    if (offline || addBusy.current) return;
+    addBusy.current = true;
+    setAdding(true);
+    try {
+      const result = await createRecordApi(client, read).add(eventId, attendeeId);
+      if (!mounted.current) return;
+      if (!result.ok || result.data.attendeeId !== attendeeId) {
+        toast.error(t("eventsV2.genericError"));
+        return;
+      }
+      const contactId = result.data.contactId;
+      setPerson(current => current?.attendeeId === attendeeId ? { ...current, contactId } : current);
+      void load();
+    } catch {
+      if (mounted.current) toast.error(t("eventsV2.genericError"));
+    } finally {
+      addBusy.current = false;
+      if (mounted.current) setAdding(false);
+    }
+  };
+  const venue = (
     <NsEventsVenueView
       vm={vm}
+      initialMap={params.view === "map"}
+      initialAgenda={params.tab === "agenda"}
       initialTab={venueTab(params.tab, params.view, data.round?.index ?? 1)}
       onBack={back}
-      onExit={() => router.replace(base as Href)}
-      onPerson={(id) =>
-        router.push(`${base}/people?person=${encodeURIComponent(id)}` as Href)
-      }
+      onExit={() => { ++personRequest.current; router.replace(base as Href); }}
+      onPerson={id => void openPerson(id)}
       offline={
         offlineAt ? <EventsOfflineNotice lastSyncedAt={offlineAt} /> : null
       }
@@ -210,6 +262,21 @@ function VenueContent({ onRecord }: { onRecord?: (() => void) | undefined }) {
         );
       }}
     />
+  );
+  return (
+    <View style={{ flex: 1 }}>
+      <View style={{ flex: 1 }} accessibilityElementsHidden={!!person} importantForAccessibility={person ? "no-hide-descendants" : "auto"}>
+        {venue}
+      </View>
+      {person ? (
+        <View style={StyleSheet.absoluteFill} accessibilityViewIsModal>
+          <NsVenuePersonView key={person.attendeeId} person={venuePersonDetail(person, language)} onBack={closePerson} offline={offline}
+            writeMemo={text => api.venueMemo(eventId, person.attendeeId, text)}
+            {...(person.contactId ? { onContact: () => router.push(("/contacts/" + encodeURIComponent(person.contactId!)) as Href) }
+              : { onAdd: () => void addPerson(person.attendeeId), adding })} />
+        </View>
+      ) : null}
+    </View>
   );
 }
 export function NsEventsVenueScreen({ onRecord }: { onRecord?: (() => void) | undefined } = {}) {

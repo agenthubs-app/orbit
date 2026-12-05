@@ -1,5 +1,5 @@
 // B3 design examples only. Runtime never imports Web code.
-import type { RecordVM } from '../src/ns/pages/events-venue-record/record-types';
+import type { RecordDetail, RecordVM } from '../src/ns/pages/events-venue-record/record-types';
 const fixtures={
   "full": {
     "eventId": "fx-event",
@@ -1849,3 +1849,10 @@ const fixtures={
 export function recordFixture(empty=false):RecordVM{return fixtures[empty?'empty':'full']!;}
 
 export function recordFixturePersonId(board:number):string|null{return board===44?'陳 思遠':board===45?'張 雨涵':null;}
+
+export const recordMemoFixture = "倉庫選びのチェックリストを送る · 来週 30 分話す";
+
+export function recordMemoFixtureDetail(): RecordDetail {
+  const detail = recordFixture().fixture!.details["陳 思遠"]!;
+  return { answers: detail.answers.slice(0, 2), contacts: detail.contacts.slice(0, 1) };
+}

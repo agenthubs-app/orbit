@@ -8,7 +8,7 @@ import { bundleScenarios, launch, openScenario } from "./helpers/ui-harness";
 async function editorScript() {
   return bundleScenarios(`
     import React from "react"; import {createRoot} from "react-dom/client";
-    import {useAccountEditor} from "./src/screens/me/useAccountEditor";
+    import {useAccountEditor} from "./src/account/useAccountEditor";
     function Fixture(){const editor=useAccountEditor(); window.editor=editor;
       return <output>{JSON.stringify({saving:editor.saving,feedback:editor.feedback,draft:editor.session?.draft,canSave:editor.canSave})}</output>;}
     createRoot(document.getElementById("root")).render(<Fixture/>);

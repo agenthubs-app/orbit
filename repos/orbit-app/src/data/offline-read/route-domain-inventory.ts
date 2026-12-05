@@ -125,7 +125,7 @@ function surfaceFrom([consumerFile, method, endpointTemplate]: SurfaceKey): Read
     || endpointTemplate.startsWith('/api/agent/references')
     // agent-design AG15: scheduled tasks and their results are online-only pages (page inventory); nothing is kept on the device.
     || endpointTemplate.startsWith('/api/agent/automations')
-    || (consumerFile.startsWith('src/screens/me/') && ['/api/events/center', '/api/search/global', '/api/agent/plans/v2/summary'].includes(endpointTemplate))
+    || ((consumerFile.startsWith('src/account/') || consumerFile.startsWith('src/account/')) && ['/api/events/center', '/api/search/global', '/api/agent/plans/v2/summary'].includes(endpointTemplate))
     || endpointTemplate.startsWith('/api/auth/') || endpointTemplate.startsWith('/api/devices/')
     // Private portraits remain network-only until trusted grant/epoch invalidation is available.
     || endpointTemplate === '/api/events/:id/registration/portrait'
@@ -302,33 +302,29 @@ const surfaceKeys: readonly SurfaceKey[] = [
   ["src/ns/pages/home-edit/home-decide.ts","POST","/api/agent/plans/v2/pending/:id/dismiss"],
   ["src/ns/pages/home-edit/home-decide.ts","POST","/api/task-suggestions/:id/accept"],
   ["src/ns/pages/home-edit/home-decide.ts","POST","/api/task-suggestions/:id/dismiss"],
-  ["src/screens/me/AccountSettingsScreen.tsx","GET","/api/profile"],
-  ["src/screens/me/MyPageScreen.tsx","GET","/api/events/center"],
-  ["src/screens/me/MyPageScreen.tsx","GET","/api/events/mine"],
-  ["src/screens/me/MyPageScreen.tsx","GET","/api/profile"],
-  ["src/screens/me/account-api.ts","POST","/api/profile/seek-suggestions"],
-  ["src/screens/me/useMyPageSummaries.ts","GET","/api/events/center"],
-  ["src/screens/me/useMyPageSummaries.ts","GET","/api/events/mine"],
-  ["src/screens/me/account-api.ts","PUT","/api/profile"],
-  ["src/screens/me/settings-api.ts","DELETE","/api/agent/memory/:id"],
-  ["src/screens/me/settings-api.ts","DELETE","/api/integrations/:id"],
-  ["src/screens/me/settings-api.ts","GET","/api/agent/memory"],
+  ["src/account/account-api.ts","POST","/api/profile/seek-suggestions"],
+  ["src/account/useMyPageSummaries.ts","GET","/api/events/center"],
+  ["src/account/useMyPageSummaries.ts","GET","/api/events/mine"],
+  ["src/account/account-api.ts","PUT","/api/profile"],
+  ["src/account/settings-api.ts","DELETE","/api/agent/memory/:id"],
+  ["src/account/settings-api.ts","DELETE","/api/integrations/:id"],
+  ["src/account/settings-api.ts","GET","/api/agent/memory"],
   // agent-design AG14: adding, changing and switching memory are online-only writes (the /api/agent/memory rule above).
-  ["src/screens/me/settings-api.ts","PATCH","/api/agent/memory/:id"],
-  ["src/screens/me/settings-api.ts","PATCH","/api/agent/memory/settings"],
-  ["src/screens/me/settings-api.ts","POST","/api/agent/memory"],
-  ["src/screens/me/settings-api.ts","GET","/api/agent/plans/v2/summary"],
-  ["src/screens/me/settings-api.ts","GET","/api/integrations"],
-  ["src/screens/me/settings-api.ts","GET","/api/search/global"],
-  ["src/screens/me/settings-api.ts","POST","/api/profile/intro-draft"],
-  ["src/screens/me/suggestions-api.ts","GET","/api/profile/update-suggestions"],
-  ["src/screens/me/suggestions-api.ts","POST","/api/profile/extractions/business-card"],
-  ["src/screens/me/suggestions-api.ts","POST","/api/profile/extractions/resume"],
-  ["src/screens/me/suggestions-api.ts","POST","/api/profile/update-suggestions/:id/accept"],
-  ["src/screens/me/suggestions-api.ts","POST","/api/profile/update-suggestions/:id/dismiss"],
-  ["src/screens/me/suggestions-api.ts","PUT","/api/profile"],
-  ["src/screens/me/useAccountEditor.ts","PUT","/api/profile"],
-  ["src/screens/me/useAccountProfile.ts","GET","/api/profile"],
+  ["src/account/settings-api.ts","PATCH","/api/agent/memory/:id"],
+  ["src/account/settings-api.ts","PATCH","/api/agent/memory/settings"],
+  ["src/account/settings-api.ts","POST","/api/agent/memory"],
+  ["src/account/settings-api.ts","GET","/api/agent/plans/v2/summary"],
+  ["src/account/settings-api.ts","GET","/api/integrations"],
+  ["src/account/settings-api.ts","GET","/api/search/global"],
+  ["src/account/settings-api.ts","POST","/api/profile/intro-draft"],
+  ["src/account/suggestions-api.ts","GET","/api/profile/update-suggestions"],
+  ["src/account/suggestions-api.ts","POST","/api/profile/extractions/business-card"],
+  ["src/account/suggestions-api.ts","POST","/api/profile/extractions/resume"],
+  ["src/account/suggestions-api.ts","POST","/api/profile/update-suggestions/:id/accept"],
+  ["src/account/suggestions-api.ts","POST","/api/profile/update-suggestions/:id/dismiss"],
+  ["src/account/suggestions-api.ts","PUT","/api/profile"],
+  ["src/account/useAccountEditor.ts","PUT","/api/profile"],
+  ["src/account/useAccountProfile.ts","GET","/api/profile"],
   // R28: onboarding progress and guide are private, online-only actor state.
   ["src/api/guide-progress.ts","GET","/api/guide/progress"],
   ["src/api/task-plan-demo.ts","PATCH","/api/guide/state"],
@@ -954,13 +950,13 @@ const surfaceKeys: readonly SurfaceKey[] = [
   ["src/screens/inbox/useNotificationInbox.ts","POST","/api/inbox/notifications/read"],
   ["src/screens/inbox/useNotificationInbox.ts","POST","/api/inbox/notifications/:id/actions"],
   // agent-design AG15: 我的 › 设置 › 定时任务 (list, one task's history, pause/resume, delete, new or changed with the form).
-  ["src/screens/me/scheduled-tasks-api.ts","GET","/api/agent/automations"],
-  ["src/screens/me/scheduled-tasks-api.ts","GET","/api/agent/automations/:id/runs"],
-  ["src/screens/me/scheduled-tasks-api.ts","POST","/api/agent/automations"],
-  ["src/screens/me/scheduled-tasks-api.ts","PATCH","/api/agent/automations/:id"],
-  ["src/screens/me/scheduled-tasks-api.ts","DELETE","/api/agent/automations/:id"],
+  ["src/account/scheduled-tasks-api.ts","GET","/api/agent/automations"],
+  ["src/account/scheduled-tasks-api.ts","GET","/api/agent/automations/:id/runs"],
+  ["src/account/scheduled-tasks-api.ts","POST","/api/agent/automations"],
+  ["src/account/scheduled-tasks-api.ts","PATCH","/api/agent/automations/:id"],
+  ["src/account/scheduled-tasks-api.ts","DELETE","/api/agent/automations/:id"],
   // agent-design AG16: a task's own reminder switch (online-only, like the rest of the task page).
-  ["src/screens/me/scheduled-tasks-api.ts","PUT","/api/agent/automations/:id/reminder"],
+  ["src/account/scheduled-tasks-api.ts","PUT","/api/agent/automations/:id/reminder"],
   // AA: NS network detail uses the existing contact/profile transport policies.
   ["src/ns/pages/network-detail/NsContactEditScreen.tsx","GET","/api/contacts/:id"],
   ["src/ns/pages/network-detail/NsContactEditScreen.tsx","PATCH","/api/contacts/:id"],
@@ -1023,6 +1019,7 @@ const surfaceKeys: readonly SurfaceKey[] = [
   ["src/screens/events/v2/journey-api.ts","POST","/api/events/:id/join/tentative"],
   // 2026-11-27: the done page removes the calendar entry written on registration (online write, like join/tentative).
   ["src/screens/events/v2/journey-api.ts","DELETE","/api/events/:id/join/tentative"],
+  // 9c live and record editors share this online-only transport. No outbox or private memo page copy.
   ["src/screens/events/v2/journey-api.ts","POST","/api/events/:id/venue/memo"],
   ["src/screens/events/v2/journey-api.ts","POST","/api/organizers/:id/follow"],
   ["src/screens/events/v2/journey-api.ts","POST","/api/recommendations/events/:id/dismiss"],

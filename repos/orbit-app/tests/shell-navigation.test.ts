@@ -69,7 +69,7 @@ test("every auth change resets the stack instead of replacing one page", () => {
   const provider = read("src/api/AuthSessionProvider.tsx");
   assert.equal((provider.match(/resetStackTo\(router, loginHrefReturningTo\(currentHref\(\)\)\)/gu) ?? []).length, 2, "session rejected; offline window over: back to the same page after signing in");
   assert.doesNotMatch(provider, /router\.replace\("\/account\/login"/u);
-  for (const file of ["src/screens/me/AccountSettingsScreen.tsx", "src/screens/profile/AccountScreen.tsx", "src/ns/pages/settings/NsRightsScreens.tsx"]) {
+  for (const file of ["src/account/useAccountSignOut.ts", "src/screens/profile/AccountScreen.tsx", "src/ns/pages/settings/NsRightsScreens.tsx"]) {
     assert.match(read(file), /resetStackTo\(router, "\/account\/login"\)/u, file + " signs out to login as the only page");
   }
   // The finish navigation lives in the shared flow (old view and the new-style NsOnboardingScreen use the same hook).

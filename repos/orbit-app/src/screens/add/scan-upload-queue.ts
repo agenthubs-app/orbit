@@ -339,16 +339,48 @@ export function createOfflineScanQueue(storage: OfflineScanStorage) {
   };
 }
 
-export function connectOfflineScanQueue(input: Pick<Parameters<typeof startOutboxUploadTriggers>[0], "baseUrl" | "appState" | "timers"> & {
+type OfflineScanConnection = Pick<Parameters<typeof startOutboxUploadTriggers>[0], "baseUrl" | "appState" | "timers"> & {
   queue: ReturnType<typeof createOfflineScanQueue>;
   reachability: Pick<ReturnType<typeof createServerReachability>, "state" | "subscribe">;
-  recognize: (signal: AbortSignal, online: () => boolean) => OfflineScanRecognition;
+  watchReconnect?: (signal: AbortSignal) => () => void;
+  recognize: (signal: AbortSignal, online: () => boolean, onAdded: () => void) => OfflineScanRecognition;
+  onAdded?: () => void;
   onError: (error: unknown) => void;
-}): () => void {
+};
+
+const offlineScanConnections = new WeakMap<OfflineScanConnection["queue"], {
+  listeners: Set<() => void>;
+  stop: () => void;
+}>();
+
+/** The root coordinator and pages share an account queue's worker until the last one unmounts. */
+export function connectOfflineScanQueue(input: OfflineScanConnection): () => void {
+  const { queue } = input;
+  let connection = offlineScanConnections.get(queue);
+  if (!connection) {
+    const listeners = new Set<() => void>();
+    const stop = startOfflineScanWorker(input, () => {
+      for (const listener of listeners) listener();
+    });
+    connection = { listeners, stop };
+    offlineScanConnections.set(queue, connection);
+  }
+  const listener = () => input.onAdded?.();
+  connection.listeners.add(listener);
+  return () => {
+    if (!connection.listeners.delete(listener) || connection.listeners.size > 0) return;
+    offlineScanConnections.delete(queue);
+    connection.stop();
+  };
+}
+
+function startOfflineScanWorker(input: OfflineScanConnection, onAdded: () => void): () => void {
   const { queue, reachability, baseUrl } = input;
   const controller = new AbortController();
   const online = () => !controller.signal.aborted && reachability.state(baseUrl) !== "unreachable";
-  const recognize = input.recognize(controller.signal, online);
+  const recognize = input.recognize(controller.signal, online, () => {
+    if (!controller.signal.aborted) onAdded();
+  });
   let waiting = "";
   let running = false;
   let again = false;
@@ -373,9 +405,11 @@ export function connectOfflineScanQueue(input: Pick<Parameters<typeof startOutbo
   const stopTriggers = startOutboxUploadTriggers({
     syncOutbox: sync, appState: input.appState, reachability, baseUrl, ...(input.timers ? { timers: input.timers } : {}),
   });
+  const stopProbe = input.watchReconnect?.(controller.signal);
   return () => {
     controller.abort();
     stopChanges();
     stopTriggers();
+    stopProbe?.();
   };
 }

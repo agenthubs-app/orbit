@@ -8,11 +8,13 @@ import { bundleScenarios, launch, openScenario } from "./helpers/ui-harness";
 const entry = `
 import React, { useState } from "react";
 import { createRoot } from "react-dom/client";
-import { AccountEditorContent } from "./src/screens/me/AccountEditorContent";
-import { AccountPreviewContent } from "./src/screens/me/AccountPreviewContent";
-import { AccountSettingsContent } from "./src/screens/me/AccountSettingsContent";
-import { AccountSuggestionsContent } from "./src/screens/me/AccountSuggestionsContent";
-import { MyPageContent } from "./src/screens/me/MyPageContent";
+import { AccountEditorContent } from "./tests/fixtures/legacy-me/AccountEditorContent";
+import { AccountPreviewContent } from "./src/account/AccountPreviewContent";
+import { NsSettingsIndexView } from "./src/ns/pages/settings/NsSettingsIndexView";
+import { NsAppearanceView } from "./src/ns/pages/settings/NsAppearanceView";
+import { NsProfileView } from "./src/ns/pages/settings/NsProfileView";
+import { SP_PROFILE, SP_SELF } from "./fixtures/ns-settings-profile-mobile";
+import { AccountSuggestionsContent } from "./src/account/AccountSuggestionsContent";
 import { createTranslator } from "./src/i18n/messages";
 import { openProfileEditSession } from "./src/data/profile-edit-session";
 import { demoAccountProfiles } from "../orbits/shared/mock/demo-world/account";
@@ -26,12 +28,16 @@ function Editor() {
     <section aria-label="preview"><AccountPreviewContent profile={{...profile,...draft}} t={t} /></section></>;
 }
 function Settings() {
-  const [language, setLanguage] = useState("ja"); const [appearance,setAppearance] = useState("system");
-  return <AccountSettingsContent t={t} name="佐藤 健一" email="" language={language} appearance={appearance} development={false}
-    permissions={[{key:"camera",status:"denied",onPress:()=>record("permission:camera")}]}
-    onOpen={record} onLanguage={setLanguage} onAppearance={setAppearance} onSignOut={()=>record("logout")} />;
+  const [language, setLanguage] = useState("ja");
+  const [appearance, setAppearance] = useState("system");
+  return <>
+    <NsSettingsIndexView language={language} self={SP_SELF} tier={null} onBack={()=>{}} onOpen={record} onSelf={()=>record("/profile")} onLogout={()=>record("logout")} />
+    <NsAppearanceView language={language} choice={appearance} onLanguage={setLanguage} onTheme={setAppearance} onBack={()=>{}} showStyleOptions={false} />
+  </>;
 }
-function MyPage() { return <MyPageContent data={demoAccountProfiles.regular} t={t} candidates={[]} unread={0} going={0} hostEntry={null} onOpen={record} onCandidate={()=>{}} />; }
+function MyPage() {
+  return <NsProfileView language="ja" vm={SP_PROFILE} actions={{ onBack(){}, onEdit(){ record("/profile/edit"); }, onAvatar(){}, onSuggestions(){}, onAttendingAll(){}, onHostedAll(){}, onInvite(){ record("/contacts/new/invite"); } }} />;
+}
 const initialCards = [{id:"one",name:"佐藤 健一",company:"Orbit",source:"chat",target:"self",createdAt:"2026-10-07",fields:[{id:"one:role",key:"role",label:"役職",current:"担当",proposed:"責任者",value:"責任者"},{id:"one:bio",key:"bio",label:"自己紹介",current:"",proposed:"製造業の導入支援",value:"製造業の導入支援"}]},
   {id:"two",name:"佐藤 健一",company:"Orbit",source:"activity",target:"self",createdAt:"2026-10-07",fields:[{id:"two:company",key:"organization",label:"会社",current:"旧会社",proposed:"新会社",value:"新会社"}]}];
 function Suggestions() {
@@ -47,7 +53,10 @@ createRoot(document.getElementById("root")).render(<View />);
 `;
 let script: string;
 let browser: Browser;
-test.before(async () => { script = await bundleScenarios(entry); browser = await launch(); });
+test.before(async () => { script = await bundleScenarios(entry, [{ name: "account-view-boundaries", setup(plugin) {
+  plugin.onResolve({ filter: /^react-native-safe-area-context$/ }, () => ({ path: require.resolve("./helpers/stubs/react-native-safe-area-context.js") }));
+  plugin.onResolve({ filter: /^zod$/ }, () => ({ path: require.resolve("zod") }));
+} }]); browser = await launch(); });
 test.after(async () => { await browser?.close(); });
 
 test("R18a editor controls update the public preview and visibility without exposing handles", { timeout: 15000 }, async t => {
@@ -64,18 +73,26 @@ test("R18a editor controls update the public preview and visibility without expo
   await preview.getByText(/人脈の相手と、申し込んだイベントの主催者だけに表示されます。/).waitFor();
 });
 
-test("R18a settings controls select language/appearance and retain exact destinations", { timeout: 15000 }, async t => {
+test("NS settings selects one language and one theme and opens the account settings destinations", { timeout: 15000 }, async t => {
   const page = await openScenario(browser, script, { scenario: "settings" }); t.after(() => page.close());
   page.setDefaultTimeout(3000);
-  await page.getByRole("tab", { name: "English", exact: true }).click();
-  assert.equal(await page.getByRole("tab", { name: "English", exact: true }).getAttribute("aria-selected"), "true");
-  await page.getByRole("tab", { name: "ダーク", exact: true }).click();
-  assert.equal(await page.getByRole("tab", { name: "ダーク", exact: true }).getAttribute("aria-selected"), "true");
-  await page.getByRole("button", { name: /連携/ }).click();
-  await page.getByRole("button", { name: /iOrbit が使う情報/ }).click();
-  await page.getByRole("button", { name: /カメラ/ }).click();
-  assert.deepEqual(await page.evaluate(() => (window as unknown as { accountActions: unknown[] }).accountActions), ["/settings/integrations", "/settings/iorbit", "permission:camera"]);
-  assert.equal(await page.getByRole("button", { name: "サーバー", exact: true }).count(), 0);
+  const radio = (name: string) => page.getByRole("radio", { name, exact: true });
+  // React Native Web displays the selection ring but does not forward Pressable's native accessibilityState.
+  const selected = (name: string) => radio(name).evaluate(node => getComputedStyle(node).boxShadow !== "none");
+  for (const language of ["日本語", "English", "简体中文"]) await radio(language).waitFor();
+  assert.equal(await selected("日本語"), true);
+  await radio("English").click();
+  assert.equal(await selected("English"), true);
+  assert.equal(await selected("日本語"), false);
+  assert.equal(await page.getByRole("radio").count(), 6);
+  const themes = ["Light", "Dark", "System"];
+  for (const theme of themes) {
+    await radio(theme).click();
+    const states = await Promise.all(themes.map(selected));
+    assert.deepEqual(states, themes.map(value => value === theme));
+  }
+  for (const key of ["appearance", "iorbit", "tasks", "integrations", "permissions"]) await page.getByTestId("ns-settings-index-" + key).click();
+  assert.deepEqual(await page.evaluate(() => (window as unknown as { accountActions: unknown[] }).accountActions), ["/settings/appearance", "/settings/iorbit", "/settings/tasks", "/settings/integrations", "/account/permissions"]);
 });
 
 test("R18a suggestions select individual fields, dismiss and filter present sources", { timeout: 15000 }, async t => {
@@ -93,9 +110,9 @@ test("R18a suggestions select individual fields, dismiss and filter present sour
   assert.equal(await page.getByRole("button", { name: /新しい名刺/ }).count(), 0);
 });
 
-test("R18a my-page card share opens only invite, not the surrounding editor", { timeout: 15000 }, async t => {
+test("NS profile invite opens only the invite flow", { timeout: 15000 }, async t => {
   const page = await openScenario(browser, script, { scenario: "profile" }); t.after(() => page.close());
   page.setDefaultTimeout(3000);
-  await page.getByRole("button", { name: "名刺を共有", exact: true }).click();
+  await page.getByTestId("ns-profile-invite").click();
   assert.deepEqual(await page.evaluate(() => (window as unknown as { accountActions: unknown[] }).accountActions), ["/contacts/new/invite"]);
 });

@@ -35,16 +35,16 @@ import { useOrbitApiClient } from "../../../hooks/useOrbitApiClient";
 import { useToast } from "../../../components/ui/Toast";
 import { useOrbitTheme } from "../../../design/theme";
 import { useOrbitLocale } from "../../../i18n/OrbitLocaleContext";
-import { AccountSuggestionsContent } from "../../../screens/me/AccountSuggestionsContent";
-import { createAccountSuggestionsApi } from "../../../screens/me/suggestions-api";
+import { AccountSuggestionsContent } from "../../../account/AccountSuggestionsContent";
+import { createAccountSuggestionsApi } from "../../../account/suggestions-api";
 import {
   accountExtractionSuggestion,
   accountLiveSuggestions,
   type AccountSuggestionCard,
   type AccountSuggestionSource,
-} from "../../../screens/me/suggestions-model";
-import { useAccountDesign } from "../../../screens/me/useAccountDesign";
-import { useAccountEditor } from "../../../screens/me/useAccountEditor";
+} from "../../../account/suggestions-model";
+import { useAccountDesign } from "../../../account/useAccountDesign";
+import { useAccountEditor } from "../../../account/useAccountEditor";
 
 export function NsSuggestionsScreen() {
   const state = useAccountEditor();

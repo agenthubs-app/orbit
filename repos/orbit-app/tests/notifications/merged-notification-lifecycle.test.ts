@@ -111,6 +111,7 @@ function harness(input: { optedIn?: boolean; signedIn?: boolean; lastResponse?: 
         watchReconnect: () => () => {},
       } };
       if (id.endsWith("/useOrbitApiClient")) return { useOrbitApiClient: () => api };
+      if (id.endsWith("/scan-offline-session")) return { useOfflineScanSync() {} };
       if (id.endsWith("/api/client")) return { createOrbitApiClient: () => api };
       if (id.endsWith("/notification-model")) return notificationModel;
       if (id.endsWith("/native-notifications")) return native;

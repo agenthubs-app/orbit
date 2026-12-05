@@ -155,3 +155,123 @@ test("a failed removal write leaves the failed card and its photo available", as
   assert.equal(files.get(failed.images[0]!.uri), "photo");
   assert.equal(queue.snapshot()[0]?.status, "failed");
 });
+
+async function queuedScans(owner: string, photos: string[]) {
+  const queue = queueModule.createOfflineScanQueue({
+    load: async () => [],
+    save: async () => {},
+    copy: async () => {},
+    uri: (name) => `${owner}/${name}`,
+    remove: async () => {},
+  });
+  await queue.finishCapture(owner, photos.map((photo) => ({
+    uri: photo, fileName: photo, clientDigest: photo, mimeType: "image/jpeg", rawSize: 12,
+  })), () => 1);
+  return queue;
+}
+
+test("global and page mounts share one reconnect upload and refresh the mounted contact list", { timeout: 3000 }, async (t) => {
+  const queue = await queuedScans("owner", ["card.jpg"]);
+  const baseUrl = "https://fixture.invalid";
+  const reachability = createServerReachability();
+  reachability.markUnreachable(baseUrl);
+  const foreground = new Set<(state: string) => void>();
+  const appState = { currentState: "active", addEventListener(_event: "change", listener: (state: string) => void) {
+    foreground.add(listener);
+    return { remove() { foreground.delete(listener); } };
+  } };
+  const uploads: string[] = [];
+  const probes = new Set<AbortSignal>();
+  const started = Promise.withResolvers<AbortSignal>();
+  const release = Promise.withResolvers<void>();
+  const input: Parameters<typeof queueModule.connectOfflineScanQueue>[0] = {
+    queue, baseUrl, reachability, appState, onError: (error) => assert.fail(String(error)),
+    watchReconnect: (signal: AbortSignal) => {
+      probes.add(signal);
+      return () => { probes.delete(signal); };
+    },
+    recognize: (signal, _online, added?: () => void) => async (card) => {
+      uploads.push(card.id);
+      started.resolve(signal);
+      await release.promise;
+      if (signal.aborted) return { state: "pending" };
+      added?.();
+      return { state: "done" };
+    },
+  };
+  const stopGlobal = queueModule.connectOfflineScanQueue(input);
+  let refreshes = 0;
+  const stopPage = queueModule.connectOfflineScanQueue({ ...input, onAdded: () => { refreshes++; } });
+  t.after(() => { stopPage(); stopGlobal(); release.resolve(); });
+
+  assert.deepEqual(uploads, []);
+  reachability.markReachable(baseUrl);
+  foreground.forEach((listener) => listener("active"));
+  const signal = await started.promise;
+  const pending = queue.drain(() => false, async () => assert.fail("the existing upload must finish first"));
+  release.resolve();
+  await pending;
+  assert.equal(uploads.length, 1);
+  assert.deepEqual(queue.snapshot(), []);
+  assert.equal(refreshes, 1);
+  assert.equal(foreground.size, 1);
+  assert.deepEqual([...probes], [signal]);
+  stopPage();
+  assert.equal(signal.aborted, false);
+  assert.equal(foreground.size, 1);
+  stopGlobal();
+  assert.equal(signal.aborted, true);
+  assert.equal(foreground.size, 0);
+  assert.equal(probes.size, 0);
+});
+
+test("switching accounts and signing out abort old scans without draining the next card or notifying the new account", { timeout: 3000 }, async (t) => {
+  const accountA = await queuedScans("actor-a", ["a1.jpg", "a2.jpg"]);
+  const accountB = await queuedScans("actor-b", ["b1.jpg", "b2.jpg"]);
+  const baseUrl = "https://fixture.invalid";
+  const reachability = createServerReachability();
+  const attempts: string[] = [];
+  const completed: string[] = [];
+  const attach = (owner: string, queue: typeof accountA) => {
+    const started = Promise.withResolvers<AbortSignal>();
+    const release = Promise.withResolvers<void>();
+    const input: Parameters<typeof queueModule.connectOfflineScanQueue>[0] = {
+      queue, baseUrl, reachability,
+      appState: { currentState: "active", addEventListener: () => ({ remove() {} }) },
+      onError: (error) => assert.fail(String(error)),
+      recognize: (signal, _online, added?: () => void) => async (card) => {
+        assert.equal(card.batchId, owner);
+        assert.ok(card.images[0]?.uri.startsWith(`${owner}/`));
+        attempts.push(card.images[0]!.fileName);
+        started.resolve(signal);
+        await release.promise;
+        // A server response can arrive after the request is revoked.
+        added?.();
+        return { state: "pending" };
+      },
+    };
+    const stop = queueModule.connectOfflineScanQueue({ ...input, onAdded: () => completed.push(owner) });
+    t.after(() => { stop(); release.resolve(); });
+    return { stop, started: started.promise, release: release.resolve };
+  };
+
+  const a = attach("actor-a", accountA);
+  const signalA = await a.started;
+  const pendingA = accountA.drain(() => false, async () => assert.fail("actor A already has a flight"));
+  a.stop();
+  const b = attach("actor-b", accountB);
+  const signalB = await b.started;
+  const pendingB = accountB.drain(() => false, async () => assert.fail("actor B already has a flight"));
+  assert.equal(signalA.aborted, true);
+  assert.equal(signalB.aborted, false);
+  a.release();
+  await pendingA;
+  b.stop();
+  assert.equal(signalB.aborted, true);
+  b.release();
+  await pendingB;
+  assert.deepEqual(attempts, ["a1.jpg", "b1.jpg"]);
+  assert.deepEqual(completed, []);
+  assert.deepEqual(accountA.snapshot().map((card) => card.status), ["uploading", "waiting"]);
+  assert.deepEqual(accountB.snapshot().map((card) => card.status), ["uploading", "waiting"]);
+});

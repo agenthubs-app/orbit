@@ -379,6 +379,59 @@
           ]
         }
       ]
+    },
+    {
+      "id": "evr-48",
+      "design": "events-detail-mobile.html",
+      "board": "b48",
+      "path": "/showcase/ns/events-venue-record?board=48",
+      "wait": 12000,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            44,
+            151
+          ],
+          "app": [
+            47,
+            151
+          ]
+        },
+        {
+          "name": "sheet",
+          "design": [
+            223,
+            621
+          ],
+          "app": [
+            223,
+            621
+          ]
+        }
+      ]
+    },
+    {
+      "id": "evr-48-y3",
+      "design": "events-detail-mobile.html",
+      "board": "b48",
+      "path": "/showcase/ns/events-venue-record?board=48&y=3",
+      "wait": 12000,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "under-sheet",
+          "design": [
+            195,
+            28
+          ],
+          "app": [
+            195,
+            28
+          ]
+        }
+      ]
     }
   ]
 }

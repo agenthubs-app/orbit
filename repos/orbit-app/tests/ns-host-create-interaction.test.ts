@@ -43,6 +43,7 @@ export const Redirect = ({ href }) => <View testID="login-redirect" accessibilit
 export const rootStackScreenOptions = () => ({});
 export const Stack = View;
 export const openMainTab = () => {};
+export const resetStackTo = (router, href) => router.replace(href);
 
 export const useOnboardingGate = () => ({ status: "done" });
 export const useOrbitAuthSession = () => ({ ready: true, signedIn: !f.signedOut, actorId: "actor1", cookieHeader: "fake" });

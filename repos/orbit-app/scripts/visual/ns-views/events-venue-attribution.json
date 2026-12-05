@@ -177,5 +177,47 @@
   "ev-20-y3-dark-under-sheet": {
     "0": "[raster] 带0 y=0-30pt；3x 原图实测最大 1 设备像素。文字按计算前景/底色 50% 对比度量墨迹外框（2 行）；SVG 按计算 stroke 50% / 复合头像 4RGB 包络（0 个）；CSS 卡片、QR 格线与控件按 fill/border 的 50% 对比度量边界（1 个）。沿用 suite 原裁切坐标，无配准优化。证据：/Users/li/orbit-sprint-evidence/new-style/app-B2/native-proof/ev-20-y3-dark-under-sheet-band-0.json",
     "1": "[raster] 带1 y=30-31pt；3x 原图实测最大 1 设备像素。文字按计算前景/底色 50% 对比度量墨迹外框（2 行）；SVG 按计算 stroke 50% / 复合头像 4RGB 包络（0 个）；CSS 卡片、QR 格线与控件按 fill/border 的 50% 对比度量边界（1 个）。沿用 suite 原裁切坐标，无配准优化。证据：/Users/li/orbit-sprint-evidence/new-style/app-B2/native-proof/ev-20-y3-dark-under-sheet-band-1.json"
+  },
+  "ev-46-dark-page": {
+    "10": "[raster] 带 10 y=300–330pt，3x 实测最大 1 设备像素。Round 分段标签、计数、选中底边在原裁区分别取 50% 前景对比度墨迹框，Inter 抗锯齿及圆角边缘取样差；/Volumes/ORICO/Dev/orbit-ns-colleague/gate/9c-r1/proofs/ev-46-dark-page-band10-3x.jsonl"
+  },
+  "ev-47-light-page": {
+    "3": "[raster] 带 3 y=90–120pt，3x 实测姓名与公司行墨迹框最大 1 设备像素，水平取整差。原裁区约 50% 前景对比度阈值；/Volumes/ORICO/Dev/orbit-ns-colleague/gate/9c-r1/proofs/ev-47-light-page-text-3x.jsonl",
+    "18": "[raster] 带 18 y=540–570pt，3x 实测首条话题两行墨迹框最大 0 设备像素，Inter 与 Noto 混排的笔画像素填充差。原裁区约 50% 前景对比度阈值；/Volumes/ORICO/Dev/orbit-ns-colleague/gate/9c-r1/proofs/ev-47-light-page-text-3x.jsonl",
+    "20": "[raster] 带 20 y=600–630pt，3x 实测第二条话题墨迹框最大 0 设备像素，Noto 笔画像素填充差。原裁区约 50% 前景对比度阈值；/Volumes/ORICO/Dev/orbit-ns-colleague/gate/9c-r1/proofs/ev-47-light-page-text-3x.jsonl"
+  },
+  "ev-47-y500-light-page": {
+    "1": "[raster] 带 1 y=30–60pt，3x 实测第二条话题墨迹框最大 0 设备像素，Noto 笔画像素填充差。原裁区约 50% 前景对比度阈值；/Volumes/ORICO/Dev/orbit-ns-colleague/gate/9c-r1/proofs/ev-47-y500-light-page-band1-3x.jsonl",
+    "4": "[raster] 带 4 y=120–150pt，3x 实测备注标题和时间的墨迹框最大 1 设备像素。Noto 字形和 Inter 时间数字的采样差，原裁区近 50% 前景对比度；/Volumes/ORICO/Dev/orbit-ns-colleague/gate/9c-r2/proofs/ev-47-y500-light-memo-3x.jsonl",
+    "5": "[raster] 带 5 y=150–180pt，3x 实测时间字尾及输入框顶部填色边界最大 1 设备像素。时间字形边缘覆盖率差；用原裁区的墨迹框与底色过渡量测；/Volumes/ORICO/Dev/orbit-ns-colleague/gate/9c-r2/proofs/ev-47-y500-light-memo-3x.jsonl",
+    "6": "[raster] 带 6 y=180–210pt，3x 实测备注两行墨迹框最大 0 设备像素。相同换行下的 Inter 与 Noto 亚像素栅格差，原裁区近 50% 前景对比度；/Volumes/ORICO/Dev/orbit-ns-colleague/gate/9c-r2/proofs/ev-47-y500-light-memo-3x.jsonl"
+  },
+  "ev-47-dark-page": {
+    "3": "[raster] 带 3 y=90–120pt，3x 实测姓名与公司行墨迹框最大 1 设备像素，水平取整差。原裁区约 50% 前景对比度阈值；/Volumes/ORICO/Dev/orbit-ns-colleague/gate/9c-r1/proofs/ev-47-dark-page-text-3x.jsonl",
+    "6": "[raster] 带 6 y=180–210pt，3x 实测同席文字墨迹框右缘相差 1 设备像素。Inter 数字与 Noto 的亚像素栅格差。原裁区约 50% 前景对比度阈值；/Volumes/ORICO/Dev/orbit-ns-colleague/gate/9c-r1/proofs/ev-47-dark-page-text-3x.jsonl",
+    "18": "[raster] 带 18 y=540–570pt，3x 实测首条话题两行墨迹框最大 1 设备像素，Inter 与 Noto 混排的笔画像素填充差。原裁区约 50% 前景对比度阈值；/Volumes/ORICO/Dev/orbit-ns-colleague/gate/9c-r1/proofs/ev-47-dark-page-text-3x.jsonl",
+    "20": "[raster] 带 20 y=600–630pt，3x 实测第二条话题墨迹框最大 0 设备像素，Noto 笔画像素填充差。原裁区约 50% 前景对比度阈值；/Volumes/ORICO/Dev/orbit-ns-colleague/gate/9c-r1/proofs/ev-47-dark-page-text-3x.jsonl"
+  },
+  "ev-47-y500-dark-page": {
+    "1": "[raster] 带 1 y=30–60pt，3x 实测第二条话题墨迹框最大 0 设备像素，Noto 笔画像素填充差。原裁区约 50% 前景对比度阈值；/Volumes/ORICO/Dev/orbit-ns-colleague/gate/9c-r1/proofs/ev-47-y500-dark-page-band1-3x.jsonl",
+    "4": "[raster] 带 4 y=120–150pt，3x 实测备注标题和时间的墨迹框最大 1 设备像素。Noto 字形和 Inter 时间数字的采样差，原裁区近 50% 前景对比度；/Volumes/ORICO/Dev/orbit-ns-colleague/gate/9c-r2/proofs/ev-47-y500-dark-memo-3x.jsonl",
+    "5": "[raster] 带 5 y=150–180pt，3x 实测时间字尾及输入框顶部填色边界最大 1 设备像素。时间字形边缘覆盖率差；用原裁区的墨迹框与底色过渡量测；/Volumes/ORICO/Dev/orbit-ns-colleague/gate/9c-r2/proofs/ev-47-y500-dark-memo-3x.jsonl",
+    "6": "[raster] 带 6 y=180–210pt，3x 实测备注两行墨迹框最大 0 设备像素。相同换行下的 Inter 与 Noto 亚像素栅格差，原裁区近 50% 前景对比度；/Volumes/ORICO/Dev/orbit-ns-colleague/gate/9c-r2/proofs/ev-47-y500-dark-memo-3x.jsonl"
+  },
+  "ev-49-light-page": {
+    "12": "[raster] 带 12 y=360–380pt，3x 实测遮罩下席卡标题和时间范围的墨迹框最大 1 设备像素，数字水平与墨迹垂直取整差。阈值按遮罩后前景对比度；/Volumes/ORICO/Dev/orbit-ns-colleague/gate/9c-r2/proofs/ev-49-light-page-band12-3x.jsonl"
+  },
+  "ev-49-light-sheet": {
+    "2": "[raster] 带 2 y=60–90pt，3x 实测副标题墨迹框右缘最大 1 设备像素，时间数字与场地文字的水平栅格差。原裁区近 50% 前景对比度；/Volumes/ORICO/Dev/orbit-ns-colleague/gate/9c-r2/proofs/ev-49-light-sheet-3x.jsonl",
+    "7": "[raster] 带 7 y=210–240pt，3x 实测当前轮次的时间、标题、主题、桌号和圆点最大 1 设备像素。文字按墨迹框、圆点按前景边缘量测，Inter 混排栅格差；/Volumes/ORICO/Dev/orbit-ns-colleague/gate/9c-r2/proofs/ev-49-light-sheet-3x.jsonl",
+    "8": "[raster] 带 8 y=240–270pt，3x 实测后续轮次的时间、标题、桌号和圆点最大 1 设备像素。文字按墨迹框、圆点按前景边缘量测，数字和桌号字形水平采样差；/Volumes/ORICO/Dev/orbit-ns-colleague/gate/9c-r2/proofs/ev-49-light-sheet-3x.jsonl"
+  },
+  "ev-49-dark-page": {
+    "12": "[raster] 带 12 y=360–380pt，3x 实测遮罩下席卡标题和时间范围的墨迹框最大 1 设备像素，数字水平与墨迹垂直取整差。阈值按遮罩后前景对比度；/Volumes/ORICO/Dev/orbit-ns-colleague/gate/9c-r2/proofs/ev-49-dark-page-band12-3x.jsonl"
+  },
+  "ev-49-dark-sheet": {
+    "2": "[raster] 带 2 y=60–90pt，3x 实测副标题墨迹框右缘最大 1 设备像素，时间数字与场地文字的水平栅格差。原裁区近 50% 前景对比度；/Volumes/ORICO/Dev/orbit-ns-colleague/gate/9c-r2/proofs/ev-49-dark-sheet-3x.jsonl",
+    "7": "[raster] 带 7 y=210–240pt，3x 实测当前轮次的时间、标题、主题、桌号和圆点最大 1 设备像素。文字按墨迹框、圆点按前景边缘量测，Inter 混排栅格差；/Volumes/ORICO/Dev/orbit-ns-colleague/gate/9c-r2/proofs/ev-49-dark-sheet-3x.jsonl",
+    "8": "[raster] 带 8 y=240–270pt，3x 实测后续轮次的时间、标题、桌号和圆点最大 1 设备像素。文字按墨迹框、圆点按前景边缘量测，数字和桌号字形水平采样差；/Volumes/ORICO/Dev/orbit-ns-colleague/gate/9c-r2/proofs/ev-49-dark-sheet-3x.jsonl"
   }
 }

@@ -1,3 +1,5 @@
+import type { VenuePersonDetail } from "../src/ns/pages/events-venue/NsVenuePersonView";
+import type { NsVenueMap, NsVenueAgenda } from "../src/ns/pages/events-venue/events-venue-types";
 // B2 design-only examples; no API or AI calls.
 import type { NsVenueVM } from "../src/ns/pages/events-venue/events-venue-types";
 const fixtures = {
@@ -3814,3 +3816,59 @@ export const venueMeetingFixture = {
     "2025-12-12T11:00:00+09:00",
   ],
 } as const;
+
+
+// #46 | design example records, including the three gray dots drawn on the board.
+export const venueMapFixture: NsVenueMap = {
+  total: 48,
+  nodes: [
+    { id: "", x: 179, y: 150, initial: "中", kind: "me", name: "" },
+    { id: "王 磊", x: 92, y: 70, initial: "王", kind: "in", name: "王 磊" },
+    { id: "佐藤 健一", x: 270, y: 62, initial: "佐", kind: "in", name: "佐藤 健一" },
+    { id: "陳 思遠", x: 300, y: 168, initial: "陳", kind: "mate", name: "陳 思遠" },
+    { id: "林 佳穂", x: 250, y: 250, initial: "林", kind: "mate", name: "林 佳穂" },
+    { id: "張 雨涵", x: 100, y: 244, initial: "張", kind: "want", name: "張 雨涵" },
+    { id: "伊藤 直子", x: 52, y: 152, initial: "伊", kind: "want", name: "伊藤 直子" },
+    { id: "劉 洋", x: 186, y: 40, initial: "劉", kind: "other", name: "劉 洋" },
+    { id: "高橋 健太", x: 326, y: 262, initial: "高", kind: "other", name: "高橋 健太" },
+    { id: "山本 彩", x: 36, y: 268, initial: "山", kind: "other", name: "山本 彩" },
+  ],
+  links: [
+    { from: 0, to: 1, kind: "in" }, { from: 0, to: 2, kind: "in" }, { from: 0, to: 3, kind: "mate" },
+    { from: 0, to: 4, kind: "mate" }, { from: 0, to: 5, kind: "want" }, { from: 0, to: 6, kind: "want" },
+    { from: 1, to: 6, kind: "mutual" },
+  ],
+  legend: { in: 2, mate: 2, want: 2, other: 42 },
+  mutual: { name: "伊藤 直子", via: "王 磊" },
+};
+
+export const venuePersonFixture: VenuePersonDetail = {
+  name: "陳 思遠",
+  sub: "越境 EC · 創業者",
+  fit: { title: "あなたの会いたい「起業家」です", detail: "Round 2 · テーブル 7 で同席" },
+  rows: [
+    { icon: "flag", label: "参加目的", value: "物流パートナー探し" },
+    { icon: "users", label: "会いたい人", value: "物流・倉庫の事業会社" },
+    { icon: "hand", label: "提供できること", value: "中国 EC の販路" },
+    { icon: "msg", label: "話したいテーマ", value: "越境 EC · 日本進出" },
+  ],
+  topics: [
+    "「越境 EC で日本の倉庫を選ぶとき、何を一番見ていますか？」",
+    "「物流パートナーは、もう候補がありますか？」",
+  ],
+  memo: "倉庫選びのチェックリストを送る · 来週 30 分話す",
+  memoTime: "20:41",
+};
+
+export const venueAgendaFixture: NsVenueAgenda = {
+  subtitle: "18:30–21:30 · 勝どきビュータワー 2F",
+  rows: [
+    { at: "18:30", title: "受付・名刺交換", detail: null, table: null, state: "done" },
+    { at: "19:00", title: "開会あいさつ", detail: "日中创新创业协会 会長", table: null, state: "done" },
+    { at: "19:15", title: "登壇：日本でブランドを立ち上げる", detail: "越境 EC 創業者 · 15分 + 質疑", table: null, state: "done" },
+    { at: "19:45", title: "テーブルトーク Round 1", detail: "テーマ「資金調達」", table: "テーブル 3", state: "now" },
+    { at: "20:25", title: "テーブルトーク Round 2", detail: "テーマ「日本進出」", table: "テーブル 7", state: "round" },
+    { at: "21:00", title: "フリー交流", detail: null, table: null, state: "later" },
+    { at: "21:30", title: "終了", detail: null, table: null, state: "later" },
+  ],
+};

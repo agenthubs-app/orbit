@@ -1,5 +1,5 @@
-import Svg, { Path } from "react-native-svg";
 import { Icon, type IconName, type IconSize } from "../../../components/ui/Icon";
+import Svg, { Path } from "../../../components/ui/svg";
 
 const paths = {
   alert: "M12 4 2.8 19.5h18.4ZM12 10v4.5M12 17.3v.2",

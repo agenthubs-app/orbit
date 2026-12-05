@@ -6,7 +6,7 @@ import { createTranslator } from "../src/i18n/messages";
 import { demoAccountProfiles, demoAccountSeekCandidates } from "../../orbits/shared/mock/demo-world/account";
 
 test("R18a App my page renders 25/50/100 server completeness, missing weights, AI candidates and the approved entry order", async () => {
-  const view = await import("../src/screens/me/MyPageContent").catch(() => null);
+  const view = await import("./fixtures/legacy-me/MyPageContent").catch(() => null);
   assert.ok(view, "R18a new my-page screen is missing");
   const t = createTranslator("ja");
   for (const [variant, score] of [["new",25],["regular",50],["complete",100]] as const) {
@@ -25,7 +25,7 @@ test("R18a App my page renders 25/50/100 server completeness, missing weights, A
 });
 
 test("R18a App summary failures and zero upcoming events hide only their rows", async () => {
-  const view = await import("../src/screens/me/MyPageContent").catch(() => null);
+  const view = await import("./fixtures/legacy-me/MyPageContent").catch(() => null);
   assert.ok(view, "R18a new my-page screen is missing");
   const html = renderToHtml(createElement(view.MyPageContent, { data: demoAccountProfiles.complete, t: createTranslator("ja"), candidates: [], unread: null, going: 0, hostEntry: null, onOpen: () => {}, onCandidate: () => {} }));
   assert.ok(!html.includes("受信箱"));

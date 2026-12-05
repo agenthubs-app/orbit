@@ -33,6 +33,8 @@ import type {
   NsVenueTable,
 } from "./events-venue-types";
 import { venueCopy } from "./venue-copy";
+import { NsVenueAgenda } from "./NsVenueAgenda";
+import { NsVenueMap, VenueViewToggle } from "./NsVenueMap";
 import { filterVenuePeople, type VenueTab } from "./ns-events-venue-model";
 export function NsEventsVenueView(p: {
   vm: NsVenueVM;
@@ -41,6 +43,9 @@ export function NsEventsVenueView(p: {
   onPerson: (id: string) => void;
   initialOffset?: number;
   initialTab?: VenueTab;
+  initialMap?: boolean;
+  initialAgenda?: boolean;
+  agendaOpen?: boolean;
   fixture?: boolean;
   offline?: React.ReactNode;
   meeting?: {
@@ -64,6 +69,12 @@ export function NsEventsVenueView(p: {
     ),
     [q, setQ] = useState(""),
     [limit, setLimit] = useState(20);
+  const [mapChoice, setMapChoice] = useState<boolean | null>(null);
+  const [agendaChoice, setAgendaChoice] = useState<boolean | null>(null);
+  const mapView = mapChoice ?? p.initialMap ?? false;
+  const agendaOpen = p.agendaOpen ?? agendaChoice ?? p.initialAgenda ?? false;
+  const filtered = q ? filterVenuePeople(vm.all, q) : vm.all;
+  const matches = mapView && q.trim() ? new Set(filtered.map(person => person.id)) : null;
   const live = vm.mode !== "before";
   useEffect(() => {
     setTab(p.initialTab ?? vm.table?.round ?? 1);
@@ -273,8 +284,12 @@ export function NsEventsVenueView(p: {
       {r.mates.map((r) => person(r, r.hook ?? null))}
     </EvCard>
   );
+  const search = (
+    <VenueSearch compact controlSurface={!!vm.map} label={cp("search")} value={q}
+      onChange={value => { setQ(value); setLimit(20); }} />
+  );
   const liveCard = vm.live ? (
-    <EvCard>
+    <EvCard testID="ns-venue-progress">
       {p.fixture || vm.live.cover || vm.live.place ? (
         <View
           style={{
@@ -506,7 +521,10 @@ export function NsEventsVenueView(p: {
           </>
         ) : (
           <>
-            {liveCard}
+            {vm.agenda && liveCard ? (
+              <UiPressable accessibilityRole="button" accessibilityLabel={cp("agenda")} accessibilityState={{ expanded: agendaOpen }}
+                onPress={() => setAgendaChoice(true)}>{liveCard}</UiPressable>
+            ) : liveCard}
             <View style={{ height: 36, alignItems: "flex-start" }}>
               <View
                 style={{
@@ -807,35 +825,36 @@ export function NsEventsVenueView(p: {
               </EvCard>
             ) : (
               <>
-                <VenueSearch
-                  compact
-                  label={cp("search")}
-                  value={q}
-                  onChange={(v) => {
-                    setQ(v);
-                    setLimit(20);
-                  }}
-                />
-                <EvCard>
-                  {filterVenuePeople(vm.all, q)
-                    .slice(0, p.fixture ? undefined : limit)
-                    .map((r) => (
-                      <VenuePerson
-                        key={r.id}
-                        person={r}
-                        onPress={() => p.onPerson(r.id)}
-                        note={r.table}
-                      />
-                    ))}
-                  {!q && vm.allSkeleton
-                    ? Array.from({ length: vm.allSkeleton }, (_, i) => (
-                        <NsSkeletonRow key={i} />
-                      ))
-                    : null}
-                  {q && !filterVenuePeople(vm.all, q).length ? (
-                    <VenueText small>{cp("noOne")}</VenueText>
-                  ) : null}
-                </EvCard>
+                {vm.map ? (
+                  <View style={{ flexDirection: "row", alignItems: "center", gap: 8, height: 40 }}>
+                    <View style={{ flex: 1, minWidth: 0 }}>{search}</View>
+                    <VenueViewToggle map={mapView} onChange={setMapChoice} />
+                  </View>
+                ) : search}
+                {mapView && vm.map ? (
+                  <NsVenueMap map={vm.map} matches={matches} onPerson={p.onPerson} />
+                ) : (
+                  <EvCard>
+                    {filtered
+                      .slice(0, p.fixture ? undefined : limit)
+                      .map((r) => (
+                        <VenuePerson
+                          key={r.id}
+                          person={r}
+                          onPress={() => p.onPerson(r.id)}
+                          note={r.table}
+                        />
+                      ))}
+                    {!q && vm.allSkeleton
+                      ? Array.from({ length: vm.allSkeleton }, (_, i) => (
+                          <NsSkeletonRow key={i} />
+                        ))
+                      : null}
+                    {q && !filtered.length ? (
+                      <VenueText small>{cp("noOne")}</VenueText>
+                    ) : null}
+                  </EvCard>
+                )}
               </>
             )}
           </>
@@ -873,6 +892,7 @@ export function NsEventsVenueView(p: {
           </UiPressable>
         </View>
       ) : null}
+      {agendaOpen && vm.agenda ? <NsVenueAgenda agenda={vm.agenda} onClose={() => setAgendaChoice(false)} /> : null}
       {p.meeting ? (
         <VenueMeetingSheet
           meeting={p.meeting}

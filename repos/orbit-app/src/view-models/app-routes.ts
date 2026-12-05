@@ -171,6 +171,7 @@ export const APP_ROUTES = [
   "/showcase/ns/network-add",
   "/showcase/ns/network-analysis",
   "/showcase/ns/network-detail",
+  "/showcase/ns/offline-scan",
   "/showcase/ns/onboarding",
   "/showcase/ns/public",
   "/showcase/ns/search",

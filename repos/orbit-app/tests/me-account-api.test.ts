@@ -4,7 +4,7 @@ import { createOrbitApiClient } from "../src/api/client";
 import { demoAccountProfiles } from "../../orbits/shared/mock/demo-world/account";
 
 test("R18a seek candidate acceptance writes only the selected value with CAS; rejection has no write", async () => {
-  const module = await import("../src/screens/me/account-api").catch(() => null);
+  const module = await import("../src/account/account-api").catch(() => null);
   assert.ok(module, "account API is missing");
   const writes: unknown[] = [];
   const profile = demoAccountProfiles.regular.profile!;
@@ -22,14 +22,14 @@ test("R18a seek candidate acceptance writes only the selected value with CAS; re
 });
 
 test("R18a candidate receipt rejects wrong actor/profile or stale revision", async () => {
-  const module = await import("../src/screens/me/account-api").catch(() => null);
+  const module = await import("../src/account/account-api").catch(() => null);
   assert.ok(module);
   const client = createOrbitApiClient({ baseUrl: "http://localhost:3400", fetchImpl: async () => Response.json({ success: true, data: demoAccountProfiles.regular }) });
   assert.equal(await module.createAccountApi(client).acceptCandidate(demoAccountProfiles.regular.profile!, "協業", "candidate-1"), null);
 });
 
 test("R18a live candidate request supplies the existing seeker labels in the requested language", async () => {
-  const module = await import("../src/screens/me/account-api");
+  const module = await import("../src/account/account-api");
   const requests: Record<string, unknown>[] = [];
   const client = createOrbitApiClient({ baseUrl: "http://localhost:3400", fetchImpl: async (_url, init) => {
     requests.push(JSON.parse(String(init?.body)));

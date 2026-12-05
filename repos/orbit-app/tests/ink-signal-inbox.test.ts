@@ -186,7 +186,7 @@ test("the 类型 sheet keeps every notification filter reachable (one tap = choo
 
 for (const kind of ["failure", "loading"]) test(`notification ${kind} is not presented as an empty successful inbox`, async t => {
   const page = await open(t, { notificationsKind: kind });
-  if (kind === "failure") await page.getByText("通知读取失败，请重试。", { exact: true }).waitFor();
+  if (kind === "failure") await page.getByText("无法加载通知", { exact: true }).waitFor();
   assert.equal(await page.getByText("还没有通知", { exact: true }).count(), 0);
   if (kind === "failure") {
     await page.getByRole("button", { name: "重试", exact: true }).click();

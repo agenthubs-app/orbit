@@ -24,7 +24,7 @@
 | 路由 | 页面 | Sprint | 读取 | 断网时 |
 | --- | --- | --- | --- | --- |
 | `/settings/appearance` | 语言与外观（D3b 画板 66） | 0131 | 既有账号语言偏好；本机主题偏好 | 沿用本机语言与主题；账号语言同步沿用原 Provider |
-| `/settings` | 设置（语言、主题、系统权限、账户入口；R18a） | 0131 | 本机语言、外观、可用系统权限；账户行可读页面副本 self-profile | 本机设置照常可用；登出沿用未同步修改动作表 |
+| `/settings` | 设置列表（G2） | 0131 | 账户行读页面副本 self-profile；用量分档在线读取；语言与外观、权限各有独立入口 | 本机设置照常可用；登出沿用未同步修改动作表 |
 | `/settings/iorbit` | iOrbit 使用的信息（R18a） | 0131 | 页面副本 self-profile；目标、记忆、搜索能力在线读取；语义搜索偏好仅本机 | 自我介绍副本可读；保存、AI 草稿和删除记忆需要联网 |
 | `/ai` | iOrbit（2026-11-30 NS 新风格 inbox-iorbit-mobile.html 画板 8–10：新しい会話 · 今月の会話 · 建议问题 · 会話；会話一覧整页） | 0118 | 域 ai-sessions（0118）；建议问题读页面副本 today-summary（0131）；按需「搜索更多」读 /api/ai/conversations/sessions；今月の会話 读 /api/account/usage（agent_chat，联网时）；NS 起不再读联系人数与计划概要（新稿没有） | 「截至」提示条；会话列表和今日摘要是本机副本；本机只搜标题、第一个问题和最近一条（页面写明）；提新问题需要联网 |
 | `/ai/:id` | AI 会话 | 0118 | 域 ai-session-messages（本设备打开过的 20 个会话）；仅在生成时读取该会话的进度事件 | 「截至」；打开过的会话显示本机消息和缓存卡片；发送需要联网；从没打开过的会话需要联网 |
@@ -43,7 +43,7 @@
 | `/contacts/dashboard` | 人脈分析（構造 / 機会 / インサイト，?tab=；10人未満は锁定；R11b） | R11b | LF3 起（0117 本机计算恢复）：構造・機会・インサイト由本机域 contacts（+ 目標に関係 id 缓存、域 tasks 的要フォロー）按共用规则 shared/compute/network-analysis-model.ts 在手机上算；/api/network/analysis 只为取计划需求（needs）读，保存在本机，新鲜期 10 分钟内不重读；服务器从没回应过时照旧读服务器；iOrbit の見立て读 /api/network/snapshot?lang=（只在 10 人以上读，不存本机）；見直す 写 /api/network/snapshot/recompute | 离线提示条；分析用本机联系人现算（计划缺口用上次保存的计划需求）；見立て显示「読み込めませんでした」；見直す需要联网；从没联网读过时显示可重试的「人数を読み込めませんでした」 |
 | `/contacts/analysis/:dimension/:bucketId` | 人脈分析の名簿（段階の内訳、並び順、R11b） | R11b | LF3 起：名簿在手机上用本机联系人按共用规则算（每一页，さらに表示不走网络）；本机算不了时（浏览器无本机库或服务器从没回应）读 /api/network/analysis/people，10人未満读 /api/network/analysis 显示锁定 | 离线提示条；本机现算的名簿照常翻页；服务器路径时显示上次保存的第一页，さらに表示需要联网 |
 | `/events/:id` | イベント詳細（R27） | LF2 | /api/events/:id/overview；上次回应存为按活动的页面副本 event-overview（最近 20 个），打开时先显示副本再在线更新 | 「截至」显示上次看到的详情；从没打开过的活动显示「需要联网」并可重试；报名、取消、保存评估需要联网 |
-| `/events/:id/live` | 会場モード（R27） | LF2 | /api/events/:id/venue；上次回应存为按活动的页面副本 event-venue（最近 10 个）：席・ラウンド・推荐・参加者 | 「截至」显示上次看到的会场内容；名刺交換、面談提案、メモ保存需要联网；从没打开过显示「需要联网」 |
+| `/events/:id/live` | 会場モード（R27） | LF2 | /api/events/:id/venue；上次回应存为按活动的页面副本 event-venue（最近 10 个）：席・ラウンド・推荐・参加者・议程；会后摘要、名单和已选人物走 /api/events/:id/attendees/record；人物的私有备注按人读取 /api/events/:id/attendees/profile | 「截至」显示上次看到的会场内容；面談提案、人脈に追加和 /api/events/:id/venue/memo 写入需要联网，失焦保存失败时当前输入保留；从没打开过显示「需要联网」 |
 | `/schedule/personal/:id` | 个人日程详情 | 0108 | 域 personal-schedule | 「截至」；编辑、改期需要联网 |
 | `/schedule/personal/:id/edit` | 编辑个人日程 | 0108 | 域 personal-schedule | 表单显示本机内容；保存需要联网 |
 | `/schedule/personal/new` | 新建个人日程 | 0108 | 域 personal-schedule（关联选项读本机联系人、笔记） | 保存需要联网 |
@@ -56,7 +56,7 @@
 | `/task` | Task：To-do = NS 新风格一级页（2026-11-30，task-mobile.html；本机任务镜像 + todo-page 副本，?view=suggestions / entry= 仍进旧提案页）；カレンダー、プラン、メモ为 NS 二级页（/task?seg=…）；プラン保留 plan=，new=1 沿用旧目標入力（C5）；メモ按更新周分组 | R05 | 日历段读域 registered-events、tasks、personal-schedule（0115），约谈读页面副本 calendar-meetings、3 分钟内不重读，Google 日历按显示的范围读、同一范围内换日子不重读（LF10）；To-do 段读域 tasks、页面副本 todo-page（R20a 首屏）以及旧 relationship-tasks、task-suggestions（0131，旧屏退役前）；メモ段读域 notes（0108）；プラン段经页面副本读 /api/agent/plans/v2/summary、/api/agent/plans/intakes（与首页、iOrbit 共用 home-plan-summary、plan-intakes）、/api/agent/plans/v2/:planId（plan-overview）、/api/agent/plans/legacy（plan-legacy）3 分钟内不重读（LF9）；/api/agent/plans/v2/quota（R25）在线 | 日历、To-do、メモ三段照常可读；To-do 显示上次副本和「截至」，跨本地零点整块标「以前の情報」；普通跟进任务可离线完成/延期入队，lifecycle 禁止；プラン段读取现有缓存并显示「截至」，写操作需联网；缺少可用缓存时提供重试 |
 | `/tasks/:id` | 待办详情 | 0131 | 域 tasks 的这一行；活动记录和提醒读网络 | 「截至」；待办内容来自本机；活动记录、提醒和所有修改需要联网 |
 | `/tasks/relationship/:id` | 关系待办详情（关系下一步） | 0131 | 页面副本 relationship-lifecycle（/api/connections/:id/lifecycle，按关系保存最近打开的 20 个） | 「截至」；打开过的关系显示本机副本；确认下一步需要联网；没打开过的显示「需要联网」 |
-| `/profile` | マイページ（R18a） | 0131 | 页面副本 self-profile（/api/profile）；LF8：收件箱未读数读本机（与首页铃铛同一个数），参加数用活动页「参加予定」的页面副本 events-mine，主办摘要是页面副本 host-summary（10 分钟内不重读） | 「截至」；三行显示上次的数，不再消失；编辑、上传名片或简历、建议需要联网 |
+| `/profile` | プロフィール（G2） | 0131 | 页面副本 self-profile、events-mine 和 host-summary；在线读主办活动列表及资料建议数 | 显示本机资料与活动副本，提示当前离线；在线列表和资料建议需联网 |
 | `/profile/preview` | 资料预览 | 0131 | 页面副本 self-profile | 「截至」 |
 | `/profile/tags` | 资料标签 | 0131 | 页面副本 self-profile | 「截至」；保存标签需要联网 |
 | `/schedule/meetings/:id` | 约谈详情 | 0131 | 页面副本 meeting-details（按约谈保存最近打开的 20 个） | 「截至」；打开过的约谈显示本机副本；修改需要联网；没打开过的显示「需要联网」 |
@@ -184,7 +184,7 @@
 | `/profile/continue` | 补资料后继续跳转 | 无 | 跳到目标页 |
 | `/followups` | 旧跟进入口，跳到 Task 的 To-do 段「关系」分组 | 无（目标页见 app/task.tsx） | 跳到 /task?seg=todo&scope=relationship（可离线） |
 | `/settings/:section` | 尚未替换的设置占位（R18a） | 无 | 照常显示；静态路由优先 |
-| `/settings/help` | 设置中的公开帮助跳转（R18b） | 无 | 跳到 /help（可离线） |
+| `/settings/help` | 设置帮助（10a 画板 77） | 本地静态 FAQ；复用公开帮助搜索 | 登录后照常显示设置帮助；未登录跳到 /help |
 | `/settings/terms` | 设置中的公开利用規約跳转（R18b） | 无 | 跳到 /legal/terms（可离线） |
 | `/settings/privacy` | 设置中的公开プライバシー跳转（R18b） | 无 | 跳到 /legal/privacy（可离线） |
 | `/settings/api` | 服务器地址设置 | 本机保存的服务器地址；「检查连接」按需读 /api/health | 可以改地址；检查连接会显示连不上 |
@@ -196,7 +196,7 @@
 | `/agent` | 旧 Agent 动作入口，跳到 Task 的判断待ち | 无（目标页见 app/task.tsx） | 跳到 /task?seg=todo&section=decisions（可离线） |
 | `/agent/actions` | 旧 All Actions 入口，跳到 Task 的判断待ち | 无（目标页见 app/task.tsx） | 保留 entry 定位，跳到 /task?seg=todo&section=decisions（可离线） |
 | `/contacts/all-actions` | 旧联系人 All Actions 入口，跳到 Task 的判断待ち | 无（目标页见 app/task.tsx） | 保留 entry 定位，跳到 /task?seg=todo&section=decisions（可离线） |
-| `/account/permissions` | 旧权限页 → 设置（R18a） | 无 | 跳到 /settings 内联系统权限 |
+| `/account/permissions` | 权限中心（D3b） | 无 | 权限占位照常显示 |
 | `/account/deleted` | 退会完成通用页（R18c） | 无个人数据 | 静态页可查看 |
 | `/events/:id/operations/admission` | 旧报名审核链接跳转到イベント運営「参加者」段（R17） | 无 | 跳到运营台（运营台需要联网） |
 | `/events/:id/operations/experience` | 旧活动体验配置链接跳转到イベント運営「概要」段（R17） | 无 | 跳到运营台（运营台需要联网） |
@@ -211,7 +211,7 @@
 | `/showcase/ns/global-state` | NS 全局状态像素门禁页（E2 画板 36–38） | 内置示例 | 照常显示示例 |
 | `/showcase/ns/global-states` | NS 全局状态像素门禁页（D2b） | 内置示例 | 照常显示示例 |
 | `/showcase/ns/offline-scan` | NS 断网暂存名片像素门禁页（9a） | 内置示例 | 照常显示示例 |
-| `/showcase/ns/help` | NS 帮助像素门禁页（E2 画板 34–35） | 内置示例 | 照常显示示例 |
+| `/showcase/ns/help` | NS 帮助像素门禁页（E2 画板 34–35、10a 画板 77） | 内置示例 | 照常显示示例 |
 | `/showcase/ns/match-confirm` | NS マッチング情報の確認像素门禁页（G1 画板 82–85） | 内置示例 | 照常显示示例 |
 | `/showcase/ns/meeting-detail` | NS 面談の詳細像素门禁页（G1 画板 79–81） | 内置示例 | 照常显示示例 |
 | `/showcase/ns/onboarding` | NS 新用户引导像素门禁页（G1 画板 15–23） | 内置示例 | 照常显示示例 |

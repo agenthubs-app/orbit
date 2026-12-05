@@ -166,6 +166,7 @@ function harness(input: { blockedPost?: string; optedIn?: boolean; failFirstToke
   }
   let auth: any;
   const authForegroundListeners = new Set<(state: string) => void>();
+  const scanScopes: Array<[string, string | null]> = [];
   const scopedClients = new Map<string, typeof api>();
   const cache = new Map<string, any>();
   function load(path: string): any {
@@ -218,6 +219,9 @@ function harness(input: { blockedPost?: string; optedIn?: boolean; failFirstToke
         synchronize: () => ({ promise: Promise.resolve(null) }),
       }) };
       if (id.endsWith("/ApiBaseUrlProvider")) return { useOrbitApiBaseUrl: () => ({ baseUrl: "http://localhost", ready: true }) };
+      if (id.endsWith("/scan-offline-session")) return {
+        useOfflineScanSync: (baseUrl: string, actorId: string | null) => scanScopes.push([baseUrl, actorId]),
+      };
       if (id.endsWith("/useOrbitApiClient")) return { useOrbitApiClient: () => {
         if (!scopedClients.has(auth.cookieHeader)) scopedClients.set(auth.cookieHeader, Object.create(api));
         return scopedClients.get(auth.cookieHeader);
@@ -297,7 +301,7 @@ function harness(input: { blockedPost?: string; optedIn?: boolean; failFirstToke
   const pushSession = load("src/notifications/push-device-session.ts");
   const registrationQueue = load("src/notifications/push-registration-queue.ts");
   return {
-    calls, warnings, registry, notifications, storage, tokenListeners, foregroundListeners, linkingListeners, postEntered, releasePost, api, scheduled, clientScopes,
+    calls, warnings, registry, notifications, storage, tokenListeners, foregroundListeners, linkingListeners, postEntered, releasePost, api, scheduled, clientScopes, scanScopes,
     async mount() {
       render("auth", () => Provider({}));
       await settle();
@@ -323,6 +327,22 @@ function harness(input: { blockedPost?: string; optedIn?: boolean; failFirstToke
     close: () => [...frames.keys()].forEach(unmount),
   };
 }
+
+test("the global coordinator selects the signed-in scan queue and clears its owner on logout", { timeout: 5000 }, async (t) => {
+  const app = harness();
+  t.after(() => app.close());
+  await app.mount();
+  app.mountReminders();
+  assert.equal((await app.switchAccount()).success, true);
+  app.refreshAuth();
+  assert.equal((await app.logout()).success, true);
+  app.refreshAuth();
+  assert.deepEqual(app.scanScopes, [
+    ["http://localhost", "actor-a"],
+    ["http://localhost", "actor-b"],
+    ["http://localhost", null],
+  ]);
+});
 
 for (const action of ["opt-out", "logout"] as const) {
     test(`${action} leaves the canonical registry revoked after an in-flight registration commits`, { timeout: 5000 }, async () => {

@@ -14,8 +14,8 @@ import { useOrbitApiClient } from "../../hooks/useOrbitApiClient";
 import { useOrbitLocale } from "../../i18n/OrbitLocaleContext";
 import { AgentAnswerBlocks } from "../ai/cards/AgentAnswerBlocks";
 import { AgentConfirmationCard } from "../ai/cards/AgentConfirmationCard";
-import { readScheduledTask } from "../me/scheduled-tasks-api";
-import { taskPath } from "../me/ScheduledTasksScreens";
+import { readScheduledTask } from "../../account/scheduled-tasks-api";
+import { taskPath } from "../../account/ScheduledTasksScreens";
 import { agentEntryKind, agentEntryTile, useAgentEntryStyles, WAITING } from "./AgentInboxEntries";
 
 /** The detail of an agent entry (15-5 ④, 15-6), under the entry's own header. */

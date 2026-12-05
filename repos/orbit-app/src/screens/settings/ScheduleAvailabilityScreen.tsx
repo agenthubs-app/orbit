@@ -17,8 +17,8 @@ import type { MessageKey } from "../../i18n/messages";
 import { useOrbitLocale } from "../../i18n/OrbitLocaleContext";
 import { ALL_WEEKDAYS, noticeLabel, weekdayLabel } from "../calendar/meeting-slot-text";
 import { deviceTimeZone, readSchedulingAvailability, settingsOf, writeSchedulingAvailability } from "../calendar/scheduling-availability-client";
-import { integrationState } from "../me/settings-api";
-import { useAccountSettingsApi } from "../me/useAccountSettingsApi";
+import { integrationState } from "../../account/settings-api";
+import { useAccountSettingsApi } from "../../account/useAccountSettingsApi";
 
 const HALF_HOURS = Array.from({ length: 48 }, (_, index) => `${String(Math.floor(index / 2)).padStart(2, "0")}:${index % 2 ? "30" : "00"}`);
 const minutes = (value: string) => Number(value.slice(0, 2)) * 60 + Number(value.slice(3, 5));
