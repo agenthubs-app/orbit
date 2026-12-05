@@ -835,6 +835,7 @@ const surfaceKeys: readonly SurfaceKey[] = [
   // Sprint 0131: the reconnect probe and the online-only boundary's retry read the unauthenticated health route.
   ["src/components/OnlineOnlyBoundary.tsx","GET","/api/health"],
   ["src/hooks/useSyncedCollection.ts","GET","/api/health"],
+  ["src/screens/add/scan-offline-session.ts","GET","/api/health"],
   // Sprint 0131: the profile edit session (preview, tags, edit, more, suggestions) reads the profile through its hook.
   ["src/hooks/useContactCardPages.ts","GET","/api/contacts/page"],
   ["src/hooks/useContactCardPages.ts","GET","/api/contacts/summary"],

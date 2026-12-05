@@ -28,6 +28,8 @@ import {
 } from "../../../screens/add/scan-capture-model";
 import { newAddKey } from "../../../screens/add/manual-model";
 import { pickCardImages, uploadNative } from "../../../screens/add/scan-media";
+import { useOfflineScanCapture, useOfflineScanSync } from "../../../screens/add/scan-offline-session";
+import { useServerUnreachable } from "../../../hooks/useServerUnreachable";
 import {
   startScanUpload,
   runScanUpload,
@@ -43,12 +45,17 @@ import { NsText } from "../../NsText";
 import { NsScanView } from "./NsScanView";
 import { addCopy, nsPairPrevious, nsUnpairCard } from "./ns-network-add-model";
 import { NsCameraScanScreen } from "../app-diff/NsCameraScanScreen";
-import { nsScanEntry } from "../app-diff/ns-app-diff-model";
+import { NsOfflineStateBar } from "../global-states/NsStatusBar";
+import { adCopy, nsScanEntry } from "../app-diff/ns-app-diff-model";
 // F：默认 = 原生相机页（app-diff 画板 1 / 2）；`?mode=photos` = A3 选照片页；`from=legacy` 仍是旧页。
 export function NsScanScreen() {
   const params = useLocalSearchParams<{ from?: string | string[]; mode?: string | string[] }>();
   const entry = nsScanEntry(params);
-  return entry === "legacy" ? <ScanCaptureScreen /> : entry === "photos" ? <NsPhotoScanScreen /> : <NsCameraScanScreen />;
+  const { baseUrl, ready } = useOrbitApiBaseUrl();
+  const auth = useOrbitAuthSession();
+  useOfflineScanSync(baseUrl, ready && auth.signedIn ? auth.actorId ?? null : null);
+  const offline = useServerUnreachable(baseUrl);
+  return entry === "legacy" && !offline ? <ScanCaptureScreen /> : entry === "photos" ? <NsPhotoScanScreen /> : <NsCameraScanScreen />;
 }
 function NsPhotoScanScreen() {
   const router = useRouter();
@@ -59,8 +66,11 @@ function NsPhotoScanScreen() {
   const params = useLocalSearchParams<{
     from?: string | string[];
     returnTo?: string | string[];
+    retake?: string;
   }>();
   const returnTo = appGuideReturnTo(params.returnTo);
+  const retake = typeof params.retake === "string" ? params.retake : undefined;
+  const local = useOfflineScanCapture(base.baseUrl, ownerId, retake);
   const [tray, setTray] = useState<ShotTray>(EMPTY_TRAY);
   const [showAll, setShowAll] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -83,7 +93,7 @@ function NsPhotoScanScreen() {
   useEffect(() => {
     let active = true;
     setPrevious(null);
-    if (ownerId)
+    if (ownerId && !local.offline && !retake)
       void readNsActiveBatch(base.baseUrl, ownerId).then(async (id) => {
         if (!id || !active) return;
         const result = await api.getBatch(id, ownerId);
@@ -100,7 +110,7 @@ function NsPhotoScanScreen() {
     return () => {
       active = false;
     };
-  }, [api, base.baseUrl, ownerId]);
+  }, [api, base.baseUrl, local.offline, ownerId, retake]);
   const cp = (
     key: Parameters<typeof addCopy>[1],
     p?: Record<string, string | number>,
@@ -112,22 +122,34 @@ function NsPhotoScanScreen() {
         returnTo,
       ) as Href,
     );
-  const back = () =>
-    !busy && tray.shots.length
-      ? (setTray(EMPTY_TRAY), setError(null))
-      : router.canGoBack()
-        ? router.back()
-        : router.replace("/contacts" as Href);
-  async function pick() {
+  async function updateTray(next: ShotTray) {
+    try {
+      await local.stage(next);
+      if (mounted.current) setTray(next);
+    } catch {
+      if (mounted.current) setError(adCopy(language, "offlineSaveFailed"));
+    }
+  }
+  const back = () => {
     if (busy || picking.current) return;
+    if (tray.shots.length) {
+      setError(null);
+      void updateTray(EMPTY_TRAY);
+    } else if (router.canGoBack()) router.back();
+    else router.replace("/contacts" as Href);
+  };
+  async function pick() {
+    if (busy || picking.current || (retake && tray.shots.length)) return;
     picking.current = true;
     try {
-      const images = await pickCardImages(remainingShots(tray));
+      const images = await pickCardImages(retake ? 1 : remainingShots(tray));
       if (!images || !mounted.current) return;
       const next = addFronts(
         tray,
-        images.map((image) => ({ id: newAddKey("photo"), image })),
+        (retake ? images.slice(0, 1) : images).map((image) => ({ id: newAddKey("photo"), image })),
       );
+      await local.stage(next.tray);
+      if (!mounted.current) return;
       setTray(next.tray);
       setError(
         next.leftOut
@@ -140,11 +162,23 @@ function NsPhotoScanScreen() {
       picking.current = false;
     }
   }
+  async function saveOffline() {
+    try {
+      await local.finish(tray);
+      if (mounted.current) router.replace("/contacts" as Href);
+    } catch {
+      if (mounted.current) setError(adCopy(language, "offlineSaveFailed"));
+    } finally {
+      starting.current = false;
+      if (mounted.current) setBusy(false);
+    }
+  }
   async function start() {
-    if (starting.current || busy || !tray.shots.length) return;
+    if (starting.current || picking.current || busy || !tray.shots.length) return;
     starting.current = true;
     setBusy(true);
     setError(null);
+    if (local.wantsLocal()) { await saveOffline(); return; }
     let intent: CreationAttempt;
     try {
       intent = creationAttempt(trayImages(tray), attempt.current, () =>
@@ -159,6 +193,7 @@ function NsPhotoScanScreen() {
     attempt.current = intent;
     const result = await api.createBatch(intent);
     if (!result.ok) {
+      if (result.failure.kind === "network" && local.wantsLocal()) { await saveOffline(); return; }
       if (mounted.current) {
         setBusy(false);
         setError(
@@ -249,8 +284,8 @@ function NsPhotoScanScreen() {
       onBack={back}
       onPick={() => void pick()}
       onStart={() => void start()}
-      onPair={(id) => setTray((v) => nsPairPrevious(v, id))}
-      onUnpair={(id) => setTray((v) => nsUnpairCard(v, id))}
+      onPair={(id) => { void updateTray(nsPairPrevious(tray, id)); }}
+      onUnpair={(id) => { void updateTray(nsUnpairCard(tray, id)); }}
       busy={busy}
       showAll={showAll}
       onShowAll={() => setShowAll(true)}
@@ -268,8 +303,9 @@ function NsPhotoScanScreen() {
       }
       {...(previous ? { previous: { onOpen: () => open(previous) } } : {})}
       notice={
-        error || progress ? (
+        error || progress || local.offline ? (
           <NsCard style={{ padding: 14 }}>
+            {local.offline ? <NsOfflineStateBar offline pending={0} /> : null}
             {error ? <NsText accessibilityRole="alert">{error}</NsText> : null}
             {progress ? (
               <NsText>

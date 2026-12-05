@@ -93,7 +93,8 @@ async function route(file: string, params: Record<string, unknown> = {}) {
     React.createElement(module.exports.default!),
   );
   assert.match(html, /data-guard="withOrbitPrivateRoute"/);
-  assert.match(html, /data-guard="withOnlineOnlyRoute"/);
+  if (file === "contacts/new/scan") assert.doesNotMatch(html, /data-guard="withOnlineOnlyRoute"/);
+  else assert.match(html, /data-guard="withOnlineOnlyRoute"/);
   return html.replace(/&quot;/g, '"').replace(/&amp;/g, "&");
 }
 
@@ -135,7 +136,7 @@ test("A3 routes retain scan, import and guide parameters", async () => {
     assert.ok(html.includes('"returnTo":"/start"'));
   }
 });
-test("A3 page routes select the new Screens with private and online guards", async () => {
+test("A3 page routes keep private access and let capture open offline", async () => {
   for (const [file, name] of [
     ["contacts/new/scan", "NsScanScreen"],
     ["contacts/new/manual", "NsManualScreen"],

@@ -30,7 +30,7 @@ export interface PageOfflineEntry {
   title: string;
   classification: PageOfflineClassification;
   /** local-first: the sprint that made it readable offline. */
-  sprint?: '0108' | '0115' | '0116' | '0117' | '0118' | '0119' | '0125' | '0131' | '0137' | 'R05' | 'R17' | 'R11a' | 'R11b' | 'LF1' | 'LF2' | 'LF3' | 'LF11' | 'R42';
+  sprint?: '0108' | '0115' | '0116' | '0117' | '0118' | '0119' | '0125' | '0131' | '0137' | 'R05' | 'R17' | 'R11a' | 'R11b' | 'LF1' | 'LF2' | 'LF3' | 'LF11' | 'R42' | '9a';
   /** Where the content comes from: device domains (域), page copies (页面副本) and network reads. */
   reads: string;
   /** What the page does when the server cannot be reached. */
@@ -205,7 +205,7 @@ export const PAGE_OFFLINE_INVENTORY: readonly PageOfflineEntry[] = [
   { file: 'app/events/assess.tsx', path: '/events/assess', title: 'イベント評価の入力（URL / ポスター / 3項目 / 参加コード；R26）', classification: 'online-only', reasonCategory: 'card-scan', reason: '读取页面与评分在服务器进行', reads: '/api/events/assessments、/api/events/assessments/posters', offline: NEEDS_NETWORK },
   { file: 'app/events/assessments/[id].tsx', path: '/events/assessments/[id]', title: '評価結果 / 読み取れない時（R26）', classification: 'online-only', reasonCategory: 'card-scan', reason: '分数按当前计划在服务器重算', reads: '/api/events/assessments/[id]', offline: NEEDS_NETWORK },
   { file: 'app/contacts/new/manual.tsx', path: '/contacts/new/manual', title: '手入力（名字即可保存，即时查重与统合，5 秒撤销；R12）', classification: 'online-only', reasonCategory: 'card-scan', reason: '保存联系人与查重是服务器写入 / 查询', reads: '/api/contacts/manual、/api/contacts/manual/duplicates、/api/contacts/manual/organizations、/api/events', offline: NEEDS_NETWORK },
-  { file: 'app/contacts/new/scan.tsx', path: '/contacts/new/scan', title: '名刺をスキャン（はじめての方へ、相机权限、表 / 裏连拍、相册多选，建 v2 批次上传；R12）', classification: 'online-only', reasonCategory: 'card-scan', reason: '名片识别要上传图片在服务器读取', reads: '/api/contact-drafts/business-card/batches/v2', offline: NEEDS_NETWORK },
+  { file: 'app/contacts/new/scan.tsx', path: '/contacts/new/scan', title: '名刺をスキャン（相机权限、表 / 裏连拍、相册多选，建 v2 批次上传；R12、9a）', classification: 'local-first', sprint: '9a', reads: '本机 App 文档目录的照片及按账号隔离的队列；联网时沿用 /api/contact-drafts/business-card/batches/v2', offline: '相机和相册可用；照片与待读进度保存到本机，联网后按序识别，失败项可以单张重试或删除' },
   { file: 'app/contacts/new/scan/[batchId].tsx', path: '/contacts/new/scan/:batchId', title: '名刺の読み取り → 自動で人脈へ → まとめて確認 → 完成（R12）', classification: 'online-only', reasonCategory: 'card-scan', reason: '读取在服务器进行，确认是写入', reads: '/api/contact-drafts/business-card/batches/v2/:id、/api/agent/event-attribution/candidates', offline: NEEDS_NETWORK },
   { file: 'app/contacts/new/drafts.tsx', path: '/contacts/new/drafts', title: '確認待ちの下書き（确认 / 丢弃，?eventId= 参加者取り込み；R12）', classification: 'online-only', reasonCategory: 'card-scan', reason: '草稿队列与确认在服务器', reads: '/api/contact-drafts、/api/contact-drafts/event-attendees/import', offline: NEEDS_NETWORK },
   { file: 'app/contacts/new/import/index.tsx', path: '/contacts/new/import', title: '取り込み（連絡先：説明 → 権限 → 選ぶ → 取り込み中；LinkedIn：3 ステップ → CSV / ZIP を選ぶ；R16）', classification: 'online-only', reasonCategory: 'server-computed', reason: '导入批次在服务器建立与查重；只上传选中的人', reads: '/api/contacts/import', offline: NEEDS_NETWORK },
@@ -239,6 +239,7 @@ export const PAGE_OFFLINE_INVENTORY: readonly PageOfflineEntry[] = [
   { file: 'app/showcase/ns/host-create.tsx', path: '/showcase/ns/host-create', title: 'NS 主催创建预览像素门禁页（E3 画板 44–46）', classification: 'device-only', reads: '内置示例与画板封面', offline: '照常显示示例，未缓存的封面不可用' },
   { file: 'app/showcase/ns/global-state.tsx', path: '/showcase/ns/global-state', title: 'NS 全局状态像素门禁页（E2 画板 36–38）', classification: 'device-only', reads: '内置示例', offline: '照常显示示例' },
   { file: 'app/showcase/ns/global-states.tsx', path: '/showcase/ns/global-states', title: 'NS 全局状态像素门禁页（D2b）', classification: 'device-only', reads: '内置示例', offline: '照常显示示例' },
+  { file: 'app/showcase/ns/offline-scan.tsx', path: '/showcase/ns/offline-scan', title: 'NS 断网暂存名片像素门禁页（9a）', classification: 'device-only', reads: '内置示例', offline: '照常显示示例' },
   { file: 'app/showcase/ns/help.tsx', path: '/showcase/ns/help', title: 'NS 帮助像素门禁页（E2 画板 34–35）', classification: 'device-only', reads: '内置示例', offline: '照常显示示例' },
   { file: 'app/showcase/ns/match-confirm.tsx', path: '/showcase/ns/match-confirm', title: 'NS マッチング情報の確認像素门禁页（G1 画板 82–85）', classification: 'device-only', reads: '内置示例', offline: '照常显示示例' },
   { file: 'app/showcase/ns/meeting-detail.tsx', path: '/showcase/ns/meeting-detail', title: 'NS 面談の詳細像素门禁页（G1 画板 79–81）', classification: 'device-only', reads: '内置示例', offline: '照常显示示例' },

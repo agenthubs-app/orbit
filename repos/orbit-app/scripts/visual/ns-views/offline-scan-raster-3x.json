@@ -1,0 +1,1144 @@
+{
+  "offline-8-light-pending-row": {
+    "design": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/9a-final/offline-scan/offline-8-light-design.png",
+    "app": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/9a-final/offline-scan/offline-8-light-app@3x.png",
+    "designSHA256": "87777d6a830f30f56036a7ef017911e58e5e2c9263dcca7971097bd9b37203f1",
+    "appSHA256": "297fa06be39d105c97fb7d460036afe87b60dda3b766c798a57da0faa1b67611",
+    "method": "在 3x 原图的裁区内分段二值化墨迹，搜索横轴 ±5 和纵轴 ±4 设备像素，选墨迹差像素最少的平移。三联图复核布局和字重。",
+    "bands": [
+      {
+        "band": 0,
+        "yPt": [
+          0,
+          30
+        ],
+        "y3x": [
+          0,
+          90
+        ],
+        "maxAxis": 1,
+        "ranges": [
+          {
+            "region3x": [
+              105,
+              54,
+              159,
+              126
+            ],
+            "dx": -1,
+            "dy": -1,
+            "inkPixels": 340
+          },
+          {
+            "region3x": [
+              210,
+              15,
+              291,
+              84
+            ],
+            "dx": 0,
+            "dy": 0,
+            "inkPixels": 1407
+          },
+          {
+            "region3x": [
+              291,
+              15,
+              372,
+              84
+            ],
+            "dx": -1,
+            "dy": 0,
+            "inkPixels": 931
+          },
+          {
+            "region3x": [
+              372,
+              15,
+              453,
+              84
+            ],
+            "dx": -1,
+            "dy": 0,
+            "inkPixels": 944
+          },
+          {
+            "region3x": [
+              453,
+              15,
+              534,
+              84
+            ],
+            "dx": -1,
+            "dy": 0,
+            "inkPixels": 1329
+          },
+          {
+            "region3x": [
+              534,
+              15,
+              615,
+              84
+            ],
+            "dx": -1,
+            "dy": 0,
+            "inkPixels": 1080
+          },
+          {
+            "region3x": [
+              615,
+              15,
+              696,
+              84
+            ],
+            "dx": 0,
+            "dy": 0,
+            "inkPixels": 750
+          },
+          {
+            "region3x": [
+              210,
+              84,
+              300,
+              144
+            ],
+            "dx": 0,
+            "dy": 0,
+            "inkPixels": 483
+          },
+          {
+            "region3x": [
+              300,
+              84,
+              390,
+              144
+            ],
+            "dx": 0,
+            "dy": 0,
+            "inkPixels": 396
+          },
+          {
+            "region3x": [
+              390,
+              84,
+              480,
+              144
+            ],
+            "dx": -1,
+            "dy": 0,
+            "inkPixels": 726
+          },
+          {
+            "region3x": [
+              480,
+              84,
+              570,
+              144
+            ],
+            "dx": 0,
+            "dy": 0,
+            "inkPixels": 631
+          },
+          {
+            "region3x": [
+              570,
+              84,
+              660,
+              144
+            ],
+            "dx": 0,
+            "dy": 0,
+            "inkPixels": 872
+          },
+          {
+            "region3x": [
+              660,
+              84,
+              750,
+              144
+            ],
+            "dx": 0,
+            "dy": 0,
+            "inkPixels": 782
+          },
+          {
+            "region3x": [
+              750,
+              84,
+              840,
+              144
+            ],
+            "dx": 0,
+            "dy": 0,
+            "inkPixels": 787
+          },
+          {
+            "region3x": [
+              840,
+              84,
+              930,
+              144
+            ],
+            "dx": -1,
+            "dy": 0,
+            "inkPixels": 574
+          }
+        ],
+        "reason": "scan 图标栅格和标题字符次像素排布"
+      },
+      {
+        "band": 1,
+        "yPt": [
+          30,
+          60
+        ],
+        "y3x": [
+          90,
+          180
+        ],
+        "maxAxis": 1,
+        "ranges": [
+          {
+            "region3x": [
+              210,
+              84,
+              300,
+              144
+            ],
+            "dx": 0,
+            "dy": 0,
+            "inkPixels": 483
+          },
+          {
+            "region3x": [
+              300,
+              84,
+              390,
+              144
+            ],
+            "dx": 0,
+            "dy": 0,
+            "inkPixels": 396
+          },
+          {
+            "region3x": [
+              390,
+              84,
+              480,
+              144
+            ],
+            "dx": -1,
+            "dy": 0,
+            "inkPixels": 726
+          },
+          {
+            "region3x": [
+              480,
+              84,
+              570,
+              144
+            ],
+            "dx": 0,
+            "dy": 0,
+            "inkPixels": 631
+          },
+          {
+            "region3x": [
+              570,
+              84,
+              660,
+              144
+            ],
+            "dx": 0,
+            "dy": 0,
+            "inkPixels": 872
+          },
+          {
+            "region3x": [
+              660,
+              84,
+              750,
+              144
+            ],
+            "dx": 0,
+            "dy": 0,
+            "inkPixels": 782
+          },
+          {
+            "region3x": [
+              750,
+              84,
+              840,
+              144
+            ],
+            "dx": 0,
+            "dy": 0,
+            "inkPixels": 787
+          },
+          {
+            "region3x": [
+              840,
+              84,
+              930,
+              144
+            ],
+            "dx": -1,
+            "dy": 0,
+            "inkPixels": 574
+          }
+        ],
+        "reason": "副标题中日文与 Inter 标点之间的次像素排布"
+      }
+    ]
+  },
+  "offline-8-dark-pending-row": {
+    "design": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/9a-final/offline-scan/offline-8-dark-design.png",
+    "app": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/9a-final/offline-scan/offline-8-dark-app@3x.png",
+    "designSHA256": "9cf685d1270e25646fae06d3568881f95715fa93a8ea228beccb5dbe304d125f",
+    "appSHA256": "e123b0217709020d6bdf3524cb9f76154622c50062faabd7d92f0d9334a85c68",
+    "method": "在 3x 原图的裁区内分段二值化墨迹，搜索横轴 ±5 和纵轴 ±4 设备像素，选墨迹差像素最少的平移。三联图复核布局和字重。",
+    "bands": [
+      {
+        "band": 0,
+        "yPt": [
+          0,
+          30
+        ],
+        "y3x": [
+          0,
+          90
+        ],
+        "maxAxis": 1,
+        "ranges": [
+          {
+            "region3x": [
+              105,
+              54,
+              159,
+              126
+            ],
+            "dx": -1,
+            "dy": -1,
+            "inkPixels": 412
+          },
+          {
+            "region3x": [
+              210,
+              15,
+              291,
+              84
+            ],
+            "dx": 0,
+            "dy": 0,
+            "inkPixels": 1406
+          },
+          {
+            "region3x": [
+              291,
+              15,
+              372,
+              84
+            ],
+            "dx": -1,
+            "dy": 0,
+            "inkPixels": 929
+          },
+          {
+            "region3x": [
+              372,
+              15,
+              453,
+              84
+            ],
+            "dx": -1,
+            "dy": 0,
+            "inkPixels": 942
+          },
+          {
+            "region3x": [
+              453,
+              15,
+              534,
+              84
+            ],
+            "dx": -1,
+            "dy": 0,
+            "inkPixels": 1324
+          },
+          {
+            "region3x": [
+              534,
+              15,
+              615,
+              84
+            ],
+            "dx": -1,
+            "dy": 0,
+            "inkPixels": 1078
+          },
+          {
+            "region3x": [
+              615,
+              15,
+              696,
+              84
+            ],
+            "dx": 0,
+            "dy": 0,
+            "inkPixels": 747
+          },
+          {
+            "region3x": [
+              210,
+              84,
+              300,
+              144
+            ],
+            "dx": 0,
+            "dy": 0,
+            "inkPixels": 485
+          },
+          {
+            "region3x": [
+              300,
+              84,
+              390,
+              144
+            ],
+            "dx": 0,
+            "dy": 0,
+            "inkPixels": 397
+          },
+          {
+            "region3x": [
+              390,
+              84,
+              480,
+              144
+            ],
+            "dx": -1,
+            "dy": 0,
+            "inkPixels": 728
+          },
+          {
+            "region3x": [
+              480,
+              84,
+              570,
+              144
+            ],
+            "dx": 0,
+            "dy": 0,
+            "inkPixels": 634
+          },
+          {
+            "region3x": [
+              570,
+              84,
+              660,
+              144
+            ],
+            "dx": 0,
+            "dy": 0,
+            "inkPixels": 893
+          },
+          {
+            "region3x": [
+              660,
+              84,
+              750,
+              144
+            ],
+            "dx": 0,
+            "dy": 0,
+            "inkPixels": 787
+          },
+          {
+            "region3x": [
+              750,
+              84,
+              840,
+              144
+            ],
+            "dx": 0,
+            "dy": 0,
+            "inkPixels": 791
+          },
+          {
+            "region3x": [
+              840,
+              84,
+              930,
+              144
+            ],
+            "dx": -1,
+            "dy": 0,
+            "inkPixels": 576
+          }
+        ],
+        "reason": "scan 图标栅格和标题字符次像素排布"
+      },
+      {
+        "band": 1,
+        "yPt": [
+          30,
+          60
+        ],
+        "y3x": [
+          90,
+          180
+        ],
+        "maxAxis": 1,
+        "ranges": [
+          {
+            "region3x": [
+              210,
+              84,
+              300,
+              144
+            ],
+            "dx": 0,
+            "dy": 0,
+            "inkPixels": 485
+          },
+          {
+            "region3x": [
+              300,
+              84,
+              390,
+              144
+            ],
+            "dx": 0,
+            "dy": 0,
+            "inkPixels": 397
+          },
+          {
+            "region3x": [
+              390,
+              84,
+              480,
+              144
+            ],
+            "dx": -1,
+            "dy": 0,
+            "inkPixels": 728
+          },
+          {
+            "region3x": [
+              480,
+              84,
+              570,
+              144
+            ],
+            "dx": 0,
+            "dy": 0,
+            "inkPixels": 634
+          },
+          {
+            "region3x": [
+              570,
+              84,
+              660,
+              144
+            ],
+            "dx": 0,
+            "dy": 0,
+            "inkPixels": 893
+          },
+          {
+            "region3x": [
+              660,
+              84,
+              750,
+              144
+            ],
+            "dx": 0,
+            "dy": 0,
+            "inkPixels": 787
+          },
+          {
+            "region3x": [
+              750,
+              84,
+              840,
+              144
+            ],
+            "dx": 0,
+            "dy": 0,
+            "inkPixels": 791
+          },
+          {
+            "region3x": [
+              840,
+              84,
+              930,
+              144
+            ],
+            "dx": -1,
+            "dy": 0,
+            "inkPixels": 576
+          }
+        ],
+        "reason": "副标题中日文与 Inter 标点之间的次像素排布"
+      }
+    ]
+  },
+  "offline-8-light-status": {
+    "design": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/9a-final/offline-scan/offline-8-light-design.png",
+    "app": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/9a-final/offline-scan/offline-8-light-app@3x.png",
+    "designSHA256": "87777d6a830f30f56036a7ef017911e58e5e2c9263dcca7971097bd9b37203f1",
+    "appSHA256": "297fa06be39d105c97fb7d460036afe87b60dda3b766c798a57da0faa1b67611",
+    "method": "在 3x 原图的裁区内分段二值化墨迹，搜索横轴 ±5 和纵轴 ±4 设备像素，选墨迹差像素最少的平移。三联图复核布局和字重。",
+    "bands": [
+      {
+        "band": 0,
+        "yPt": [
+          0,
+          30
+        ],
+        "y3x": [
+          0,
+          90
+        ],
+        "maxAxis": 1,
+        "ranges": [
+          {
+            "region3x": [
+              81,
+              36,
+              132,
+              96
+            ],
+            "dx": 0,
+            "dy": -1,
+            "inkPixels": 274
+          },
+          {
+            "region3x": [
+              165,
+              27,
+              252,
+              105
+            ],
+            "dx": 0,
+            "dy": 0,
+            "inkPixels": 609
+          },
+          {
+            "region3x": [
+              252,
+              27,
+              339,
+              105
+            ],
+            "dx": 0,
+            "dy": 0,
+            "inkPixels": 519
+          },
+          {
+            "region3x": [
+              339,
+              27,
+              426,
+              105
+            ],
+            "dx": 0,
+            "dy": 0,
+            "inkPixels": 427
+          },
+          {
+            "region3x": [
+              426,
+              27,
+              513,
+              105
+            ],
+            "dx": -1,
+            "dy": 0,
+            "inkPixels": 1247
+          },
+          {
+            "region3x": [
+              513,
+              27,
+              600,
+              105
+            ],
+            "dx": -1,
+            "dy": 0,
+            "inkPixels": 1303
+          },
+          {
+            "region3x": [
+              600,
+              27,
+              687,
+              105
+            ],
+            "dx": -1,
+            "dy": 0,
+            "inkPixels": 1166
+          },
+          {
+            "region3x": [
+              687,
+              27,
+              774,
+              105
+            ],
+            "dx": -1,
+            "dy": 0,
+            "inkPixels": 1177
+          },
+          {
+            "region3x": [
+              774,
+              27,
+              861,
+              105
+            ],
+            "dx": -1,
+            "dy": 0,
+            "inkPixels": 825
+          },
+          {
+            "region3x": [
+              861,
+              27,
+              948,
+              105
+            ],
+            "dx": -1,
+            "dy": 0,
+            "inkPixels": 846
+          }
+        ],
+        "reason": "flag 图标抗锯齿和中点后的文字次像素排布"
+      }
+    ]
+  },
+  "offline-8-dark-status": {
+    "design": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/9a-final/offline-scan/offline-8-dark-design.png",
+    "app": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/9a-final/offline-scan/offline-8-dark-app@3x.png",
+    "designSHA256": "9cf685d1270e25646fae06d3568881f95715fa93a8ea228beccb5dbe304d125f",
+    "appSHA256": "e123b0217709020d6bdf3524cb9f76154622c50062faabd7d92f0d9334a85c68",
+    "method": "在 3x 原图的裁区内分段二值化墨迹，搜索横轴 ±5 和纵轴 ±4 设备像素，选墨迹差像素最少的平移。三联图复核布局和字重。",
+    "bands": [
+      {
+        "band": 0,
+        "yPt": [
+          0,
+          30
+        ],
+        "y3x": [
+          0,
+          90
+        ],
+        "maxAxis": 1,
+        "ranges": [
+          {
+            "region3x": [
+              81,
+              36,
+              132,
+              96
+            ],
+            "dx": 0,
+            "dy": -1,
+            "inkPixels": 274
+          },
+          {
+            "region3x": [
+              165,
+              27,
+              252,
+              105
+            ],
+            "dx": 0,
+            "dy": 0,
+            "inkPixels": 609
+          },
+          {
+            "region3x": [
+              252,
+              27,
+              339,
+              105
+            ],
+            "dx": 0,
+            "dy": 0,
+            "inkPixels": 519
+          },
+          {
+            "region3x": [
+              339,
+              27,
+              426,
+              105
+            ],
+            "dx": 0,
+            "dy": 0,
+            "inkPixels": 427
+          },
+          {
+            "region3x": [
+              426,
+              27,
+              513,
+              105
+            ],
+            "dx": -1,
+            "dy": 0,
+            "inkPixels": 1247
+          },
+          {
+            "region3x": [
+              513,
+              27,
+              600,
+              105
+            ],
+            "dx": -1,
+            "dy": 0,
+            "inkPixels": 1303
+          },
+          {
+            "region3x": [
+              600,
+              27,
+              687,
+              105
+            ],
+            "dx": -1,
+            "dy": 0,
+            "inkPixels": 1166
+          },
+          {
+            "region3x": [
+              687,
+              27,
+              774,
+              105
+            ],
+            "dx": -1,
+            "dy": 0,
+            "inkPixels": 1177
+          },
+          {
+            "region3x": [
+              774,
+              27,
+              861,
+              105
+            ],
+            "dx": -1,
+            "dy": 0,
+            "inkPixels": 825
+          },
+          {
+            "region3x": [
+              861,
+              27,
+              948,
+              105
+            ],
+            "dx": -1,
+            "dy": 0,
+            "inkPixels": 846
+          }
+        ],
+        "reason": "flag 图标抗锯齿和中点后的文字次像素排布"
+      }
+    ]
+  },
+  "offline-19-light-failure-row": {
+    "design": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/9a-final/offline-scan/offline-19-light-design.png",
+    "app": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/9a-final/offline-scan/offline-19-light-app@3x.png",
+    "designSHA256": "c641a51cf52d0a7e5c877ce54a4d3d745d69be8a1b1a3cac437e50eb610cf357",
+    "appSHA256": "f4b31655c4a6465f1c5c61bb9517596eb0d6137be1014ec2f337e1d2b1bebe16",
+    "method": "在 3x 原图的裁区内分段二值化墨迹，搜索横轴 ±5 和纵轴 ±4 设备像素，选墨迹差像素最少的平移。三联图复核布局和字重。",
+    "bands": [
+      {
+        "band": 0,
+        "yPt": [
+          0,
+          30
+        ],
+        "y3x": [
+          0,
+          90
+        ],
+        "maxAxis": 1,
+        "ranges": [
+          {
+            "region3x": [
+              246,
+              15,
+              333,
+              84
+            ],
+            "dx": 0,
+            "dy": 0,
+            "inkPixels": 1407
+          },
+          {
+            "region3x": [
+              333,
+              15,
+              420,
+              84
+            ],
+            "dx": -1,
+            "dy": 0,
+            "inkPixels": 960
+          },
+          {
+            "region3x": [
+              420,
+              15,
+              507,
+              84
+            ],
+            "dx": -1,
+            "dy": 0,
+            "inkPixels": 1139
+          },
+          {
+            "region3x": [
+              507,
+              15,
+              594,
+              84
+            ],
+            "dx": -1,
+            "dy": 0,
+            "inkPixels": 1438
+          },
+          {
+            "region3x": [
+              594,
+              15,
+              681,
+              84
+            ],
+            "dx": 0,
+            "dy": 0,
+            "inkPixels": 1088
+          },
+          {
+            "region3x": [
+              681,
+              15,
+              768,
+              84
+            ],
+            "dx": 0,
+            "dy": 0,
+            "inkPixels": 937
+          },
+          {
+            "region3x": [
+              768,
+              15,
+              855,
+              84
+            ],
+            "dx": 0,
+            "dy": 0,
+            "inkPixels": 812
+          },
+          {
+            "region3x": [
+              246,
+              84,
+              336,
+              144
+            ],
+            "dx": 0,
+            "dy": 0,
+            "inkPixels": 727
+          },
+          {
+            "region3x": [
+              336,
+              84,
+              426,
+              144
+            ],
+            "dx": 0,
+            "dy": 0,
+            "inkPixels": 673
+          },
+          {
+            "region3x": [
+              426,
+              84,
+              516,
+              144
+            ],
+            "dx": 0,
+            "dy": 0,
+            "inkPixels": 487
+          },
+          {
+            "region3x": [
+              516,
+              84,
+              606,
+              144
+            ],
+            "dx": 0,
+            "dy": 0,
+            "inkPixels": 546
+          }
+        ],
+        "reason": "标题数字和 JP 字形混排行进宽度的次像素差"
+      }
+    ]
+  },
+  "offline-19-dark-failure-row": {
+    "design": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/9a-final/offline-scan/offline-19-dark-design.png",
+    "app": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/9a-final/offline-scan/offline-19-dark-app@3x.png",
+    "designSHA256": "2f1af93ac4d72522acd4bc31907f5d95cac5b7f4aa407326d59ee21002b4062f",
+    "appSHA256": "87b102dbcbd523d98614c4838b88b03c4749011f7b5a64e15a55cb4d03acd1b7",
+    "method": "在 3x 原图的裁区内分段二值化墨迹，搜索横轴 ±5 和纵轴 ±4 设备像素，选墨迹差像素最少的平移。三联图复核布局和字重。",
+    "bands": [
+      {
+        "band": 0,
+        "yPt": [
+          0,
+          30
+        ],
+        "y3x": [
+          0,
+          90
+        ],
+        "maxAxis": 1,
+        "ranges": [
+          {
+            "region3x": [
+              246,
+              15,
+              333,
+              84
+            ],
+            "dx": 0,
+            "dy": 0,
+            "inkPixels": 1406
+          },
+          {
+            "region3x": [
+              333,
+              15,
+              420,
+              84
+            ],
+            "dx": -1,
+            "dy": 0,
+            "inkPixels": 960
+          },
+          {
+            "region3x": [
+              420,
+              15,
+              507,
+              84
+            ],
+            "dx": -1,
+            "dy": 0,
+            "inkPixels": 1135
+          },
+          {
+            "region3x": [
+              507,
+              15,
+              594,
+              84
+            ],
+            "dx": -1,
+            "dy": 0,
+            "inkPixels": 1434
+          },
+          {
+            "region3x": [
+              594,
+              15,
+              681,
+              84
+            ],
+            "dx": 0,
+            "dy": 0,
+            "inkPixels": 1085
+          },
+          {
+            "region3x": [
+              681,
+              15,
+              768,
+              84
+            ],
+            "dx": 0,
+            "dy": 0,
+            "inkPixels": 935
+          },
+          {
+            "region3x": [
+              768,
+              15,
+              855,
+              84
+            ],
+            "dx": 0,
+            "dy": 0,
+            "inkPixels": 808
+          },
+          {
+            "region3x": [
+              246,
+              84,
+              336,
+              144
+            ],
+            "dx": 0,
+            "dy": 0,
+            "inkPixels": 727
+          },
+          {
+            "region3x": [
+              336,
+              84,
+              426,
+              144
+            ],
+            "dx": 0,
+            "dy": 0,
+            "inkPixels": 675
+          },
+          {
+            "region3x": [
+              426,
+              84,
+              516,
+              144
+            ],
+            "dx": 0,
+            "dy": 0,
+            "inkPixels": 495
+          },
+          {
+            "region3x": [
+              516,
+              84,
+              606,
+              144
+            ],
+            "dx": 0,
+            "dy": 0,
+            "inkPixels": 553
+          }
+        ],
+        "reason": "标题数字和 JP 字形混排行进宽度的次像素差"
+      }
+    ]
+  }
+}

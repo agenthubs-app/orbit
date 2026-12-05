@@ -7,14 +7,14 @@
 
 | 归属 | 数量 |
 | --- | --- |
-| 能断网看（本地优先） | 42 |
+| 能断网看（本地优先） | 43 |
 | └ 由 Sprint 0108 实现 | 8 |
 | └ 由 Sprint 0118 实现 | 4 |
 | └ 由 Sprint 0119 实现 | 4 |
 | └ 由 Sprint 0131 实现 | 13 |
-| 只能在线 | 64 |
-| 不读账号数据（布局、跳转、本机设置） | 88 |
-| 合计（路由文件） | 194 |
+| 只能在线 | 63 |
+| 不读账号数据（布局、跳转、本机设置） | 89 |
+| 合计（路由文件） | 195 |
 
 「本机副本」有两种：**同步域**（注册表 v2，服务器按租约增量下发，见 `repos/orbits/features/sync/domain-registry.ts`）和 **页面副本**（0131：服务器实时算出的页面，上次联网读到的那一份，
 按租约的授权纪元保存和清除，见 `src/data/sync/page-copies.ts` 和威胁模型第 2 节「页面副本」）。断网时页面顶部是 0108 的琥珀色提示条「无法连接 · 显示截至 X 的内容」，写入入口标「需要联网」。
@@ -65,6 +65,7 @@
 | `/home/events` | 推荐活动（旧入口） | 0131 | 页面副本 public-events | 「截至」；显示最近一次看到的列表 |
 | `/events/:id/operations/check-in` | 受付（R17：名前検索 · 到着 · 取り消す · 当日枠 · QR） | R17 | /api/host/events/:id/kiosk（在线）；本机名单缓存 kiosk_roster（expo-sqlite，GET /kiosk/roster 成功后才存，TTL = cacheUntil，没有权限即清） | 用本机名单搜索并记到着；到着进本机队列（expo-sqlite），联网后按幂等键补发；撤销与当日枠需要联网 |
 | `/search` | 検索（人・イベント・会話；R30） | LF11 | 人在本机联系人域里搜（服务器同一条联系人搜索规则，分组排序用共用的 shared/compute/global-search）；活动和会话每次查询问一次 /api/search/global?types=events,conversations（会话的正文搜索只有服务器能做）；没有可读的本机库时整页走服务器；最近搜索按账号存在这台设备（LF5） | 人照常搜；会话按本机 AI 会话的标题和预览搜；活动显示「要联网后才能搜」 |
+| `/contacts/new/scan` | 名刺をスキャン（相机权限、表 / 裏连拍、相册多选，建 v2 批次上传；R12、9a） | 9a | 本机 App 文档目录的照片及按账号隔离的队列；联网时沿用 /api/contact-drafts/business-card/batches/v2 | 相机和相册可用；照片与待读进度保存到本机，联网后按序识别，失败项可以单张重试或删除 |
 
 ## 只能在线
 
@@ -108,7 +109,6 @@
 | `/events/assess` | イベント評価の入力（URL / ポスター / 3項目 / 参加コード；R26） | 名片识别（上传图片、OCR）：读取页面与评分在服务器进行 | /api/events/assessments、/api/events/assessments/posters | 显示「需要联网」空状态（不是报错页），联网后点「重试」 |
 | `/events/assessments/[id]` | 評価結果 / 読み取れない時（R26） | 名片识别（上传图片、OCR）：分数按当前计划在服务器重算 | /api/events/assessments/[id] | 显示「需要联网」空状态（不是报错页），联网后点「重试」 |
 | `/contacts/new/manual` | 手入力（名字即可保存，即时查重与统合，5 秒撤销；R12） | 名片识别（上传图片、OCR）：保存联系人与查重是服务器写入 / 查询 | /api/contacts/manual、/api/contacts/manual/duplicates、/api/contacts/manual/organizations、/api/events | 显示「需要联网」空状态（不是报错页），联网后点「重试」 |
-| `/contacts/new/scan` | 名刺をスキャン（はじめての方へ、相机权限、表 / 裏连拍、相册多选，建 v2 批次上传；R12） | 名片识别（上传图片、OCR）：名片识别要上传图片在服务器读取 | /api/contact-drafts/business-card/batches/v2 | 显示「需要联网」空状态（不是报错页），联网后点「重试」 |
 | `/contacts/new/scan/:batchId` | 名刺の読み取り → 自動で人脈へ → まとめて確認 → 完成（R12） | 名片识别（上传图片、OCR）：读取在服务器进行，确认是写入 | /api/contact-drafts/business-card/batches/v2/:id、/api/agent/event-attribution/candidates | 显示「需要联网」空状态（不是报错页），联网后点「重试」 |
 | `/contacts/new/drafts` | 確認待ちの下書き（确认 / 丢弃，?eventId= 参加者取り込み；R12） | 名片识别（上传图片、OCR）：草稿队列与确认在服务器 | /api/contact-drafts、/api/contact-drafts/event-attendees/import | 显示「需要联网」空状态（不是报错页），联网后点「重试」 |
 | `/contacts/new/import` | 取り込み（連絡先：説明 → 権限 → 選ぶ → 取り込み中；LinkedIn：3 ステップ → CSV / ZIP を選ぶ；R16） | 需要服务器实时计算：导入批次在服务器建立与查重；只上传选中的人 | /api/contacts/import | 显示「需要联网」空状态（不是报错页），联网后点「重试」 |
@@ -210,6 +210,7 @@
 | `/showcase/ns/host-create` | NS 主催创建预览像素门禁页（E3 画板 44–46） | 内置示例与画板封面 | 照常显示示例，未缓存的封面不可用 |
 | `/showcase/ns/global-state` | NS 全局状态像素门禁页（E2 画板 36–38） | 内置示例 | 照常显示示例 |
 | `/showcase/ns/global-states` | NS 全局状态像素门禁页（D2b） | 内置示例 | 照常显示示例 |
+| `/showcase/ns/offline-scan` | NS 断网暂存名片像素门禁页（9a） | 内置示例 | 照常显示示例 |
 | `/showcase/ns/help` | NS 帮助像素门禁页（E2 画板 34–35） | 内置示例 | 照常显示示例 |
 | `/showcase/ns/match-confirm` | NS マッチング情報の確認像素门禁页（G1 画板 82–85） | 内置示例 | 照常显示示例 |
 | `/showcase/ns/meeting-detail` | NS 面談の詳細像素门禁页（G1 画板 79–81） | 内置示例 | 照常显示示例 |
@@ -276,7 +277,7 @@
 | `app/contacts/new/import/index.tsx` | `/contacts/new/import` | online-only |
 | `app/contacts/new/invite.tsx` | `/contacts/new/invite` | online-only |
 | `app/contacts/new/manual.tsx` | `/contacts/new/manual` | online-only |
-| `app/contacts/new/scan.tsx` | `/contacts/new/scan` | online-only |
+| `app/contacts/new/scan.tsx` | `/contacts/new/scan` | local-first (9a) |
 | `app/contacts/new/scan/[batchId].tsx` | `/contacts/new/scan/:batchId` | online-only |
 | `app/contacts/reach/[id].tsx` | `/contacts/reach/:id` | local-first (R42) |
 | `app/dashboard.tsx` | `/dashboard` | device-only |
@@ -406,6 +407,7 @@
 | `app/showcase/ns/network-analysis.tsx` | `/showcase/ns/network-analysis` | device-only |
 | `app/showcase/ns/network-detail.tsx` | `/showcase/ns/network-detail` | device-only |
 | `app/showcase/ns/network.tsx` | `/showcase/ns/network` | device-only |
+| `app/showcase/ns/offline-scan.tsx` | `/showcase/ns/offline-scan` | device-only |
 | `app/showcase/ns/onboarding.tsx` | `/showcase/ns/onboarding` | device-only |
 | `app/showcase/ns/public.tsx` | `/showcase/ns/public` | device-only |
 | `app/showcase/ns/search.tsx` | `/showcase/ns/search` | device-only |
