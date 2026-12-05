@@ -34,6 +34,16 @@ mkdirSync(out, { recursive: true });
 
 const sh = (cmd, a) => execFileSync(cmd, a, { encoding: "utf8" });
 
+// —— Tab 栏贴底：集中处理的已批准偏离（唯一一处）——
+// 2026-12-04 用户决定：「tabbar 应该比较靠底，而不是浮在当间儿」。对标 iOS 系统悬浮 Tab 栏：同一模拟器（Orbit NS 16e，iOS 27）
+// 打开 ファイル / ヘルスケア 实测，系统胶囊下沿在 3x 原图 y≈2469.5 / 2532 → 离屏底 20.8pt。App 的 NsTabBar 离底由「安全区 34 + 8 = 42」
+// 改为 nsTabBarBottom() = 安全区 34 − 13 = 21（src/ns/tokens.ts），整条胶囊比设计稿对位位置低 21pt；胶囊本身（尺寸 / 颜色 / 图标 / 文字）不变。
+// 设计稿（Web 手机稿，Tab 栏 bottom 14）没有这个偏离，所以凡是画 Tab 栏胶囊的区域，App 侧 y 一律加 TAB_BAR_DROP 再比：
+//   - 区域 name === "tab"（各套件的 Tab 栏带），或区域写了 "tabBar": true（Tab 栏所在、名字不叫 tab 的带）。
+// 不许在归因文件里把 Tab 栏位移登记成 [raster] / [data]。--no-tab-drop 可复现旧位置（只用于对照）。
+const TAB_BAR_DROP = args["no-tab-drop"] ? 0 : 21;
+const tabShift = (r) => (r.name === "tab" || r.tabBar === true ? TAB_BAR_DROP : 0);
+
 async function designPng(browser, view, theme) {
   const file = join(out, `${view.id}-${theme}-design.png`);
   const ctx = await browser.newContext({ viewport: { width: 1700, height: 1100 }, deviceScaleFactor: 3, locale: "ja-JP" });
@@ -118,7 +128,7 @@ for (const view of suite.views) {
     const probe = view.regions[0];
     const cmp = (png, y, h) => lib.crop(png, 0, Math.round(y), 390, Math.round(h));
     let off = 0, n = 0;
-    const dd = cmp(d1, probe.design[0], probe.design[1]), aa = cmp(whole, probe.app[0], probe.app[1]);
+    const dd = cmp(d1, probe.design[0], probe.design[1]), aa = cmp(whole, probe.app[0] + tabShift(probe), probe.app[1]);
     for (let i = 0; i < Math.min(dd.data.length, aa.data.length); i += 16) { n++; if (Math.abs(dd.data[i] - aa.data[i]) > 40) off++; }
     if (off / n < 0.12) break;
     console.log(`${view.id}-${theme}: 画面像是不在目标页（${(off / n).toFixed(2)}），重新打开`);
@@ -129,7 +139,7 @@ for (const view of suite.views) {
       // 先在 3x 原图上裁（区域可写小数点，如画板里 676.2 起的底部面板），再按面积平均缩到 1x。
       const cut = (png, y, h) => lib.resize(lib.crop(png, 0, Math.round(y * 3), 1170, Math.round(h * 3)), 390, Math.round(h));
       const d = cut(design, r.design[0], r.design[1]);
-      const a = cut(app, r.app[0], r.app[1]);
+      const a = cut(app, r.app[0] + tabShift(r), r.app[1]);
       lib.writePng(join(dir, "design.png"), d);
       lib.writePng(join(dir, "app.png"), a);
       const key = `${view.id}-${theme}-${r.name}`;

@@ -20,7 +20,7 @@ import { useMobileViewport } from "../../../platform/use-mobile-viewport";
 import { MAIN_TAB_PATHS } from "../../../view-models/app-navigation";
 import { NsText } from "../../NsText";
 import { createNsStyles } from "../../theme";
-import { nsSize } from "../../tokens";
+import { nsSize, nsTabBarBottom } from "../../tokens";
 
 const tabs = [
   { id: "home", copyKey: "home", icon: "home" },
@@ -44,7 +44,7 @@ export function EventPrepTabBar() {
   return (
     <View
       pointerEvents="box-none"
-      style={[s.dock, { bottom: insets.bottom + nsSize.tabAboveSafeArea }]}
+      style={[s.dock, { bottom: nsTabBarBottom(insets.bottom) }]}
     >
       <View
         accessibilityRole="tablist"

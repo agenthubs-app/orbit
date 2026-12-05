@@ -14,7 +14,7 @@
 
 2026-10-18 补充（改版 R11a）：`/contacts/pipeline`（`ContactPipelineScreen`，关系推进看板）已删除（R11-12），下表从 57 条减为 56 条；`/contacts`、`/contacts/[id]` 换为新人脈一覧 / 連絡先詳細，`/contacts/list` 改为跳到 `/contacts`。
 
-2026-10-18 补充（改版 R11b）：`/contacts/dashboard` 换为人脈分析（`NetworkAnalysisScreen`），`/contacts/analysis/[dimension]/[bucketId]` 换为人脈分析の名簿（`NetworkAnalysisListScreen`），`/contacts/graph` 改为跳到 `/contacts/dashboard?tab=structure`；旧 `ContactsDashboardScreen` / `ContactStructureDetailScreen` 已删除，条数不变。
+2026-10-18 补充（改版 R11b）：`/contacts/dashboard` 换为人脈分析（`NetworkAnalysisScreen`），`/contacts/analysis/[dimension]/[bucketId]` 换为人脈分析の名簿（`NetworkAnalysisListScreen`），`/contacts/graph` 改为跳到 `/contacts/dashboard?tab=structure`；旧 `ContactsDashboardScreen` / `ContactStructureDetailScreen` 已删除，条数不变。2026-12-05（P1）：两条路由换为新风格 `NsAnalysisScreen` / `NsAnalysisDrillScreen`，旧 `NetworkAnalysisScreen` / `NetworkAnalysisListScreen` / `AnalysisViews` 已删除。
 
 沿用已确认的蓝灰浅深色和原生排版，将统一页头、开放分区、表单及操作层级覆盖到全 App，不改变业务、API、权限或导航行为。
 
@@ -104,9 +104,9 @@ Tasks 1–5 的领域实现、修补及独立复审已经闭合，58 个真实 `
 | `/contacts/list` | `Redirect` | alias | `.tmp/app-wide-style/after/task2/native-route-observations.json`: success（R11a 起跳到 `/contacts`） | `tests/network-screen.test.tsx`: 列表在 `/contacts` |
 | `/contacts/[id]` | `NsContactScreen` | screen | `.tmp/app-wide-style/after/task2/native-detail-observation.json`: success（R11a 换为連絡先詳細；2026-11-30 NS 新风格人物ページ，门禁 scripts/visual/ns-views/contact.json） | `tests/network-screen.test.tsx`: 详情、招待连接、删除与撤回 |
 | `/contacts/new` | `AddContactScreen` | screen | `.tmp/app-wide-style/after/task2/native-route-observations.json`: success（R12 重写为「人脈を追加」，新原生走查待 R12 模拟器走查） | `tests/add-contact-screens.test.tsx`: 入口（招待 / その他隐藏、下書き件数）、名刺・手入力・下書き |
-| `/contacts/dashboard` | `NetworkAnalysisScreen` | screen | `.tmp/app-wide-style/after/task2/native-route-observations.json`: success（R11b 换为人脈分析：锁定 / 構造 / 機会 / インサイト；新原生走查待 R11b 模拟器走查） | `tests/network-analysis-screen.test.tsx`: 锁定、参考値、構造数字与下钻、機会、インサイト与見立て、离线 |
+| `/contacts/dashboard` | `NsAnalysisScreen` | screen | `.tmp/app-wide-style/after/task2/native-route-observations.json`: success；2026-12-05 P1 换为新风格 A2（画板 1–4、6–8 原生门禁浅深全过，证据 /Users/li/orbit-sprint-evidence/new-style/app-P1/item45 + rerun1） | `tests/ns-network-analysis-screen.test.tsx`: 锁定、参考値、構造、機会、インサイト、离线、路由 |
 | `/contacts/graph` | `Redirect → /contacts/dashboard?tab=structure` | redirect | `.tmp/app-wide-style/after/task2/native-route-observations.json`: success（R11b 起跳到人脈分析「構造」） | `tests/network-analysis-screen.test.tsx`: 旧链接跳到 `?tab=structure` |
-| `/contacts/analysis/[dimension]/[bucketId]` | `NetworkAnalysisListScreen` | screen | `.tmp/app-wide-style/after/task2/native-route-observations.json`: NOT_FOUND，未冒充成功（R11b 换为人脈分析の名簿，新原生走查待 R11b） | `tests/network-analysis-screen.test.tsx`: 段階の内訳、並び順、翻页、行打开連絡先、锁定深链 |
+| `/contacts/analysis/[dimension]/[bucketId]` | `NsAnalysisDrillScreen` | screen | `.tmp/app-wide-style/after/task2/native-route-observations.json`: NOT_FOUND（旧走查）；2026-12-05 P1 换为新风格 A2（画板 5 原生门禁浅深全过） | `tests/ns-network-analysis-screen.test.tsx`: 下钻、旧参数、翻页排序、锁定深链 |
 | `/contacts/all-actions` | `LegacyTaskRedirect → /task?seg=todo&section=decisions` | redirect | `.tmp/app-wide-style/after/task4/native-route-observations.json`: 旧屏历史空态；R20a 新跳转原生待验 | `tests/task-container.test.tsx`: entry 参数跳转契约 |
 | `/events` | `NsEventsScreen` | screen | `.tmp/app-wide-style/after/task3/native-route-observations.json`: success（R26 / R27 换为 イベント主页）；2026-11-30 NS イベント · 探す（events-mobile.html）像素门禁见 `scripts/visual/ns-views/events.json`；`?tab=going` · `?tab=assess` 仍是旧 EventsHome 两段 | `tests/events-record-cover.test.tsx`: 探す 时期规则 / 参加予定 区；`tests/ns-events-model.test.ts`: 取数规则；`tests/shell-back-restore.test.tsx`: 根布局画唯一底栏 |
 | `/events/[id]` | `EventDetailPage` | screen | `build/harness-state/evidence/redesign-R27/run-01/native-route-observations.json`: success（A-R27-14/15/16） | `tests/r27-journey-routes.test.ts`: 路由指向 R27 新屏 |

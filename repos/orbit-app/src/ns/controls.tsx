@@ -32,7 +32,9 @@ export function NsSheet({ visible, onClose, title, subtitle, closeLabel, childre
           <Icon name="x" size={13 as IconSize} color={c.ink2} />
         </UiPressable>
       </View>
-      <ScrollView bounces={false} contentContainerStyle={s.body} keyboardShouldPersistTaps="handled">{children}</ScrollView>
+      {/* 滚动视口横向铺满面板（抵消面板左右 24 的内边距，内容再用同样的 24 缩回去）：内容位置不变，
+          但贴着内容右缘的外描边 / 外投影（如 B3 画板 45 深色「コピー」按钮的 1px 外环）不再被 ScrollView 视口裁掉。 */}
+      <ScrollView bounces={false} style={s.bodyScroll} contentContainerStyle={s.body} keyboardShouldPersistTaps="handled">{children}</ScrollView>
       {footer ? <NsButtonRow>{footer}</NsButtonRow> : null}
     </NsSheetFrame>
   );
@@ -206,10 +208,12 @@ export function NsNoteStrong({ children }: { children: ReactNode }) {
   return <NsText style={s.noteStrong}>{children}</NsText>;
 }
 
+/** .mw-sheet 左右内边距。 */
+const SHEET_PAD_X = 24;
 const useStyles = createNsStyles((c, dark) => StyleSheet.create({
   overlay: { backgroundColor: "rgba(20, 16, 28, 0.38)" },
   anchor: { flex: 1, justifyContent: "flex-end" },
-  sheet: { backgroundColor: c.card, borderTopLeftRadius: 20, borderTopRightRadius: 20, paddingTop: 8, paddingHorizontal: 24, paddingBottom: 28, overflow: "hidden" },
+  sheet: { backgroundColor: c.card, borderTopLeftRadius: 20, borderTopRightRadius: 20, paddingTop: 8, paddingHorizontal: SHEET_PAD_X, paddingBottom: 28, overflow: "hidden" },
   grabArea: { alignItems: "center", paddingBottom: 16 },
   grab: { width: 36, height: 5, borderRadius: 3, backgroundColor: c.ink4 },
   head: { flexDirection: "row", alignItems: "center", gap: 8, height: 44 },
@@ -219,7 +223,8 @@ const useStyles = createNsStyles((c, dark) => StyleSheet.create({
   titleSolo: { lineHeight: 20 },
   subtitle: { color: c.ink2, fontSize: 12, lineHeight: 18 },
   close: { width: 24, height: 24, borderRadius: 6, alignItems: "center", justifyContent: "center", backgroundColor: dark ? c.well : c.card, ...(dark ? {} : { boxShadow: `inset 0 0 0 1px ${c.line}` }) },
-  body: { gap: 12, paddingTop: 12 },
+  bodyScroll: { marginHorizontal: -SHEET_PAD_X },
+  body: { gap: 12, paddingTop: 12, paddingHorizontal: SHEET_PAD_X },
   foot: { flexDirection: "row", gap: 8, marginTop: 16 },
   fld: { gap: 6 },
   fldLabel: { height: 20, flexDirection: "row", alignItems: "center" },

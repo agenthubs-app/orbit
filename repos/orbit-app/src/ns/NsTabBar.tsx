@@ -15,7 +15,7 @@ import { useMobileViewport } from "../platform/use-mobile-viewport";
 import { MAIN_TAB_PATHS, type MainTab } from "../view-models/app-navigation";
 import { Icon } from "../components/ui/Icon";
 import { createNsStyles } from "./theme";
-import { nsSize } from "./tokens";
+import { nsSize, nsTabBarBottom } from "./tokens";
 
 const TABS = [
   { id: "home", copyKey: "home", icon: "home" },
@@ -43,7 +43,7 @@ export function NsTabBar({ active, onNavigate, alignIconTracks = false }: { acti
   const placedIcons = measureIcons && trackWidth >= ICON_SIZE;
   if (keyboardVisible) return null;
   return (
-    <View pointerEvents="box-none" style={[s.dock, { bottom: insets.bottom + nsSize.tabAboveSafeArea }]}>
+    <View pointerEvents="box-none" style={[s.dock, { bottom: nsTabBarBottom(insets.bottom) }]}>
       <View accessibilityRole="tablist" accessibilityLabel={copy.nav.main} style={s.bar}
         onLayout={measureIcons ? (event) => setBarWidth(event.nativeEvent.layout.width) : undefined}>
         {c.tabBlur ? (

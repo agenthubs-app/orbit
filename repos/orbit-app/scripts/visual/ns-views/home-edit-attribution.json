@@ -1,44 +1,11 @@
 {
-  "he-b41-dark-page": {
-    "3": "[raster] 带3 原稿 b41 y=134–164pt：同一内容逐块对齐，字形 / 圆角 / 投影抗锯齿差（mismatch 0.0276）；3x 原图实测最大偏差 1 设备像素（对齐后残差 0.035）。量法：3× 原图按 65pt 宽分块，±5 设备像素整数平移找最小差（bm.mjs，ΔRGB>60 计不同）。证据：/Users/li/orbit-sprint-evidence/new-style/app-G2b/r2 + /Users/li/orbit-sprint-evidence/new-style/app-G2b/r3（bm-all.txt）",
-    "18": "[raster] 带18 原稿 b41 y=584–614pt：同一内容逐块对齐，字形 / 圆角 / 投影抗锯齿差（mismatch 0.0391）；3x 原图实测最大偏差 1 设备像素（对齐后残差 0.107）。量法：3× 原图按 65pt 宽分块，±5 设备像素整数平移找最小差（bm.mjs，ΔRGB>60 计不同）。证据：/Users/li/orbit-sprint-evidence/new-style/app-G2b/r2 + /Users/li/orbit-sprint-evidence/new-style/app-G2b/r3（bm-all.txt）",
-    "14": "[raster] 带14 原稿 b41 y=464–494pt：编辑小卡 / 空位的 1px 虚线描边：Chrome 与 iOS CoreGraphics 的点划长度与起点相位不同（虚线段错开 4–5 设备像素，逐块平移残差不随平移下降，不是位移）；卡片外框、把手、标题、× 按钮与缩略位置 ≤1 设备像素。 实测：3x 原图按 65pt 分块 ±5 设备像素整数平移，最大 4 设备像素，平移后残差 0.029（mismatch 0.0279）。证据：/Users/li/orbit-sprint-evidence/new-style/app-G2b/r2、r3（bm-all.txt）。",
-    "15": "[raster] 带15 原稿 b41 y=494–524pt：编辑小卡 / 空位的 1px 虚线描边：Chrome 与 iOS CoreGraphics 的点划长度与起点相位不同（虚线段错开 4–5 设备像素，逐块平移残差不随平移下降，不是位移）；卡片外框、把手、标题、× 按钮与缩略位置 ≤1 设备像素。 实测：3x 原图按 65pt 分块 ±5 设备像素整数平移，最大 5 设备像素，平移后残差 0.027（mismatch 0.0289）。证据：/Users/li/orbit-sprint-evidence/new-style/app-G2b/r2、r3（bm-all.txt）。",
-    "19": "[raster] 带19 原稿 b41 y=614–644pt：编辑小卡 / 空位的 1px 虚线描边：Chrome 与 iOS CoreGraphics 的点划长度与起点相位不同（虚线段错开 4–5 设备像素，逐块平移残差不随平移下降，不是位移）；卡片外框、把手、标题、× 按钮与缩略位置 ≤1 设备像素。 实测：3x 原图按 65pt 分块 ±5 设备像素整数平移，最大 5 设备像素，平移后残差 0.037（mismatch 0.0303）。证据：/Users/li/orbit-sprint-evidence/new-style/app-G2b/r2、r3（bm-all.txt）。",
-    "22": "[raster] 带22 原稿 b41 y=704–734pt：编辑小卡 / 空位的 1px 虚线描边：Chrome 与 iOS CoreGraphics 的点划长度与起点相位不同（虚线段错开 4–5 设备像素，逐块平移残差不随平移下降，不是位移）；卡片外框、把手、标题、× 按钮与缩略位置 ≤1 设备像素。 实测：3x 原图按 65pt 分块 ±5 设备像素整数平移，最大 4 设备像素，平移后残差 0.037（mismatch 0.0258）。证据：/Users/li/orbit-sprint-evidence/new-style/app-G2b/r2、r3（bm-all.txt）。"
-  },
-  "he-b41-end-dark-page": {
-    "5": "[raster] 带5 原稿 b41 y=589–619pt：同一内容逐块对齐，字形 / 圆角 / 投影抗锯齿差（mismatch 0.0344）；3x 原图实测最大偏差 1 设备像素（对齐后残差 0.091）。量法：3× 原图按 65pt 宽分块，±5 设备像素整数平移找最小差（bm.mjs，ΔRGB>60 计不同）。证据：/Users/li/orbit-sprint-evidence/new-style/app-G2b/r2 + /Users/li/orbit-sprint-evidence/new-style/app-G2b/r3（bm-all.txt）",
-    "0": "[raster] 带0 原稿 b41 y=439–469pt：编辑小卡 / 空位的 1px 虚线描边：Chrome 与 iOS CoreGraphics 的点划长度与起点相位不同（虚线段错开 4–5 设备像素，逐块平移残差不随平移下降，不是位移）；卡片外框、把手、标题、× 按钮与缩略位置 ≤1 设备像素。 实测：3x 原图按 65pt 分块 ±5 设备像素整数平移，最大 5 设备像素，平移后残差 0.040（mismatch 0.0375）。证据：/Users/li/orbit-sprint-evidence/new-style/app-G2b/r2、r3（bm-all.txt）。",
-    "2": "[raster] 带2 原稿 b41 y=499–529pt：编辑小卡 / 空位的 1px 虚线描边：Chrome 与 iOS CoreGraphics 的点划长度与起点相位不同（虚线段错开 4–5 设备像素，逐块平移残差不随平移下降，不是位移）；卡片外框、把手、标题、× 按钮与缩略位置 ≤1 设备像素。 实测：3x 原图按 65pt 分块 ±5 设备像素整数平移，最大 5 设备像素，平移后残差 0.040（mismatch 0.0407）。证据：/Users/li/orbit-sprint-evidence/new-style/app-G2b/r2、r3（bm-all.txt）。",
-    "6": "[raster] 带6 原稿 b41 y=619–649pt：编辑小卡 / 空位的 1px 虚线描边：Chrome 与 iOS CoreGraphics 的点划长度与起点相位不同（虚线段错开 4–5 设备像素，逐块平移残差不随平移下降，不是位移）；卡片外框、把手、标题、× 按钮与缩略位置 ≤1 设备像素。 实测：3x 原图按 65pt 分块 ±5 设备像素整数平移，最大 5 设备像素，平移后残差 0.036（mismatch 0.0285）。证据：/Users/li/orbit-sprint-evidence/new-style/app-G2b/r2、r3（bm-all.txt）。",
-    "9": "[raster] 带9 原稿 b41 y=709–739pt：编辑小卡 / 空位的 1px 虚线描边：Chrome 与 iOS CoreGraphics 的点划长度与起点相位不同（虚线段错开 4–5 设备像素，逐块平移残差不随平移下降，不是位移）；卡片外框、把手、标题、× 按钮与缩略位置 ≤1 设备像素。 实测：3x 原图按 65pt 分块 ±5 设备像素整数平移，最大 5 设备像素，平移后残差 0.019（mismatch 0.0255）。证据：/Users/li/orbit-sprint-evidence/new-style/app-G2b/r2、r3（bm-all.txt）。",
-    "12": "[raster] 带12 原稿 b41 y=799–829pt：编辑小卡 / 空位的 1px 虚线描边：Chrome 与 iOS CoreGraphics 的点划长度与起点相位不同（虚线段错开 4–5 设备像素，逐块平移残差不随平移下降，不是位移）；卡片外框、把手、标题、× 按钮与缩略位置 ≤1 设备像素。 实测：3x 原图按 65pt 分块 ±5 设备像素整数平移，最大 5 设备像素，平移后残差 0.020（mismatch 0.0271）。证据：/Users/li/orbit-sprint-evidence/new-style/app-G2b/r2、r3（bm-all.txt）。"
-  },
   "he-b41-end-dark-tab": {
     "1": "[raster] 带1 原稿 b41 y=1066–1096pt：同一内容逐块对齐，字形 / 圆角 / 投影抗锯齿差（mismatch 0.022）；3x 原图实测最大偏差 1 设备像素（对齐后残差 0.023）。量法：3× 原图按 65pt 宽分块，±5 设备像素整数平移找最小差（bm.mjs，ΔRGB>60 计不同）。证据：/Users/li/orbit-sprint-evidence/new-style/app-G2b/r2 + /Users/li/orbit-sprint-evidence/new-style/app-G2b/r3（bm-all.txt）",
     "0": "[raster] 带0 原稿 b41 y=1036–1066pt：底部胶囊标签栏（共用 NsTabBar，未改；与 task / home / event-detail 套件同一处）：5 格宽 68.39pt 小数位，Chrome 按小数位置抗锯齿图标与字形，逐块整数平移最大 2 设备像素且只在左右两格（中间格 ≤1），选中底与胶囊几何一致。 实测：3x 原图按 65pt 分块 ±5 设备像素整数平移，最大 2 设备像素，平移后残差 0.014（mismatch 0.0204）。证据：/Users/li/orbit-sprint-evidence/new-style/app-G2b/r2、r3（bm-all.txt）。"
   },
-  "he-b41-end-light-page": {
-    "4": "[raster] 带4 原稿 b41 y=559–589pt：同一内容逐块对齐，字形 / 圆角 / 投影抗锯齿差（mismatch 0.0262）；3x 原图实测最大偏差 1 设备像素（对齐后残差 0.034）。量法：3× 原图按 65pt 宽分块，±5 设备像素整数平移找最小差（bm.mjs，ΔRGB>60 计不同）。证据：/Users/li/orbit-sprint-evidence/new-style/app-G2b/r2 + /Users/li/orbit-sprint-evidence/new-style/app-G2b/r3（bm-all.txt）",
-    "5": "[raster] 带5 原稿 b41 y=589–619pt：同一内容逐块对齐，字形 / 圆角 / 投影抗锯齿差（mismatch 0.0462）；3x 原图实测最大偏差 1 设备像素（对齐后残差 0.100）。量法：3× 原图按 65pt 宽分块，±5 设备像素整数平移找最小差（bm.mjs，ΔRGB>60 计不同）。证据：/Users/li/orbit-sprint-evidence/new-style/app-G2b/r2 + /Users/li/orbit-sprint-evidence/new-style/app-G2b/r3（bm-all.txt）",
-    "0": "[raster] 带0 原稿 b41 y=439–469pt：编辑小卡 / 空位的 1px 虚线描边：Chrome 与 iOS CoreGraphics 的点划长度与起点相位不同（虚线段错开 4–5 设备像素，逐块平移残差不随平移下降，不是位移）；卡片外框、把手、标题、× 按钮与缩略位置 ≤1 设备像素。 实测：3x 原图按 65pt 分块 ±5 设备像素整数平移，最大 5 设备像素，平移后残差 0.042（mismatch 0.0386）。证据：/Users/li/orbit-sprint-evidence/new-style/app-G2b/r2、r3（bm-all.txt）。",
-    "2": "[raster] 带2 原稿 b41 y=499–529pt：拖动中的卡（rotate −1.2°）：Chrome 与 iOS 对旋转后的圆角边、封面图与 1px 主色描边按不同采样抗锯齿；卡片外框、标题、三张封面位置放大核对一致，逐块平移残差不随平移下降（不是位移）。 实测：3x 原图按 65pt 分块 ±5 设备像素整数平移，最大 3 设备像素，平移后残差 0.068（mismatch 0.0374）。证据：/Users/li/orbit-sprint-evidence/new-style/app-G2b/r2、r3（bm-all.txt）。",
-    "6": "[raster] 带6 原稿 b41 y=619–649pt：拖动中的卡（rotate −1.2°）：Chrome 与 iOS 对旋转后的圆角边、封面图与 1px 主色描边按不同采样抗锯齿；卡片外框、标题、三张封面位置放大核对一致，逐块平移残差不随平移下降（不是位移）。 实测：3x 原图按 65pt 分块 ±5 设备像素整数平移，最大 4 设备像素，平移后残差 0.094（mismatch 0.0456）。证据：/Users/li/orbit-sprint-evidence/new-style/app-G2b/r2、r3（bm-all.txt）。",
-    "9": "[raster] 带9 原稿 b41 y=709–739pt：编辑小卡 / 空位的 1px 虚线描边：Chrome 与 iOS CoreGraphics 的点划长度与起点相位不同（虚线段错开 4–5 设备像素，逐块平移残差不随平移下降，不是位移）；卡片外框、把手、标题、× 按钮与缩略位置 ≤1 设备像素。 实测：3x 原图按 65pt 分块 ±5 设备像素整数平移，最大 5 设备像素，平移后残差 0.020（mismatch 0.0292）。证据：/Users/li/orbit-sprint-evidence/new-style/app-G2b/r2、r3（bm-all.txt）。",
-    "12": "[raster] 带12 原稿 b41 y=799–829pt：编辑小卡 / 空位的 1px 虚线描边：Chrome 与 iOS CoreGraphics 的点划长度与起点相位不同（虚线段错开 4–5 设备像素，逐块平移残差不随平移下降，不是位移）；卡片外框、把手、标题、× 按钮与缩略位置 ≤1 设备像素。 实测：3x 原图按 65pt 分块 ±5 设备像素整数平移，最大 5 设备像素，平移后残差 0.019（mismatch 0.0302）。证据：/Users/li/orbit-sprint-evidence/new-style/app-G2b/r2、r3（bm-all.txt）。"
-  },
   "he-b41-end-light-tab": {
     "1": "[raster] 带1 原稿 b41 y=1066–1096pt：同一内容逐块对齐，字形 / 圆角 / 投影抗锯齿差（mismatch 0.0212）；3x 原图实测最大偏差 1 设备像素（对齐后残差 0.023）。量法：3× 原图按 65pt 宽分块，±5 设备像素整数平移找最小差（bm.mjs，ΔRGB>60 计不同）。证据：/Users/li/orbit-sprint-evidence/new-style/app-G2b/r2 + /Users/li/orbit-sprint-evidence/new-style/app-G2b/r3（bm-all.txt）",
     "0": "[raster] 带0 原稿 b41 y=1036–1066pt：底部胶囊标签栏（共用 NsTabBar，未改；与 task / home / event-detail 套件同一处）：5 格宽 68.39pt 小数位，Chrome 按小数位置抗锯齿图标与字形，逐块整数平移最大 2 设备像素且只在左右两格（中间格 ≤1），选中底与胶囊几何一致。 实测：3x 原图按 65pt 分块 ±5 设备像素整数平移，最大 2 设备像素，平移后残差 0.014（mismatch 0.0205）。证据：/Users/li/orbit-sprint-evidence/new-style/app-G2b/r2、r3（bm-all.txt）。"
-  },
-  "he-b41-light-page": {
-    "3": "[raster] 带3 原稿 b41 y=134–164pt：同一内容逐块对齐，字形 / 圆角 / 投影抗锯齿差（mismatch 0.0202）；3x 原图实测最大偏差 1 设备像素（对齐后残差 0.027）。量法：3× 原图按 65pt 宽分块，±5 设备像素整数平移找最小差（bm.mjs，ΔRGB>60 计不同）。证据：/Users/li/orbit-sprint-evidence/new-style/app-G2b/r2 + /Users/li/orbit-sprint-evidence/new-style/app-G2b/r3（bm-all.txt）",
-    "18": "[raster] 带18 原稿 b41 y=584–614pt：同一内容逐块对齐，字形 / 圆角 / 投影抗锯齿差（mismatch 0.0514）；3x 原图实测最大偏差 1 设备像素（对齐后残差 0.115）。量法：3× 原图按 65pt 宽分块，±5 设备像素整数平移找最小差（bm.mjs，ΔRGB>60 计不同）。证据：/Users/li/orbit-sprint-evidence/new-style/app-G2b/r2 + /Users/li/orbit-sprint-evidence/new-style/app-G2b/r3（bm-all.txt）",
-    "14": "[raster] 带14 原稿 b41 y=464–494pt：编辑小卡 / 空位的 1px 虚线描边：Chrome 与 iOS CoreGraphics 的点划长度与起点相位不同（虚线段错开 4–5 设备像素，逐块平移残差不随平移下降，不是位移）；卡片外框、把手、标题、× 按钮与缩略位置 ≤1 设备像素。 实测：3x 原图按 65pt 分块 ±5 设备像素整数平移，最大 4 设备像素，平移后残差 0.029（mismatch 0.0269）。证据：/Users/li/orbit-sprint-evidence/new-style/app-G2b/r2、r3（bm-all.txt）。",
-    "15": "[raster] 带15 原稿 b41 y=494–524pt：编辑小卡 / 空位的 1px 虚线描边：Chrome 与 iOS CoreGraphics 的点划长度与起点相位不同（虚线段错开 4–5 设备像素，逐块平移残差不随平移下降，不是位移）；卡片外框、把手、标题、× 按钮与缩略位置 ≤1 设备像素。 实测：3x 原图按 65pt 分块 ±5 设备像素整数平移，最大 5 设备像素，平移后残差 0.026（mismatch 0.0276）。证据：/Users/li/orbit-sprint-evidence/new-style/app-G2b/r2、r3（bm-all.txt）。",
-    "19": "[raster] 带19 原稿 b41 y=614–644pt：拖动中的卡（rotate −1.2°）：Chrome 与 iOS 对旋转后的圆角边、封面图与 1px 主色描边按不同采样抗锯齿；卡片外框、标题、三张封面位置放大核对一致，逐块平移残差不随平移下降（不是位移）。 实测：3x 原图按 65pt 分块 ±5 设备像素整数平移，最大 4 设备像素，平移后残差 0.094（mismatch 0.0484）。证据：/Users/li/orbit-sprint-evidence/new-style/app-G2b/r2、r3（bm-all.txt）。",
-    "22": "[raster] 带22 原稿 b41 y=704–734pt：编辑小卡 / 空位的 1px 虚线描边：Chrome 与 iOS CoreGraphics 的点划长度与起点相位不同（虚线段错开 4–5 设备像素，逐块平移残差不随平移下降，不是位移）；卡片外框、把手、标题、× 按钮与缩略位置 ≤1 设备像素。 实测：3x 原图按 65pt 分块 ±5 设备像素整数平移，最大 4 设备像素，平移后残差 0.039（mismatch 0.0297）。证据：/Users/li/orbit-sprint-evidence/new-style/app-G2b/r2、r3（bm-all.txt）。"
   },
   "he-b42-dark-page": {
     "13": "[raster] 带13 原稿 b42 y=434–464pt：同一内容逐块对齐，字形 / 圆角 / 投影抗锯齿差（mismatch 0.0293）；3x 原图实测最大偏差 1 设备像素（对齐后残差 0.025）。量法：3× 原图按 65pt 宽分块，±5 设备像素整数平移找最小差（bm.mjs，ΔRGB>60 计不同）。证据：/Users/li/orbit-sprint-evidence/new-style/app-G2b/r2 + /Users/li/orbit-sprint-evidence/new-style/app-G2b/r3（bm-all.txt）",
@@ -92,32 +59,6 @@
     "17": "[raster] 带17 原稿 b86 y=556–586pt：同一内容逐块对齐，字形 / 圆角 / 投影抗锯齿差（mismatch 0.0288）；3x 原图实测最大偏差 1 设备像素（对齐后残差 0.035）。量法：3× 原图按 65pt 宽分块，±5 设备像素整数平移找最小差（bm.mjs，ΔRGB>60 计不同）。证据：/Users/li/orbit-sprint-evidence/new-style/app-G2b/r2 + /Users/li/orbit-sprint-evidence/new-style/app-G2b/r3（bm-all.txt）",
     "18": "[raster] 带18 原稿 b86 y=586–611pt：同一内容逐块对齐，字形 / 圆角 / 投影抗锯齿差（mismatch 0.0269）；3x 原图实测最大偏差 1 设备像素（对齐后残差 0.030）。量法：3× 原图按 65pt 宽分块，±5 设备像素整数平移找最小差（bm.mjs，ΔRGB>60 计不同）。证据：/Users/li/orbit-sprint-evidence/new-style/app-G2b/r2 + /Users/li/orbit-sprint-evidence/new-style/app-G2b/r3（bm-all.txt）"
   },
-  "he-b87-dark-page": {
-    "15": "[raster] 带15 原稿 b87 y=496–526pt：同一内容逐块对齐，字形 / 圆角 / 投影抗锯齿差（mismatch 0.0461）；3x 原图实测最大偏差 1 设备像素（对齐后残差 0.047）。量法：3× 原图按 65pt 宽分块，±5 设备像素整数平移找最小差（bm.mjs，ΔRGB>60 计不同）。证据：/Users/li/orbit-sprint-evidence/new-style/app-G2b/r2 + /Users/li/orbit-sprint-evidence/new-style/app-G2b/r3（bm-all.txt）",
-    "18": "[raster] 带18 原稿 b87 y=586–611pt：同一内容逐块对齐，字形 / 圆角 / 投影抗锯齿差（mismatch 0.0339）；3x 原图实测最大偏差 0 设备像素（对齐后残差 0.018）。量法：3× 原图按 65pt 宽分块，±5 设备像素整数平移找最小差（bm.mjs，ΔRGB>60 计不同）。证据：/Users/li/orbit-sprint-evidence/new-style/app-G2b/r2 + /Users/li/orbit-sprint-evidence/new-style/app-G2b/r3（bm-all.txt）",
-    "7": "[raster] 带7 原稿 b87 y=256–286pt：最近のメモ / 次の一手 行：①摘录截断处 Chrome 画「...」三点、iOS 画「…」单字形（同一截断位置）；②右列日期 12/15 行在 iOS 基线比 Chrome 低 2 设备像素（0.67pt），行高、图标、标题位置 ≤1 设备像素。 实测：3x 原图按 65pt 分块 ±5 设备像素整数平移，最大 2 设备像素，平移后残差 0.071（mismatch 0.0463）。证据：/Users/li/orbit-sprint-evidence/new-style/app-G2b/r2、r3（bm-all.txt）。",
-    "9": "[raster] 带9 原稿 b87 y=316–346pt：最近のメモ / 次の一手 行：①摘录截断处 Chrome 画「...」三点、iOS 画「…」单字形（同一截断位置）；②右列日期 12/15 行在 iOS 基线比 Chrome 低 2 设备像素（0.67pt），行高、图标、标题位置 ≤1 设备像素。 实测：3x 原图按 65pt 分块 ±5 设备像素整数平移，最大 2 设备像素，平移后残差 0.063（mismatch 0.0313）。证据：/Users/li/orbit-sprint-evidence/new-style/app-G2b/r2、r3（bm-all.txt）。",
-    "11": "[raster] 带11 原稿 b87 y=376–406pt：最近のメモ / 次の一手 行：①摘录截断处 Chrome 画「...」三点、iOS 画「…」单字形（同一截断位置）；②右列日期 12/15 行在 iOS 基线比 Chrome 低 2 设备像素（0.67pt），行高、图标、标题位置 ≤1 设备像素。 实测：3x 原图按 65pt 分块 ±5 设备像素整数平移，最大 2 设备像素，平移后残差 0.025（mismatch 0.0321）。证据：/Users/li/orbit-sprint-evidence/new-style/app-G2b/r2、r3（bm-all.txt）。"
-  },
-  "he-b87-end-dark-page": {
-    "7": "[raster] 带7 原稿 b87 y=272–302pt：同一内容逐块对齐，字形 / 圆角 / 投影抗锯齿差（mismatch 0.0479）；3x 原图实测最大偏差 1 设备像素（对齐后残差 0.040）。量法：3× 原图按 65pt 宽分块，±5 设备像素整数平移找最小差（bm.mjs，ΔRGB>60 计不同）。证据：/Users/li/orbit-sprint-evidence/new-style/app-G2b/r2 + /Users/li/orbit-sprint-evidence/new-style/app-G2b/r3（bm-all.txt）",
-    "15": "[raster] 带15 原稿 b87 y=512–542pt：同一内容逐块对齐，字形 / 圆角 / 投影抗锯齿差（mismatch 0.0621）；3x 原图实测最大偏差 1 设备像素（对齐后残差 0.083）。量法：3× 原图按 65pt 宽分块，±5 设备像素整数平移找最小差（bm.mjs，ΔRGB>60 计不同）。证据：/Users/li/orbit-sprint-evidence/new-style/app-G2b/r2 + /Users/li/orbit-sprint-evidence/new-style/app-G2b/r3（bm-all.txt）",
-    "11": "[raster] 带11 原稿 b87 y=392–422pt：最近のメモ / 次の一手 行：①摘录截断处 Chrome 画「...」三点、iOS 画「…」单字形（同一截断位置）；②右列日期 12/15 行在 iOS 基线比 Chrome 低 2 设备像素（0.67pt），行高、图标、标题位置 ≤1 设备像素。 实测：3x 原图按 65pt 分块 ±5 设备像素整数平移，最大 2 设备像素，平移后残差 0.043（mismatch 0.0402）。证据：/Users/li/orbit-sprint-evidence/new-style/app-G2b/r2、r3（bm-all.txt）。"
-  },
-  "he-b87-end-light-page": {
-    "3": "[raster] 带3 原稿 b87 y=152–182pt：同一内容逐块对齐，字形 / 圆角 / 投影抗锯齿差（mismatch 0.0209）；3x 原图实测最大偏差 1 设备像素（对齐后残差 0.015）。量法：3× 原图按 65pt 宽分块，±5 设备像素整数平移找最小差（bm.mjs，ΔRGB>60 计不同）。证据：/Users/li/orbit-sprint-evidence/new-style/app-G2b/r2 + /Users/li/orbit-sprint-evidence/new-style/app-G2b/r3（bm-all.txt）",
-    "7": "[raster] 带7 原稿 b87 y=272–302pt：同一内容逐块对齐，字形 / 圆角 / 投影抗锯齿差（mismatch 0.0466）；3x 原图实测最大偏差 1 设备像素（对齐后残差 0.040）。量法：3× 原图按 65pt 宽分块，±5 设备像素整数平移找最小差（bm.mjs，ΔRGB>60 计不同）。证据：/Users/li/orbit-sprint-evidence/new-style/app-G2b/r2 + /Users/li/orbit-sprint-evidence/new-style/app-G2b/r3（bm-all.txt）",
-    "15": "[raster] 带15 原稿 b87 y=512–542pt：同一内容逐块对齐，字形 / 圆角 / 投影抗锯齿差（mismatch 0.0655）；3x 原图实测最大偏差 1 设备像素（对齐后残差 0.084）。量法：3× 原图按 65pt 宽分块，±5 设备像素整数平移找最小差（bm.mjs，ΔRGB>60 计不同）。证据：/Users/li/orbit-sprint-evidence/new-style/app-G2b/r2 + /Users/li/orbit-sprint-evidence/new-style/app-G2b/r3（bm-all.txt）",
-    "11": "[raster] 带11 原稿 b87 y=392–422pt：最近のメモ / 次の一手 行：①摘录截断处 Chrome 画「...」三点、iOS 画「…」单字形（同一截断位置）；②右列日期 12/15 行在 iOS 基线比 Chrome 低 2 设备像素（0.67pt），行高、图标、标题位置 ≤1 设备像素。 实测：3x 原图按 65pt 分块 ±5 设备像素整数平移，最大 2 设备像素，平移后残差 0.042（mismatch 0.0392）。证据：/Users/li/orbit-sprint-evidence/new-style/app-G2b/r2、r3（bm-all.txt）。"
-  },
-  "he-b87-light-page": {
-    "3": "[raster] 带3 原稿 b87 y=136–166pt：同一内容逐块对齐，字形 / 圆角 / 投影抗锯齿差（mismatch 0.0224）；3x 原图实测最大偏差 1 设备像素（对齐后残差 0.032）。量法：3× 原图按 65pt 宽分块，±5 设备像素整数平移找最小差（bm.mjs，ΔRGB>60 计不同）。证据：/Users/li/orbit-sprint-evidence/new-style/app-G2b/r2 + /Users/li/orbit-sprint-evidence/new-style/app-G2b/r3（bm-all.txt）",
-    "15": "[raster] 带15 原稿 b87 y=496–526pt：同一内容逐块对齐，字形 / 圆角 / 投影抗锯齿差（mismatch 0.0485）；3x 原图实测最大偏差 1 设备像素（对齐后残差 0.048）。量法：3× 原图按 65pt 宽分块，±5 设备像素整数平移找最小差（bm.mjs，ΔRGB>60 计不同）。证据：/Users/li/orbit-sprint-evidence/new-style/app-G2b/r2 + /Users/li/orbit-sprint-evidence/new-style/app-G2b/r3（bm-all.txt）",
-    "18": "[raster] 带18 原稿 b87 y=586–611pt：同一内容逐块对齐，字形 / 圆角 / 投影抗锯齿差（mismatch 0.0351）；3x 原图实测最大偏差 0 设备像素（对齐后残差 0.021）。量法：3× 原图按 65pt 宽分块，±5 设备像素整数平移找最小差（bm.mjs，ΔRGB>60 计不同）。证据：/Users/li/orbit-sprint-evidence/new-style/app-G2b/r2 + /Users/li/orbit-sprint-evidence/new-style/app-G2b/r3（bm-all.txt）",
-    "7": "[raster] 带7 原稿 b87 y=256–286pt：最近のメモ / 次の一手 行：①摘录截断处 Chrome 画「...」三点、iOS 画「…」单字形（同一截断位置）；②右列日期 12/15 行在 iOS 基线比 Chrome 低 2 设备像素（0.67pt），行高、图标、标题位置 ≤1 设备像素。 实测：3x 原图按 65pt 分块 ±5 设备像素整数平移，最大 2 设备像素，平移后残差 0.071（mismatch 0.0458）。证据：/Users/li/orbit-sprint-evidence/new-style/app-G2b/r2、r3（bm-all.txt）。",
-    "9": "[raster] 带9 原稿 b87 y=316–346pt：最近のメモ / 次の一手 行：①摘录截断处 Chrome 画「...」三点、iOS 画「…」单字形（同一截断位置）；②右列日期 12/15 行在 iOS 基线比 Chrome 低 2 设备像素（0.67pt），行高、图标、标题位置 ≤1 设备像素。 实测：3x 原图按 65pt 分块 ±5 设备像素整数平移，最大 2 设备像素，平移后残差 0.064（mismatch 0.0315）。证据：/Users/li/orbit-sprint-evidence/new-style/app-G2b/r2、r3（bm-all.txt）。",
-    "11": "[raster] 带11 原稿 b87 y=376–406pt：最近のメモ / 次の一手 行：①摘录截断处 Chrome 画「...」三点、iOS 画「…」单字形（同一截断位置）；②右列日期 12/15 行在 iOS 基线比 Chrome 低 2 设备像素（0.67pt），行高、图标、标题位置 ≤1 设备像素。 实测：3x 原图按 65pt 分块 ±5 设备像素整数平移，最大 2 设备像素，平移后残差 0.025（mismatch 0.0311）。证据：/Users/li/orbit-sprint-evidence/new-style/app-G2b/r2、r3（bm-all.txt）。"
-  },
   "he-b88-dark-page": {
     "13": "[raster] 带13 原稿 b88 y=436–466pt：同一内容逐块对齐，字形 / 圆角 / 投影抗锯齿差（mismatch 0.0813）；3x 原图实测最大偏差 1 设备像素（对齐后残差 0.126）。量法：3× 原图按 65pt 宽分块，±5 设备像素整数平移找最小差（bm.mjs，ΔRGB>60 计不同）。证据：/Users/li/orbit-sprint-evidence/new-style/app-G2b/r2 + /Users/li/orbit-sprint-evidence/new-style/app-G2b/r3（bm-all.txt）"
   },
@@ -144,16 +85,47 @@
   "he-b89-light-page": {
     "3": "[raster] 带3 原稿 b89 y=136–166pt：同一内容逐块对齐，字形 / 圆角 / 投影抗锯齿差（mismatch 0.0223）；3x 原图实测最大偏差 1 设备像素（对齐后残差 0.032）。量法：3× 原图按 65pt 宽分块，±5 设备像素整数平移找最小差（bm.mjs，ΔRGB>60 计不同）。证据：/Users/li/orbit-sprint-evidence/new-style/app-G2b/r2 + /Users/li/orbit-sprint-evidence/new-style/app-G2b/r3（bm-all.txt）"
   },
-  "he-b90-dark-page": {
-    "3": "[raster] 带3 原稿 b90 y=134–164pt：编辑小卡 / 空位的 1px 虚线描边：Chrome 与 iOS CoreGraphics 的点划长度与起点相位不同（虚线段错开 4–5 设备像素，逐块平移残差不随平移下降，不是位移）；卡片外框、把手、标题、× 按钮与缩略位置 ≤1 设备像素。 实测：3x 原图按 65pt 分块 ±5 设备像素整数平移，最大 5 设备像素，平移后残差 0.036（mismatch 0.0284）。证据：/Users/li/orbit-sprint-evidence/new-style/app-G2b/r2、r3（bm-all.txt）。",
-    "6": "[raster] 带6 原稿 b90 y=224–254pt：编辑小卡 / 空位的 1px 虚线描边：Chrome 与 iOS CoreGraphics 的点划长度与起点相位不同（虚线段错开 4–5 设备像素，逐块平移残差不随平移下降，不是位移）；卡片外框、把手、标题、× 按钮与缩略位置 ≤1 设备像素。 实测：3x 原图按 65pt 分块 ±5 设备像素整数平移，最大 5 设备像素，平移后残差 0.038（mismatch 0.0256）。证据：/Users/li/orbit-sprint-evidence/new-style/app-G2b/r2、r3（bm-all.txt）。",
-    "9": "[raster] 带9 原稿 b90 y=314–344pt：编辑小卡 / 空位的 1px 虚线描边：Chrome 与 iOS CoreGraphics 的点划长度与起点相位不同（虚线段错开 4–5 设备像素，逐块平移残差不随平移下降，不是位移）；卡片外框、把手、标题、× 按钮与缩略位置 ≤1 设备像素。 实测：3x 原图按 65pt 分块 ±5 设备像素整数平移，最大 5 设备像素，平移后残差 0.038（mismatch 0.0257）。证据：/Users/li/orbit-sprint-evidence/new-style/app-G2b/r2、r3（bm-all.txt）。",
-    "12": "[raster] 带12 原稿 b90 y=404–434pt：编辑小卡 / 空位的 1px 虚线描边：Chrome 与 iOS CoreGraphics 的点划长度与起点相位不同（虚线段错开 4–5 设备像素，逐块平移残差不随平移下降，不是位移）；卡片外框、把手、标题、× 按钮与缩略位置 ≤1 设备像素。 实测：3x 原图按 65pt 分块 ±5 设备像素整数平移，最大 5 设备像素，平移后残差 0.019（mismatch 0.0255）。证据：/Users/li/orbit-sprint-evidence/new-style/app-G2b/r2、r3（bm-all.txt）。"
+  "he-b41-dark-page": {
+    "3": "[raster] 带3 y=90-120pt：同一内容逐块对齐，字形 / 圆角 / 投影抗锯齿差（编辑小卡虚线已改为按 Chrome 点划排布画，P1 后虚线带已消失；本带为拖动中倾斜小卡 / 字形抗锯齿）（mismatch 0.0274）；3x 原图按 65pt 分块 ±5 设备像素整数平移实测最大 1 设备像素（残差 0.034）。证据：/Users/li/orbit-sprint-evidence/new-style/app-P1/dash（bm.mjs，p1-he-bm）",
+    "18": "[raster] 带18 y=540-570pt：同一内容逐块对齐，字形 / 圆角 / 投影抗锯齿差（编辑小卡虚线已改为按 Chrome 点划排布画，P1 后虚线带已消失；本带为拖动中倾斜小卡 / 字形抗锯齿）（mismatch 0.0391）；3x 原图按 65pt 分块 ±5 设备像素整数平移实测最大 1 设备像素（残差 0.107）。证据：/Users/li/orbit-sprint-evidence/new-style/app-P1/dash（bm.mjs，p1-he-bm）"
   },
-  "he-b90-light-page": {
-    "3": "[raster] 带3 原稿 b90 y=134–164pt：编辑小卡 / 空位的 1px 虚线描边：Chrome 与 iOS CoreGraphics 的点划长度与起点相位不同（虚线段错开 4–5 设备像素，逐块平移残差不随平移下降，不是位移）；卡片外框、把手、标题、× 按钮与缩略位置 ≤1 设备像素。 实测：3x 原图按 65pt 分块 ±5 设备像素整数平移，最大 5 设备像素，平移后残差 0.041（mismatch 0.0302）。证据：/Users/li/orbit-sprint-evidence/new-style/app-G2b/r2、r3（bm-all.txt）。",
-    "6": "[raster] 带6 原稿 b90 y=224–254pt：编辑小卡 / 空位的 1px 虚线描边：Chrome 与 iOS CoreGraphics 的点划长度与起点相位不同（虚线段错开 4–5 设备像素，逐块平移残差不随平移下降，不是位移）；卡片外框、把手、标题、× 按钮与缩略位置 ≤1 设备像素。 实测：3x 原图按 65pt 分块 ±5 设备像素整数平移，最大 5 设备像素，平移后残差 0.039（mismatch 0.0297）。证据：/Users/li/orbit-sprint-evidence/new-style/app-G2b/r2、r3（bm-all.txt）。",
-    "9": "[raster] 带9 原稿 b90 y=314–344pt：编辑小卡 / 空位的 1px 虚线描边：Chrome 与 iOS CoreGraphics 的点划长度与起点相位不同（虚线段错开 4–5 设备像素，逐块平移残差不随平移下降，不是位移）；卡片外框、把手、标题、× 按钮与缩略位置 ≤1 设备像素。 实测：3x 原图按 65pt 分块 ±5 设备像素整数平移，最大 5 设备像素，平移后残差 0.039（mismatch 0.0296）。证据：/Users/li/orbit-sprint-evidence/new-style/app-G2b/r2、r3（bm-all.txt）。",
-    "12": "[raster] 带12 原稿 b90 y=404–434pt：编辑小卡 / 空位的 1px 虚线描边：Chrome 与 iOS CoreGraphics 的点划长度与起点相位不同（虚线段错开 4–5 设备像素，逐块平移残差不随平移下降，不是位移）；卡片外框、把手、标题、× 按钮与缩略位置 ≤1 设备像素。 实测：3x 原图按 65pt 分块 ±5 设备像素整数平移，最大 5 设备像素，平移后残差 0.020（mismatch 0.0295）。证据：/Users/li/orbit-sprint-evidence/new-style/app-G2b/r2、r3（bm-all.txt）。"
+  "he-b41-end-dark-page": {
+    "2": "[raster] 带2 y=60-90pt：同一内容逐块对齐，字形 / 圆角 / 投影抗锯齿差（编辑小卡虚线已改为按 Chrome 点划排布画，P1 后虚线带已消失；本带为拖动中倾斜小卡 / 字形抗锯齿）（mismatch 0.0249）；3x 原图按 65pt 分块 ±5 设备像素整数平移实测最大 1 设备像素（残差 0.024）。证据：/Users/li/orbit-sprint-evidence/new-style/app-P1/dash（bm.mjs，p1-he-bm）",
+    "5": "[raster] 带5 y=150-180pt：同一内容逐块对齐，字形 / 圆角 / 投影抗锯齿差（编辑小卡虚线已改为按 Chrome 点划排布画，P1 后虚线带已消失；本带为拖动中倾斜小卡 / 字形抗锯齿）（mismatch 0.0344）；3x 原图按 65pt 分块 ±5 设备像素整数平移实测最大 1 设备像素（残差 0.091）。证据：/Users/li/orbit-sprint-evidence/new-style/app-P1/dash（bm.mjs，p1-he-bm）"
+  },
+  "he-b41-end-light-page": {
+    "2": "[raster] 带2 y=60-90pt：同一内容逐块对齐，字形 / 圆角 / 投影抗锯齿差（编辑小卡虚线已改为按 Chrome 点划排布画，P1 后虚线带已消失；本带为拖动中倾斜小卡 / 字形抗锯齿）（mismatch 0.0219）；3x 原图按 65pt 分块 ±5 设备像素整数平移实测最大 1 设备像素（残差 0.052）。证据：/Users/li/orbit-sprint-evidence/new-style/app-P1/dash（bm.mjs，p1-he-bm）",
+    "4": "[raster] 带4 y=120-150pt：同一内容逐块对齐，字形 / 圆角 / 投影抗锯齿差（编辑小卡虚线已改为按 Chrome 点划排布画，P1 后虚线带已消失；本带为拖动中倾斜小卡 / 字形抗锯齿）（mismatch 0.0262）；3x 原图按 65pt 分块 ±5 设备像素整数平移实测最大 1 设备像素（残差 0.034）。证据：/Users/li/orbit-sprint-evidence/new-style/app-P1/dash（bm.mjs，p1-he-bm）",
+    "5": "[raster] 带5 y=150-180pt：同一内容逐块对齐，字形 / 圆角 / 投影抗锯齿差（编辑小卡虚线已改为按 Chrome 点划排布画，P1 后虚线带已消失；本带为拖动中倾斜小卡 / 字形抗锯齿）（mismatch 0.0462）；3x 原图按 65pt 分块 ±5 设备像素整数平移实测最大 1 设备像素（残差 0.100）。证据：/Users/li/orbit-sprint-evidence/new-style/app-P1/dash（bm.mjs，p1-he-bm）",
+    "6": "[raster] 带6 y=180-210pt：同一内容逐块对齐，字形 / 圆角 / 投影抗锯齿差（编辑小卡虚线已改为按 Chrome 点划排布画，P1 后虚线带已消失；本带为拖动中倾斜小卡 / 字形抗锯齿）（mismatch 0.0333）；3x 原图按 65pt 分块 ±5 设备像素整数平移实测最大 1 设备像素（残差 0.085）。证据：/Users/li/orbit-sprint-evidence/new-style/app-P1/dash（bm.mjs，p1-he-bm）"
+  },
+  "he-b41-light-page": {
+    "3": "[raster] 带3 y=90-120pt：同一内容逐块对齐，字形 / 圆角 / 投影抗锯齿差（编辑小卡虚线已改为按 Chrome 点划排布画，P1 后虚线带已消失；本带为拖动中倾斜小卡 / 字形抗锯齿）（mismatch 0.0202）；3x 原图按 65pt 分块 ±5 设备像素整数平移实测最大 1 设备像素（残差 0.027）。证据：/Users/li/orbit-sprint-evidence/new-style/app-P1/dash（bm.mjs，p1-he-bm）",
+    "18": "[raster] 带18 y=540-570pt：同一内容逐块对齐，字形 / 圆角 / 投影抗锯齿差（编辑小卡虚线已改为按 Chrome 点划排布画，P1 后虚线带已消失；本带为拖动中倾斜小卡 / 字形抗锯齿）（mismatch 0.0514）；3x 原图按 65pt 分块 ±5 设备像素整数平移实测最大 1 设备像素（残差 0.116）。证据：/Users/li/orbit-sprint-evidence/new-style/app-P1/dash（bm.mjs，p1-he-bm）",
+    "19": "[raster] 带19 y=570-600pt：同一内容逐块对齐，字形 / 圆角 / 投影抗锯齿差（编辑小卡虚线已改为按 Chrome 点划排布画，P1 后虚线带已消失；本带为拖动中倾斜小卡 / 字形抗锯齿）（mismatch 0.0364）；3x 原图按 65pt 分块 ±5 设备像素整数平移实测最大 1 设备像素（残差 0.085）。证据：/Users/li/orbit-sprint-evidence/new-style/app-P1/dash（bm.mjs，p1-he-bm）"
+  },
+  "he-b87-dark-page": {
+    "7": "[raster] 带7 y=210-240pt：同一内容逐块对齐，字形 / 圆角 / 投影抗锯齿差（P1 后日期基线已对齐、省略号为共用 N1 三点）（mismatch 0.0409）；3x 原图按 65pt 分块 ±5 设备像素整数平移实测最大 1 设备像素（残差 0.071）。证据：/Users/li/orbit-sprint-evidence/new-style/app-P1/b87（bm.mjs，p1-he-bm）",
+    "9": "[raster] 带9 y=270-300pt：同一内容逐块对齐，字形 / 圆角 / 投影抗锯齿差（P1 后日期基线已对齐、省略号为共用 N1 三点）（mismatch 0.0242）；3x 原图按 65pt 分块 ±5 设备像素整数平移实测最大 1 设备像素（残差 0.063）。证据：/Users/li/orbit-sprint-evidence/new-style/app-P1/b87（bm.mjs，p1-he-bm）",
+    "11": "[raster] 带11 y=330-360pt：同一内容逐块对齐，字形 / 圆角 / 投影抗锯齿差（P1 后日期基线已对齐、省略号为共用 N1 三点）（mismatch 0.0296）；3x 原图按 65pt 分块 ±5 设备像素整数平移实测最大 1 设备像素（残差 0.025）。证据：/Users/li/orbit-sprint-evidence/new-style/app-P1/b87（bm.mjs，p1-he-bm）",
+    "15": "[raster] 带15 y=450-480pt：同一内容逐块对齐，字形 / 圆角 / 投影抗锯齿差（P1 后日期基线已对齐、省略号为共用 N1 三点）（mismatch 0.0461）；3x 原图按 65pt 分块 ±5 设备像素整数平移实测最大 1 设备像素（残差 0.047）。证据：/Users/li/orbit-sprint-evidence/new-style/app-P1/b87（bm.mjs，p1-he-bm）"
+  },
+  "he-b87-end-dark-page": {
+    "7": "[raster] 带7 y=210-240pt：同一内容逐块对齐，字形 / 圆角 / 投影抗锯齿差（P1 后日期基线已对齐、省略号为共用 N1 三点）（mismatch 0.0446）；3x 原图按 65pt 分块 ±5 设备像素整数平移实测最大 1 设备像素（残差 0.040）。证据：/Users/li/orbit-sprint-evidence/new-style/app-P1/b87（bm.mjs，p1-he-bm）",
+    "11": "[raster] 带11 y=330-360pt：同一内容逐块对齐，字形 / 圆角 / 投影抗锯齿差（P1 后日期基线已对齐、省略号为共用 N1 三点）（mismatch 0.0385）；3x 原图按 65pt 分块 ±5 设备像素整数平移实测最大 1 设备像素（残差 0.037）。证据：/Users/li/orbit-sprint-evidence/new-style/app-P1/b87（bm.mjs，p1-he-bm）",
+    "15": "[raster] 带15 y=450-480pt：同一内容逐块对齐，字形 / 圆角 / 投影抗锯齿差（P1 后日期基线已对齐、省略号为共用 N1 三点）（mismatch 0.0624）；3x 原图按 65pt 分块 ±5 设备像素整数平移实测最大 1 设备像素（残差 0.083）。证据：/Users/li/orbit-sprint-evidence/new-style/app-P1/b87（bm.mjs，p1-he-bm）"
+  },
+  "he-b87-end-light-page": {
+    "3": "[raster] 带3 y=90-120pt：同一内容逐块对齐，字形 / 圆角 / 投影抗锯齿差（P1 后日期基线已对齐、省略号为共用 N1 三点）（mismatch 0.0209）；3x 原图按 65pt 分块 ±5 设备像素整数平移实测最大 1 设备像素（残差 0.015）。证据：/Users/li/orbit-sprint-evidence/new-style/app-P1/b87（bm.mjs，p1-he-bm）",
+    "7": "[raster] 带7 y=210-240pt：同一内容逐块对齐，字形 / 圆角 / 投影抗锯齿差（P1 后日期基线已对齐、省略号为共用 N1 三点）（mismatch 0.0432）；3x 原图按 65pt 分块 ±5 设备像素整数平移实测最大 1 设备像素（残差 0.040）。证据：/Users/li/orbit-sprint-evidence/new-style/app-P1/b87（bm.mjs，p1-he-bm）",
+    "11": "[raster] 带11 y=330-360pt：同一内容逐块对齐，字形 / 圆角 / 投影抗锯齿差（P1 后日期基线已对齐、省略号为共用 N1 三点）（mismatch 0.0374）；3x 原图按 65pt 分块 ±5 设备像素整数平移实测最大 1 设备像素（残差 0.037）。证据：/Users/li/orbit-sprint-evidence/new-style/app-P1/b87（bm.mjs，p1-he-bm）",
+    "15": "[raster] 带15 y=450-480pt：同一内容逐块对齐，字形 / 圆角 / 投影抗锯齿差（P1 后日期基线已对齐、省略号为共用 N1 三点）（mismatch 0.0655）；3x 原图按 65pt 分块 ±5 设备像素整数平移实测最大 1 设备像素（残差 0.084）。证据：/Users/li/orbit-sprint-evidence/new-style/app-P1/b87（bm.mjs，p1-he-bm）"
+  },
+  "he-b87-light-page": {
+    "3": "[raster] 带3 y=90-120pt：同一内容逐块对齐，字形 / 圆角 / 投影抗锯齿差（P1 后日期基线已对齐、省略号为共用 N1 三点）（mismatch 0.0224）；3x 原图按 65pt 分块 ±5 设备像素整数平移实测最大 1 设备像素（残差 0.032）。证据：/Users/li/orbit-sprint-evidence/new-style/app-P1/b87（bm.mjs，p1-he-bm）",
+    "7": "[raster] 带7 y=210-240pt：同一内容逐块对齐，字形 / 圆角 / 投影抗锯齿差（P1 后日期基线已对齐、省略号为共用 N1 三点）（mismatch 0.0404）；3x 原图按 65pt 分块 ±5 设备像素整数平移实测最大 1 设备像素（残差 0.071）。证据：/Users/li/orbit-sprint-evidence/new-style/app-P1/b87（bm.mjs，p1-he-bm）",
+    "9": "[raster] 带9 y=270-300pt：同一内容逐块对齐，字形 / 圆角 / 投影抗锯齿差（P1 后日期基线已对齐、省略号为共用 N1 三点）（mismatch 0.0243）；3x 原图按 65pt 分块 ±5 设备像素整数平移实测最大 1 设备像素（残差 0.064）。证据：/Users/li/orbit-sprint-evidence/new-style/app-P1/b87（bm.mjs，p1-he-bm）",
+    "11": "[raster] 带11 y=330-360pt：同一内容逐块对齐，字形 / 圆角 / 投影抗锯齿差（P1 后日期基线已对齐、省略号为共用 N1 三点）（mismatch 0.0285）；3x 原图按 65pt 分块 ±5 设备像素整数平移实测最大 1 设备像素（残差 0.025）。证据：/Users/li/orbit-sprint-evidence/new-style/app-P1/b87（bm.mjs，p1-he-bm）",
+    "15": "[raster] 带15 y=450-480pt：同一内容逐块对齐，字形 / 圆角 / 投影抗锯齿差（P1 后日期基线已对齐、省略号为共用 N1 三点）（mismatch 0.0485）；3x 原图按 65pt 分块 ±5 设备像素整数平移实测最大 1 设备像素（残差 0.048）。证据：/Users/li/orbit-sprint-evidence/new-style/app-P1/b87（bm.mjs，p1-he-bm）"
   }
 }

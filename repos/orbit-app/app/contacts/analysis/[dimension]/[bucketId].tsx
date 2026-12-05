@@ -1,5 +1,5 @@
 import { withOrbitPrivateRoute } from "../../../../src/components/OrbitRouteAccessBoundary";
-import { NetworkAnalysisListScreen } from "../../../../src/screens/network-analysis/NetworkAnalysisListScreen";
+import { NsAnalysisDrillScreen } from "../../../../src/ns/pages/network-analysis/NsAnalysisDrillScreen";
 
-// R11b 人脈分析の名簿 (dimension = industry | seniority | region | met | opportunity).
-export default withOrbitPrivateRoute(NetworkAnalysisListScreen);
+// 人脈分析の名簿 (dimension = industry | seniority | region | met | opportunity)：新风格 A2 画板 5。
+export default withOrbitPrivateRoute(NsAnalysisDrillScreen);

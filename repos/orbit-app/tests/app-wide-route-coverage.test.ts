@@ -36,11 +36,11 @@ const expectedRoutes: readonly ExpectedRoute[] = [
   { route: "/contacts/[id]", consumer: "NsContactScreen", kind: "screen" },
   { route: "/contacts/new", consumer: "AddContactScreen", kind: "screen" },
   // R11b 人脈分析: the page, its drill-down list and the old graph link (→ 構造).
-  { route: "/contacts/dashboard", consumer: "NetworkAnalysisScreen", kind: "screen" },
+  { route: "/contacts/dashboard", consumer: "NsAnalysisScreen", kind: "screen" },
   { route: "/contacts/graph", consumer: "Redirect → /contacts/dashboard?tab=structure", kind: "redirect" },
   {
     route: "/contacts/analysis/[dimension]/[bucketId]",
-    consumer: "NetworkAnalysisListScreen",
+    consumer: "NsAnalysisDrillScreen",
     kind: "screen"
   },
   {

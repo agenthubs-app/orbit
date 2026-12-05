@@ -1,5 +1,5 @@
 import { withOrbitPrivateRoute } from "../../src/components/OrbitRouteAccessBoundary";
-import { NetworkAnalysisScreen } from "../../src/screens/network-analysis/NetworkAnalysisScreen";
+import { NsAnalysisScreen } from "../../src/ns/pages/network-analysis/NsAnalysisScreen";
 
-// R11b 人脈分析 (?tab=structure|opportunities|insight).
-export default withOrbitPrivateRoute(NetworkAnalysisScreen);
+// 人脈分析 (?tab=structure|opportunities|insight)：新风格 A2 画板 1–4、6–8。
+export default withOrbitPrivateRoute(NsAnalysisScreen);

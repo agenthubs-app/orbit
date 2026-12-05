@@ -1,10 +1,11 @@
 import { withOnlineOnlyRoute } from "../../../src/components/OnlineOnlyBoundary";
 import { withOrbitPrivateRoute } from "../../../src/components/OrbitRouteAccessBoundary";
-import { AssessmentResultScreen } from "../../../src/screens/events/v2/AssessScreens";
+import { NsAssessScreen } from "../../../src/ns/pages/events-assess/NsAssessScreen";
 
-// R26 評価結果（app.html #31）と読み取れない時（b2 #0–#3）。Online-only: scores are recomputed on the server.
-function EventAssessmentRoute() {
-  return <AssessmentResultScreen />;
+// R26 評価結果 → 2026-12-05 P1 D4 新风格（NsAssessScreen 读 id / mode / url 参数）。
+// Online-only: the read and the score run on the server (docs/offline/page-inventory.md).
+function EventAssessRoute() {
+  return <NsAssessScreen />;
 }
 
-export default withOrbitPrivateRoute(withOnlineOnlyRoute(EventAssessmentRoute));
+export default withOrbitPrivateRoute(withOnlineOnlyRoute(EventAssessRoute));

@@ -4,7 +4,7 @@ export const taskPlanFlowNsText = {
   "conditionalDetail": "条件付きで実行できる",
   "notRecommendedDetail": "おすすめしない",
   "confirmedPremise": "確定した前提",
-  "back": "Task · プラン",
+  "back": "タスク · プラン",
   "title": "プランを作る",
   "goal": "目標",
   "background": "背景の確認",

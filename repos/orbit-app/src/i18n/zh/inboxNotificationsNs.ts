@@ -11,7 +11,7 @@ export const inboxNotificationsNsCopy = {
   "retry": "重试",
   "dismiss": "不需要",
   "snooze": "1小时后",
-  "accept": "加入 Task",
+  "accept": "加入任务",
   "openEvent": "打开活动",
   "open": "打开原始信息",
   "handle": "标为已处理",

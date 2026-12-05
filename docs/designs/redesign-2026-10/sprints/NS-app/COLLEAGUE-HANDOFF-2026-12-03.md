@@ -79,6 +79,7 @@
 | 9a | **断网暂存名片（用户 12-04 定：存手机里，联网后自动识别）**：`scan-upload-queue` 现无断网暂存 → 拍照/选图在断网时持久化到本机（照片 + 批次元数据），恢复联网自动上传识别；去掉 `/contacts/new/scan` 的 `withOnlineOnlyRoute`；人脈一级页挂 F 批已做的 `NsOfflineScanRow`（app-diff 画板 8，「名刺 N 枚 · 読み取り待ち」）+ 你 D2b 的底部状态条；失败重试态见设计稿 `app-diff-mobile.html` 末尾新增画板（23f8a0c06）。参考 F 报告 `~/.orbit-coord/runs/F/report.json`（主机路径，内容已写进 `src/ns/pages/app-diff/`）。 | 只碰 `src/screens/add/scan-*`、`src/ns/pages/app-diff/`、`src/ns/pages/network/` 挂行处、`app/contacts/new/scan.tsx` |
 | 9b | **旧「我的」屏迁移删除**：`src/screens/me/**`（AccountSettingsContent、MyPageContent 等）已无路由（G2 切到 NS），但约 11 个 me-* 测试（语言、外观、定期タスク、权限）还引用，内容已散到你的 D3a/D3b 页 → 逐个改到新屏测试，把 `useAccountPermissions` / `account-api` 引用的两个类型迁出，impact + rg 后删旧屏。 | G2/G2b 已提交，可碰 `src/screens/me/**` 与相关 tests |
 | 9c | **会场旧功能 App 落地**：名刺交換の承認/無視、自分だけのメモ、関係マップ、予定页签——设计稿已补画（`events-detail-mobile.html` 末尾新增画板，23f8a0c06），旧实现在 `src/screens/events/v2/VenuePage.tsx` 一带、接口层还在（B2/B3 报告 deviations）。按画板做进 B2/B3 的 `src/ns/pages/events-venue*`，浅深门禁全过。Web 端主机另派。 | 可碰 `src/ns/pages/events-venue*`、`app/events/[id]/live.tsx` |
+| — | **12-05 13:40 主机 P2 顺手改你的两处**：`src/i18n/{ja,zh}/taskPlanNs.ts` 的 `EXTRA.back` 跟上 Task 改名；iOrbit 输入坞随 Tab 胶囊下移（胶囊 42→21pt，8a14e087f）保持 6pt 间距——这两处文件请先别动，P2 推送后再合。画板 77 和 E2 `/help` 哪个为准，请你定（你的范围）。 | |
 | — | ~~NFC~~ **12-05 用户撤回：先不做**（没有硬件、对这部分不满意）；F 的 NFC 画面只留 showcase，不挂入口。 | |
 
 主机合并完 C4 / A3 / 你的 E1–E2 并推上 `chat-agent` 后会通知李；之后你**可以直接往 `chat-agent` 推**（先 `git fetch && git merge --no-edit origin/chat-agent`，不 rebase、不强推），不必再走 `app-ns-colleague` 分支。

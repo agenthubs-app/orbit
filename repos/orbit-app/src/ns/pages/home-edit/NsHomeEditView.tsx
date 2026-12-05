@@ -13,6 +13,7 @@ import Svg, { Path } from '../../../components/ui/svg';
 import type { OrbitLanguage } from '../../../api/contract/language';
 import { NsListCard, NsMiniStats, NsPageSub, type NsMiniStat } from '../../home-components';
 import { NsText } from '../../NsText';
+import { NsDashedBorder } from '../../NsDashedBorder';
 import { NsTabScreen, type NsShellProps } from '../../NsTabScreen';
 import { SettingsButton, SettingsFrame, SettingsStatus } from '../../settings-components';
 import { createNsStyles } from '../../theme';
@@ -67,6 +68,7 @@ function EdCard({ k, title, covers, drag, onRemove, removeLabel, onLayout, gestu
   const { s, c, dark } = useStyles();
   const body = (
     <Animated.View testID={`ns-home-edit-${k}`} onLayout={onLayout} style={[s.ed, !dark && { boxShadow: c.lift }, drag && s.edDrag, drag && !dark && s.edDragLight, drag && dark && { backgroundColor: c.well }, lift]}>
+      {drag ? null : <NsDashedBorder radius={16} color={c.line2} />}
       <View style={s.h}>
         <Grip color={c.ink3} />
         <NsText maxFontSizeMultiplier={1} numberOfLines={1} style={s.title}>{title}</NsText>
@@ -82,9 +84,10 @@ function EdCard({ k, title, covers, drag, onRemove, removeLabel, onLayout, gestu
 
 /** .mw-slot：拖放目标（tgt = 「ここに移動」主色浅底）/ 列末空位。 */
 function Slot({ target, title, sub }: { target: boolean; title: string; sub?: string }) {
-  const { s } = useStyles();
+  const { s, c } = useStyles();
   return (
     <View style={[s.slot, target && s.slotTarget]}>
+      <NsDashedBorder radius={14} color={target ? c.acc : c.line2} />
       <NsText maxFontSizeMultiplier={1} style={s.slotTitle}>{title}</NsText>
       {sub ? <NsText maxFontSizeMultiplier={1} style={s.slotSub}>{sub}</NsText> : null}
     </View>
@@ -228,7 +231,7 @@ function NsSmallButtonTint({ label, onPress, testID }: { label: string; onPress:
 const useStyles = createNsStyles((c, dark) => StyleSheet.create({
   grow: { flex: 1 },
   line: { flexDirection: 'row', alignItems: 'center', gap: 8, height: 32 },
-  ed: { gap: 8, paddingVertical: 10, paddingHorizontal: 12, borderRadius: 16, borderWidth: 1, borderStyle: 'dashed', borderColor: c.line2, backgroundColor: c.card },
+  ed: { gap: 8, paddingVertical: 10, paddingHorizontal: 12, borderRadius: 16, borderWidth: 1, borderColor: 'transparent', backgroundColor: c.card },
   edDrag: { borderStyle: 'solid', borderColor: c.acc },
   edDragLight: { boxShadow: '0 18px 34px -14px rgba(30, 20, 50, 0.4)' },
   tilt: { transform: [{ rotate: '-1.2deg' }] },
@@ -244,8 +247,8 @@ const useStyles = createNsStyles((c, dark) => StyleSheet.create({
   wth: { width: 44, height: 36, borderRadius: 6, backgroundColor: '#FDFCFE', boxShadow: '0 2px 6px -2px rgba(30, 20, 50, 0.3), 0 0 0 1px rgba(30, 20, 50, 0.06)', paddingVertical: 5, paddingHorizontal: 6, gap: 3 },
   wthCover: { padding: 0, overflow: 'hidden' },
   wthLine: { height: 2, borderRadius: 1, backgroundColor: '#CFCAD6' },
-  slot: { alignItems: 'center', gap: 2, padding: 14, borderRadius: 14, borderWidth: 1, borderStyle: 'dashed', borderColor: c.line2 },
-  slotTarget: { minHeight: SLOT_H, borderColor: c.acc, backgroundColor: dark ? 'rgba(79, 91, 213, 0.16)' : c.accSoft },
+  slot: { alignItems: 'center', gap: 2, padding: 14, borderRadius: 14, borderWidth: 1, borderColor: 'transparent' },
+  slotTarget: { minHeight: SLOT_H, backgroundColor: dark ? 'rgba(79, 91, 213, 0.16)' : c.accSoft },
   slotTitle: { color: c.ink, fontSize: 14, lineHeight: 20, fontWeight: '600', textAlign: 'center' },
   slotSub: { color: c.ink2, fontSize: 12, lineHeight: 20, textAlign: 'center' },
   line20: { height: 20, flexDirection: 'row', alignItems: 'center' },
