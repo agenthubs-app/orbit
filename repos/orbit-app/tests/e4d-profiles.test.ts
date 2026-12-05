@@ -160,7 +160,7 @@ test("both routes retain the private and online bounds", async (t) => {
     assert.equal(isPrivateMobileRoute(pathname), true);
     assert.match(readFileSync(file, "utf8"), /withOrbitPrivateRoute\(withOnlineOnlyRoute\(NsHostProfilesScreen\)\)/u);
     const page = await open(t, { screen, pathname, startUnreachable: true, online: false });
-    await page.getByText("接続が必要です", { exact: true }).waitFor();
+    await page.getByText("この画面はインターネット接続が必要です", { exact: true }).waitFor();
     assert.equal(await page.getByTestId(inputs.name).count(), 0);
     assert.deepEqual(await requestsOf(page), []);
   }

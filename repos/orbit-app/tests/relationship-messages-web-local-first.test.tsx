@@ -149,7 +149,7 @@ test("browser mirror active: the threads and the conversation read the device co
   assert.deepEqual(messageReads(await requests(page)), [], "no conversation list or unread read");
   assert.ok(((await fixtureValue(page, "syncs")) as Record<string, number>).relationship_conversation >= 1, "opening probes for changes");
   const offline = await open(t, { screen: "thread", status: "stale", params: { id: B_ID } });
-  await offline.getByText(/^无法连接 · 显示截至 .+/).first().waitFor();
+  await offline.getByTestId("ns-offline-state").getByText("离线 · 恢复连接后会同步更改", { exact: true }).waitFor();
   await offline.getByText("王小明的第 40 条", { exact: true }).waitFor();
   assert.equal(await offline.getByRole("button", { name: /发送消息/ }).count(), 0);
   assert.deepEqual(await requests(offline), []);

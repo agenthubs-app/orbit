@@ -648,6 +648,9 @@ test("AB: person menu mounts share/unlink sessions, saves through Invite and ref
   await page.getByTestId("ns-contact-unlink-confirm").click();
   await page.waitForFunction(() => (window as any).fixture.requests.some((path: string) => path.startsWith("post:/api/invite-codes/connections/c-suzuki/unlink")));
   assert.ok((await requests(page)).some(path => path.includes('"keepAsContact":true')));
+  await page.getByTestId("ns-contact-unlink-confirm").waitFor({ state: "hidden" });
   await page.getByRole("button", { name: "その他の操作" }).click();
-  assert.deepEqual(await page.getByTestId("ns-detail-menu").getByRole("menuitem").allInnerTexts(), ["編集", "削除"]);
+  const menu = page.getByTestId("ns-detail-menu");
+  await menu.getByRole("menuitem", { name: "編集", exact: true }).waitFor();
+  assert.deepEqual(await menu.getByRole("menuitem").allInnerTexts(), ["編集", "削除"]);
 });

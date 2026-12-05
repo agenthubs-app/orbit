@@ -144,7 +144,7 @@ test("a temporary polling failure keeps matching generation active until the nex
 test("opening the operations route offline keeps the existing online-only boundary", async (t) => {
   const page = await harness.open(t, { screen: "operations", language: "ja", startUnreachable: true, online: false,
     params: { id, seg: "overview" }, responses: { [`${base}/overview`]: overview } });
-  await page.getByText("接続が必要です", { exact: true }).waitFor();
+  await page.getByText("この画面はインターネット接続が必要です", { exact: true }).waitFor();
   assert.equal(await page.evaluate((apiBase) => Reflect.get(window, "fixture").requests
     .some((item: string) => item.startsWith(`get:${apiBase}`)), base), false);
 });

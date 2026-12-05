@@ -176,7 +176,7 @@ test("conversation online: the history is the device copy; an unread conversatio
 
 test("conversation offline: 截至, the whole history pages back from the device; save draft and mark read need the network, and there is no send", async (t) => {
   const page = await open(t, { screen: "thread", status: "stale", params: { id: B_ID } });
-  await page.getByText(/^无法连接 · 显示截至 .+/).first().waitFor();
+  await page.getByTestId("ns-offline-state").getByText("离线 · 恢复连接后会同步更改", { exact: true }).waitFor();
   await page.getByText("王小明的第 40 条", { exact: true }).waitFor();
   assert.equal(await page.getByText("王小明的第 1 条", { exact: true }).count(), 0, "the first page is the latest window");
   await page.getByText("标为已读 · 需要联网").waitFor();
