@@ -94,3 +94,9 @@ App 开工版本 `8bf137648`，分支 `app-ns-colleague`。对照 Web 设置帮�
 | b63-end / dock | 0.0038 / 0 → 0.0038 / 0 / 0 · PASS | 0.0040 / 0 → 0.0040 / 0 / 0 · PASS |
 | b64-overlay / behind | 0.0142 / 3 → 0.0142 / 3 / 0 · PASS | 0.0154 / 4 → 0.0154 / 4 / 0 · PASS |
 | b64-overlay / sheet | 0.0134 / 3 → 0.0134 / 3 / 0 · PASS | 0.0141 / 4 → 0.0141 / 4 / 0 · PASS |
+
+## 协调者复核（2026-12-05）
+- 范围：18 个文件都在简报允许内；`app/settings/help.tsx` 已登录渲染 b77、未登录 `Redirect → /help`，auth 未就绪时不渲染。未碰 `taskPlanNs` / `iorbit`。
+- 原生门禁复跑：help 6/6、global-states 56/56、host-people 22/22；3x 复量 176 条带最大 1 px。三联图看过 b77 浅色与 b60 深色，与画板一致。证据 `gate/10a-coordinator-review/`。
+- 全量（tsx 缓存清空后冷编译，且与门禁并行）：4231 / 59 / 2，相对 D2b 前清单多 3 条，均为浏览器定位 1.5 s `TimeoutError`（ink-signal-shell / inbox / tasks）；三个文件单独重跑全过（shell 连跑 3 次 22/22）。判为负载偶发，非本批回归。tsc 只剩已知一条。
+- 磁盘：协调侧已清理内置盘已归档的旧截图与 tsx 缓存，可用 9 GB。
