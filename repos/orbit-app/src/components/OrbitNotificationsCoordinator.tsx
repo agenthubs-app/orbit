@@ -20,6 +20,7 @@ import {
   onReminderPlansChanged,
   syncReminderNotifications,
 } from "../notifications/native-notifications";
+import { useOfflineScanSync } from "../screens/add/scan-offline-session";
 
 const responseGuard = createNotificationResponseGuard();
 
@@ -61,9 +62,10 @@ function openNotification(
 }
 
 export function OrbitNotificationsCoordinator() {
-  const { notificationSessionRevision, ready, signedIn } = useOrbitAuthSession();
+  const { actorId, notificationSessionRevision, ready, signedIn } = useOrbitAuthSession();
   const client = useOrbitApiClient();
   const { baseUrl, ready: baseUrlReady } = useOrbitApiBaseUrl();
+  useOfflineScanSync(baseUrl, ready && signedIn && baseUrlReady ? actorId : null);
   const syncSession = useSyncCoordinatorSession(ready && signedIn);
   const syncOutbox = useCallback(() => {
     if (!syncSession?.isCurrent()) return;

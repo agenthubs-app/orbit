@@ -111,21 +111,25 @@ function reportStorageProblem() {
 
 export function useOfflineScanSync(baseUrl: string, actorId: string | null, onAdded?: () => void) {
   const client = useOrbitApiClient();
-  const api = useMemo(() => createAddApi(client), [client]);
   useEffect(() => {
     const queue = accountQueue(baseUrl, actorId);
     if (!queue || !actorId) return;
-    const stopTriggers = connectOfflineScanQueue({
+    return connectOfflineScanQueue({
       queue, baseUrl, appState: AppState, reachability: serverReachability,
-      recognize: (signal, online) => (card, checkpoint) => recognizeOfflineScan(
-        { api, ownerId: actorId, signal, online, ...(onAdded ? { onAdded } : {}) }, card, checkpoint,
-      ),
+      watchReconnect: (signal) => serverReachability.watchReconnect(baseUrl, () => client.get(ORBIT_API_ENDPOINTS.health, { signal })),
+      recognize: (signal, online, notifyAdded) => {
+        // Uploads already take the worker's signal; reads and writes must also
+        // stop so an old session's response cannot affect the current account.
+        const { get, post } = client;
+        const api = createAddApi({
+          ...client,
+          get: (path, options) => get(path, { ...options, signal }),
+          post: (path, options) => post(path, { ...options, signal }),
+        });
+        return (card, checkpoint) => recognizeOfflineScan({ api, ownerId: actorId, signal, online, onAdded: notifyAdded }, card, checkpoint);
+      },
+      ...(onAdded ? { onAdded } : {}),
       onError: reportStorageProblem,
     });
-    const stopProbe = serverReachability.watchReconnect(baseUrl, () => client.get(ORBIT_API_ENDPOINTS.health));
-    return () => {
-      stopTriggers();
-      stopProbe();
-    };
-  }, [actorId, api, baseUrl, client, onAdded]);
+  }, [actorId, baseUrl, client, onAdded]);
 }
