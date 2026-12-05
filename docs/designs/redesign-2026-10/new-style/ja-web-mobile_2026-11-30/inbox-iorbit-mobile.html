@@ -340,9 +340,10 @@ NEW.forEach(([t, n, lang, cnt, open, demo], j) => {
   html .m3.mw .iof .iom-h { padding: 0 14px; font-size: 18px; line-height: 24px; font-weight: 600; color: var(--ink); }
   html .m3.mw .iof .thr2 { display: grid; gap: 14px; }
   /* 历史抽屉：从左边推出，宽 320，右侧露出半透明遮罩 */
-  html .m3.mw .iof-dr { position: absolute; left: 0; top: 0; bottom: 0; width: 320px; z-index: 31; background: var(--pg); display: grid; grid-template-rows: auto auto auto 1fr; gap: 12px; padding: 52px 16px 24px; box-sizing: border-box; box-shadow: 0 0 0 1px var(--line), 12px 0 30px -18px rgba(30, 20, 50, .35); }
+  html .m3.mw .iof-dr { position: absolute; left: 0; top: 0; bottom: 0; width: 320px; z-index: 31; background: var(--pg); display: grid; grid-template-rows: auto auto auto 1fr; gap: 12px; padding: 44px 16px 24px; box-sizing: border-box; box-shadow: 0 0 0 1px var(--line), 12px 0 30px -18px rgba(30, 20, 50, .35); }
+  /* 12-05 深夜 用户：抽屉标题行与全屏层顶栏同一行——padding-top = 状态栏 44（App = 安全区顶），标题行高 52 = 顶栏高，竖直中线都在 y 70 */
   html .m3.mw[data-theme="dark"] .iof-dr { background: var(--d0, var(--pg)); }
-  html .m3.mw .iof-dr .dh { display: flex; align-items: center; gap: 8px; height: 36px; }
+  html .m3.mw .iof-dr .dh { display: flex; align-items: center; gap: 8px; height: 52px; }
   html .m3.mw .iof-dr .dh b { font-size: 18px; line-height: 24px; font-weight: 600; }
   html .m3.mw .iof-dr .dh .sp { flex: 1; }
   html .m3.mw .iof-dr .nw { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 14px; border-radius: 12px; background: var(--card); box-shadow: var(--sh-card); font-size: 14px; font-weight: 600; color: var(--ink); }
@@ -414,7 +415,7 @@ const NEW = [
   ['iOrbit 全屏 · 只有 1 张', '只有一张满足条件：不叠、不展开，整卡可点', 'fresh', ['ja', 1, false, 82], 0],
   ['iOrbit 全屏 · 没有建议 · 额度快用完', '四种建议都不满足条件：只剩问候 + 输入条。同时示例「本月只剩 6 次」：额度圈弧变短、变警示色（用完 = 0，点圈看现有用量面板；输入条上方的现有「上限」横幅照旧）', 'fresh', ['ja', 0, false, 6], 0],
   ['iOrbit 全屏 · 会話中（会话名放不下）', '发问后：顶栏中间 = 会话名（AI 起的标题，一行，放不下省略号）；回答卡沿用画板 7 的会話中样式；输入条贴底', 'chat', [], 0],
-  ['iOrbit 全屏 · 会話の履歴（左侧抽屉）', '入口：顶栏左按钮。从左推出 320 宽抽屉（220ms cubic-bezier(.2,0,0,1)），右侧遮罩点了关闭。从上到下：标题「会話」+ × · 搜索 · 「＋ 新しい会話」（新会话唯一的手动入口，对标 ChatGPT 侧栏）· ピン留め / 今日 / 今週 / それ以前（当前会话主色浅底）；滑到底自动加载下一批。取代原「会話一覧（整页）」画板 9 的入口方式，行的内容不变', 'drawer', [], 0],
+  ['iOrbit 全屏 · 会話の履歴（左侧抽屉）', '入口：顶栏左按钮。抽屉从左边滑出（320 宽，220ms，cubic-bezier(.2,0,0,1)），右侧遮罩同时淡入；关闭（点 × / 点遮罩 / 左滑）反过来：抽屉滑回左边、遮罩同时淡出，同样 220ms。从上到下：标题「会話」+ ×（和全屏层顶栏同一行：抽屉 padding-top = 状态栏高 44，App 用安全区顶；标题行高 52 = 顶栏高，竖直中线对齐顶栏中线；标题 18/24，× 36 圆钮） · 搜索 · 「＋ 新しい会話」（新会话唯一的手动入口，对标 ChatGPT 侧栏）· ピン留め / 今日 / 今週 / それ以前（当前会话主色浅底）；滑到底自动加载下一批。取代原「会話一覧（整页）」画板 9 的入口方式，行的内容不变', 'drawer', [], 0],
   ['iOrbit 全屏 · 新しい会話 · 收起 · 中文（zh）', '同画板 19，中文', 'fresh', ['zh', 4, false, 82], 0],
   ['iOrbit 全屏 · 新しい会話 · 收起 · English（en）', '同画板 19，英文', 'fresh', ['en', 4, false, 82], 0],
 ];
