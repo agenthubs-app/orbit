@@ -1768,9 +1768,9 @@ html .m3.mw :is(.mw-sw, .mw-row):has(.opt.off) b { color: var(--ink-3); }
 html .m3.mw .mw-live .mw-row > .r { display: flex !important; flex-direction: row !important; align-items: center; gap: 8px; }
 
 /* 11-30 外壳 G（手机）：底色 / 浮起 / Logo / 头像见 ns.css 末尾同名一节；这里只补手机特有的 */
-html body .m3.m3.mw.refined:not([data-theme="dark"]) { --pg: #F3F1EC; background: var(--pg); }
+html body .m3.m3.mw.refined:not([data-theme="dark"]) { --pg: #F8F8F6; background: var(--pg); }
 /* 底部 Tab：保持原来的白色胶囊（11-30 用户：「导航栏为白色，就是原来的颜色」），不在这里覆盖 */
-html body .m3.m3.mw.refined:not([data-theme="dark"]) .mw-shell .avM.self.hum { box-shadow: 0 0 0 1px rgba(60,40,20,.08), 0 2px 6px -2px rgba(60,40,20,.25) !important; }
+html body .m3.m3.mw.refined:not([data-theme="dark"]) .mw-shell .avM.self.hum { box-shadow: 0 0 0 1px rgba(24,24,28,.08), 0 2px 6px -2px rgba(24,24,28,.25) !important; }
 html body .m3.m3.mw.refined:not([data-theme="dark"]) .mw-v .lsrch + .ib3 { border-radius: 12px !important; }
 /* 12-02 用户定：手机首页「今日やること」每行固定一行（对标 iOS リマインダー），骨架行同高，加载→内容不跳。
    .mw-row.t.l1 = 44 高（不随内容变）：勾选圈 18 · 种类 Tag（不缩）· 标题 14/400 一行，放不下 = 末尾省略号 · 右 = 期限（过期 = 日期 600 + 「期限切れ」同一行）

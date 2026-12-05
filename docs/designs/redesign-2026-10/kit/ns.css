@@ -1865,6 +1865,8 @@ html .m3 .evc.past .cov, html .m3 .ec.past .cv { filter: none !important; }
    11-30 外壳改版 · 方案 G（用户逐项定稿，预览见 new-style/shell-polish_2026-11-30/）
    只改浅色；深色不动。
    - 底色 米色 #F3F1EC（不再混主色），阴影一律暖棕色调 rgb(60,40,20)
+   - 12-05 用户改：底色 → 纸白 A #F8F8F6。整套浅色中性灰一起换成同一色相的一组（对标 Radix/Linear：底、卡内浅底、线、阴影出自同一条灰阶）：
+     底 #F8F8F6 / 卡 #FFF / 卡内浅底 well #F1F1EE / 线 #E7E7E3 / 强线 #D8D8D3 / 侧栏区 #EFEFEC / 页签槽 #EDEDEA；阴影改中性 rgb(24,24,28)、透明度略降
    - 浮起 = 四周细边 + 近影 + 远影 + 顶部 1px 白高光 + 底部 1px 暗边；按下 = 收回成内凹
    - 卡片、页签选中块、搜索框、筛选 / 次要按钮、侧栏选中 全部浮起（小控件距离缩短）
    - 侧栏区比底色深一档，右侧内容放进底色圆角面板（面板不能比底色浅，否则白卡片浮不起来）
@@ -1873,16 +1875,17 @@ html .m3 .evc.past .cov, html .m3 .ec.past .cv { filter: none !important; }
    - 头像 = 人像（4 男 4 女 + 8 底色，由 ns.js 换进 .avM / .avL）
    ===================================================================== */
 html body .m3.m3.refined:not([data-theme="dark"]) {
-  --pg: #F3F1EC; --well: #EFECE6; --line: #E6E2DA; --line-2: #D9D3C8; --card: #FFFFFF;
-  --lift: inset 0 1px 0 #fff, inset 0 -1px 0 rgba(60,40,20,.07), 0 0 0 1px rgba(60,40,20,.09), 0 1px 2px rgba(60,40,20,.10), 0 4px 10px -2px rgba(60,40,20,.13), 0 16px 32px -8px rgba(60,40,20,.20);
-  --lift-sm: inset 0 1px 0 #fff, inset 0 -1px 0 rgba(60,40,20,.07), 0 0 0 1px rgba(60,40,20,.10), 0 1px 2px rgba(60,40,20,.12), 0 4px 8px -2px rgba(60,40,20,.16);
-  --press: inset 0 1px 3px rgba(60,40,20,.12), 0 0 0 1px rgba(60,40,20,.09);
+  --pg: #F8F8F6; --well: #F1F1EE; --line: #E7E7E3; --line-2: #D8D8D3; --card: #FFFFFF;
+  --surface-2: #F3F3F0; --surface-3: #EBEBE7; --bar: #EBEBE7; --warn-soft: #F1F1EE;
+  --lift: inset 0 1px 0 #fff, inset 0 -1px 0 rgba(24,24,28,.07), 0 0 0 1px rgba(24,24,28,.09), 0 1px 2px rgba(24,24,28,.10), 0 4px 10px -2px rgba(24,24,28,.10), 0 16px 32px -8px rgba(24,24,28,.14);
+  --lift-sm: inset 0 1px 0 #fff, inset 0 -1px 0 rgba(24,24,28,.07), 0 0 0 1px rgba(24,24,28,.10), 0 1px 2px rgba(24,24,28,.12), 0 4px 8px -2px rgba(24,24,28,.12);
+  --press: inset 0 1px 3px rgba(24,24,28,.12), 0 0 0 1px rgba(24,24,28,.09);
   --sh-card: var(--lift);
 }
 /* 电脑画框：侧栏区深一档 + 内容面板 */
-html body .m3.m3.refined:not([data-theme="dark"]):has(> .side3) { background: #EAE7E0 !important; }
+html body .m3.m3.refined:not([data-theme="dark"]):has(> .side3) { background: #EFEFEC !important; }
 html body .m3.m3.refined:not([data-theme="dark"]) > .side3 { border-right: 0; background: transparent; }
-html body .m3.m3.refined:not([data-theme="dark"]) > .main3 { margin: 10px 10px 10px 0; padding: 12px 26px 20px; background: var(--pg); border-radius: 18px; box-shadow: 0 0 0 1px rgba(60,40,20,.08); }
+html body .m3.m3.refined:not([data-theme="dark"]) > .main3 { margin: 10px 10px 10px 0; padding: 12px 26px 20px; background: var(--pg); border-radius: 18px; box-shadow: 0 0 0 1px rgba(24,24,28,.08); }
 /* Logo */
 html body .m3.m3.refined:not([data-theme="dark"]) :is(.side3, .mw-shell, .mw-brand, .st2-brand) .lg, html body .m3.m3.refined:not([data-theme="dark"]) .au-lg { background: #FFFFFF !important; color: transparent !important; box-shadow: none !important; } /* 2026-12-03 新 logo：白底 */
 html body .m3 :is(.side3, .mw-shell, .mw-brand, .st2-brand) .lg svg, html body .m3 .au-lg svg { display: block; width: 62%; height: 62%; }
@@ -1892,7 +1895,7 @@ html body .m3.m3.refined:not([data-theme="dark"]) .side3 a.on { background: #fff
 html body .m3.m3.refined:not([data-theme="dark"]):not(.mw) :is(.card, .raised > *, .listcard) { box-shadow: var(--lift) !important; border: 0 !important; transition: transform .12s ease, box-shadow .12s ease; }
 html body .m3.m3.refined:not([data-theme="dark"]) :is(.card, .raised > *):is(a, button, [role="button"]):not(:has(a, button, [role="button"], [role="link"], input, select, textarea, [tabindex])):active { transform: translateY(1px) scale(.995); box-shadow: var(--press) !important; }
 /* 页签：底槽下凹、选中块浮起 */
-html body .m3.m3.refined:not([data-theme="dark"]) .seg3 { background: #E9E5DD !important; box-shadow: inset 0 1px 2px rgba(60,40,20,.10) !important; padding: 3px !important; }
+html body .m3.m3.refined:not([data-theme="dark"]) .seg3 { background: #EDEDEA !important; box-shadow: inset 0 1px 2px rgba(24,24,28,.10) !important; padding: 3px !important; }
 html body .m3.m3.refined:not([data-theme="dark"]) .seg3 > span { background: transparent !important; color: var(--ink-2) !important; box-shadow: none !important; }
 html body .m3.m3.refined:not([data-theme="dark"]) .seg3 > span.on { background: #fff !important; color: var(--ink) !important; box-shadow: var(--lift-sm) !important; }
 html body .m3.m3.refined:not([data-theme="dark"]) .seg3 > span.on i { background: var(--acc) !important; color: #fff !important; }
@@ -1902,7 +1905,7 @@ html body .m3.m3.refined:not([data-theme="dark"]) :is(.lsrch, .srcs > span, .fbt
 html body .m3.m3.refined:not([data-theme="dark"]) .btn3.p { box-shadow: 0 1px 0 rgba(255,255,255,.25) inset, 0 1px 2px rgba(20,20,60,.15), 0 6px 12px -6px color-mix(in oklab, var(--acc) 70%, transparent) !important; }
 /* 增量标签：去描边，主色浅底胶囊 */
 html body .m3.m3.refined:not([data-theme="dark"]) :is(.pill, .pill.up) { box-shadow: none !important; border-radius: 999px !important; background: color-mix(in oklab, var(--acc) 11%, white) !important; color: color-mix(in oklab, var(--acc) 82%, black) !important; font-weight: 600 !important; padding: 0 8px !important; }
-html body .m3.m3.refined:not([data-theme="dark"]) .pill.flat { background: rgba(60,40,20,.06) !important; color: var(--ink-2) !important; }
+html body .m3.m3.refined:not([data-theme="dark"]) .pill.flat { background: rgba(24,24,28,.06) !important; color: var(--ink-2) !important; }
 /* 头像：人像 SVG 由 ns.js 放进来 */
 html body .m3 :is(.avM, .avL).hum { background: transparent !important; color: transparent !important; overflow: hidden; padding: 0 !important; }
 html body .m3 :is(.avM, .avL).hum svg { display: block; width: 100%; height: 100%; }
@@ -1972,5 +1975,5 @@ html body .m3.m3.m3.m3.m3[data-theme="dark"] :is(.pill, .pill.up) { background: 
 
 /* M1 · 列表只反馈可点行；内嵌按钮 / 开关独立响应。--press 是阴影，底色沿用其中的暖棕 .09。 */
 html body .m3.m3 :is(:is(.crow, .mw-row, .mw-li, .mw-mi, .mi, .oc, .ad, .nw2-row, .nw2-ir, .nw2-dr, .st2-ni, .st2-row, .st3-sug, .qadd, .gl-r, .hs2-qlr, .tk2-lc, .evm, .hostf, .mw-obj, .cvr, .ati, .mw-q, .hs2-todo, .mwh-mem, .hs2-mem, .mw-sk, :is(.st3-mfres, .mwg-mfres) > .r):is(a, button, [role="button"], [role="link"], [tabindex]), :is(.mw-row, .crow, .st2-trow):has(> :is(.m, .nm):is(a, button, [role="button"], [role="link"], [tabindex]))):not(.card):not([disabled], [aria-disabled="true"]):not(:has(:is(a, button, [role="button"], [role="link"], input, select, textarea, [role="checkbox"], [role="switch"]):not(.m, .nm):active)) { transition: background-color 70ms ease; }
-html body .m3.m3.refined:not([data-theme="dark"]) :is(:is(.crow, .mw-row, .mw-li, .mw-mi, .mi, .oc, .ad, .nw2-row, .nw2-ir, .nw2-dr, .st2-ni, .st2-row, .st3-sug, .qadd, .gl-r, .hs2-qlr, .tk2-lc, .evm, .hostf, .mw-obj, .cvr, .ati, .mw-q, .hs2-todo, .mwh-mem, .hs2-mem, .mw-sk, :is(.st3-mfres, .mwg-mfres) > .r):is(a, button, [role="button"], [role="link"], [tabindex]):active, :is(.mw-row, .crow, .st2-trow):has(> :is(.m, .nm):is(a, button, [role="button"], [role="link"], [tabindex]):active)):not(.card):not([disabled], [aria-disabled="true"]):not(:has(:is(a, button, [role="button"], [role="link"], input, select, textarea, [role="checkbox"], [role="switch"]):not(.m, .nm):active)) { background: rgba(60,40,20,.09) !important; transform: none !important; box-shadow: none !important; }
+html body .m3.m3.refined:not([data-theme="dark"]) :is(:is(.crow, .mw-row, .mw-li, .mw-mi, .mi, .oc, .ad, .nw2-row, .nw2-ir, .nw2-dr, .st2-ni, .st2-row, .st3-sug, .qadd, .gl-r, .hs2-qlr, .tk2-lc, .evm, .hostf, .mw-obj, .cvr, .ati, .mw-q, .hs2-todo, .mwh-mem, .hs2-mem, .mw-sk, :is(.st3-mfres, .mwg-mfres) > .r):is(a, button, [role="button"], [role="link"], [tabindex]):active, :is(.mw-row, .crow, .st2-trow):has(> :is(.m, .nm):is(a, button, [role="button"], [role="link"], [tabindex]):active)):not(.card):not([disabled], [aria-disabled="true"]):not(:has(:is(a, button, [role="button"], [role="link"], input, select, textarea, [role="checkbox"], [role="switch"]):not(.m, .nm):active)) { background: rgba(24,24,28,.06) !important; transform: none !important; box-shadow: none !important; }
 html body .m3.m3.m3.m3.m3[data-theme="dark"] :is(:is(.crow, .mw-row, .mw-li, .mw-mi, .mi, .oc, .ad, .nw2-row, .nw2-ir, .nw2-dr, .st2-ni, .st2-row, .st3-sug, .qadd, .gl-r, .hs2-qlr, .tk2-lc, .evm, .hostf, .mw-obj, .cvr, .ati, .mw-q, .hs2-todo, .mwh-mem, .hs2-mem, .mw-sk, :is(.st3-mfres, .mwg-mfres) > .r):is(a, button, [role="button"], [role="link"], [tabindex]):active, :is(.mw-row, .crow, .st2-trow):has(> :is(.m, .nm):is(a, button, [role="button"], [role="link"], [tabindex]):active)):not(.card):not([disabled], [aria-disabled="true"]):not(:has(:is(a, button, [role="button"], [role="link"], input, select, textarea, [role="checkbox"], [role="switch"]):not(.m, .nm):active)) { background: #121214 !important; transform: none !important; box-shadow: none !important; }

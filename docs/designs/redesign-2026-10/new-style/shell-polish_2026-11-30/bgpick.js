@@ -6,6 +6,9 @@ const BGS = [
   { id: 'paper', name: '纸白', hex: '#FAF9F6', tone: 'w', ref: 'Things / Bear' },
   { id: 'ivory', name: '象牙', hex: '#F7F5F0', tone: 'w', ref: 'Craft / Readwise' },
   { id: 'beige', name: '米色', hex: '#F3F1EC', tone: 'w', ref: '现在（G）' },
+  { id: 'paperA', name: '纸白 A', hex: '#F8F8F6', tone: 'n', ref: '12-05 候选：几乎中性、带一点暖；阴影中性灰' },
+  { id: 'coolB', name: '冷白 B', hex: '#F7F8F9', tone: 'c', ref: '12-05 候选：略偏冷；阴影蓝灰' },
+  { id: 'claude', name: 'Claude', hex: '#FAF9F5', tone: 'w', acc: '#D97757', ref: 'Claude / Claude Code 桌面：暖白底 + 陶土橙主色 #D97757' },
   { id: 'sand', name: '深米', hex: '#EFECE5', tone: 'w', ref: 'Claude 网页' },
   { id: 'zinc', name: '浅灰', hex: '#F4F4F5', tone: 'n', ref: 'Stripe / shadcn' },
   { id: 'ios', name: '系统灰', hex: '#F2F2F7', tone: 'c', ref: 'iOS 设置 / Apple' },
@@ -26,6 +29,7 @@ function bgCss(b, kind) {
   const well = `color-mix(in oklab, ${b.hex} 100%, rgb(${t}) 9%)`;   /* 页签底槽 */
   return `
   ${S}, html body .m3.mw { --pg: ${b.hex} !important; --line: ${line} !important; --sh-card: ${lift} !important; }
+  ${b.acc ? `${S}, html body .m3.mw { --acc: ${b.acc} !important; --acc-ink: color-mix(in oklab, ${b.acc} 82%, #000) !important; --acc-soft: color-mix(in oklab, ${b.acc} 14%, #fff) !important; }` : ''}
   html, body { background: ${kind === 'd' ? outer : b.hex} !important; }
   ${kind === 'd' ? `html body #${window.BID || 'nL'} { background: ${deep} !important; box-shadow: 0 0 0 1px rgba(${t},.08), 0 0 40px -8px rgba(${t},.18) !important; }
   html body #${window.BID || 'nL'} > .main3 { background: ${b.hex} !important; box-shadow: 0 0 0 1px rgba(${t},.08) !important; }` : `html body .m3.mw { background: ${b.hex} !important; }`}
