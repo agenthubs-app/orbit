@@ -13,7 +13,7 @@ export function nsIOrbitSecondaryFixture(board: number): NsIOrbitVM {
     { t: "att", att: { key: "n1-tasks", icon: "task", title: { ja: "タスクに追加", zh: "加入 Task", en: "Add to Task" }, n: { ja: "3 件", zh: "3 项", en: "3 items" }, chip: { label: { ja: "確認待ち", zh: "待确认", en: "Pending" }, kind: "plain" },
       items: [["山", "山本 彩さんに DD 資料を再送", "期限 今日 · 11/20 の約束から 24 日"], ["伊", "伊藤 直子さんにお礼を送る", "期限 今日 · 下書きあり"], ["高", "高橋 美咲さんに DD 資料を送る", "期限 10/20 · プラン Step 3"]].map(([initial, title, meta], i) => ({ key: `${i}`, initial, title: title!, meta, add: { label: { ja: "追加", zh: "添加", en: "Add" } }, remove: () => undefined })),
       foot: { note: { ja: "確定するまで、何も変更しません。", zh: "确认前不会更改任何内容。", en: "Nothing changes until you confirm." }, noteIcon: "lock", buttons: [{ label: { ja: "変更しない", zh: "不修改", en: "Keep as is" } }, { label: { ja: "以上 3 件を確定", zh: "确认以上3项", en: "Confirm all 3" }, primary: true }] } } },
-    { t: "refs", text: "参照：人脈 3 人 · Task 5 件 · メモ「6/21 交流会」", copy: "N1 fixture" },
+    { t: "refs", text: "参照：人脈 3 人 · タスク 5 件 · メモ「6/21 交流会」", copy: "N1 fixture" },
   ] }];
   if (board === 14) {
     turns.splice(0, turns.length,
@@ -42,7 +42,7 @@ export function nsIOrbitSecondaryFixture(board: number): NsIOrbitVM {
       { t: "att", att: { key: "n1b-basis", icon: "task", title: { ja: "タスクに追加しますか？", zh: "添加到任务？", en: "Add to Task?" }, chip: { label: { ja: "確認待ち", zh: "待确认", en: "Pending" }, kind: "plain" }, items: [{ key: "1", initial: "山", title: "山本 彩さんに DD 資料を再送", meta: "期限 今日 · 人脈のフォロー" }],
         basis: { links: [{ title: "山本 彩さんとのメッセージ", icon: "msg", go: () => undefined }, { title: "Task「山本さんに資料を再送」", icon: "task", go: () => undefined }] },
         foot: { buttons: [{ label: { ja: "根拠を閉じる", zh: "收起依据", en: "Hide basis" } }, { label: { ja: "今はしない", zh: "暂不添加", en: "Not now" } }, { label: { ja: "タスクに追加", zh: "添加到任务", en: "Add to Task" }, primary: true }] } } },
-      { t: "refs", text: "参照：人脈 3 人 · Task 5 件 · メモ「6/21 交流会」", copy: "N1b fixture" },
+      { t: "refs", text: "参照：人脈 3 人 · タスク 5 件 · メモ「6/21 交流会」", copy: "N1b fixture" },
     ] });
   }
   if (board === 17) {

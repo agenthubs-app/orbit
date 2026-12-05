@@ -117,6 +117,10 @@ export interface NsIOrbitVM {
   listState: "ready" | "loading" | "error";
   hasMore: boolean;
   loadingMore?: boolean;
+  /** 新会话首屏的建议叠放（12-05）：满足条件的卡按顺序；null / undefined = 还没读完（不画）。 */
+  suggestions?: readonly import("./NsIOrbitScreen").NsIOrbitSuggestion[] | null;
+  /** 示例数据：叠放一开始就展开（画板 6 / 10 / 20）。 */
+  suggestOpen?: boolean;
 }
 
 export interface NsIOrbitUsageVM {

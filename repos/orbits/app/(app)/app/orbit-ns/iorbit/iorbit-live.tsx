@@ -21,6 +21,8 @@ import { checkPickedReferences, ReferenceChips, type PickerKeys } from "../../ag
 import refStyles from "../../agent/iorbit-2026/IOrbit2026.module.css";
 import { NsReferencePicker, NsReferenceChips, useNsReferenceComposer } from "./NsIOrbitReferences";
 import { IO2 } from "./iorbit-secondary-copy";
+import { useNsIOrbitSuggestions } from "./iorbit-suggest-live";
+import { rememberNsIOrbitResume, takeNsIOrbitResumeDraft } from "./iorbit-open";
 import type { OrbitAgentConnectionView, OrbitAgentEventView, OrbitAgentHistoryView, OrbitAgentSuggestView, OrbitAgentTodoResultView } from "../../orbit-agent-route-view-model";
 import { standardCopyFor } from "../../orbit-2026/copy/standard";
 import { agentLinkHref, agentRecordHref, cancelAgentV1, decideAgentCard, latestCard, memorySettingsHref, regenerateAgentCard, removeAgentCardItem, requestIdOfAssistantMessage, selectAgentOption, useAgentV1Session, useAnswerRecordsGone } from "../../orbit-2026/iorbit/action-preview-client";
@@ -515,7 +517,15 @@ export function useNsIOrbitLive({ accountName, agentV1, initialHistoryOpen }: { 
   const sub: NsMsg | null = startedSub && waiting ? { j: [startedSub, { p: { n: waiting }, t: LIVE_TX.pendingN }] } : waiting ? { p: { n: waiting }, t: LIVE_TX.pendingN } : startedSub;
   const titlePending = !activeTitle && Boolean(chat.activeSessionId) && history.historyPageLoading && !history.storedHistory.length;
 
+  const suggestions = useNsIOrbitSuggestions(!inChat);
+  // 手机全屏（12-05）：生成中 / 有未发送文字 → 记住会话，下次从底栏打开回到这里；否则下次 = 新会话。
+  useEffect(() => { rememberNsIOrbitResume(chat.activeSessionId, chat.thinking, chat.chatDraft); }, [chat.activeSessionId, chat.thinking, chat.chatDraft]);
+  const resumeSession = chat.activeSessionId;
+  const setResumeDraft = chat.setChatDraft;
+  useEffect(() => { const text = takeNsIOrbitResumeDraft(resumeSession); if (text) setResumeDraft((cur: string) => cur || text); }, [resumeSession, setResumeDraft]);
+
   const vm: NsIOrbitVM = {
+    suggestions,
     secondary: inChat || mobileList || usage?.left === 0,
     chat: inChat ? { sub, title: activeTitle || (titlePending ? " " : firstQuestion || pick(LIVE_TX.inConversation)) } : null,
     earlier: chat.earlier.hasMore || chat.earlier.status === "error" ? { disabled: chat.earlier.status === "loading", label: chat.earlier.status === "error" ? LIVE_TX.earlierRetry : LIVE_TX.earlier, onClick: () => void chat.loadEarlier() } : undefined,

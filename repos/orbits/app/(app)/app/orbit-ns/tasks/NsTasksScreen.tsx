@@ -33,7 +33,7 @@ const CLAMP2: CSSProperties = { display: "-webkit-box", WebkitLineClamp: 2, Webk
 
 // ——— 文字（ja = 设计稿原文；zh / en = kit/i18n/task-new-style-proposal.json · task-detail-new-style.json · copy/task.ts）———
 const TX = {
-  title: { ja: "Task", zh: "Task", en: "Task" },
+  title: { ja: "タスク", zh: "任务", en: "Task" },
   dueToday: { ja: "件 今日", zh: "项今天到期", en: "due today" },
   doneUp: { ja: "{n} 完了 今週", zh: "本周完成 {n}", en: "{n} done this week" },
   doneFlat: { ja: "完了 {n} 今週", zh: "本周完成 {n}", en: "{n} done this week" },

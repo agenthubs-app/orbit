@@ -12,6 +12,9 @@ import loadingStyles from "./iorbit-loading.module.css";
 import "../kit/ns-ext-iorbit.css";
 import "../kit/ns-ext-global.css";
 import "../kit/ns-mobile-ext-mwg.css";
+import "../kit/ns-ext-iost.css";
+import "./iorbit-fullscreen.css";
+import { NS_IORBIT_FROM, useNsIOrbitNav, useNsIOrbitSlideUp } from "./iorbit-open";
 
 import { Orbit2026Scope } from "../../orbit-2026/ui";
 import { useOrbitLanguage } from "../../orbit-language-context";
@@ -88,6 +91,13 @@ export const IO_TX = {
   currentGoal: { ja: "現在の目標", zh: "当前目标", en: "Current goal" },
   lookingFor: { ja: "求めていること", zh: "在寻找", en: "Looking for" },
   monthSummary: { ja: "今月 {used} 回 · あと {left} 回", zh: "本月 {used} 次 · 还剩 {left} 次", en: "{used} this month · {left} left" },
+  // 12-05 建议叠放（iorbit-new-style-proposal.html 画板 5–12 字段表；手机 inbox-iorbit-mobile.html 19–26）
+  fold: { ja: "たたむ", zh: "收起", en: "Collapse" },
+  sugFollow: { ja: "要フォロー {n} 人", zh: "待跟进 {n} 人", en: "{n} to follow up" },
+  sugTasks: { ja: "未完了のタスク {n} 件", zh: "未完成任务 {n} 件", en: "{n} open tasks" },
+  sugTask1: { ja: "未完了のタスク {n} 件", zh: "未完成任务 {n} 件", en: "{n} open task" },
+  sugEvents: { ja: "これから {n} 件", zh: "即将举行 {n} 场", en: "{n} upcoming" },
+  history: { ja: "会話の履歴", zh: "对话记录", en: "Chat history" },
 } satisfies Record<string, NsText>;
 
 const GROUP_TX: Record<string, NsText> = {
@@ -155,7 +165,8 @@ function ComposerInput({ c, placeholder }: { c: NsComposer; placeholder: string 
 }
 
 /** 电脑 .cmpz（受信箱同一个 Composer）；手机 .mw-cmp。 */
-function Composer({ c, t, placeholder, mobile }: { c: NsComposer; t: T; placeholder: NsText; mobile?: boolean }) {
+/** fs = 手机全屏临时界面（画板 19–26）：发送 = 36 正圆，只有图标。 */
+function Composer({ c, t, placeholder, mobile, fs = false }: { c: NsComposer; t: T; placeholder: NsText; mobile?: boolean; fs?: boolean }) {
   const ib = mobile ? "ib3" : "ib3 xs";
   const canSend = !c.disabled && Boolean(c.value.trim());
   return (
@@ -164,8 +175,76 @@ function Composer({ c, t, placeholder, mobile }: { c: NsComposer; t: T; placehol
       <ComposerInput c={c} placeholder={t(placeholder)} />
       {c.mic?.supported === null ? <span className={ib} aria-hidden style={{ visibility: "hidden" }}><I n="mic" /></span> : null}
       {c.mic?.supported ? <span className={`${ib}${c.mic.listening ? " on" : ""}`} title={t(c.mic.listening ? IO_TX.dictating : IO_TX.dictate)} aria-label={t(c.mic.listening ? IO_TX.dictating : IO_TX.dictate)} aria-pressed={c.mic.listening} {...go(c.mic.toggle, c.disabled)}><I n="mic" /></span> : null}
-      <span className={mobile && c.secondary ? "go" : "btn3 p"} aria-label={t(IO_TX.ask)} data-orbit-agent-submit="true" {...go(c.send, !canSend)}><I n="send" />{mobile && c.secondary ? null : t(IO_TX.ask)}</span>
+      {fs ? <span className="btn3 p snd" aria-label={t(IO_TX.ask)} data-orbit-agent-submit="true" {...go(c.send, !canSend)}><I n="send" /></span>
+        : <span className={mobile && c.secondary ? "go" : "btn3 p"} aria-label={t(IO_TX.ask)} data-orbit-agent-submit="true" {...go(c.send, !canSend)}><I n="send" />{mobile && c.secondary ? null : t(IO_TX.ask)}</span>}
     </div>
+  );
+}
+
+/* ── 建议叠放（iost）· 额度圈 ─────────────────────────────────────────── */
+
+/** 四种建议卡（字段表顺序 1→4）：follow = IO_SUGGESTIONS[0]、tasks = [2]、events = [1]、plan = [3]。n = 说明里的计数（null = 读不到，说明不画）。 */
+export type NsIOrbitSuggestKey = "follow" | "tasks" | "events" | "plan";
+export interface NsIOrbitSuggestion { key: NsIOrbitSuggestKey; n: number | null }
+const SUG_OF: Record<NsIOrbitSuggestKey, number> = { follow: 0, tasks: 2, events: 1, plan: 3 };
+const sugNote = (s: NsIOrbitSuggestion, t: T): string | null => s.n === null || s.key === "plan" ? null
+  : t(s.key === "follow" ? IO_TX.sugFollow : s.key === "events" ? IO_TX.sugEvents : s.n === 1 ? IO_TX.sugTask1 : IO_TX.sugTasks, { n: s.n });
+
+const EASE_STD = "cubic-bezier(.2,0,0,1)";
+/** 画板 5–12 / 19–26：≥2 收起（露 1 张 + 2 条边 + 「+N ⌄」），点开 = 列表 +「たたむ」；1 张 = 直接可点；0 张 = 不画。
+ *  动效简单版（12-05 定）：展开 = 高度 200ms + 第 2 张起淡入；收起 = 反向；减少动效时不做动画。 */
+function SuggestStack({ items, t, page, disabled, onPick, initialOpen = false }: { items: readonly NsIOrbitSuggestion[]; t: T; page: boolean; disabled: boolean; onPick(q: string): void; initialOpen?: boolean }) {
+  const [open, setOpen] = useState(initialOpen);
+  const ref = useRef<HTMLDivElement>(null);
+  const from = useRef<number | null>(null);
+  const n = items.length;
+  const toggle = (next: boolean) => { from.current = ref.current?.getBoundingClientRect().height ?? null; setOpen(next); };
+  useLayoutEffect(() => {
+    const el = ref.current, h0 = from.current;
+    from.current = null;
+    if (!el || h0 === null || window.matchMedia("(prefers-reduced-motion: reduce)").matches || typeof el.animate !== "function") return;
+    const h1 = el.getBoundingClientRect().height;
+    el.animate([{ height: `${h0}px` }, { height: `${h1}px` }], { duration: 200, easing: EASE_STD });
+    const rest = [...el.querySelectorAll<HTMLElement>(".sc:not(.t0), .hd")];
+    for (const c of rest) c.animate(open ? [{ opacity: 0 }, { opacity: 1 }] : [{ opacity: 1 }, { opacity: 1 }], { duration: 200, easing: EASE_STD });
+  }, [open]);
+  useEffect(() => {
+    if (!open) return;
+    const away = (e: PointerEvent) => { if (!ref.current?.contains(e.target as Node)) toggle(false); };
+    const esc = (e: KeyboardEvent) => { if (e.key === "Escape") toggle(false); };
+    document.addEventListener("pointerdown", away);
+    document.addEventListener("keydown", esc);
+    return () => { document.removeEventListener("pointerdown", away); document.removeEventListener("keydown", esc); };
+  }, [open]);
+  if (!n) return null;
+  const collapsed = n > 1 && !open;
+  const cls = n === 1 ? "iost one" : open ? "iost exp" : `iost col n${Math.min(n, 3)}`;
+  return (
+    <div ref={ref} className={`${cls}${page ? " pg" : ""}`} data-n={n} {...(collapsed ? go(() => toggle(true)) : {})} aria-expanded={n > 1 ? open : undefined}>
+      {n > 1 ? <div className="hd"><span className="btn3 xs" data-fold {...go(() => toggle(false))}>{t(IO_TX.fold)}<I n="down" /></span></div> : null}
+      {items.map((s, k) => {
+        const sug = IO_SUGGESTIONS[SUG_OF[s.key]]!;
+        const note = sugNote(s, t);
+        return (
+          <div key={s.key} className={`sc${note ? "" : " s0"}${k === 0 ? " t0" : ` k${Math.min(k, 3)}`}`} {...(collapsed ? {} : go(() => onPick(t(sug.q)), disabled))}>
+            <span className="ic"><I n={sug.icon} /></span>
+            <span className="tx"><b>{t(sug.label)}</b>{note ? <span>{note}</span> : null}</span>
+            <span className="r">{k === 0 && collapsed ? <>+{n - 1}<I n="down" /></> : <I n="right" />}</span>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+/** 额度圈（画板 19）：数字 = 本月剩余次数；弧 = 剩余比例；剩 ≤ 10 次 = 警示色；点开 = 现有用量面板。 */
+function QuotaRing({ left, total, t, onOpen, anchor }: { left: number; total: number; t: T; onOpen(): void; anchor: React.RefObject<HTMLSpanElement | null> }) {
+  const r = 12.5, c = 2 * Math.PI * r, p = total > 0 ? Math.max(0, Math.min(1, left / total)) : 0;
+  return (
+    <span ref={anchor} className={`ib3 iof-ring${left <= 10 ? " low" : ""}`} title={t(IO_TX.leftMonth, { n: left })} aria-label={t(IO_TX.leftMonth, { n: left })} {...go(onOpen)}>
+      <svg className="rg" viewBox="0 0 28 28" aria-hidden="true"><circle className="tr" cx="14" cy="14" r={r} /><circle className="ar" cx="14" cy="14" r={r} strokeDasharray={`${(c * p).toFixed(1)} ${c.toFixed(1)}`} /></svg>
+      <b>{left}</b>
+    </span>
   );
 }
 
@@ -285,6 +364,8 @@ export interface NsConvMenu {
 }
 
 export interface NsIOrbitActions {
+  /** 手机全屏的 ×（示例数据 / 测试可替换）；不给 = 回到打开前那一页。 */
+  closeFullScreen?(): void;
   secondary?: boolean;
   initialRowOverlay?: "menu" | "rename";
   initialRowId?: string;
@@ -556,6 +637,16 @@ export function NsIOrbitView({ vm: ownerVM, act: ownerAct, autoMore = true, init
   const [usageOpen, setUsageOpen] = useState(vm.fixtureOverlay === "quota");
   const mobileViewport = useMobile();
   const usageAnchor = useRef<HTMLSpanElement>(null);
+  const ringAnchor = useRef<HTMLSpanElement>(null);
+  const router = useNsIOrbitNav();
+  /** × / 系统返回：回到打开前那一页（底栏 iOrbit 打开时记下来源，history.back() 让原页恢复滚动位置、不留多余记录）；直接打开的 = ホーム。 */
+  const closeFullScreen = () => {
+    if (act.closeFullScreen) { act.closeFullScreen(); return; }
+    let from: string | null = null;
+    try { from = window.sessionStorage.getItem(NS_IORBIT_FROM); window.sessionStorage.removeItem(NS_IORBIT_FROM); } catch { /* 存储不可用 = 回首页 */ }
+    if (from && window.history.length > 1) router.back(); else router.push("/app/home");
+  };
+  useNsIOrbitSlideUp();
   const searchRef = useRef<HTMLInputElement>(null);
   const initialRow = vm.groups.flatMap(g => g.rows).find(row => row.id === act.initialRowId) ?? null;
   const [sheetRow, setSheetRow] = useState<NsConvRow | null>(act.initialRowOverlay === "menu" ? initialRow : null);
@@ -607,17 +698,19 @@ export function NsIOrbitView({ vm: ownerVM, act: ownerAct, autoMore = true, init
     <div className="phd">
       <div className="r1"><h2>iOrbit</h2><span className="sp" /></div>
       <div className="r2">{usage || usagePending ? <div className="hm" aria-busy={usagePending || undefined}><b className="num" style={fresh ? { minWidth: "2ch" } : undefined}>{usagePending ? <NsBone w={fresh ? "2ch" : "2em"} h="1em" /> : usage!.used}</b><span className="u">{t(IO_TX.timesMonth)}</span><span ref={usageAnchor} className={`pill flat${usageOpen ? " anc" : ""}`} {...(vm.secondary ? go(() => setUsageOpen(true)) : {})}>{vm.secondary ? <i className={`gl-qd${c.atLimit ? " out" : ""}`} /> : null}{usagePending ? <NsBone w="7em" h="1lh" /> : c.atLimit ? t(IO2.limit) : t(IO_TX.leftMonth, { n: usage!.left })}</span></div> : null}
-        {fresh ? null : <div className="ctx"><span className="lb">{t(IO_TX.latest)}</span><span>{vm.latest ? t(IO_TX.latestLine, { stamp: vm.latest.stamp, title: vm.latest.title }) : vm.listState === "loading" ? <NsBone w="12em" h="1lh" /> : t(IO_TX.noConv)}</span></div>}</div>
+        {fresh || !vm.inChat ? null : <div className="ctx"><span className="lb">{t(IO_TX.latest)}</span><span>{vm.latest ? t(IO_TX.latestLine, { stamp: vm.latest.stamp, title: vm.latest.title }) : vm.listState === "loading" ? <NsBone w="12em" h="1lh" /> : t(IO_TX.noConv)}</span></div>}</div>
     </div>
   );
-  const cvt = vm.inChat && vm.chat ? <div className="cvt"><b>{vm.chat.title}</b>{vm.chat.sub ? <span>{t(vm.chat.sub)}</span> : null}</div> : <div className="cvt"><b>{t(IO_TX.newChat)}</b>{fresh ? null : <span>{t(IO_TX.subtitle)}</span>}</div>;
+  // 12-05 画板 5–12：新会话页签行只剩「新しい会話」（副标题 / ⌘K / ＋新しい会話 都不画）。
+  const cvt = vm.inChat && vm.chat ? <div className="cvt"><b>{vm.chat.title}</b>{vm.chat.sub ? <span>{t(vm.chat.sub)}</span> : null}</div> : <div className="cvt"><b>{t(IO_TX.newChat)}</b></div>;
   const greet = vm.name ? t(IO_TX.greetName, { name: vm.name }) : t(IO_TX.greet);
+  const stack = (page: boolean) => vm.suggestions?.length ? <SuggestStack key={vm.suggestOpen ? "open" : "col"} items={vm.suggestions} t={t} page={page} disabled={c.disabled} onPick={act.suggest} initialOpen={vm.suggestOpen} /> : null;
+  // 12-05 画板 5–12：首屏只剩 问候 → 输入框 → 建议叠放（介绍句 / できること / 下書き说明 都删）；内容从卡顶 120 开始（.iow）。
   const homeMain = (
-    <div className="card io home">
-      <div className="hello"><h3><LoadingText loading={initialLoading}>{greet}</LoadingText></h3>{fresh ? null : <p>{t(IO_TX.intro)}</p>}</div>
-      <div className="cbot top">{fresh ? <>{c.chips}<Composer c={c} t={t} placeholder={IO_TX.placeholder} /></> : composerD(IO_TX.placeholder)}</div>
-      <div className="sugs">{IO_SUGGESTIONS.map((s) => <span key={s.icon} className="sug" {...go(() => act.suggest(t(s.q)), c.disabled)}><I n={s.icon} /><LoadingText loading={initialLoading}>{t(s.label)}</LoadingText></span>)}</div>
-      {fresh ? null : <div className="can"><div className="cl">{t(IO_TX.can)}</div><div className="cg">{CAN.map(([icon, label, detail]) => <div key={icon} className="ci"><span className="nic s"><I n={icon} /></span><div><b>{t(label)}</b><span>{t(detail)}</span></div></div>)}</div></div>}
+    <div className="card io home iow">
+      <div className="hello"><h3><LoadingText loading={initialLoading}>{greet}</LoadingText></h3></div>
+      <div className="cbot top">{limitBanner(false)}{c.chips}<Composer c={c} t={t} placeholder={IO_TX.placeholder} />{context}</div>
+      {stack(false)}
     </div>
   );
   const earlier = vm.earlier ? <div className={vm.secondary ? "gl-older" : "morex ns-earlier"}><Btn b={vm.earlier} t={t} /></div> : null;
@@ -633,7 +726,7 @@ export function NsIOrbitView({ vm: ownerVM, act: ownerAct, autoMore = true, init
   const deleteOverlay = deletion ? <NsIOrbitDelete confirmation={deletion} mobile={mobileViewport} /> : null;
   const desktop = <>
     {header}
-    <div className="ptabs">{cvt}<span className="sp" /><div className="tb"><span className="kbh"><kbd>{shortcut}</kbd>{t(IO_TX.anywhere)}</span>{fresh ? null : <span className="btn3" {...go(act.newChat)}><I n="plus" />{t(IO_TX.newChat)}</span>}</div></div>
+    <div className="ptabs">{cvt}<span className="sp" />{vm.inChat ? <div className="tb"><span className="kbh"><kbd>{shortcut}</kbd>{t(IO_TX.anywhere)}</span><span className="btn3" {...go(act.newChat)}><I n="plus" />{t(IO_TX.newChat)}</span></div> : null}</div>
     <div className={fresh ? "grid io0" : "grid"} data-ns-iorbit-loading={initialLoading ? "initial" : undefined} aria-busy={initialLoading || undefined}>
       <div className="col">{vm.inChat ? chatMain : homeMain}</div>
       <div className="col">{fresh ? <><div className="card listcard conv"><div className="ch"><b>{t(IO_TX.conv)}</b></div><p className="io0-empty">{initialLoading ? <NsBone w="6em" h="1em" /> : t(IO_TX.noneYet)}</p></div><InformationCard information={vm.information} pending={initialLoading || informationPending} t={t} /></> : <ConvCard vm={vm} act={act} t={t} searchRef={searchRef} />}</div>
@@ -695,9 +788,57 @@ export function NsIOrbitView({ vm: ownerVM, act: ownerAct, autoMore = true, init
   const sheet = renameRow && act.menu ? <RenameSheet row={renameRow} menu={act.menu} active={mobileViewport} close={() => setRenamingId(null)} /> : sheetRow && act.menu ? <RowSheet row={sheetRow} menu={act.menu} t={t} active={mobileViewport} onClose={() => setSheetRow(null)} onRename={() => { setRenamingId(sheetRow.id); if (!act.mobileList) act.setMobileList(true); }} /> : null;
   const dock = vm.inChat && !act.mobileList ? <div className="mw-dock">{limitBanner(true)}{c.chipsMobile ?? c.chips}<Composer c={c} t={t} placeholder={c.atLimit || c.unavailable ? IO_TX.placeholder : IO_TX.placeholderMore} mobile />{context}</div> : null;
   const mobile = act.mobileList ? mobileList : vm.inChat ? mobileChat : mobileHome;
+
+  // ——— 手机 · 全屏临时界面（12-05 晚定稿，inbox-iorbit-mobile.html 画板 19–26）———
+  // 没有壳层行与底栏；顶栏 = 会話の履歴 · 会话名 · 额度圈 · ×；新会话 = 问候 + 叠放（顶栏下 180）；输入条贴底。
+  // 搜索落地页与 iOrbit 二级画板示例（fixtureBoard）仍是各自画板的画法。
+  const fs = !landingProps && vm.fixtureBoard === undefined;
+  const fsTitle = vm.inChat && mobileChatHeader ? mobileChatHeader.title : t(IO_TX.newChat);
+  const fsHead = (
+    <div className="iof-hd">
+      <span className="ib3" title={t(IO_TX.history)} aria-label={t(IO_TX.history)} aria-expanded={act.mobileList} {...go(() => act.setMobileList(true))}><I n="list" /></span>
+      <span className="ttl">{fsTitle}</span>
+      <span className="sp" />
+      {usage ? <QuotaRing left={usage.left} total={usage.used + usage.left} t={t} onOpen={() => setUsageOpen(true)} anchor={ringAnchor} /> : null}
+      <span className="ib3" title={t(IO_TX.close)} aria-label={t(IO_TX.close)} {...go(closeFullScreen)}><I n="x" /></span>
+    </div>
+  );
+  const fsBody = vm.inChat ? <>{fsHead}{vm.secondary ? <>{vm.earlier ? <div className="mw-line"><span className="sp" /><Btn b={vm.earlier} t={t} /><span className="sp" /></div> : null}{vm.turns.map(turn => <Turn key={turn.key} turn={turn} t={t} m secondary />)}</>
+    : <div className="card io" data-orbit-iorbit-thread><div className="thr2" ref={mThread}>{earlier}{vm.turns.map((turn) => <Turn key={turn.key} turn={turn} t={t} m />)}</div></div>}</>
+    : <>{fsHead}<div className="iom-b" data-ns-iorbit-loading={initialLoading ? "initial" : undefined} aria-busy={initialLoading || undefined}><div className="iom-h"><LoadingText loading={initialLoading}>{greet}</LoadingText></div>{stack(true)}</div></>;
+  const closeDrawer = () => act.setMobileList(false);
+  const fsDrawer = act.mobileList ? <>
+    <div className="iof-ovl" aria-hidden="true" onClick={closeDrawer} />
+    <div className="iof-dr" role="dialog" aria-modal="true" aria-label={t(IO_TX.history)}>
+      <div className="dh"><b>{t(IO_TX.conv)}</b><span className="sp" /><span className="ib3" aria-label={t(IO_TX.close)} {...go(closeDrawer)}><I n="x" /></span></div>
+      <SearchBox cls="lsrch" wrapText value={act.search} placeholder={t(IO_TX.search)} onChange={act.setSearch} />
+      <div className="nw" {...go(() => { closeDrawer(); act.newChat(); })}><span className="ic"><I n="plus" /></span>{t(IO_TX.newChat)}</div>
+      <div className="gl">
+        {vm.listState === "error" ? <div className="mw-p s ns-bad" role="alert">{t(IO_TX.readFailed)} <span className="btn3 xs" {...go(act.retryList)}>{t(IO_TX.retry)}</span></div> : null}
+        {vm.listState === "ready" && !vm.groups.length ? <div className="gt">{t(act.search ? IO_TX.noMatch : IO_TX.noConv)}</div> : null}
+        {vm.listState === "loading" && !vm.groups.length ? <ConversationBones mobile /> : null}
+        {vm.groups.map((g) => <Fragment key={g.key}><div className="gt">{t(GROUP_TX[g.key]!)}</div>{g.rows.map((row) => (
+          <div key={row.id} className={`rw${row.on ? " cur" : ""}`} aria-current={row.on || undefined} {...go(() => act.pick(row.id))} onContextMenu={act.menu ? (e) => { e.preventDefault(); setSheetRow(row); } : undefined}><span>{row.title}</span><em>{row.stamp}</em></div>
+        ))}</Fragment>)}
+        {vm.hasMore || vm.loadingMore ? (autoMore ? <MoreSentinel onMore={act.more} /> : null) : null}
+      </div>
+    </div>
+  </> : null;
+  const fsDock = <div className="mw-dock lo">{limitBanner(true)}{c.chipsMobile ?? c.chips}<Composer c={c} t={t} placeholder={c.atLimit || c.unavailable ? IO_TX.placeholder : vm.inChat ? IO_TX.placeholderMore : IO_TX.placeholder} mobile fs />{context}</div>;
+  if (fs) {
+    return (
+      <>
+        <NsShell active="sparkle" mobileBare mobileClass="iof" mobileStyle={vm.inChat ? { gridTemplateRows: "auto auto" } : undefined}
+          rootClass={`ns-x-mwi ns-x-iost ns-x-iof${fresh ? " ns-x-iorbit" : ""}${vm.secondary ? " ns-x-global ns-x-mwg" : ""}`} mainStyle={{ ["--rcol" as string]: "340px" }}
+          main={desktop} mobile={fsBody}
+          mobileOverlay={<>{fsDock}{fsDrawer}{usageOpen && mobileViewport ? <NsIOrbitUsage fixture={vm.quota} anchor={ringAnchor} close={() => setUsageOpen(false)} /> : null}{mobileViewport ? c.pickerMobile ?? c.picker : null}{sheet}{mobileViewport ? deleteOverlay : null}{toast("mw-tst")}</>} />
+        {act.dialogs}
+      </>
+    );
+  }
   return (
     <>
-      <NsShell active="sparkle" rootClass={landingProps ? "ns-x-mwi ns-x-global ns-x-mwg" : fresh ? "ns-x-mwi ns-x-iorbit" : vm.secondary ? "ns-x-mwi ns-x-global ns-x-mwg" : "ns-x-mwi"} mainStyle={{ ["--rcol" as string]: "340px" }}
+      <NsShell active="sparkle" rootClass={`${landingProps ? "ns-x-mwi ns-x-global ns-x-mwg" : fresh ? "ns-x-mwi ns-x-iorbit" : vm.secondary ? "ns-x-mwi ns-x-global ns-x-mwg" : "ns-x-mwi"} ns-x-iost`} mainStyle={{ ["--rcol" as string]: "340px" }}
         main={landingProps ? <><NsSearchIOrbitLandingDesktop {...landingProps} />{act.context?.error ? context : null}{toast("")}</> : desktop}
         mobile={landingProps && !act.mobileList ? <NsSearchIOrbitLandingMobile {...landingProps} /> : mobile} mobileTop={!act.mobileList}
         mobileOverlay={<>{usageOpen && mobileViewport ? <NsIOrbitUsage fixture={vm.quota} anchor={usageAnchor} close={() => setUsageOpen(false)} /> : null}{landingProps && !act.mobileList ? <><NsSearchIOrbitLandingDock {...landingProps} />{act.context?.error ? context : null}</> : dock}{mobileViewport && !act.mobileList ? c.pickerMobile ?? c.picker : null}{sheet}{mobileViewport ? deleteOverlay : null}{toast("mw-tst")}</>} />

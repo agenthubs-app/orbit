@@ -46,7 +46,7 @@ const DX = {
   doRemove: { ja: "削除する", zh: "删除", en: "Delete" },
   cancel: { ja: "キャンセル", zh: "取消", en: "Cancel" },
   close: { ja: "閉じる", zh: "关闭", en: "Close" },
-  back: { ja: "Task", zh: "Task", en: "Task" },
+  back: { ja: "タスク", zh: "任务", en: "Task" },
   dueSub: { ja: "{k} · 期限 {d}", zh: "{k} · 期限 {d}", en: "{k} · Due {d}" },
   loadFailed: { ja: "タスクを読み込めませんでした", zh: "无法读取任务", en: "Could not load the task" },
   // 履歴

@@ -35,10 +35,12 @@ const mod = { exports: {} as any };
 new Function("require", "module", "exports", code)((id: string) => id.endsWith(".css") ? {} : mocks[id] ?? require(id), mod, mod.exports);
 const { NsIOrbitView, IO_TX, IO_SUGGESTIONS } = mod.exports;
 
-test("empty history renders the new DOM, sends existing suggestions, and returns to normal at the first conversation", async () => {
+test("new chat renders greeting + composer + collapsed suggestion stack; expanding then picking sends the query", async () => {
   const oldWindow = globalThis.window;
   const target = new EventTarget();
   globalThis.window = target as unknown as Window & typeof globalThis;
+  const oldDocument = (globalThis as Record<string, unknown>).document;
+  (globalThis as Record<string, unknown>).document = new EventTarget();
   (globalThis as Record<string, unknown>).IS_REACT_ACT_ENVIRONMENT = true;
   const queries: string[] = [];
   const actions = { composer: { value: "", set() {}, send() {}, disabled: false, inputRef: { current: null } }, search: "", setSearch() {}, newChat() {}, suggest: (q: string) => queries.push(q), context: null, mobileList: false };
@@ -52,32 +54,33 @@ test("empty history renders the new DOM, sends existing suggestions, and returns
   const serialized = () => JSON.stringify(root!.toJSON());
   const countClass = (cls: string) => root!.root.findAll(node => node.props.className === cls).length;
   try {
+    // 12-05（W4）：新会话首屏 = 问候 + 输入框 + 建议叠放（画板 5–12 / 19–26）；旧的 sug / mw-q / 介绍 / 隐私 / 能力 不再出现。
     await render(vm);
     assert.equal(countClass("grid io0"), 1);
-    assert.equal(countClass("io0-empty"), 1);
+    assert.equal(countClass("card io home iow"), 1);
     assert.equal(countClass("mw-nav"), 0);
     assert.equal(countClass("card mw-hero"), 0);
-    assert.equal(countClass("sug"), 4);
-    assert.equal(countClass("mw-q"), 4);
+    assert.equal(countClass("sug"), 0);
+    assert.equal(countClass("mw-q"), 0);
+    assert.equal(countClass("iost col n3"), 1, "desktop stack starts collapsed");
+    assert.equal(countClass("iost col n3 pg"), 1, "mobile stack starts collapsed");
     for (const message of [IO_TX.intro, IO_TX.privacy, IO_TX.can, IO_TX.subtitle]) assert.ok(!serialized().includes(message.ja));
-    assert.equal(root!.root.findAll(node => node.type === "a" && node.props.href === "/app/settings/iorbit").length, 2);
-    await act(async () => root!.root.findAll(node => node.props.className === "sug")[0]!.props.onClick());
+    // 收起时点卡片 = 展开，不发送
+    await act(async () => root!.root.findAll(node => node.props.className === "iost col n3")[0]!.props.onClick());
+    assert.deepEqual(queries, []);
+    assert.equal(countClass("iost exp"), 1);
+    await act(async () => root!.root.findAll(node => node.props.className === "sc t0")[0]!.props.onClick());
     assert.deepEqual(queries, [IO_SUGGESTIONS[0].q.ja]);
+    // 计数为空 → 不画叠放
+    await render({ ...vm, suggestions: [] });
+    assert.equal(root!.root.findAll(node => typeof node.props.className === "string" && node.props.className.startsWith("iost")).length, 0);
     await render({ ...vm, information: null });
     assert.ok(!serialized().includes(IO_TX.information.ja));
-    const first = nsIOrbitDesignFixture("home");
-    first.groups = [{ ...first.groups[0]!, rows: first.groups[0]!.rows.slice(0, 1) }];
-    await render(first);
-    assert.equal(countClass("grid io0"), 0);
-    assert.equal(countClass("mw-nav"), 1);
-    assert.equal(countClass("card mw-hero"), 1);
-    assert.ok(serialized().includes(IO_TX.intro.ja));
-    assert.ok(serialized().includes(IO_TX.privacy.ja));
-    assert.ok(serialized().includes(IO_TX.can.ja));
     await render({ ...vm, noConversations: false });
     assert.equal(countClass("grid io0"), 0, "an empty search result never uses the new-user layout");
   } finally {
     await act(async () => root?.unmount());
     globalThis.window = oldWindow;
+    (globalThis as Record<string, unknown>).document = oldDocument;
   }
 });

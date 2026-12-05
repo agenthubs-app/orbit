@@ -204,7 +204,7 @@
   "en": "Who should I contact now? Tell me why and what to do next."
  },
  "タスクに追加": {
-  "zh": "加入 Task",
+  "zh": "加入任务",
   "en": "Add to Task"
  },
  "確認待ち": {
@@ -224,7 +224,7 @@
   "en": "Delete this conversation?"
  },
  "会話内で追加したタスクや予定は削除されません。": {
-  "zh": "在对话中添加的 Task 和日程不会被删除。",
+  "zh": "在对话中添加的任务和日程不会被删除。",
   "en": "Tasks and events added in this chat won't be deleted."
  },
  "キャンセル": {
@@ -240,7 +240,7 @@
   "en": "Contacts"
  },
  "タスク": {
-  "zh": "Task",
+  "zh": "任务",
   "en": "Task"
  },
  "↑↓ 選ぶ · Enter 決定 · Esc 閉じる": {
@@ -264,7 +264,7 @@
   "en": "Usually under a minute · nothing is sent outside"
  },
  "タスクに追加しますか？": {
-  "zh": "加入 Task 吗？",
+  "zh": "加入任务吗？",
   "en": "Add this to Task?"
  },
  "メッセージ": {
@@ -280,7 +280,7 @@
   "en": "Added"
  },
  "すべてのタスク": {
-  "zh": "查看全部 Task",
+  "zh": "查看全部任务",
   "en": "See all in Task"
  },
  "もう一度試す": {
@@ -835,8 +835,8 @@
   "zh": "确认这 3 项",
   "en": "Confirm all 3"
  },
- "参照：人脈 3 人 · Task 5 件 · メモ「6/21 交流会」": {
-  "zh": "参考：人脉 3 人 · Task 5 项 · 笔记「6/21 交流会」",
+ "参照：人脈 3 人 · タスク 5 件 · メモ「6/21 交流会」": {
+  "zh": "参考：人脉 3 人 · 任务 5 项 · 笔记「6/21 交流会」",
   "en": "Sources: 3 people · 5 Task items · note “6/21 交流会”"
  },
  "続けて質問・依頼を入力": {
@@ -896,7 +896,7 @@
   "en": "Wed 12/3 14:00 · Online"
  },
  "タスク · 1": {
-  "zh": "Task · 1",
+  "zh": "任务 · 1",
   "en": "Task · 1"
  },
  "期限 10/20 · 未完了": {
@@ -951,8 +951,8 @@
   "zh": "今天截止 · 人脉跟进",
   "en": "Due today · network follow-up"
  },
- "Task 作成": {
-  "zh": "创建 Task",
+ "タスク 作成": {
+  "zh": "创建任务",
   "en": "Task created"
  },
  "山本 彩さんとのメッセージ": {
@@ -963,8 +963,8 @@
   "zh": "11/05「DD 资料的事，我再联系你」",
   "en": "11/05 “I will follow up on the DD deck”"
  },
- "Task「山本さんに資料を再送」": {
-  "zh": "Task「给山本重发资料」",
+ "タスク「山本さんに資料を再送」": {
+  "zh": "任务「给山本重发资料」",
   "en": "Task “Resend materials to 山本”"
  },
  "11/20 に作成 · 未完了 · 期限なし": {
@@ -1064,7 +1064,7 @@
   "en": "iOrbit is temporarily unavailable"
  },
  "提案と下書きの作成は止まっています。タスク・予定・メモは通常どおり使えます。": {
-  "zh": "建议和草稿暂停生成。Task、日程和笔记照常可用。",
+  "zh": "建议和草稿暂停生成。任务、日程和笔记照常可用。",
   "en": "Suggestions and drafts are paused. Task, events and notes work as usual."
  },
  "件 未読": {
@@ -1100,7 +1100,7 @@
   "en": "Next steps found by iOrbit"
  },
  "承認したときだけタスクに": {
-  "zh": "你同意后才加入 Task",
+  "zh": "你同意后才加入任务",
   "en": "To Task only if approved"
  },
  "名刺の取り込み完了": {
@@ -1263,8 +1263,8 @@
   "zh": "通知来源",
   "en": "Source"
  },
- "予定「高橋 美咲さんと面談」· Task カレンダー": {
-  "zh": "日程「与高橋 美咲 面谈」· Task 日历",
+ "予定「高橋 美咲さんと面談」· タスク カレンダー": {
+  "zh": "日程「与高橋 美咲 面谈」· 任务日历",
   "en": "Event “Meeting with 高橋 美咲” · Task calendar"
  },
  "面談の準備を開く": {
@@ -1380,7 +1380,7 @@
   "en": "30 min before meetings · sign-up deadlines"
  },
  "iOrbit が見つけた次の一手。承認したときだけタスクに": {
-  "zh": "iOrbit 找到的下一步，你同意后才加入 Task",
+  "zh": "iOrbit 找到的下一步，你同意后才加入任务",
   "en": "Next steps found by iOrbit, added to Task only if you approve"
  },
  "名刺の取り込み完了 · 参加者リストの公開": {
@@ -1556,7 +1556,7 @@
   "en": "Use the bell at the top right of the thread."
  },
  "タスクに追加しました": {
-  "zh": "已加入 Task",
+  "zh": "已加入任务",
   "en": "Added to Task"
  },
  "承知しました。資料は今週中にお送りします。": {
@@ -1775,8 +1775,8 @@
   "zh": "本周日程",
   "en": "This week's schedule"
  },
- "Task カレンダーの今週分": {
-  "zh": "Task 日历中本周的安排",
+ "タスク カレンダーの今週分": {
+  "zh": "任务日历中本周的安排",
   "en": "This week from the Task calendar"
  },
  "最後に書いたメモ 3 件": {

@@ -23,6 +23,7 @@ import { NsGlobalStateHost } from "./global/NsGlobalStateHost";
 import { useNsMeMenu } from "./global/NsMeMenu";
 import { nsUsesNewPalette, useNsPages } from "./ns-pages-context";
 import { useNsLayers, type NsLayers } from "./overlays/ns-overlay";
+import { markNsIOrbitOpen, nsIOrbitOpenHref, useNsIOrbitNav } from "./iorbit/iorbit-open";
 
 type NavKey = "home" | "users" | "sparkle" | "calendar" | "task" | "inbox";
 /** settings：設定 下的页面（更新の提案 等）——电脑左栏「設定」高亮，手机胶囊不高亮。 */
@@ -33,7 +34,7 @@ const NAV: readonly [NavKey, NsText, string][] = [
   ["users", { ja: "人脈", zh: "人脉", en: "Network" }, "/app/contacts"],
   ["sparkle", { ja: "iOrbit", zh: "iOrbit", en: "iOrbit" }, "/app/agent"],
   ["calendar", { ja: "イベント", zh: "活动", en: "Events" }, "/app/events"],
-  ["task", { ja: "Task", zh: "Task", en: "Task" }, "/app/tasks"],
+  ["task", { ja: "タスク", zh: "任务", en: "Task" }, "/app/tasks"],
   ["inbox", { ja: "受信箱", zh: "收件箱", en: "Inbox" }, "/app/inbox"],
 ];
 
@@ -46,7 +47,7 @@ const NAV: readonly [NavKey, NsText, string][] = [
  * layers：页面自己的浮层（人物ページ 的 編集 / 共有 / 解除 / 削除）；上层 NsNetworkActions 提供的浮层（連絡 / 招待コード / 交流を記録）自动叠加。
  *   有手机整页（mobilePage）时：手机画框只画那一页（不画壳层与胶囊），底部操作条放在画框里；离开整页时滚回原来的位置。
  */
-export function NsShell({ active, noActiveNav = false, main, mobile, mainStyle, mobileOverlay, mobileBare = false, mobileTop = true, rootClass, layers, desktopTop, frameClass }: { active: ActiveKey; /** Unknown app routes can leave every navigation destination unselected. */ noActiveNav?: boolean; main: ReactNode; mobile: ReactNode; mainStyle?: React.CSSProperties; mobileOverlay?: ReactNode; mobileBare?: boolean; mobileTop?: boolean; rootClass?: string; layers?: NsLayers; desktopTop?: ReactNode; frameClass?: string }) {
+export function NsShell({ active, noActiveNav = false, main, mobile, mainStyle, mobileOverlay, mobileBare = false, mobileTop = true, mobileClass, mobileStyle, rootClass, layers, desktopTop, frameClass }: { active: ActiveKey; /** 手机整页 .mw-v 上追加的类 / 行内样式（iOrbit 全屏 = iof）。 */ mobileClass?: string; mobileStyle?: React.CSSProperties; /** Unknown app routes can leave every navigation destination unselected. */ noActiveNav?: boolean; main: ReactNode; mobile: ReactNode; mainStyle?: React.CSSProperties; mobileOverlay?: ReactNode; mobileBare?: boolean; mobileTop?: boolean; rootClass?: string; layers?: NsLayers; desktopTop?: ReactNode; frameClass?: string }) {
   useNsGlobalFrames();
   const [palette, setPalette] = useState(false);
   const [searchPressed, setSearchPressed] = useState(false);
@@ -80,6 +81,7 @@ export function NsShell({ active, noActiveNav = false, main, mobile, mainStyle, 
     if (scrollBack.current !== null) { const y = scrollBack.current; scrollBack.current = null; window.scrollTo(0, y); }
   }, [hasPage]);
   const { language } = useOrbitLanguage();
+  const router = useNsIOrbitNav();
   const pathname = usePathname() ?? "";
   const t = useNsText();
   const dot = useInboxDot(language, pathname);
@@ -114,9 +116,11 @@ export function NsShell({ active, noActiveNav = false, main, mobile, mainStyle, 
   );
   const tab = (
     <nav className="mw-tab">
-      {NAV.slice(0, 5).map(([icon, label, href]) => (
-        <Link key={icon} href={href} className={navActive === icon || (navActive === "host" && icon === "calendar") ? "on" : ""} aria-current={navActive === icon || (navActive === "host" && icon === "calendar") ? "page" : undefined}><I n={icon} />{t(label)}</Link>
-      ))}
+      {NAV.slice(0, 5).map(([icon, label, href]) => icon === "sparkle"
+        // 12-05 晚：手机底栏「iOrbit」= 打开全屏临时界面的按钮，永不高亮（inbox-iorbit-mobile.html 画板 19）。
+        ? <Link key={icon} href={href} onClick={(event) => { if (event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return; event.preventDefault(); markNsIOrbitOpen(`${window.location.pathname}${window.location.search}`); router.push(nsIOrbitOpenHref()); }}><I n={icon} />{t(label)}</Link>
+        : <Link key={icon} href={href} className={navActive === icon || (navActive === "host" && icon === "calendar") ? "on" : ""} aria-current={navActive === icon || (navActive === "host" && icon === "calendar") ? "page" : undefined}><I n={icon} />{t(label)}</Link>
+      )}
     </nav>
   );
   return (
@@ -124,7 +128,7 @@ export function NsShell({ active, noActiveNav = false, main, mobile, mainStyle, 
       <NsRoot
         desktop={<>{desktopTop}{side}<section className="main3" style={{ position: "relative", ...mainStyle }}>{matchFixture.desktop ?? global.fixtureDesktop ?? main}{layers?.desktop}{shared?.desktop}{global.desktop}</section>{meMenu.desktopOverlay}{meMenu.desktopEditor}</>}
         mobile={matchFixture.mobile ?? (meMenu.fixtureMobile ? <>{meMenu.fixtureMobile}{meMenu.overlay}</> : page ? <><div className="mw-v">{page.body}</div>{page.bar}{layers?.mobileOverlay}{shared?.mobileOverlay}</>
-          : mobileBare ? <><div className="mw-v">{mobile}</div>{mobileOverlay}{layers?.mobileOverlay}{shared?.mobileOverlay}</> : <><div className="mw-v">{mobileTop ? shellTop : null}{mobile}</div>{tab}{mobileOverlay}{layers?.mobileOverlay}{shared?.mobileOverlay}{meMenu.overlay}</>)}
+          : mobileBare ? <><div className={mobileClass ? `mw-v ${mobileClass}` : "mw-v"} style={mobileStyle}>{mobile}</div>{mobileOverlay}{layers?.mobileOverlay}{shared?.mobileOverlay}</> : <><div className="mw-v">{mobileTop ? shellTop : null}{mobile}</div>{tab}{mobileOverlay}{layers?.mobileOverlay}{shared?.mobileOverlay}{meMenu.overlay}</>)}
         frameClass={frameClass}
         rootClass={[page ? [rootClass, "ns-x-network ns-x-mwn2"].filter(Boolean).join(" ") : rootClass, global.rootClass, matchFixture.desktop ? "ns-x-global ns-x-mwg" : "", meMenu.open || meMenu.mobilePage ? "ns-x-mwg" : ""].filter(Boolean).join(" ")}
       />

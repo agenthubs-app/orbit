@@ -60,17 +60,20 @@ for (const language of ["ja", "zh", "en"]) {
     const mod = await iorbitScreen(language);
     const html = renderToStaticMarkup(createElement(mod.NsIOrbitLoading));
     assert.match(html, /data-active="sparkle"/);
-    assert.match(html, /data-root="ns-x-mwi ns-x-iorbit"/);
+    // 12-05（W4）：新会话 = 问候 + 输入框 + 建议叠放（计数读完才画，骨架不画叠放）；手机 = 全屏临时界面（iof），没有信息卡。
+    assert.match(html, /data-root="ns-x-mwi ns-x-iost ns-x-iof ns-x-iorbit"/);
     assert.match(html, /class="grid io0"/);
+    assert.match(html, /class="card io home iow"/);
     assert.equal((html.match(/data-ns-iorbit-loading="initial"/g) ?? []).length, 2);
-    assert.equal((html.match(/class="sug"/g) ?? []).length, 4);
-    assert.equal((html.match(/class="mw-q"/g) ?? []).length, 4);
-    assert.equal((html.match(/data-ns-iorbit-information="true"/g) ?? []).length, 2);
-    assert.equal((html.match(/href="\/app\/settings\/iorbit"/g) ?? []).length, 2);
+    assert.doesNotMatch(html, /class="sug"|class="mw-q"|class="iost/);
+    assert.equal((html.match(/data-ns-iorbit-information="true"/g) ?? []).length, 1);
+    assert.equal((html.match(/href="\/app\/settings\/iorbit"/g) ?? []).length, 1);
     assert.equal((html.match(/<textarea[^>]* disabled=""/g) ?? []).length, 2);
     assert.match(html, /<div class="cvt"><b>/);
-    assert.match(html, /<kbd>⌘K<\/kbd>/);
-    assert.doesNotMatch(html, /data-ns-iorbit-loading="thread"|mw-dock|mw-hero|mw-nav/);
+    assert.doesNotMatch(html, /<kbd>/);
+    assert.match(html, /class="iof-hd"/);
+    assert.match(html, /class="mw-dock lo"/);
+    assert.doesNotMatch(html, /data-ns-iorbit-loading="thread"|mw-hero|mw-nav/);
     // U1: no ready welcome copy, capabilities or false empty history while unresolved.
     const visible = html.replace(/<span class="loading-hidden">[^<]*<\/span>/g, "");
     for (const key of ["greet", "intro", "can", "noneYet", "noConv"]) assert.ok(!visible.includes(mod.IO_TX[key][language]));

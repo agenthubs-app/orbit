@@ -43,7 +43,7 @@ export const go = (fn: () => void) => ({ role: "button" as const, tabIndex: 0, o
 
 // ——— 文字（ja = 设计稿原文；zh / en = kit/i18n/task-detail-new-style.json · task-new-style-proposal.json）———
 export const TF = {
-  title: { ja: "Task", zh: "Task", en: "Task" },
+  title: { ja: "タスク", zh: "任务", en: "Task" },
   dueToday: { ja: "件 今日", zh: "项今天到期", en: "due today" },
   doneUp: { ja: "{n} 完了 今週", zh: "本周完成 {n}", en: "{n} done this week" },
   doneFlat: { ja: "完了 {n} 今週", zh: "本周完成 {n}", en: "{n} done this week" },
@@ -65,7 +65,7 @@ export const TF = {
   noDecisions: { ja: "判断待ちはありません", zh: "没有待决定的事项", en: "Nothing to decide" },
   completed: { ja: "完了にしました", zh: "已标记完成", en: "Marked done" },
   undo: { ja: "元に戻す", zh: "撤销", en: "Undo" },
-  back: { ja: "Task", zh: "Task", en: "Task" },
+  back: { ja: "タスク", zh: "任务", en: "Task" },
 } satisfies Record<string, NsText>;
 
 const TAB_HREF: Record<TaskTabKey, string> = { calendar: "/app/tasks?tab=calendar", todo: "/app/tasks", plan: "/app/tasks?tab=plan", memo: "/app/tasks?tab=memo" };

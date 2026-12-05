@@ -37,13 +37,26 @@ html .ns-root > .m3.mw.ns-m > .mw-actbar { position: fixed; left: max(0px, calc(
 html .ns-root > .m3.mw.ns-m > .mw-dock { position: fixed; left: max(14px, calc(50% - 322px)); right: max(14px, calc(50% - 322px)); bottom: calc(82px + env(safe-area-inset-bottom, 0px)); }
 
 /* 11-30 外壳 G（SPEC §7.4；预览 shell-polish_2026-11-30/view.html 的 p3）：产品画面最宽 1440，窗口更宽时画框居中，
-   两侧留白比侧栏区 #EAE7E0 再深一档（#E6E2DA），画框左右细边 + 淡投影。
+   两侧留白比侧栏区 #EFEFEC 再深一档（#E7E7E3；12-05 纸白 A），画框左右细边 + 淡投影。
    深色（SPEC §7.9 细线 + 纯黑，不画阴影）：两侧同为纯黑 #000，画框左右只留一条细线 rgba(255,255,255,.08)（同 kit 深色细线做法）。
    1440 及以下画框铺满窗口，细边 / 投影落在窗口外，与设计稿（门禁 1440 截图）无差。 */
 @media (min-width: 1024px) {
   .ns-root > .m3.ns-d { max-width: 1440px; margin: 0 auto; }
-  html:not([data-theme="dark"]) .ns-root:has(> .m3.ns-d) { background: #E6E2DA; }
-  html:not([data-theme="dark"]) .ns-root > .m3.ns-d.ns-d { box-shadow: 0 0 0 1px rgba(60,40,20,.08), 0 0 40px -8px rgba(60,40,20,.18); }
+  html:not([data-theme="dark"]) .ns-root:has(> .m3.ns-d) { background: #E7E7E3; }
+  /* 12-05 纸白 A：触控板回弹 / 首帧露出的画布底色与两侧留白一致（否则是全局 body 的旧 --bg #F7F5F7）。 */
+  html:not([data-theme="dark"]):has(.ns-root > .m3.ns-d) { background: #E7E7E3; }
+  html:not([data-theme="dark"]) .ns-root > .m3.ns-d.ns-d { box-shadow: 0 0 0 1px rgba(24,24,28,.08), 0 0 40px -8px rgba(24,24,28,.18); }
   html[data-theme="dark"] .ns-root:has(> .m3.ns-d) { background: #000; }
   html[data-theme="dark"] .ns-root > .m3.ns-d.ns-d { box-shadow: 0 0 0 1px rgba(255,255,255,.08); }
+}
+
+/* 12-05 晚 · iOrbit 手机全屏临时界面（inbox-iorbit-mobile.html 画板 19–26；样式本体见 iorbit/iorbit-fullscreen.css）：
+   设计稿 absolute 贴画框，产品按窗口 fixed —— 输入条贴底 24（没有底栏），历史抽屉 / 遮罩盖满窗口，抽屉列表可滚动。 */
+html .ns-root > .m3.mw.ns-m > .mw-dock.lo { bottom: calc(24px + env(safe-area-inset-bottom, 0px)); }
+html .ns-root > .m3.mw.ns-m > :is(.iof-ovl, .iof-dr) { position: fixed; }
+html .ns-root > .m3.mw.ns-m > .iof-dr { padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px)); }
+html .ns-root > .m3.mw.ns-m > .iof-dr .gl { overflow-y: auto; overscroll-behavior: contain; }
+/* 12-05 纸白 A：手机回弹（iOS Safari 橡皮筋）露出的 html 底色与页面底一致；深色不动。 */
+@media (max-width: 1023.98px) {
+  html:not([data-theme="dark"]):has(.ns-root > .m3.mw.ns-m) { background: #F8F8F6; }
 }

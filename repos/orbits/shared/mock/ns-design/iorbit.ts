@@ -22,6 +22,8 @@ const CONV: [NsConvGroup["key"], [string, string, boolean?][]][] = [
   ["older", [["投資家リストの見直し", "11/20"], ["名刺 3 枚の整理", "11/18"], ["プランの最初の一歩", "11/15"]]],
 ];
 const groups = (): NsConvGroup[] => CONV.map(([key, rows]) => ({ key, rows: rows.map(([title, stamp, on], i) => ({ id: `${key}-${i}`, on: Boolean(on), pinned: key === "pinned", stamp, title })) }));
+/** 新しい会話（电脑画板 5–12）：右栏没有「当前会话」那一行（今日 只剩 CFO Night）。 */
+const homeGroups = (): NsConvGroup[] => groups().map((g) => ({ ...g, rows: g.rows.filter((r) => !r.on) }));
 
 const taskItem = (initial: string, title: string, meta: string) => ({ add: { label: ADD, onClick: noop }, initial, key: title, meta, remove: noop, title });
 const TASK_CARD: NsAtt = {
@@ -60,15 +62,37 @@ const CHAT_PARTS: NsPart[] = [
   { t: "concl", text: ["今週連絡したいのは ", { b: "3 人" }, "です。いちばん先は山本 彩さん——約束した資料の再送が 24 日止まっています。伊藤さんにはお礼の下書きを用意しました。"] },
   { att: TASK_CARD, t: "att" },
   { att: DRAFT_CARD, t: "att" },
-  { copy: "今週連絡したいのは 3 人です。", t: "refs", text: "参照：人脈 3 人 · Task 5 件 · メモ「6/21 交流会」" },
+  { copy: "今週連絡したいのは 3 人です。", t: "refs", text: "参照：人脈 3 人 · タスク 5 件 · メモ「6/21 交流会」" },
 ];
 
-export function nsIOrbitDesignFixture(variant: NsIOrbitFixtureVariant): NsIOrbitVM {
+/** 12-05 建议叠放 / 手机全屏的示例状态（URL nsst）：open = 展开（画板 6 / 10 / 20）、one = 只有 1 张（7 / 21）、none = 没有建议（8）、
+ *  low = 没有建议 + 本月只剩 6 次（手机 22）、fs = 手机全屏会話中（23：会话名放不下，回答只有结论 + タスク卡）。 */
+export type NsIOrbitFixtureState = "open" | "one" | "none" | "low" | "fs" | null;
+const FS_TASK_CARD: NsAtt = {
+  ...TASK_CARD,
+  items: [
+    taskItem("山", "山本 彩さんに DD 資料を再送", "期限 今日 · 11/20 の約束から 24 日"),
+    taskItem("伊", "伊藤 直子さんにお礼を送る", "期限 今日 · 下書きあり"),
+    taskItem("高", "高橋 美咲さんに DD 資料を送る", "期限 10/20 · プラン Step 3"),
+  ],
+};
+
+export function nsIOrbitDesignFixture(variant: NsIOrbitFixtureVariant, state: NsIOrbitFixtureState = null): NsIOrbitVM {
   const fresh = variant === "fresh";
   const chat = variant === "chat";
+  const all = [{ key: "follow" as const, n: 3 }, { key: "tasks" as const, n: 5 }, { key: "events" as const, n: 2 }, { key: "plan" as const, n: null }];
+  const suggestions = state === "none" || state === "low" ? [] : state === "one" ? all.slice(0, 1) : all;
+  if (state === "fs") {
+    const title = "今、誰に連絡すべきか、理由と次の一歩を教えて";
+    return { chat: { sub: null, title }, mobileChat: { sub: null, title }, groups: groups(), hasMore: true, inChat: true, latest: { stamp: "10:12", title: "今、誰に連絡すべき？" }, listState: "ready", name: "佐藤", noConversations: false,
+      turns: [{ key: "q", text: "今、誰に連絡すべきか、理由と次の一歩を教えて。", who: "me" }, { key: "a", parts: [CHAT_PARTS[0]!, { att: FS_TASK_CARD, t: "att" }], who: "ai" }],
+      usage: { left: 82, pct: 18, used: 18 }, suggestions };
+  }
   return {
+    suggestions,
+    ...(state === "open" ? { suggestOpen: true } : {}),
     chat: chat ? { sub: { ja: "今日 10:12 から · 確認待ち 1", zh: "今天 10:12 开始 · 待确认 1", en: "Started today 10:12 · 1 pending" }, title: "今、誰に連絡すべき？" } : null,
-    groups: fresh ? [] : groups(),
+    groups: fresh ? [] : variant === "home" ? homeGroups() : groups(),
     hasMore: variant === "list" || !fresh,
     inChat: chat,
     latest: fresh ? null : { stamp: "10:12", title: "今、誰に連絡すべき？" },
@@ -78,7 +102,7 @@ export function nsIOrbitDesignFixture(variant: NsIOrbitFixtureVariant): NsIOrbit
     ...(fresh ? { information: { goal: "資金調達 · 製造業の販路", asks: ["投資家", "見込み顧客"] } } : {}),
     noConversations: fresh,
     turns: chat ? [{ key: "q", text: "今、誰に連絡すべきか、理由と次の一歩を教えて。", who: "me" }, { key: "a", parts: CHAT_PARTS, who: "ai" }] : [],
-    usage: fresh ? { left: 100, pct: 0, used: 0 } : { left: 82, pct: 18, used: 18 },
+    usage: state === "low" ? { left: 6, pct: 94, used: 94 } : fresh ? { left: 100, pct: 0, used: 0 } : { left: 82, pct: 18, used: 18 },
   };
 }
 
@@ -118,6 +142,6 @@ export function nsIOrbitCardGallery(): NsIOrbitGalleryItem[] {
     { body: { k: "part", part: { note: { ja: "通常 1 分以内です", zh: "通常 1 分钟以内", en: "Usually under a minute" }, stop: noop, t: "prog", text: { ja: "メモを確認しています…", zh: "正在查看笔记…", en: "Checking your notes…" } } }, head: "14 · 進行中", n: 14, when: "答えを作っている間（メモ / ウェブ / まとめ の 3 段）" },
     { body: { k: "part", part: { options: ["シリーズA で 3 億円を調達", "製造業の販路を広げる", "プランなしで考える"].map((label, i) => ({ key: `o${i}`, label, on: false, onClick: noop })), question: "どちらのプランで考えますか？", t: "clar" } }, head: "15 · 確認の質問", n: 15, when: "答える前に聞き返すとき。選択肢がそのままボタン" },
     { body: { k: "failed" }, head: "16 · エラー", n: 16, when: "返信そのものが失敗したとき" },
-    { body: { k: "part", part: { copy: "参照", t: "refs", text: "参照：人脈 3 人 · Task 5 件 · メモ「6/21 交流会」" } }, head: "17 · 参照", n: 17, when: "回答の最後に 1 行。何を見て答えたか" },
+    { body: { k: "part", part: { copy: "参照", t: "refs", text: "参照：人脈 3 人 · タスク 5 件 · メモ「6/21 交流会」" } }, head: "17 · 参照", n: 17, when: "回答の最後に 1 行。何を見て答えたか" },
   ];
 }

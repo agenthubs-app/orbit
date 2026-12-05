@@ -479,7 +479,7 @@ html :where(.ns-root) { -webkit-text-size-adjust: 100%; }
 :where(.ns-root) .li .meta .sample-tag { font-size: 9.5px; color: var(--mac-apricot-ink); margin-top: 0; }
 
 /* ===== AU-HV3（2026-10-07 全局一致性审计）：プラン v2 构成条 + 今週 / 今日の一手 + 人脈 濃さ/出どころ 的共享样式（NAV-V3 后轨道样式已删） =====
-   与 app.html / web.html 私有 <style> 中 V2KIT / HOME-V3 两段同源；供 b1–b9 画首页・人脈・プラン 缩略/背景时复用（配合各文件内 HV3 共享脚本块）。
+   与 app.html / web.html 私有 \3c style> 中 V2KIT / HOME-V3 两段同源；供 b1–b9 画首页・人脈・プラン 缩略/背景时复用（配合各文件内 HV3 共享脚本块）。
    与其他页面同名类冲突处已收窄：.dn 只匹配浓度三点（d1–d3），来源 chip 图标只作用于 .chip.src。 */
   
   /* ===== プラン v2 口径（2026-10-07）：视觉与数字与 b9-import-plan-v2.html 一致；类名加 v2 前缀避免与本页私有类冲突 ===== */

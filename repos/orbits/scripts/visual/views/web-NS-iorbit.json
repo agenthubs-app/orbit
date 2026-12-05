@@ -1,5 +1,5 @@
 {
- "_note": "新风格 iOrbit 一级页 + 回答卡回归。示例分支 ORBIT_REDESIGN_MOCK=ns-agent、nsfx=chat/home/fresh/list/cards；fresh 为 0 会话。电脑已有会话用 #0/1（home 通过 design-click 切换），G2g 新用户用 12-01 独立画板 #2/3；手机已有会话 #12–17，新用户 #20/21。回答卡区域裁剪沿用原清单，不改映射或阈值。截图前仅设置浏览器本地资料确认标记，不移除产品 DOM。",
+ "_note": "新风格 iOrbit 一级页 + 回答卡回归。示例分支 ORBIT_REDESIGN_MOCK=ns-agent、nsfx=chat/home/fresh/list/cards；fresh 为 0 会话。电脑已有会话用 #0/1（home 通过 design-click 切换），G2g 新用户用 12-01 独立画板 #2/3；手机已有会话 #12–17，新用户 #20/21。回答卡区域裁剪沿用原清单，不改映射或阈值。截图前仅设置浏览器本地资料确认标记，不移除产品 DOM。 12-05（W4）：电脑新会话改为画板 5–12（建议叠放，nsst=open/one/none），手机全部改为全屏临时界面画板 19–26（nsst=open/one/low/fs）；旧的电脑 home/fresh（#0 切换、#2/3）与手机 #12–21 被新稿取代，已移出本清单。",
  "defaults": {
   "app-origin": "http://localhost:3043",
   "login": "qa@orbit.test",
@@ -25,6 +25,276 @@
  ],
  "views": [
   {
+   "id": "W-NS-IO-W05",
+   "app": "/app/agent?nsfx=home",
+   "design": "new-style/ja-web-desktop_2026-11-29/iorbit-new-style-proposal.html",
+   "board-index": 4,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "12-05 新しい会話 · 建议叠放 · 画板 5 · 收起"
+  },
+  {
+   "id": "W-NS-IO-W06",
+   "app": "/app/agent?nsfx=home&nsst=open",
+   "design": "new-style/ja-web-desktop_2026-11-29/iorbit-new-style-proposal.html",
+   "board-index": 5,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "12-05 新しい会話 · 建议叠放 · 画板 6 · 展开"
+  },
+  {
+   "id": "W-NS-IO-W07",
+   "app": "/app/agent?nsfx=home&nsst=one",
+   "design": "new-style/ja-web-desktop_2026-11-29/iorbit-new-style-proposal.html",
+   "board-index": 6,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "12-05 新しい会話 · 建议叠放 · 画板 7 · 只有 1 张"
+  },
+  {
+   "id": "W-NS-IO-W08",
+   "app": "/app/agent?nsfx=home&nsst=none",
+   "design": "new-style/ja-web-desktop_2026-11-29/iorbit-new-style-proposal.html",
+   "board-index": 7,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "12-05 新しい会話 · 建议叠放 · 画板 8 · 没有建议"
+  },
+  {
+   "id": "W-NS-IO-W09",
+   "app": "/app/agent?nsfx=home",
+   "design": "new-style/ja-web-desktop_2026-11-29/iorbit-new-style-proposal.html",
+   "board-index": 8,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "note": "12-05 新しい会話 · 建议叠放 · 画板 9 · 收起 · 深色"
+  },
+  {
+   "id": "W-NS-IO-W10",
+   "app": "/app/agent?nsfx=home&nsst=open",
+   "design": "new-style/ja-web-desktop_2026-11-29/iorbit-new-style-proposal.html",
+   "board-index": 9,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "note": "12-05 新しい会話 · 建议叠放 · 画板 10 · 展开 · 深色"
+  },
+  {
+   "id": "W-NS-IO-W11",
+   "app": "/app/agent?nsfx=home",
+   "design": "new-style/ja-web-desktop_2026-11-29/iorbit-new-style-proposal.html",
+   "board-index": 10,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "12-05 新しい会話 · 建议叠放 · 画板 11 · 收起 · zh",
+   "lang": "zh"
+  },
+  {
+   "id": "W-NS-IO-W12",
+   "app": "/app/agent?nsfx=home",
+   "design": "new-style/ja-web-desktop_2026-11-29/iorbit-new-style-proposal.html",
+   "board-index": 11,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "12-05 新しい会話 · 建议叠放 · 画板 12 · 收起 · en",
+   "lang": "en"
+  },
+  {
+   "id": "W-NS-IO-F19L",
+   "app": "/app/agent?nsfx=home",
+   "design": "new-style/ja-web-mobile_2026-11-30/inbox-iorbit-mobile.html",
+   "board-index": 36,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "12-05 晚 手机全屏 · 画板 19 · light"
+  },
+  {
+   "id": "W-NS-IO-F19D",
+   "app": "/app/agent?nsfx=home",
+   "design": "new-style/ja-web-mobile_2026-11-30/inbox-iorbit-mobile.html",
+   "board-index": 37,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "12-05 晚 手机全屏 · 画板 19 · dark"
+  },
+  {
+   "id": "W-NS-IO-F20L",
+   "app": "/app/agent?nsfx=home&nsst=open",
+   "design": "new-style/ja-web-mobile_2026-11-30/inbox-iorbit-mobile.html",
+   "board-index": 38,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "12-05 晚 手机全屏 · 画板 20 · light"
+  },
+  {
+   "id": "W-NS-IO-F20D",
+   "app": "/app/agent?nsfx=home&nsst=open",
+   "design": "new-style/ja-web-mobile_2026-11-30/inbox-iorbit-mobile.html",
+   "board-index": 39,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "12-05 晚 手机全屏 · 画板 20 · dark"
+  },
+  {
+   "id": "W-NS-IO-F21L",
+   "app": "/app/agent?nsfx=home&nsst=one",
+   "design": "new-style/ja-web-mobile_2026-11-30/inbox-iorbit-mobile.html",
+   "board-index": 40,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "12-05 晚 手机全屏 · 画板 21 · light"
+  },
+  {
+   "id": "W-NS-IO-F21D",
+   "app": "/app/agent?nsfx=home&nsst=one",
+   "design": "new-style/ja-web-mobile_2026-11-30/inbox-iorbit-mobile.html",
+   "board-index": 41,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "12-05 晚 手机全屏 · 画板 21 · dark"
+  },
+  {
+   "id": "W-NS-IO-F22L",
+   "app": "/app/agent?nsfx=home&nsst=low",
+   "design": "new-style/ja-web-mobile_2026-11-30/inbox-iorbit-mobile.html",
+   "board-index": 42,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "12-05 晚 手机全屏 · 画板 22 · light"
+  },
+  {
+   "id": "W-NS-IO-F22D",
+   "app": "/app/agent?nsfx=home&nsst=low",
+   "design": "new-style/ja-web-mobile_2026-11-30/inbox-iorbit-mobile.html",
+   "board-index": 43,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "12-05 晚 手机全屏 · 画板 22 · dark"
+  },
+  {
+   "id": "W-NS-IO-F23L",
+   "app": "/app/agent?nsfx=chat&nsst=fs",
+   "design": "new-style/ja-web-mobile_2026-11-30/inbox-iorbit-mobile.html",
+   "board-index": 44,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "12-05 晚 手机全屏 · 画板 23 · light"
+  },
+  {
+   "id": "W-NS-IO-F23D",
+   "app": "/app/agent?nsfx=chat&nsst=fs",
+   "design": "new-style/ja-web-mobile_2026-11-30/inbox-iorbit-mobile.html",
+   "board-index": 45,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "12-05 晚 手机全屏 · 画板 23 · dark"
+  },
+  {
+   "id": "W-NS-IO-F24L",
+   "app": "/app/agent?nsfx=list&nsst=fs",
+   "design": "new-style/ja-web-mobile_2026-11-30/inbox-iorbit-mobile.html",
+   "board-index": 46,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "12-05 晚 手机全屏 · 画板 24 · light"
+  },
+  {
+   "id": "W-NS-IO-F24D",
+   "app": "/app/agent?nsfx=list&nsst=fs",
+   "design": "new-style/ja-web-mobile_2026-11-30/inbox-iorbit-mobile.html",
+   "board-index": 47,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "12-05 晚 手机全屏 · 画板 24 · dark"
+  },
+  {
+   "id": "W-NS-IO-F25L",
+   "app": "/app/agent?nsfx=home",
+   "design": "new-style/ja-web-mobile_2026-11-30/inbox-iorbit-mobile.html",
+   "board-index": 48,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "12-05 晚 手机全屏 · 画板 25 · light",
+   "lang": "zh"
+  },
+  {
+   "id": "W-NS-IO-F25D",
+   "app": "/app/agent?nsfx=home",
+   "design": "new-style/ja-web-mobile_2026-11-30/inbox-iorbit-mobile.html",
+   "board-index": 49,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "12-05 晚 手机全屏 · 画板 25 · dark",
+   "lang": "zh"
+  },
+  {
+   "id": "W-NS-IO-F26L",
+   "app": "/app/agent?nsfx=home",
+   "design": "new-style/ja-web-mobile_2026-11-30/inbox-iorbit-mobile.html",
+   "board-index": 50,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "12-05 晚 手机全屏 · 画板 26 · light",
+   "lang": "en"
+  },
+  {
+   "id": "W-NS-IO-F26D",
+   "app": "/app/agent?nsfx=home",
+   "design": "new-style/ja-web-mobile_2026-11-30/inbox-iorbit-mobile.html",
+   "board-index": 51,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "12-05 晚 手机全屏 · 画板 26 · dark",
+   "lang": "en"
+  },
+  {
    "id": "W-NS-IO-01L",
    "app": "/app/agent?nsfx=chat",
    "design": "new-style/ja-web-desktop_2026-11-29/iorbit-new-style-proposal.html",
@@ -45,140 +315,6 @@
     "dark"
    ],
    "note": "iOrbit · 会話中 · 深色（B+）"
-  },
-  {
-   "id": "W-NS-IO-02L",
-   "app": "/app/agent?nsfx=home",
-   "design": "new-style/ja-web-desktop_2026-11-29/iorbit-new-style-proposal.html",
-   "board-index": 0,
-   "width": 1440,
-   "themes": [
-    "light"
-   ],
-   "note": "iOrbit · 新しい会話（稿内切换按钮） · 浅色",
-   "design-click": "[data-ctl=\"mode\"] button[data-v=\"home\"]"
-  },
-  {
-   "id": "W-NS-IO-02D",
-   "app": "/app/agent?nsfx=home",
-   "design": "new-style/ja-web-desktop_2026-11-29/iorbit-new-style-proposal.html",
-   "board-index": 1,
-   "width": 1440,
-   "themes": [
-    "dark"
-   ],
-   "note": "iOrbit · 新しい会話（稿内切换按钮） · 深色（B+）",
-   "design-click": "[data-ctl=\"mode\"] button[data-v=\"home\"]"
-  },
-  {
-   "id": "W-NS-IO-03L",
-   "app": "/app/agent?nsfx=fresh",
-   "design": "new-style/ja-web-desktop_2026-11-29/iorbit-new-style-proposal.html",
-   "board-index": 2,
-   "width": 1440,
-   "themes": [
-    "light"
-   ],
-   "note": "G2g · 新用户（0 会话） · 12-01 新稿"
-  },
-  {
-   "id": "W-NS-IO-03D",
-   "app": "/app/agent?nsfx=fresh",
-   "design": "new-style/ja-web-desktop_2026-11-29/iorbit-new-style-proposal.html",
-   "board-index": 3,
-   "width": 1440,
-   "themes": [
-    "dark"
-   ],
-   "note": "G2g · 新用户（0 会话） · 12-01 新稿"
-  },
-  {
-   "id": "W-NS-IO-M07L",
-   "app": "/app/agent?nsfx=chat",
-   "design": "new-style/ja-web-mobile_2026-11-30/inbox-iorbit-mobile.html",
-   "board-index": 12,
-   "width": 390,
-   "themes": [
-    "light"
-   ],
-   "note": "手机 7 · 会話中（悬浮输入条） · 浅色"
-  },
-  {
-   "id": "W-NS-IO-M07D",
-   "app": "/app/agent?nsfx=chat",
-   "design": "new-style/ja-web-mobile_2026-11-30/inbox-iorbit-mobile.html",
-   "board-index": 13,
-   "width": 390,
-   "themes": [
-    "dark"
-   ],
-   "note": "手机 7 · 会話中（悬浮输入条） · 深色"
-  },
-  {
-   "id": "W-NS-IO-M08L",
-   "app": "/app/agent?nsfx=home",
-   "design": "new-style/ja-web-mobile_2026-11-30/inbox-iorbit-mobile.html",
-   "board-index": 14,
-   "width": 390,
-   "themes": [
-    "light"
-   ],
-   "note": "手机 8 · 新しい会話 · 浅色"
-  },
-  {
-   "id": "W-NS-IO-M08D",
-   "app": "/app/agent?nsfx=home",
-   "design": "new-style/ja-web-mobile_2026-11-30/inbox-iorbit-mobile.html",
-   "board-index": 15,
-   "width": 390,
-   "themes": [
-    "dark"
-   ],
-   "note": "手机 8 · 新しい会話 · 深色"
-  },
-  {
-   "id": "W-NS-IO-M09L",
-   "app": "/app/agent?nsfx=list",
-   "design": "new-style/ja-web-mobile_2026-11-30/inbox-iorbit-mobile.html",
-   "board-index": 16,
-   "width": 390,
-   "themes": [
-    "light"
-   ],
-   "note": "手机 9 · 会話一覧（整页） · 浅色"
-  },
-  {
-   "id": "W-NS-IO-M09D",
-   "app": "/app/agent?nsfx=list",
-   "design": "new-style/ja-web-mobile_2026-11-30/inbox-iorbit-mobile.html",
-   "board-index": 17,
-   "width": 390,
-   "themes": [
-    "dark"
-   ],
-   "note": "手机 9 · 会話一覧（整页） · 深色"
-  },
-  {
-   "id": "W-NS-IO-M10L",
-   "app": "/app/agent?nsfx=fresh",
-   "design": "new-style/ja-web-mobile_2026-11-30/inbox-iorbit-mobile.html",
-   "board-index": 20,
-   "width": 390,
-   "themes": [
-    "light"
-   ],
-   "note": "G2g · 新用户（0 会话） · 12-01 新稿"
-  },
-  {
-   "id": "W-NS-IO-M10D",
-   "app": "/app/agent?nsfx=fresh",
-   "design": "new-style/ja-web-mobile_2026-11-30/inbox-iorbit-mobile.html",
-   "board-index": 21,
-   "width": 390,
-   "themes": [
-    "dark"
-   ],
-   "note": "G2g · 新用户（0 会话） · 12-01 新稿"
   },
   {
    "id": "W-NS-IO-C01L",

@@ -36,7 +36,11 @@ function NsIOrbitFixtureLoader({ variant }: { variant: NsIOrbitFixtureVariant })
     let live = true;
     const board = Number(new URLSearchParams(window.location.search).get("nsio"));
     if (board >= 9 && board <= 21) void import("../../../../../shared/mock/ns-design/iorbit-secondary").then(m => { if (live) setVm(m.nsIOrbitSecondaryFixture(board)); });
-    else void import("../../../../../shared/mock/ns-design/iorbit").then((m) => { if (live) setVm(m.nsIOrbitDesignFixture(variant)); });
+    else {
+      const st = new URLSearchParams(window.location.search).get("nsst");
+      const state = st === "open" || st === "one" || st === "none" || st === "low" || st === "fs" ? st : null;
+      void import("../../../../../shared/mock/ns-design/iorbit").then((m) => { if (live) setVm(m.nsIOrbitDesignFixture(variant, state)); });
+    }
     return () => { live = false; };
   }, [variant]);
   return vm ? <NsIOrbitFixture vm={vm} list={variant === "list"} /> : <NsIOrbitLoading composer={{ value: "", disabled: true, inputRef, set: () => undefined, send: () => undefined, plus: { expanded: false, onClick: () => undefined }, mic: { supported: true, listening: false, toggle: () => undefined } }} />;

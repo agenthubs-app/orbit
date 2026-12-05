@@ -4,10 +4,10 @@
    浮层挂在 body 上，只带字体变量类（不进 .ns-root / .m3：kit 的 .btn / .sheet / .grab 等同名类不会套上来），旧样式页面（設定 / 引导）上也能用。 */
 
 .ns-avp-root { position: fixed; inset: 0; z-index: 450; }
-.ns-avp { --avp-ink: #1D1D20; --avp-sub: #8A8A91; --avp-x: #55555C; --avp-card: #fff; --avp-grab: #D9D4CA; --avp-ring: #1D1D20; --avp-gap: #fff;
-  --avp-lift: inset 0 1px 0 #fff, inset 0 -1px 0 rgba(60,40,20,.07), 0 0 0 1px rgba(60,40,20,.09), 0 1px 2px rgba(60,40,20,.10), 0 4px 10px -2px rgba(60,40,20,.13), 0 16px 32px -8px rgba(60,40,20,.20);
-  --avp-lift-sm: inset 0 1px 0 #fff, inset 0 -1px 0 rgba(60,40,20,.07), 0 0 0 1px rgba(60,40,20,.10), 0 1px 2px rgba(60,40,20,.12), 0 4px 8px -2px rgba(60,40,20,.16);
-  --avp-edge: rgba(60,40,20,.08); --avp-sw-edge: rgba(60,40,20,.12);
+.ns-avp { --avp-ink: #1D1D20; --avp-sub: #8A8A91; --avp-x: #55555C; --avp-card: #fff; --avp-grab: #D8D8D3; --avp-ring: #1D1D20; --avp-gap: #fff;
+  --avp-lift: inset 0 1px 0 #fff, inset 0 -1px 0 rgba(24,24,28,.07), 0 0 0 1px rgba(24,24,28,.09), 0 1px 2px rgba(24,24,28,.10), 0 4px 10px -2px rgba(24,24,28,.10), 0 16px 32px -8px rgba(24,24,28,.14);
+  --avp-lift-sm: inset 0 1px 0 #fff, inset 0 -1px 0 rgba(24,24,28,.07), 0 0 0 1px rgba(24,24,28,.10), 0 1px 2px rgba(24,24,28,.12), 0 4px 8px -2px rgba(24,24,28,.12);
+  --avp-edge: rgba(24,24,28,.08); --avp-sw-edge: rgba(24,24,28,.12);
   position: absolute; inset: 0; font: 14px/1.6 var(--ns-font-inter), var(--ns-font-jp), system-ui, sans-serif; color: var(--avp-ink); -webkit-font-smoothing: antialiased; }
 .ns-avp *, .ns-avp *::before, .ns-avp *::after { box-sizing: border-box; }
 html[data-theme="dark"] .ns-avp { --avp-ink: #EDEDF0; --avp-sub: #8A8A91; --avp-x: #A1A1A8; --avp-card: #141416; --avp-grab: #3A3A3F; --avp-ring: #EDEDF0; --avp-gap: #141416;
@@ -30,7 +30,7 @@ html[data-theme="dark"] .ns-avp .avp-dim { background: rgba(0,0,0,.6); }
 .ns-avp .hd .x { margin-left: auto; width: 32px; height: 32px; border-radius: 10px; display: grid; place-items: center; color: var(--avp-x); cursor: pointer; }
 .ns-avp .hd .x svg { display: block; }
 .ns-avp .pv { display: flex; align-items: center; gap: 16px; margin-bottom: 18px; }
-.ns-avp .pv .big { width: 84px; height: 84px; border-radius: 50%; overflow: hidden; flex: none; box-shadow: 0 0 0 1px var(--avp-edge), 0 6px 16px -6px rgba(60,40,20,.3); }
+.ns-avp .pv .big { width: 84px; height: 84px; border-radius: 50%; overflow: hidden; flex: none; box-shadow: 0 0 0 1px var(--avp-edge), 0 6px 16px -6px rgba(24,24,28,.3); }
 .ns-avp .pv b { font-size: 16px; display: block; }
 .ns-avp .pv span { color: var(--avp-sub); font-size: 13px; }
 .ns-avp .sec { font-size: 12px; font-weight: 600; color: var(--avp-sub); margin: 0 0 8px; }
@@ -61,7 +61,7 @@ html[data-theme="dark"] .ns-avp .avp-dim { background: rgba(0,0,0,.6); }
 .ns-avface { display: inline-grid; place-items: center; overflow: hidden; border-radius: 50%; }
 .ns-avface > svg { display: block; width: 100%; height: 100%; }
 .ns-avp-entry { display: inline-flex; align-items: center; gap: 10px; padding: 0; margin: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; text-align: left; }
-.ns-avp-entry .ns-avface { width: 40px; height: 40px; flex: none; box-shadow: 0 0 0 1px rgba(60,40,20,.08); }
+.ns-avp-entry .ns-avface { width: 40px; height: 40px; flex: none; box-shadow: 0 0 0 1px rgba(24,24,28,.08); }
 .ns-avp-entry b { display: block; font-size: 13px; font-weight: 600; }
 .ns-avp-entry span.l { display: block; font-size: 12px; color: #4F5BD5; }
 html[data-theme="dark"] .ns-avp-entry span.l { color: #A7AEF0; }
