@@ -154,3 +154,11 @@ GitNexus 的提交前快照识别出 55 个变更文件、200 个符号和 32 �
 | iorbit-states | 40/40 | 40/40 | 40/40 | 0/0 |
 
 <!-- d2b-regression:end -->
+
+## 协调者复核（2026-12-05）
+- 原生门禁本机重跑：global-states 56/56；回归 iorbit 24/24、home 24/24、network 8/8、global-state 8/8、inbox 25/1、task-todo 47/1。两处 FAIL（`ibx-msg-dark`、`todo-13-dark`）raw / 带数与 C4 基线逐字相同，属既有 iOS 26.4 差异，非本批引入。
+- 3x 复量：global-states 68 带，最大轴 ≤1（{0:44,1:24}）。抽看 global-31 浅、global-40 深三联图一致。
+- 测试：Codex 的 80 文件清单 572/579；7 项失败逐项对照 D1 之前的提交（abd7c81c1）复跑，均为既有。tsc 只剩既有 `ios-scene-lifecycle-config.test.ts:47`。
+- **顺带发现 D1 漏的回归**（D1 复核时测试清单没含审计测试）：D1 改 `AiConversationScreen.tsx` 使行号键 557→563 失效、并新增 `POST /api/ai/runs/:id/transition` 与 `GET /api/ai/conversations/sessions/:id/events` 未登记，`native consumers policies` 多 3 条、`offline-read-inventory` 多 2 条。已在 `363ec210e` 修回基线。
+- 共用件：Toast 改为 NS 堆叠（≤3、撤销 / 出错常驻），旧样式页仍走单条；`OnlineOnlyBoundary` 断网页换成 NS 失败页（壳层 + ホームへ戻る + 再試行，原「返回」按钮由壳层与回首页替代）；`(app)`、home、task 的 ErrorBoundary 换成 NS 版。
+- 遗留小项：失败页壳层头像点按仍跳 `/profile`，未打开 b40 头像菜单 → 记 ISSUES #12。

@@ -64,3 +64,9 @@ E4c 的 4 处行内粗体（「1件」「半分」「4割」及真实页的「{n
 ## 11. 主机 G1 提交新增写死文字（2026-12-04 合并时发现）
 
 合并 `origin/chat-agent` 后，`tests/no-hardcoded-copy.test.ts` 多了一条：`src/ns/pages/meeting-detail/meeting-detail-model.ts: 8 > 0`，来自主机 `27e46fbbc`（G1 引导 / 面談確認 / meeting-detail）。主机的范围，我没改。**请主机**把这 8 处文字移进 `src/i18n/<locale>/`。
+
+## #12 失败页头像入口与头像菜单不一致（2026-12-05，D2b 复核）
+`NsRouteFailureScreen` 的壳层头像 `onMe` 直接 `router.push("/profile")`，一级页已改为打开 b40 头像菜单（`NsLiveAvatarMenu`）。低优先，9b / 下一次碰该文件时顺手改成同一菜单。
+
+## #13 复核测试清单要含审计测试（2026-12-05，教训）
+D1 加网络调用、改了 `src/screens/ai/**` 行号，但测试清单只按文件名 grep，漏了 `tests/offline-read-inventory.test.ts` 与 native-consumer policies 测试，回归到 D2b 复核才发现（363ec210e 修回）。今后凡新增 `client.get/post` 或改动带行号键的旧屏，brief 与复核都要跑这两个审计测试并与基线比对。
