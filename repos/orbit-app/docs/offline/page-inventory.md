@@ -43,7 +43,7 @@
 | `/contacts/dashboard` | 人脈分析（構造 / 機会 / インサイト，?tab=；10人未満は锁定；R11b） | R11b | LF3 起（0117 本机计算恢复）：構造・機会・インサイト由本机域 contacts（+ 目標に関係 id 缓存、域 tasks 的要フォロー）按共用规则 shared/compute/network-analysis-model.ts 在手机上算；/api/network/analysis 只为取计划需求（needs）读，保存在本机，新鲜期 10 分钟内不重读；服务器从没回应过时照旧读服务器；iOrbit の見立て读 /api/network/snapshot?lang=（只在 10 人以上读，不存本机）；見直す 写 /api/network/snapshot/recompute | 离线提示条；分析用本机联系人现算（计划缺口用上次保存的计划需求）；見立て显示「読み込めませんでした」；見直す需要联网；从没联网读过时显示可重试的「人数を読み込めませんでした」 |
 | `/contacts/analysis/:dimension/:bucketId` | 人脈分析の名簿（段階の内訳、並び順、R11b） | R11b | LF3 起：名簿在手机上用本机联系人按共用规则算（每一页，さらに表示不走网络）；本机算不了时（浏览器无本机库或服务器从没回应）读 /api/network/analysis/people，10人未満读 /api/network/analysis 显示锁定 | 离线提示条；本机现算的名簿照常翻页；服务器路径时显示上次保存的第一页，さらに表示需要联网 |
 | `/events/:id` | イベント詳細（R27） | LF2 | /api/events/:id/overview；上次回应存为按活动的页面副本 event-overview（最近 20 个），打开时先显示副本再在线更新 | 「截至」显示上次看到的详情；从没打开过的活动显示「需要联网」并可重试；报名、取消、保存评估需要联网 |
-| `/events/:id/live` | 会場モード（R27） | LF2 | /api/events/:id/venue；上次回应存为按活动的页面副本 event-venue（最近 10 个）：席・ラウンド・推荐・参加者 | 「截至」显示上次看到的会场内容；名刺交換、面談提案、メモ保存需要联网；从没打开过显示「需要联网」 |
+| `/events/:id/live` | 会場モード（R27） | LF2 | /api/events/:id/venue；上次回应存为按活动的页面副本 event-venue（最近 10 个）：席・ラウンド・推荐・参加者・议程；会后摘要、名单和已选人物走 /api/events/:id/attendees/record；人物的私有备注按人读取 /api/events/:id/attendees/profile | 「截至」显示上次看到的会场内容；面談提案、人脈に追加和 /api/events/:id/venue/memo 写入需要联网，失焦保存失败时当前输入保留；从没打开过显示「需要联网」 |
 | `/schedule/personal/:id` | 个人日程详情 | 0108 | 域 personal-schedule | 「截至」；编辑、改期需要联网 |
 | `/schedule/personal/:id/edit` | 编辑个人日程 | 0108 | 域 personal-schedule | 表单显示本机内容；保存需要联网 |
 | `/schedule/personal/new` | 新建个人日程 | 0108 | 域 personal-schedule（关联选项读本机联系人、笔记） | 保存需要联网 |

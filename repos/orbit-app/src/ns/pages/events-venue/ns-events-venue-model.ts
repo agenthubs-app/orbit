@@ -5,6 +5,7 @@ import type {
 } from "../../../api/contract/event-venue";
 import { hm, tokyo, weekday } from "../../../screens/events/v2/journey-model";
 import { venueCopy } from "./venue-copy";
+import { venueAgenda, venueRelationshipMap } from "./venue-extras-model";
 import type {
   NsVenueVM,
   NsVenuePerson,
@@ -206,6 +207,8 @@ export function venueVM(
       : `${start.month}/${start.day}（${weekday(language, start.weekday)}）${hm(data.startsAt)}`
     : hm(data.startsAt);
   const base: NsVenueVM = {
+    map: venueRelationshipMap(data),
+    agenda: venueAgenda(data, language),
     eventId: data.eventId,
     title: data.title,
     short: data.title,

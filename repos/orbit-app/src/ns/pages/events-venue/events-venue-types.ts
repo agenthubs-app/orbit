@@ -137,6 +137,8 @@ export interface NsVenueVM {
   } | null;
   /** おすすめ 页签（手机行 / 電脑卡）。 */
   recs: NsVenuePerson[];
+  map?: NsVenueMap;
+  agenda?: NsVenueAgenda | null;
   /** 全員 / 参加者 页签。 */
   all: NsVenuePerson[];
   /** 全員 页签末尾的读取中骨架行数（示例数据画 2 行）。 */
@@ -151,4 +153,30 @@ export interface NsVenueVM {
     text: string;
     after: boolean;
   } | null;
+}
+
+export type NsVenueMapKind = "me" | "in" | "mate" | "want" | "other";
+export interface NsVenueMap {
+  total: number;
+  nodes: {
+    id: string;
+    x: number;
+    y: number;
+    initial: string;
+    kind: NsVenueMapKind;
+    name: string;
+  }[];
+  links: { from: number; to: number; kind: "in" | "mate" | "want" | "mutual" }[];
+  legend: Record<Exclude<NsVenueMapKind, "me">, number>;
+  mutual: { name: string; via: string } | null;
+}
+export interface NsVenueAgenda {
+  subtitle: string;
+  rows: {
+    at: string;
+    title: string;
+    detail: string | null;
+    table: string | null;
+    state: "done" | "now" | "round" | "later";
+  }[];
 }

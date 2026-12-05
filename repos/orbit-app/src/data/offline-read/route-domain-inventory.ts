@@ -1019,6 +1019,7 @@ const surfaceKeys: readonly SurfaceKey[] = [
   ["src/screens/events/v2/journey-api.ts","POST","/api/events/:id/join/tentative"],
   // 2026-11-27: the done page removes the calendar entry written on registration (online write, like join/tentative).
   ["src/screens/events/v2/journey-api.ts","DELETE","/api/events/:id/join/tentative"],
+  // 9c live and record editors share this online-only transport. No outbox or private memo page copy.
   ["src/screens/events/v2/journey-api.ts","POST","/api/events/:id/venue/memo"],
   ["src/screens/events/v2/journey-api.ts","POST","/api/organizers/:id/follow"],
   ["src/screens/events/v2/journey-api.ts","POST","/api/recommendations/events/:id/dismiss"],

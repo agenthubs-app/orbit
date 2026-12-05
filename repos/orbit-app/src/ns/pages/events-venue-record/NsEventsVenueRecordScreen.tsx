@@ -16,6 +16,7 @@ import { NsEventStateView } from '../event-detail/NsEventStateView';
 import { eventRouteParam } from '../event-detail/ns-event-detail-model';
 import { NsEventsVenueRecordView } from './NsEventsVenueRecordView';
 import { NsRecordPersonSheet } from './NsRecordPersonSheet';
+import { NsRecordVenueMemo } from './NsRecordVenueMemo';
 import { recordCopy } from './record-copy';
 import { createRecordApi, emptyRecordFilters, mergeRecordPage, recordResponseSchema, recordRosterPersonVM, recordTab, recordVM, type RecordProfile, type RecordResponse } from './ns-events-venue-record-model';
 import type { RecordPerson, RecordTab } from './record-types';
@@ -30,6 +31,7 @@ export function NsEventsVenueRecordScreen({ initialData }: {
 function RecordContent({ initialData }: {
     initialData?: RecordResponse;
 }) {
+    const { offline: authOffline } = useOrbitAuthSession();
     const params = useLocalSearchParams<{
         id?: string | string[];
         tab?: string | string[];
@@ -213,6 +215,6 @@ function RecordContent({ initialData }: {
             if (tab === 'people' && cursorRef.current && !pageFailed)
                 void loadPage(cursorRef.current);
         }} busyId={busyId} actionsDisabled={!!offlineAt} offline={offlineAt ? <EventsOfflineNotice lastSyncedAt={offlineAt}/> : null}>
- {selectedPerson ? <NsRecordPersonSheet vm={patchedVM} person={selectedPerson} profile={profile} loading={profileLoading} failed={profileFailed} busy={busyId !== null || !!offlineAt} onRetry={() => setProfileAttempt(v => v + 1)} onClose={close} onAdd={() => void add(selectedPerson.id)} onProfile={() => contact(selectedPerson, false)} onReach={() => contact(selectedPerson, true)} onCopy={value => void Clipboard.setStringAsync(value).then(() => toast.success(cp('copied')), () => toast.error(cp('failedRead')))}/> : null}
+ {selectedPerson ? <NsRecordPersonSheet vm={patchedVM} person={selectedPerson} profile={profile} memo={<NsRecordVenueMemo key={selectedPerson.id} eventId={id} attendeeId={selectedPerson.id} offline={Boolean(offlineAt || authOffline)}/>} loading={profileLoading} failed={profileFailed} busy={busyId !== null || !!offlineAt} onRetry={() => setProfileAttempt(v => v + 1)} onClose={close} onAdd={() => void add(selectedPerson.id)} onProfile={() => contact(selectedPerson, false)} onReach={() => contact(selectedPerson, true)} onCopy={value => void Clipboard.setStringAsync(value).then(() => toast.success(cp('copied')), () => toast.error(cp('failedRead')))}/> : null}
  </NsEventsVenueRecordView>;
 }
