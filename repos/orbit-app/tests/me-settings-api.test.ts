@@ -4,7 +4,7 @@ import { createOrbitApiClient } from "../src/api/client";
 import { globalSearchPath } from "../src/screens/search/search-model";
 const MEMORY = { appliesTo: ["event.recommend"], category: "preference", content: "memo", createdAt: "2026-10-01T00:00:00.000Z", memoryId: "m1", revision: 1, source: "manual", sourceMessageRef: null, status: "active", structured: null, updatedAt: "2026-10-01T00:00:00.000Z", validFrom: null, validUntil: null };
 test("R18a private settings transport reads actual data-only envelopes and acknowledges 204 deletion", async () => {
-  const module = await import("../src/screens/me/settings-api").catch(() => null); assert.ok(module);
+  const module = await import("../src/account/settings-api").catch(() => null); assert.ok(module);
   const calls: string[] = [];
   const fetchImpl = module.settingsFetch(async (url, init) => {
     calls.push(`${init?.method} ${String(url)}`);
@@ -31,12 +31,12 @@ test("R18a private settings transport reads actual data-only envelopes and ackno
   assert.equal(module.integrationState({ status: "unavailable", healthStatus: "unavailable" }), "preparing");
 });
 test("R18a private settings transport never accepts failed HTTP/data-only errors", async () => {
-  const module = await import("../src/screens/me/settings-api").catch(() => null); assert.ok(module);
+  const module = await import("../src/account/settings-api").catch(() => null); assert.ok(module);
   const api = module.createAccountSettingsApi(createOrbitApiClient({ baseUrl: "http://localhost:3400", fetchImpl: module.settingsFetch(async () => Response.json({ error: { code: "FORBIDDEN", message: "no" } }, { status: 403 })) }));
   assert.equal(await api.integrations(), null); assert.equal(await api.removeMemory("m1"), false);
 });
 test("R18a semantic preference uses exactly the search key and on/off values", async () => {
-  const module = await import("../src/screens/me/semantic-preference").catch(() => null); assert.ok(module);
+  const module = await import("../src/account/semantic-preference").catch(() => null); assert.ok(module);
   const values = new Map<string, string>(); const storage = { getItem: async (key: string) => values.get(key) ?? null, setItem: async (key: string, value: string) => { values.set(key, value); } };
   assert.equal(await module.readAccountSemantic(storage), true);
   await module.writeAccountSemantic(storage, false); assert.equal(values.get("orbit.search.semantic"), "off");
@@ -45,7 +45,7 @@ test("R18a semantic preference uses exactly the search key and on/off values", a
 });
 
 test("R18a integration disconnect requires the exact provider's revoked receipt", async () => {
-  const module = await import("../src/screens/me/settings-api");
+  const module = await import("../src/account/settings-api");
   const calls: string[] = []; let receipt: unknown = { provider: "google_calendar", status: "revoked" };
   const api = module.createAccountSettingsApi(createOrbitApiClient({ baseUrl: "http://localhost:3400", fetchImpl: module.settingsFetch(async (url, init) => {
     calls.push(`${init?.method} ${new URL(String(url)).pathname}`);
@@ -61,13 +61,13 @@ test("R18a integration disconnect requires the exact provider's revoked receipt"
 });
 
 for (const provider of ["gmail", "google_calendar"] as const) test(`R18a native ${provider} connection uses the approved Web-settings fallback`, async () => {
-  const module = await import("../src/screens/me/settings-api");
+  const module = await import("../src/account/settings-api");
   assert.equal(module.integrationAuthorizePath(provider, true), "/app/settings/integrations");
   assert.equal(module.integrationAuthorizePath(provider), `/api/integrations/${provider}/authorize?returnTo=settings`);
 });
 
 test("R18a native settings transport works without the browser-only Response.json static", async () => {
-  const module = await import("../src/screens/me/settings-api");
+  const module = await import("../src/account/settings-api");
   const original = Response.json;
   Object.defineProperty(Response, "json", { configurable: true, value: undefined });
   try {

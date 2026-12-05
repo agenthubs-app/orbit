@@ -22,7 +22,7 @@ export const accountCompletionDestination = () => null;
 export const appEventHref = (h) => h;
 export const EVENTS_COPY_FRESH_MS = 1, EVENTS_MINE_UPCOMING_PATH = '/api/events/mine', MY_PAGE_HOST_FRESH_MS = 1;
 export const useAccountSignOut = () => ({ signOut: async () => s.calls.push(['signOut']), busy: false, error: s.logoutError ?? null });
-export const useAccountProfile = () => ({ data: s.profile === undefined ? { profile: { displayName: '佐藤 健', organization: 'ミナトリンク', role: '代表', offering: [], seeking: [], bio: '', handles: { email: 'p@example.test' }, updatedAt: '2026-12-01T00:00:00Z' } } : s.profile, path: '/api/profile', scopeKey: 'k', offline: false, copy: null, resource: { kind: 'success', refresh: () => s.calls.push(['refresh']) } });
+export const useAccountProfile = () => ({ data: s.profile === undefined ? { profile: { displayName: '佐藤 健', organization: 'ミナトリンク', role: '代表', offering: [], seeking: [], bio: '', handles: { email: 'p@example.test' }, updatedAt: '2026-12-01T00:00:00Z' } } : s.profile, path: '/api/profile', scopeKey: 'k', offline: Boolean(s.offline), copy: null, resource: { kind: 'success', refresh: () => s.calls.push(['refresh']) } });
 const base = { displayName: '佐藤 健', organization: 'ミナトリンク', role: '代表', offering: ['製造業の知見'], seeking: [], bio: '', handles: { email: 'p@example.test', website: 'https://x.test' }, homeMarket: '', publicFields: { companyRole: true, offeringSeeking: true, intro: true } };
 export const useAccountEditor = () => { useFixture(); const draft = { ...base, ...s.draft }; return {
   path: '/api/profile', session: { draft, dirtyFields: s.dirty ? ['displayName'] : [], status: s.status ?? 'editing' }, baseProfile: { displayName: '佐藤 健' }, resource: { kind: 'success' },
@@ -111,6 +111,20 @@ test('settings index: plan tier, rows open their existing routes, logout uses th
   const r = await fx(p);
   assert.deepEqual(r.nav, ['push:/settings/plan', 'push:/profile']);
   assert.ok(r.calls.some((c) => c[0] === 'signOut'));
+});
+
+test('settings uses the signed-in identity if the profile name is unconfirmed', async (t) => {
+  const p = await open(t, { kind: 'index', profile: { profile: { displayName: '' } } });
+  assert.deepEqual(await p.evaluate(() => ({ name: window.view.self.name, email: window.view.self.email })),
+    { name: '佐藤 健', email: 'kensato@example.test' });
+});
+
+test('offline profile reads the cached identity and the invite action keeps its destination', async (t) => {
+  const p = await open(t, { kind: 'profile', offline: true });
+  await p.waitForFunction(() => window.view.vm?.name === '佐藤 健' && window.view.notice);
+  assert.equal(await p.evaluate(() => window.view.vm.suggestionCount), 0);
+  await p.evaluate(() => window.view.actions.onInvite());
+  assert.deepEqual((await fx(p)).nav, ['push:/contacts/new/invite']);
 });
 
 test('profile: offering / seeking additions open the tag pages, other fields open the editor focused', async (t) => {

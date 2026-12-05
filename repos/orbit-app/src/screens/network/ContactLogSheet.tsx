@@ -15,8 +15,8 @@ import { createThemedStyles } from "../../design/theme";
 import { useOrbitApiClient } from "../../hooks/useOrbitApiClient";
 import { usePageCopyResource } from "../../hooks/usePageCopyResource";
 import { useOrbitLocale } from "../../i18n/OrbitLocaleContext";
-import { accountProfilePath } from "../me/account-api";
-import { accountScreenResponseSchema } from "../me/account-response";
+import { accountProfilePath } from "../../account/account-api";
+import { accountScreenResponseSchema } from "../../account/account-response";
 import { PersonalScheduleDateTimePicker } from "../schedule/PersonalScheduleDateTimePicker";
 import {
   CONTACT_LOG_CHANNELS, CONTACT_LOG_GROUP_VISIBLE, buildContactLogPatch, contactLogCanSave, contactLogEventsOn, contactLogGroups, tokyoToday,

@@ -1,12 +1,15 @@
 import assert from "node:assert/strict";
-import { readFileSync, readdirSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import test from "node:test";
 import { createSourceFile, forEachChild, isJsxAttribute, isJsxOpeningElement, isJsxSelfClosingElement, isStringLiteral, ScriptKind, ScriptTarget, type Node } from "typescript";
 
-test("R18a replacement App screens use the kit content inset", () => {
+test("the account compatibility routes keep their kit content inset", () => {
   let openings = 0;
-  for (const file of readdirSync("src/screens/me").filter(name => name.endsWith(".tsx"))) {
-    const path = `src/screens/me/${file}`;
+  for (const file of [
+    "AccountIorbitScreen.tsx", "AccountPreparingScreen.tsx", "AccountPreviewScreen.tsx",
+    "AccountTagsScreen.tsx", "ScheduledTasksScreens.tsx",
+  ]) {
+    const path = "src/account/" + file;
     const source = createSourceFile(path, readFileSync(path, "utf8"), ScriptTarget.Latest, true, ScriptKind.TSX);
     const visit = (node: Node) => {
       if ((isJsxOpeningElement(node) || isJsxSelfClosingElement(node)) && node.tagName.getText(source) === "AppScreen") {
@@ -18,5 +21,5 @@ test("R18a replacement App screens use the kit content inset", () => {
     };
     visit(source);
   }
-  assert.ok(openings >= 10, "R18a AppScreen call sites disappeared from the replacement screens");
+  assert.ok(openings >= 7, "the remaining compatibility screens still render through AppScreen");
 });

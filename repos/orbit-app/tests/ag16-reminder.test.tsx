@@ -9,8 +9,8 @@ import type { AgentActionPreviewContract } from "../src/api/contract/agent-v1";
 import { createTranslator } from "../src/i18n/messages";
 import { phoneReminderState } from "../src/notifications/phone-reminder";
 import { AgentConfirmationCard } from "../src/screens/ai/cards/AgentConfirmationCard";
-import { phoneLine } from "../src/screens/me/ScheduledTaskReminder";
-import { setScheduledTaskPush } from "../src/screens/me/scheduled-tasks-api";
+import { phoneLine } from "../src/account/ScheduledTaskReminder";
+import { setScheduledTaskPush } from "../src/account/scheduled-tasks-api";
 import { renderedText } from "./helpers/render";
 
 /**
@@ -76,7 +76,7 @@ test("16-2 (App): the card is unchanged; a confirmed one that turned a reminder 
 });
 
 test("16-1 and 16-4 (App): the screen's wiring — the block in AG15's slot, 「怎么通知你」 dropped while on, two history lines, the list marker", () => {
-  const source = readFileSync(new URL("../src/screens/me/ScheduledTasksScreens.tsx", import.meta.url), "utf8");
+  const source = readFileSync(new URL("../src/account/ScheduledTasksScreens.tsx", import.meta.url), "utf8");
   assert.match(source, /task\.status === "completed" \? null : <ReminderCard task=\{task\} client=\{client\}/u);
   assert.match(source, /row\.field !== "nextRunAt" && !\(row\.field === "notify" && task\.notify\.push\)/u);
   assert.match(source, /showsReminderLines\(task, history\.runs\)/u);

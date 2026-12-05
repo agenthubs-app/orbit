@@ -2,7 +2,7 @@ import { useRouter } from "expo-router";
 import { useEffect } from "react";
 import { useOrbitAuthSession } from "../../../api/AuthSessionProvider";
 import { useToast } from "../../../components/ui/Toast";
-import { useAccountSignOut } from "../../../screens/me/useAccountSignOut";
+import { useAccountSignOut } from "../../../account/useAccountSignOut";
 import { NsAvatarMenu, type AvatarMenuPerson } from "./NsAvatarMenu";
 
 export default function NsLiveAvatarMenu({ initial, seed, choice, visible, onClose }: Pick<AvatarMenuPerson, "initial" | "seed" | "choice"> & {

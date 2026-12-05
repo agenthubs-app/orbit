@@ -6,11 +6,10 @@ import type { OrbitApiClient } from "../src/api/client";
 import type { AgentActionPreviewContract } from "../src/api/contract/agent-v1";
 import type { InboxNotificationDTO } from "../src/api/contract/inbox-notifications";
 import { notificationInboxData } from "../src/api/inbox-notifications";
-import { createTranslator } from "../src/i18n/messages";
 import { AgentConfirmationCard } from "../src/screens/ai/cards/AgentConfirmationCard";
 import { NotificationInboxList } from "../src/screens/inbox/NotificationInboxList";
-import { AccountSettingsContent } from "../src/screens/me/AccountSettingsContent";
-import { readScheduledTask, readScheduledTasks, saveScheduledTaskForm, setScheduledTaskRunning } from "../src/screens/me/scheduled-tasks-api";
+import { SETTINGS_INDEX_GROUPS } from "../src/ns/pages/settings/ns-settings-profile-model";
+import { readScheduledTask, readScheduledTasks, saveScheduledTaskForm, setScheduledTaskRunning } from "../src/account/scheduled-tasks-api";
 import { renderedText, renderToHtml } from "./helpers/render";
 
 /**
@@ -45,13 +44,12 @@ test("an expired card on the App: the server's line; a replaced one offers the n
   assert.ok(replaced.includes("11月27日那一期出了新卡，这张不再有效。") && replaced.includes("看新的那张") && !replaced.includes("重新生成"), replaced);
 });
 
-test("我的 › 设置 lists 「定时任务」 under the iOrbit row and opens /settings/tasks", () => {
-  const opened: string[] = [];
-  const html = renderToHtml(createElement(AccountSettingsContent, { appearance: "system", development: false, email: "", language: "zh", name: "测试用户丁", onAppearance: () => {}, onLanguage: () => {}, onOpen: (path: string) => opened.push(path), onSignOut: () => {}, permissions: [], t: createTranslator("zh") }));
-  const iorbit = html.indexOf("iOrbit 使用的信息");
-  const tasks = html.indexOf("定时任务");
-  const connections = html.indexOf("关联服务") >= 0 ? html.indexOf("关联服务") : html.indexOf("连接");
-  assert.ok(iorbit >= 0 && tasks > iorbit && (connections < 0 || tasks < connections), "between iOrbit and the next row");
+test("NS settings lists scheduled tasks after iOrbit with the original route", () => {
+  const items = SETTINGS_INDEX_GROUPS.flat();
+  const index = items.findIndex(item => item.key === "tasks");
+  assert.equal(items[index - 1]?.key, "iorbit");
+  assert.equal(items[index]?.href, "/settings/tasks");
+  assert.equal(items[index + 1]?.key, "integrations");
 });
 
 test("the screens read and write the same routes as the web", async () => {
