@@ -75,3 +75,7 @@ D1 加网络调用、改了 `src/screens/ai/**` 行号，但测试清单只按�
 - 9b 删了 `src/screens/me/`，但为保住旧测试，把 7 个旧实现（account-model、AccountEditorContent、AccountRow、AccountSuggestionsScreen、MyPageContent、MyPageScreen、permission-action）挪到 `tests/fixtures/legacy-me/`，这些代码已不在 App 里。
 - 对应的新页面差距：D3b 权限页仍是占位；G2 旧首页编辑的一些行为新页没有；A3 失败空态样例。
 - **交主机决定**：在新页面补上对应行为后把测试改指新页，或确认不要这些行为后删掉旧测试和 fixtures。在此之前这些测试只证明旧代码，不证明 App。
+
+## #15 会場メモ缺 updatedAt（2026-12-05，9c 复核）
+- 画板 #47/#48 的「保存時刻」取 `memo.updatedAt`，但 `/venue/memo` 的读取和保存回执都没有这个字段（`src/api/contract/event-venue.ts`）。App 现在只在本次保存成功后显示时刻，重新打开就不显示。
+- **交主机**：契约与 Web 接口加 `updatedAt` 后，App 接上即可（`NsVenueMemo` 已有 `initialTime` 入口）。
