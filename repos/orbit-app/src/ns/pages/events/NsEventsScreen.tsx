@@ -23,7 +23,9 @@ import { coverUri } from "../../../screens/events/v2/event-cover";
 import { newIdempotencyKey, useEventsApi } from "../../../screens/events/v2/events-api";
 import { useJourneyApi } from "../../../screens/events/v2/journey-api";
 import { NsEventsFilterSheet } from "./NsEventsFilterSheet";
-import { NsEventsView } from "./NsEventsView";
+import { NsEventsEmptyState } from "./NsEventsEmptyState";
+import { NsEventsView, type NsEventsViewProps } from "./NsEventsView";
+import { useNsEventsEmptyPreparation } from "./useNsEventsEmptyPreparation";
 import { conditionCount, eventsQueryFromParams, eventsQueryParams, NS_EVENTS_DEFAULT_QUERY, nsDiscoverPath, nsEventsData, type EventsT } from "./ns-events-model";
 import type { ZodType } from "zod";
 import { useNsSelfAvatar } from "../../self-avatar";
@@ -140,9 +142,18 @@ export function NsEventsScreen({ scopeKey = "default", now = () => Date.now() }:
   const meName = auth.user?.name?.trim() || auth.user?.email?.trim() || "";
   const loading = discoverRead.kind === "loading" && !discover;
   const refresh = () => { discoverRead.refresh(); upcomingRead.refresh(); pastRead.refresh(); if (path !== DEFAULT_PATH) baseRead.refresh(); };
+  const empty: NsEventsViewProps["empty"] = loading || !data.empty ? null : { ...data.empty, widen: data.empty.widen.map((w) => ({ ...w, onPress: () => { if (w.patch.period) setAll(false); setQuery({ ...query, ...w.patch }); } })) };
+  // D4 画板 39：0 件时整页换成空状态（无期间页签、无列表标题；下面是参加予定的准备清单）。
+  const preparation = useNsEventsEmptyPreparation({ enabled: Boolean(empty) && !q, going: data.going, upcoming,
+    onEdit: (field) => router.push((field === "intro" ? "/profile/edit?focus=intro" : "/profile/tags?kind=seeking") as Href) });
+
+  // 搜索词打到 0 件时仍留在原页（换整页会重挂输入框、键盘收起），只有条件 0 件才换空状态页。
+  const emptyPage = Boolean(empty) && !q;
+  const Screen = emptyPage ? NsEventsEmptyState : NsEventsView;
 
   return (
-    <NsEventsView
+    <Screen
+      {...(emptyPage ? { preparation } : {})}
       shell={{ searchLabel: t("network.ns.shellSearch"), onSearch: () => router.push((q ? `/search?q=${encodeURIComponent(q)}` : "/search") as Href), inboxLabel: t("network.ns.shellInbox"), inboxUnread: inboxCount !== undefined,
         onInbox: () => router.push("/inbox" as Href), meLabel: t("network.ns.shellMe"), meInitial: Array.from(meName)[0]?.toUpperCase() ?? "", meSeed: auth.actorId ? `user:${auth.actorId}` : null, meChoice: selfAvatar, onMe: () => router.push("/profile" as Href) }}
       going={data.going}
@@ -156,7 +167,7 @@ export function NsEventsScreen({ scopeKey = "default", now = () => Date.now() }:
       onPeriod={value => { setAll(value === "all"); setQuery({ ...query, period: value === "past" ? "past" : "upcoming" }); }}
       // 读取中：列表先空（骨架属 NSW4 全局状态稿，接入前不画近似骨架，同 Web）。
       cards={loading ? [] : data.cards}
-      empty={loading || !data.empty ? null : { ...data.empty, widen: data.empty.widen.map((w) => ({ ...w, onPress: () => { if (w.patch.period) setAll(false); setQuery({ ...query, ...w.patch }); } })) }}
+      empty={empty}
       assess={{ url, onUrl: (text) => { setUrl(text); setAssessNote(null); }, onSubmit: () => void assess(), busy: assessing, note: assessNote }}
       follows={data.follows}
       // 关注列表页还没有（NSA-2）：不画「すべて見る」；一行 = 该主办方的下一场。

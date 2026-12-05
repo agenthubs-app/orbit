@@ -114,8 +114,9 @@ test("NS 探す period rules: opens on すべて by date; 絞り込み → 開�
   await page.getByTestId("ns-events-filter-period-past").click();
   await page.getByTestId("ns-events-filter-apply").click();
   await page.waitForFunction(() => ((window as any).fixture.requests as string[]).some((item) => item.includes("/api/events/discover") && item.includes("period=past")));
-  await page.getByTestId("ns-events-empty").getByText("近一年没有已结束的活动", { exact: true }).waitFor();
-  await page.getByTestId("ns-events-list").getByText("已结束", { exact: true }).waitFor();
+  // 0 件 = D4 画板 39 的空状态（无期间页签、无列表标题）。
+  await page.getByTestId("ns-events-empty-state").getByText("近一年没有已结束的活动", { exact: true }).waitFor();
+  assert.equal(await page.getByTestId("ns-events-list").count(), 0);
 });
 
 test("NS 探す: the next registered event sits in 参加予定 (with its badge) and is not repeated under すべて", async (t) => {
