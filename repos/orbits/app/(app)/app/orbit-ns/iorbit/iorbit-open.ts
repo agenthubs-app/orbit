@@ -5,8 +5,7 @@
 //   回到打开前那一页、同一滚动位置（浏览器 / Next 恢复），不留多余记录。
 // - 每次打开 = 新会话；例外：上次的回答还在生成、或输入框里有未发送的文字 → 回到那个会话（并带回未发送的文字）。
 // - 从下往上推出一层（300ms）；减少动效时不动画。直接打开（地址栏 / 门禁）不播。
-import { useContext, useEffect, useLayoutEffect } from "react";
-import { AppRouterContext } from "next/dist/shared/lib/app-router-context.shared-runtime";
+import { useEffect, useLayoutEffect } from "react";
 
 export const NS_IORBIT_FROM = "ns-iorbit-from";
 const RESUME = "ns-iorbit-resume";
@@ -68,13 +67,4 @@ export function useNsIOrbitSlideUp(): void {
     const el = document.querySelector<HTMLElement>(".ns-root > .m3.ns-m");
     if (el && typeof el.animate === "function") el.animate([{ transform: "translateY(100%)" }, { transform: "none" }], { duration: 300, easing: "cubic-bezier(.2,0,0,1)" });
   }, []);
-}
-
-/** 有 App Router 时用它跳转（单测里没有 Router → 退回浏览器跳转）。 */
-export function useNsIOrbitNav(): { push(href: string): void; back(): void } {
-  const router = useContext(AppRouterContext);
-  return {
-    push: (href) => { if (router) router.push(href); else window.location.assign(href); },
-    back: () => { if (router) router.back(); else window.history.back(); },
-  };
 }

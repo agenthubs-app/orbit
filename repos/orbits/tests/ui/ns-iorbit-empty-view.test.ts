@@ -17,6 +17,7 @@ const text = (message: any, params?: Record<string, string | number>): string =>
   return value;
 };
 const mocks: Record<string, unknown> = {
+  "next/navigation": { useRouter: () => ({ push() {}, back() {} }), useSearchParams: () => new URLSearchParams() },
   "next/link": { __esModule: true, default: ({ prefetch, children, ...props }: any) => React.createElement("a", props, children) },
   "../../orbit-2026/ui": { Orbit2026Scope: ({ children }: any) => children },
   "../../orbit-language-context": { useOrbitLanguage: () => ({ language: "ja" }) },

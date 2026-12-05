@@ -7,14 +7,14 @@
 // 数据与读写见 iorbit-live.tsx（沿用旧 iOrbit 的会话、发送、停止、实时通道、确认卡接口）。布局样式来自 orbit-ns/kit；加载文字的原位占位见 iorbit-loading.module.css。
 import { useEffect, useLayoutEffect, useRef, useState, Fragment, type ReactNode } from "react";
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import loadingStyles from "./iorbit-loading.module.css";
 import "../kit/ns-ext-iorbit.css";
 import "../kit/ns-ext-global.css";
 import "../kit/ns-mobile-ext-mwg.css";
 import "../kit/ns-ext-iost.css";
 import "./iorbit-fullscreen.css";
-import { NS_IORBIT_FROM, useNsIOrbitNav, useNsIOrbitSlideUp } from "./iorbit-open";
+import { NS_IORBIT_FROM, useNsIOrbitSlideUp } from "./iorbit-open";
 
 import { Orbit2026Scope } from "../../orbit-2026/ui";
 import { useOrbitLanguage } from "../../orbit-language-context";
@@ -638,7 +638,7 @@ export function NsIOrbitView({ vm: ownerVM, act: ownerAct, autoMore = true, init
   const mobileViewport = useMobile();
   const usageAnchor = useRef<HTMLSpanElement>(null);
   const ringAnchor = useRef<HTMLSpanElement>(null);
-  const router = useNsIOrbitNav();
+  const router = useRouter();
   /** × / 系统返回：回到打开前那一页（底栏 iOrbit 打开时记下来源，history.back() 让原页恢复滚动位置、不留多余记录）；直接打开的 = ホーム。 */
   const closeFullScreen = () => {
     if (act.closeFullScreen) { act.closeFullScreen(); return; }

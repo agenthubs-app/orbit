@@ -39,7 +39,7 @@ test("agent loading uses the layout slot with no legacy fallback when new style 
 
 async function iorbitScreen(language = "ja", search = "") {
   return bundle(`export {NsIOrbitLoading, NsIOrbitView, IO_TX} from './app/(app)/app/orbit-ns/iorbit/NsIOrbitScreen';`, {
-    "next/navigation": `export const useSearchParams=()=>new URLSearchParams(${JSON.stringify(search)});`,
+    "next/navigation": `export const useSearchParams=()=>new URLSearchParams(${JSON.stringify(search)});export const useRouter=()=>({push(){},back(){}});`,
     "/iorbit-loading.module.css": `export default {slot:'loading-slot',hidden:'loading-hidden',bone:'loading-bone'};`,
     "/NsShell": `export const NsShell=({active,main,mobile,mobileOverlay,rootClass})=><div data-active={active} data-root={rootClass}><div data-screen="desktop">{main}</div><div data-screen="mobile">{mobile}{mobileOverlay}</div></div>;`,
     "/ns-ui": `import {nsText} from ${JSON.stringify(resolve("app/(app)/app/orbit-ns/ns-text.ts"))};export const useNsText=()=>(t,p)=>nsText(t,${JSON.stringify(language)},p);export const I=()=>null;`,

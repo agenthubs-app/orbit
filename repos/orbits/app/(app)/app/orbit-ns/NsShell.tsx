@@ -4,7 +4,7 @@
 // 手机：顶部壳层 `.mw-shell`（标志 + 検索 / 受信箱 / 头像）+ 底部胶囊 `.mw-tab`（设计稿 network-mobile 的 SHELL / TAB）。
 // 行为沿用旧壳：⌘K 面板、受信箱未读点（useInboxDot）。主区由页面自己出（`.main3` / `.mw-v` 里的内容）。
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useSession } from "next-auth/react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
@@ -23,7 +23,7 @@ import { NsGlobalStateHost } from "./global/NsGlobalStateHost";
 import { useNsMeMenu } from "./global/NsMeMenu";
 import { nsUsesNewPalette, useNsPages } from "./ns-pages-context";
 import { useNsLayers, type NsLayers } from "./overlays/ns-overlay";
-import { markNsIOrbitOpen, nsIOrbitOpenHref, useNsIOrbitNav } from "./iorbit/iorbit-open";
+import { markNsIOrbitOpen, nsIOrbitOpenHref } from "./iorbit/iorbit-open";
 
 type NavKey = "home" | "users" | "sparkle" | "calendar" | "task" | "inbox";
 /** settings：設定 下的页面（更新の提案 等）——电脑左栏「設定」高亮，手机胶囊不高亮。 */
@@ -81,7 +81,7 @@ export function NsShell({ active, noActiveNav = false, main, mobile, mainStyle, 
     if (scrollBack.current !== null) { const y = scrollBack.current; scrollBack.current = null; window.scrollTo(0, y); }
   }, [hasPage]);
   const { language } = useOrbitLanguage();
-  const router = useNsIOrbitNav();
+  const router = useRouter();
   const pathname = usePathname() ?? "";
   const t = useNsText();
   const dot = useInboxDot(language, pathname);
