@@ -119,7 +119,7 @@ export function NsHostMatchingView({ data, conditions, copy, t, when, actions, b
         {sample?.newcomers ? <NewcomerList rows={sample.newcomers} copy={copy} publishAt={sample.publishAt ?? ""} /> : null}
         <ScrollView horizontal showsHorizontalScrollIndicator={false} style={s.bleed} contentContainerStyle={[s.carousel, s.roundLine]}>
           <NsTag label={copy(published ? "hostNs.matching.published" : "hostNs.matching.draft")} />
-          <View style={[s.segment, { minHeight: 36, backgroundColor: dark ? c.pg : "#e9e5dd", boxShadow: dark ? "0 0 0 1px rgba(255,255,255,0.08)" : "inset 0 1px 2px rgba(59,39,20,0.10)" }]}>
+          <View style={[s.segment, { minHeight: 36, backgroundColor: dark ? c.pg : "#EDEDEA", boxShadow: dark ? "0 0 0 1px rgba(255,255,255,0.08)" : "inset 0 1px 2px rgba(24,24,28,0.10)" }]}>
             {data.rounds.map((r) => <UiPressable key={r.index} accessibilityRole="tab" accessibilityState={{ selected: r.index === data.round }}
               onPress={() => actions.round(r.index)} style={[s.round, r.index === data.round && { backgroundColor: dark ? c.bar : c.card, boxShadow: c.liftSm }]}>
               <OpsText kind="small" style={r.index === data.round ? [s.selected, { color: dark ? "#f2f2f4" : c.ink }] : dark ? { color: "#9a9aa2" } : undefined}>{copy("hostNs.matching.roundTime", { n: r.index, start: hostTime(r.startsAt), end: hostTime(r.endsAt) })}</OpsText>
@@ -256,7 +256,7 @@ function ConditionRows({ data, conditions, copy, t, actions, sample, remaining }
     </View>
     <View style={s.condition}>
       <View style={[s.grow, { gap: 2 }]}><OpsText kind="strong">{copy("hostNs.matching.roundCount")}</OpsText><OpsText kind="small">{copy("hostNs.matching.changeMates")}</OpsText></View>
-      <View style={[s.segment, { backgroundColor: dark ? c.pg : "#e9e5dd", gap: 0, boxShadow: dark ? "0 0 0 1px rgba(255,255,255,0.08)" : "inset 0 1px 2px rgba(59,39,20,0.10)" }]}>
+      <View style={[s.segment, { backgroundColor: dark ? c.pg : "#EDEDEA", gap: 0, boxShadow: dark ? "0 0 0 1px rgba(255,255,255,0.08)" : "inset 0 1px 2px rgba(24,24,28,0.10)" }]}>
         {[1, 2, 3].map((roundCount) => <UiPressable key={roundCount} accessibilityRole="tab"
           accessibilityState={{ selected: roundCount === conditions.roundCount }} onPress={() => actions.change({ ...conditions, roundCount })}
           style={[s.roundSmall, roundCount === conditions.roundCount && { backgroundColor: dark ? c.bar : c.card, boxShadow: c.liftSm }]}><OpsText style={{ color: roundCount === conditions.roundCount ? (dark ? "#f2f2f4" : c.ink) : dark ? "#9a9aa2" : c.ink2, fontWeight: roundCount === conditions.roundCount ? "600" : "400" }}>{roundCount}</OpsText></UiPressable>)}

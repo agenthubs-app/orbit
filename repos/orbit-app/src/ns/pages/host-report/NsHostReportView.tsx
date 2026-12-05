@@ -228,7 +228,7 @@ export function NsHostPersonalReport({ mine, t, sample, onDraft, onPlan }: {
 }
 
 const useStyles = createNsStyles((c, dark) => ({ ...StyleSheet.create({
-  tabs: { flexDirection: "row", alignSelf: "flex-start", borderRadius: 10, gap: 2, padding: 3, height: 36, backgroundColor: dark ? c.pg : "#e9e5dd", boxShadow: dark ? "0 0 0 1px rgba(255,255,255,0.08)" : "inset 0 1px 2px rgba(59,39,20,0.10)" },
+  tabs: { flexDirection: "row", alignSelf: "flex-start", borderRadius: 10, gap: 2, padding: 3, height: 36, backgroundColor: dark ? c.pg : "#EDEDEA", boxShadow: dark ? "0 0 0 1px rgba(255,255,255,0.08)" : "inset 0 1px 2px rgba(24,24,28,0.10)" },
   tab: { justifyContent: "center", paddingHorizontal: 12, borderRadius: 8, height: 28, marginVertical: 1 },
   tabOn: { backgroundColor: dark ? c.bar : c.ctlBg, boxShadow: dark ? "0 0 0 1px rgba(255,255,255,0.12)" : c.liftSm },
   row: { flexDirection: "row", alignItems: "center", gap: 6 },
@@ -265,4 +265,4 @@ const useStyles = createNsStyles((c, dark) => ({ ...StyleSheet.create({
     backgroundColor: dark ? "transparent" : c.card, boxShadow: `inset 0 0 0 1px ${c.chipRing}` },
   contribIcon: { width: 32, height: 32, borderRadius: 16, backgroundColor: c.accSoft, alignItems: "center", justifyContent: "center" },
 }), segmentColors: (dark ? ["#6a7bdf", "#515da2", "#3f4979", "#2e3668", "#2a2f47", "#2a2a2f"]
-  : ["#4f5bd5", "#7a8be4", "#9dacee", "#afbcf2", "#cdd5f8", "#e9e6ec"]).map(backgroundColor => ({ backgroundColor })) }));
+  : ["#4f5bd5", "#7a8be4", "#9dacee", "#afbcf2", "#cdd5f8", "#EBEBE7"]).map(backgroundColor => ({ backgroundColor })) }));

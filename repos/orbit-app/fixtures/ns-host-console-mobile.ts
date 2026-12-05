@@ -62,7 +62,7 @@ export function consoleFixture(board: number): { data: HostOverviewResponse; sam
     data: overview, sample: { when: before, changeWhen: "12/6（土）· 勝どきサンスクエア 3F", minApplied: 6, mix: [
       { label: "創業者", count: 18, color: "#4f5bd5", dark: "#6a7bdf" }, { label: "事業会社", count: 12, color: "#7a8be4", dark: "#515da2" },
       { label: "投資家", count: 7, color: "#9dacee", dark: "#3f4979" }, { label: "士業", count: 4, color: "#afbcf2", dark: "#2e3668" },
-      { label: "学生・研究者", count: 4, color: "#cdd5f8", dark: "#2a2f47" }, { label: "その他", count: 3, color: "#e9e6ec", dark: "#2a2a2f" },
+      { label: "学生・研究者", count: 4, color: "#cdd5f8", dark: "#2a2f47" }, { label: "その他", count: 3, color: "#EBEBE7", dark: "#2a2a2f" },
     ] },
     now: Date.parse("2025-11-29T09:30:00.000Z"), link: "https://orbit.app/e/nicchu-vol5",
   };

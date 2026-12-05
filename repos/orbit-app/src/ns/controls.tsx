@@ -42,7 +42,7 @@ export function NsSheet({ visible, onClose, title, subtitle, closeLabel, childre
 
 /**
  * 底部面板的外框（遮罩 + 贴底面板 + 抓手 + 拖拽 / 返回键 / 失焦关闭）。NsSheet 在里面画 .mw-sheet 的标题 / 正文 / 面板脚；
- * 外观不同的面板（プロフィール画像：shell-polish avatar-picker.html 的 .sheet，圆角 24、内边距 10 18 22、抓手 #D9D4CA）
+ * 外观不同的面板（プロフィール画像：shell-polish avatar-picker.html 的 .sheet，圆角 24、内边距 10 18 22、抓手 #D8D8D3）
  * 传 sheetStyle / grabStyle / grabGap / overlayColor 换外观，行为照旧。bottomInset = 面板底部再加安全区（默认不加，同 .mw-sheet 画板）。
  */
 export function NsSheetFrame({ visible, onClose, title, closeLabel, children, testID, sheetStyle, grabStyle, grabGap, overlayColor, bottomInset = false }: {

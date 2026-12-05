@@ -163,7 +163,7 @@ export const useMemoStyles = createNsStyles((c, dark) => StyleSheet.create({
   thumb: { width: 22, height: 22, borderRadius: 11, backgroundColor: "#FFFFFF", boxShadow: "0px 1px 2px rgba(0,0,0,0.2)" },
   field: { gap: 6 },
   segmented: { height: 36, alignSelf: "flex-start", alignItems: "center", flexDirection: "row", gap: 2, padding: 3, borderRadius: 10,
-    backgroundColor: dark ? "#000000" : "#E9E5DD", boxShadow: dark ? "0 0 0 1px rgba(255,255,255,0.08)" : "inset 0 1px 2px rgba(59,39,20,0.10)" },
+    backgroundColor: dark ? "#000000" : "#EDEDEA", boxShadow: dark ? "0 0 0 1px rgba(255,255,255,0.08)" : "inset 0 1px 2px rgba(24,24,28,0.10)" },
   segment: { height: 28, paddingHorizontal: 12, justifyContent: "center", borderRadius: 8 },
   segmentOn: { backgroundColor: c.ctlBg, boxShadow: c.liftSm },
   segmentText: { fontSize: 12, lineHeight: 20, color: c.ink2 },

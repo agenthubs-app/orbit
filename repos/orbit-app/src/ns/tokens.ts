@@ -6,7 +6,7 @@
 // App 与 Web 手机稿的差异见 ja-web-mobile_2026-11-30/app-diff-mobile.html（顶栏固定、安全区、系统字体）。
 
 export interface NsPalette {
-  /** --pg 页面底色（画框底色）。外壳 G：浅色米色 #F3F1EC（不再混主色），深色纯黑。 */
+  /** --pg 页面底色（画框底色）。12-05 纸白 A：浅色 #F8F8F6（旧米色 #F3F1EC），深色纯黑。 */
   pg: string;
   /** --card 一级面（卡片、入口块、标签栏） */
   card: string;
@@ -74,15 +74,15 @@ export interface NsPalette {
   topBarBg: string;
 }
 
-/** 浮起阴影一律暖棕色调 rgb(60, 40, 20)（SPEC 第七节 1–2 条；数值照 kit/ns.css「11-30 外壳改版 · 方案 G」）。 */
-const warm = (a: number) => `rgba(60, 40, 20, ${a})`;
+/** 浮起阴影色调：12-05 纸白 A 起改中性 rgb(24, 24, 28)（kit/ns.css 外壳 G 段；旧 = 暖棕 rgb(60, 40, 20)）。 */
+const warm = (a: number) => `rgba(24, 24, 28, ${a})`;
 
 const LIGHT: NsPalette = {
-  pg: "#F3F1EC",
+  pg: "#F8F8F6",
   card: "#FFFFFF",
-  well: "#EFECE6",
-  line: "#E6E2DA",
-  line2: "#D9D3C8",
+  well: "#F1F1EE",
+  line: "#E7E7E3",
+  line2: "#D8D8D3",
   ink: "#1F202B",
   ink2: "#636677",
   ink3: "#636677",
@@ -94,21 +94,21 @@ const LIGHT: NsPalette = {
   accInk: "#363F98",
   logoBg: "#FFFFFF",
   logoRing: undefined,
-  bar: "#E9E6EC",
+  bar: "#EBEBE7",
   chipBg: "#FFFFFF",
-  chipRing: "#D9D3C8",
+  chipRing: "#D8D8D3",
   chipInk: "#1F202B",
   selfShadow: `0 0 0 1px ${warm(0.08)}, 0 2px 6px -2px ${warm(0.25)}`,
   ctlBg: "#FFFFFF",
   ctlRadius: 12,
-  lift: `inset 0 -1px 0 0 ${warm(0.07)}, 0 0 0 1px ${warm(0.09)}, 0 1px 2px 0 ${warm(0.1)}, 0 4px 10px -2px ${warm(0.13)}, 0 16px 32px -8px ${warm(0.2)}`,
-  liftSm: `inset 0 -1px 0 0 ${warm(0.07)}, 0 0 0 1px ${warm(0.1)}, 0 1px 2px 0 ${warm(0.12)}, 0 4px 8px -2px ${warm(0.16)}`,
+  lift: `inset 0 -1px 0 0 ${warm(0.07)}, 0 0 0 1px ${warm(0.09)}, 0 1px 2px 0 ${warm(0.1)}, 0 4px 10px -2px ${warm(0.1)}, 0 16px 32px -8px ${warm(0.14)}`,
+  liftSm: `inset 0 -1px 0 0 ${warm(0.07)}, 0 0 0 1px ${warm(0.1)}, 0 1px 2px 0 ${warm(0.12)}, 0 4px 8px -2px ${warm(0.12)}`,
   press: `inset 0 1px 3px 0 ${warm(0.12)}, 0 0 0 1px ${warm(0.09)}`,
   pressBg: undefined,
   // color-mix(in oklab, #4F5BD5 70%, transparent) = 同色 70% 透明度。
   primaryShadow: "inset 0 1px 0 0 rgba(255, 255, 255, 0.25), 0 1px 2px 0 rgba(20, 20, 60, 0.15), 0 6px 12px -6px rgba(79, 91, 213, 0.7)",
   tabBg: "#FFFFFF",
-  tabShadow: "0 0 0 1px #E6E2DA, 0 12px 30px -14px rgba(30, 20, 50, 0.35)",
+  tabShadow: "0 0 0 1px #E7E7E3, 0 12px 30px -14px rgba(30, 20, 50, 0.35)",
   tabBlur: false,
   tabOnBg: "#E7ECFC",
   tabOnInk: "#363F98",
@@ -116,7 +116,7 @@ const LIGHT: NsPalette = {
   pillBg: "#E9EDFC",
   pillInk: "#3B44A3",
   paper: "#FBFBFA",
-  topBarBg: "rgba(243, 241, 236, 0.88)",
+  topBarBg: "rgba(248, 248, 246, 0.88)",
 };
 
 // 深色 = 细线 + 纯黑（SPEC 第七节 9、10 条）：页面 #000、卡片 #17171A + 1px .09、控件 #202024 + 1px .12、选中 #2A2A2F；

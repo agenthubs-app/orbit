@@ -430,10 +430,10 @@ export const useAddNsStyles = createNsStyles((c, dark) =>
       padding: 3,
       flexDirection: "row",
       alignItems: "center",
-      backgroundColor: dark ? "#000000" : "#E9E5DD",
+      backgroundColor: dark ? "#000000" : "#EDEDEA",
       boxShadow: dark
         ? "0 0 0 1px rgba(255,255,255,.08)"
-        : "inset 0 1px 2px 0 rgba(59,39,20,.1)",
+        : "inset 0 1px 2px 0 rgba(24,24,28,.1)",
     },
     option: {
       height: 20,

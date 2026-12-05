@@ -531,7 +531,7 @@ const useStyles = createNsStyles((c, dark) => StyleSheet.create({
   kv: { paddingVertical: 7, gap: 2 },
   kvValue: { flexDirection: "row", alignItems: "center", gap: 4 },
   src: { height: 20, flexDirection: "row", alignItems: "center", gap: 4 },
-  seg: { height: 24, flexDirection: "row", alignItems: "center", paddingVertical: 3, paddingHorizontal: 3 - 1 / 3, /* RN 两段文字宽各向上取整，整体比 CSS 宽 2 物理像素；两侧各收 1 物理像素对齐画板 */ borderRadius: 7, backgroundColor: dark ? "#000000" : "#E9E5DD", boxShadow: dark ? "0 0 0 1px rgba(255, 255, 255, 0.08)" : "inset 0 1px 2px 0 rgba(59, 39, 20, 0.1)" },
+  seg: { height: 24, flexDirection: "row", alignItems: "center", paddingVertical: 3, paddingHorizontal: 3 - 1 / 3, /* RN 两段文字宽各向上取整，整体比 CSS 宽 2 物理像素；两侧各收 1 物理像素对齐画板 */ borderRadius: 7, backgroundColor: dark ? "#000000" : "#EDEDEA", boxShadow: dark ? "0 0 0 1px rgba(255, 255, 255, 0.08)" : "inset 0 1px 2px 0 rgba(24, 24, 28, 0.1)" },
   segItem: { height: 20, paddingHorizontal: 8, borderRadius: 5, flexDirection: "row", alignItems: "center", gap: 6 },
   segOn: { backgroundColor: dark ? "#2A2A2F" : c.ctlBg, boxShadow: c.liftSm },
   att: { borderRadius: 12, overflow: "hidden", ...(dark ? {} : { backgroundColor: c.card }) },

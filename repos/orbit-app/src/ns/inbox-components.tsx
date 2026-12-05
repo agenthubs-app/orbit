@@ -481,7 +481,7 @@ const useStyles = createNsStyles((c, dark) => StyleSheet.create({
   // .mw-tabs：36 高一行；.seg3 内边距 3、间距 2、圆角 10（浅 = 暖灰槽 + 内凹阴影；深 = 纯黑 + 1px .08）。
   tabs: { height: 36, flexDirection: "row" },
   seg: { flexDirection: "row", alignItems: "center", gap: 2, padding: 3, borderRadius: 10,
-    backgroundColor: dark ? "#000000" : "#E9E5DD", boxShadow: dark ? "0 0 0 1px rgba(255, 255, 255, 0.08)" : "inset 0 1px 2px 0 rgba(59, 39, 20, 0.10)" },
+    backgroundColor: dark ? "#000000" : "#EDEDEA", boxShadow: dark ? "0 0 0 1px rgba(255, 255, 255, 0.08)" : "inset 0 1px 2px 0 rgba(24, 24, 28, 0.10)" },
   segItem: { height: 28, flexDirection: "row", alignItems: "center", gap: 5, paddingHorizontal: 12, borderRadius: 8 },
   segOn: { backgroundColor: dark ? "#2A2A2F" : "#FFFFFF", boxShadow: dark ? "0 0 0 1px rgba(255, 255, 255, 0.12)" : c.liftSm },
   segText: { color: dark ? "#9A9AA2" : c.ink2, fontSize: 12, lineHeight: 20 },

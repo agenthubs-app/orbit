@@ -17,10 +17,12 @@ import { mobileLoginHref } from "../view-models/mobile-route-access";
 import { useOnboardingGate } from "../onboarding/OnboardingGateProvider";
 import { onboardingExemptRoute } from "../onboarding/onboarding-gate";
 import { rootStackScreenOptions } from "./shell-navigation";
+import { useNsTheme } from "../ns/theme";
 
 export function OrbitRouteAccessBoundary() {
-  const { colors } = useOrbitTheme();
-  return <Stack screenOptions={({ route }) => ({ headerShown: false, contentStyle: { backgroundColor: colors.bg }, ...rootStackScreenOptions(route) })} />;
+  // 12-05 纸白：栈底色 = 新风格页面底色（页面切换 / iOrbit 全屏层推上来时会露出来）。
+  const { c } = useNsTheme();
+  return <Stack screenOptions={({ route }) => ({ headerShown: false, contentStyle: { backgroundColor: c.pg }, ...rootStackScreenOptions(route) })} />;
 }
 
 export function OrbitPrivateRouteBoundary({

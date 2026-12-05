@@ -91,7 +91,7 @@ export function NsIOrbitReferencePanel({ query, kind, onKind, groups, missing, l
 const useStyles = createNsStyles((c, dark) => StyleSheet.create({
   tabsScroll: { marginHorizontal: -16 },
   tabsInset: { paddingHorizontal: 16 },
-  tabs: { flexDirection: "row", backgroundColor: dark ? c.pg : "#e9e5dd", boxShadow: dark ? "0 0 0 1px rgba(255,255,255,0.08)" : "inset 0 1px 2px rgba(59,39,20,0.10)", paddingHorizontal: 3, height: 36, alignItems: "center", borderRadius: 10, gap: 2 },
+  tabs: { flexDirection: "row", backgroundColor: dark ? c.pg : "#EDEDEA", boxShadow: dark ? "0 0 0 1px rgba(255,255,255,0.08)" : "inset 0 1px 2px rgba(24,24,28,0.10)", paddingHorizontal: 3, height: 36, alignItems: "center", borderRadius: 10, gap: 2 },
   groups: { paddingBottom: 8 },
   tab: { paddingHorizontal: 12, height: 28, justifyContent: "center", borderRadius: 8 },
   activeTab: { backgroundColor: dark ? "#2a2a2f" : c.card, boxShadow: c.liftSm },
