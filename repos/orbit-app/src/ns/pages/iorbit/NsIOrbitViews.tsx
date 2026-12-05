@@ -17,7 +17,7 @@ import { NsTabBar } from "../../NsTabBar";
 import { NsTabScreen, type NsShellProps } from "../../NsTabScreen";
 import { NsText, useNsFontsReady } from "../../NsText";
 import { createNsStyles, useNsTheme } from "../../theme";
-import { nsSize } from "../../tokens";
+import { nsSize, nsTabBarBottom } from "../../tokens";
 
 export interface NsConvItem { id: string; title: string; when: string; pinned: boolean; current?: boolean }
 export interface NsConvGroup { key: string; label: string; items: readonly NsConvItem[] }
@@ -150,7 +150,7 @@ export function NsIOrbitChatView(p: {
         {p.children}
       </NsTabScreen>
       {/* .mw-dock：标签栏上方 6（App：离底 安全区 + 8 + 62 + 6）。 */}
-      {fontsReady ? <View pointerEvents="box-none" style={[styles.dock, { bottom: insets.bottom + nsSize.tabAboveSafeArea + nsSize.tabHeight + 6 }]}>
+      {fontsReady ? <View pointerEvents="box-none" style={[styles.dock, { bottom: nsTabBarBottom(insets.bottom) + nsSize.tabHeight + 6 }]}>
         <NsComposer {...p.composer} dock placeholder={t("ai.ns.placeholderMore")} sendLabel={t("ai.ns.ask")} plusLabel={t("ai.ns.addContext")} />
       </View> : null}
     </View>

@@ -30,7 +30,7 @@ import { NsHomeView } from "../../../src/ns/pages/home/NsHomeView";
 import { NsInboxView } from "../../../src/ns/pages/inbox/NsInboxView";
 import { NsIOrbitStateFrame, NsIOrbitStateInput } from "../../../src/ns/pages/iorbit/NsIOrbitStateFrame";
 import { NsNetworkView } from "../../../src/ns/pages/network/NsNetworkView";
-import { nsSize } from "../../../src/ns/tokens";
+import { nsSize, nsTabBarBottom } from "../../../src/ns/tokens";
 import { useNsTheme } from "../../../src/ns/theme";
 import { NsGlobalIcon } from "../../../src/ns/pages/global-states/NsGlobalIcon";
 
@@ -48,7 +48,7 @@ export default function NsGlobalStatesShowcase() {
     searchLabel: t("network.ns.shellSearch"), onSearch: noop, inboxLabel: t("network.ns.shellInbox"), inboxUnread: true,
     onInbox: noop, meLabel: t("network.ns.shellMe"), meInitial: globalStatesPerson.initial, onMe: () => setMenuClosed(false),
   };
-  const aboveTab = bottom + nsSize.tabAboveSafeArea + nsSize.tabHeight + 14;
+  const aboveTab = nsTabBarBottom(bottom) + nsSize.tabHeight + 14;
   if (number === 31) return <ToastBoard shell={shell} bottom={aboveTab + 60} offset={offset} />;
   if (number === 32) return <OfflineBoard />;
   if (number === 34) return (

@@ -220,7 +220,8 @@
      "app": [
       682,
       44
-     ]
+     ],
+     "tabBar": true
     }
    ],
    "designSnap": true

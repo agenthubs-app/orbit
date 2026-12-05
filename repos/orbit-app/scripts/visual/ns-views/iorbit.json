@@ -29,7 +29,8 @@
      "app": [
       690,
       44
-     ]
+     ],
+     "tabBar": true
     },
     {
      "name": "tab",

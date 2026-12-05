@@ -14,7 +14,7 @@ import { NsSection, type NsRichPart } from "../../home-components";
 import { NsTabScreen, type NsShellProps } from "../../NsTabScreen";
 import { NsAddRow, NsDecisionCard, NsFillNote, NsIconTiles, NsLineCard, NsMoveCard, NsPlainListCard, NsTaskRow, NsTaskSub, NsToast, type NsDecisionRowData, type NsMoveButton, type NsTaskIconName } from "../../task-components";
 import { createNsStyles } from "../../theme";
-import { nsSize } from "../../tokens";
+import { nsSize, nsTabBarBottom } from "../../tokens";
 import { taskTodoCopy } from "../task-todo/ns-task-todo-model";
 import { NsTaskEmptyState, NsTaskMoveFailure, NsTaskReadFailure, NsTaskTodoToast } from "../task-todo/NsTaskTodoView";
 import type { NsTaskRowData } from "./ns-task-model";
@@ -71,7 +71,7 @@ export function NsTaskView(p: NsTaskViewProps) {
   const { t, language } = useOrbitLocale();
   const insets = useSafeAreaInsets();
   // Toast 底边 = 标签栏上沿再上 14（画板 5：Toast 1534–1578，标签栏 1592）；App 标签栏离底 = 安全区 + 8。
-  const toastBottom = insets.bottom + nsSize.tabAboveSafeArea + nsSize.tabHeight + 14;
+  const toastBottom = nsTabBarBottom(insets.bottom) + nsSize.tabHeight + 14;
   return (
     <>
       <NsTabScreen testID="ns-task" tab="task" title={t("tasks.ns.title")} shell={p.shell} ownTabBar={p.ownTabBar ?? false} {...(p.initialOffset ? { initialOffset: p.initialOffset } : {})}

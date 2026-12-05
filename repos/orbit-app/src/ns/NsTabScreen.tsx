@@ -17,7 +17,7 @@ import { TabPageBar } from "../components/TabPageBar";
 import { NsTabBar } from "./NsTabBar";
 import { createNsStyles } from "./theme";
 import { useNsFontsReady } from "./NsText";
-import { nsSize } from "./tokens";
+import { nsSize, nsTabBarBottom } from "./tokens";
 
 const NsLiveAvatarMenu = lazy(() => import("./pages/global-states/NsLiveAvatarMenu"));
 
@@ -91,7 +91,7 @@ export function NsTabScreen({ tab, title, shell, children, refreshControl, testI
 }) {
   const { s, c, dark } = useStyles();
   const insets = useSafeAreaInsets();
-  useNsToastSurface(Boolean(shell.meSeed), insets.bottom + nsSize.tabAboveSafeArea + nsSize.tabHeight + 14 + bottomExtra);
+  useNsToastSurface(Boolean(shell.meSeed), nsTabBarBottom(insets.bottom) + nsSize.tabHeight + 14 + bottomExtra);
   // Inter / Noto 是本地资源；没加载完不画，避免先用系统字再跳一下。
   const fontsReady = useNsFontsReady();
   const [scrolled, setScrolled] = useState(initialOffset > 0);

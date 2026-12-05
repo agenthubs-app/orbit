@@ -12,7 +12,7 @@ import { NsTabBar } from "../../NsTabBar";
 import { NsShellBar, NS_HEADER_HEIGHT, type NsShellProps } from "../../NsTabScreen";
 import { NsText, useNsFontsReady } from "../../NsText";
 import { createNsStyles } from "../../theme";
-import { nsFont, nsSize } from "../../tokens";
+import { nsFont, nsSize, nsTabBarBottom } from "../../tokens";
 import { iorbitStatesCopy } from "./iorbit-states-copy";
 import type { NsConvGroup } from "./NsIOrbitViews";
 
@@ -61,7 +61,7 @@ export function NsIOrbitStateFrame({ shell, title, subtitle, onList, onNew, rema
     </View>
     <NsTabBar active="iorbit" alignIconTracks />
     {remaining !== undefined ? <View style={[s.usage, { top: top + 68 }]}><View style={s.usageDot} /><NsText style={s.accent}>{iorbitStatesCopy[language]["iorbitStatesNs.monthRemaining"].replace("{n}", String(remaining))}</NsText></View> : null}
-    <View pointerEvents="box-none" style={[s.dock, { bottom: bottom + nsSize.tabAboveSafeArea + nsSize.tabHeight + 6 }]}>{dock}</View>
+    <View pointerEvents="box-none" style={[s.dock, { bottom: nsTabBarBottom(bottom) + nsSize.tabHeight + 6 }]}>{dock}</View>
   </View>;
 }
 

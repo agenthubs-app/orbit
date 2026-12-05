@@ -6,7 +6,7 @@ import { NsShellBar, NS_HEADER_HEIGHT } from "../../NsTabScreen";
 import { NsTabBar } from "../../NsTabBar";
 import { NsContextNav, NsAnswerCard, NsQuestionBubble, NsAnswer } from "../../iorbit-components";
 import { createNsStyles } from "../../theme";
-import { nsSize, type NsPalette } from "../../tokens";
+import { nsSize, nsTabBarBottom, type NsPalette } from "../../tokens";
 import { colors as legacyLightColors, darkColors as legacyDarkColors } from "../../../design/tokens";
 import { useNsSelfAvatar } from "../../self-avatar";
 import { useRelationshipInboxBadgeCount } from "../../../hooks/useRelationshipInboxBadgeCount";
@@ -211,7 +211,7 @@ function ConversationThread({
   // QA-A: the history has a fixed height; when the composer grows (the @ picker, reference chips)
   // the composer was pushed below the screen. Shrink the history by what the composer gained.
   const [composerExtra, setComposerExtra] = useState(0);
-  useNsToastSurface(Boolean(scopeKey), safeInsets.bottom + nsSize.tabAboveSafeArea + nsSize.tabHeight + 74 + composerExtra);
+  useNsToastSurface(Boolean(scopeKey), nsTabBarBottom(safeInsets.bottom) + nsSize.tabHeight + 74 + composerExtra);
   const historyScroll = useRef<ScrollView>(null);
   const noticeSpace = useEmailNoticeSpace();
   const followNewMessages = useRef(false);
@@ -344,7 +344,7 @@ function ConversationThread({
         {saving ? <UiText accessibilityLiveRegion="polite" style={styles.r21Muted}>{locale.t("aiConversation.saving")}</UiText> : null}
         {saveNotice ? <UiText accessibilityRole="alert" style={styles.r21Error}>{saveNotice}</UiText> : null}
       </ScrollView>
-      <View style={[ns.dock, { bottom: safeInsets.bottom + nsSize.tabAboveSafeArea + nsSize.tabHeight + 6 }]}><View testID="conversation-composer" onLayout={(event) => { const extra = Math.max(0, Math.round(event.nativeEvent.layout.height - 44)); setComposerExtra((current) => (current === extra ? current : extra)); }} style={ns.composer}>
+      <View style={[ns.dock, { bottom: nsTabBarBottom(safeInsets.bottom) + nsSize.tabHeight + 6 }]}><View testID="conversation-composer" onLayout={(event) => { const extra = Math.max(0, Math.round(event.nativeEvent.layout.height - 44)); setComposerExtra((current) => (current === extra ? current : extra)); }} style={ns.composer}>
         {sendLabelSuffix ? <UiText style={styles.r21Muted}>{locale.t("aiConversation.sendMessage") + " · " + sendLabelSuffix}</UiText> : null}
         {pendingNoteChanges ? <UiText style={styles.r21Muted}>{locale.t("aiConversation.pendingChanges", { items: pendingNoteChanges })}</UiText> : null}
         {picker ? <NsIOrbitReferencePicker scopeKey={scopeKey} mode={picker.kind} query={pickerQuery} setQuery={setPlusQuery}

@@ -36,7 +36,7 @@ import { NsOfflineLine } from "../../inbox-components";
 import { NsTabScreen } from "../../NsTabScreen";
 import { useNsSelfAvatar } from "../../self-avatar";
 import { NsToast } from "../../task-components";
-import { nsSize } from "../../tokens";
+import { nsSize, nsTabBarBottom } from "../../tokens";
 import { NsNotificationAboutSheet, NsNotificationList, NsNotificationTools } from "./NsNotificationViews";
 import { NsNotificationKindPicker } from "./NsNotificationKindPicker";
 import { NsNotificationLiveStatus } from "./NsNotificationLiveStatus";
@@ -317,7 +317,7 @@ function ScopedNsInbox({ actorId, scopeKey, openId, requestedTab, requestedFilte
         <NsNotificationAboutSheet visible={aboutOpen} onClose={() => setAboutOpen(false)} />
         <NsInboxDetailSheet detail={notif ? detail : null} onClose={() => setDetailId(null)} onAct={actDetail} />
       </>}
-      toast={toast ? <NsToast testID="ns-inbox-toast" text={toast} bottom={insets.bottom + nsSize.tabAboveSafeArea + nsSize.tabHeight + 14} /> : null}
+      toast={toast ? <NsToast testID="ns-inbox-toast" text={toast} bottom={nsTabBarBottom(insets.bottom) + nsSize.tabHeight + 14} /> : null}
     />
   );
 }
