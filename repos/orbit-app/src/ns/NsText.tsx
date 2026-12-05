@@ -23,6 +23,9 @@ const NOTO = {
 
 
 
+const COLON_LIKE = new Set(["：", "；"]); // ：；
+const OPENING_BRACKETS = new Set([..."「『（【〔［｛〈《"]); // 「『（【〔［｛〈《（与 UiText 的 OPENING 相同）
+
 const semibold = (weight: TextStyle["fontWeight"]) => String(weight ?? "400") === "600";
 
 export type NsRichPart = { b: string } | { t: string };
@@ -48,6 +51,9 @@ export function NsText({ style, children, lineBreakStrategyIOS = "standard", max
   const trimSpacing = (flat.letterSpacing ?? 0) - (flat.fontSize ?? 14) / 2;
   const split = (text: string): ReactNode[] => {
     const trimmed = trimmedPunctuation(text);
+    // 「：「」「；「」：Noto Sans JP 的全角冒号 / 分号字形居中，Chrome 的 text-spacing-trim 把它们当普通字、不与后面的开括号挤压
+    // （G1「根拠：「代表取締役」」、C5「例：「営業は…」」3x 实测都差半个字宽）。Noto Sans SC 的冒号靠左，按标点挤压，所以只在非中文时去掉。
+    if (language !== "zh") for (const i of [...trimmed]) if (COLON_LIKE.has(text[i]!) && OPENING_BRACKETS.has(text[i + 1]!)) trimmed.delete(i);
     const halfOpenAt = new Set<number>();
     for (const i of trimmed) {
       const here = text.codePointAt(i)!;

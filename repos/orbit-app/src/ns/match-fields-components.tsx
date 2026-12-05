@@ -10,7 +10,7 @@ import { UiPressable } from "../components/ui/Pressable";
 import { NsText, useNsFontsReady } from "./NsText";
 import { NsTag } from "./components";
 import { NsHuman, nsAvatarPick, type NsAvatarChoice } from "./human";
-import { chromeColonBracket, ObChip, ObText } from "./onboarding-components";
+import { ObChip, ObText } from "./onboarding-components";
 import { createNsStyles } from "./theme";
 
 const px = (n: number) => n as IconSize;
@@ -68,7 +68,7 @@ export function MfRow({ label, tag, value, placeholder, basis, error, err = fals
           {tag ? <NsTag label={tag} tone="goal" /> : null}
         </View>
         {value ? <ObText strong>{value}</ObText> : <ObText tone="ink3" style={s.ph}>{placeholder}</ObText>}
-        {basis ? <ObText size={12} line={18} tone="ink2">{chromeColonBracket(basis)}</ObText> : null}
+        {basis ? <ObText size={12} line={18} tone="ink2">{basis}</ObText> : null}
         {error ? <ObText size={12} line={18} style={{ color: RED[dark ? "dark" : "light"] }} accessibilityRole="alert">{error}</ObText> : null}
       </View>
       <Icon name={open ? "down" : "right"} size={px(16)} color={c.ink2} />

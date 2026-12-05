@@ -151,17 +151,10 @@ export function ObField({ label, em, tag, hint, error, children, style, testID }
         {tag ? <View style={s.auto}><NsTag label={tag.label} tone={tag.tone} /></View> : null}
       </View> : null}
       {children}
-      {hint ? <ObText size={12} tone="ink2">{chromeColonBracket(hint)}</ObText> : null}
+      {hint ? <ObText size={12} tone="ink2">{hint}</ObText> : null}
       {error ? <ObText size={12} tone="red" accessibilityRole="alert">{error}</ObText> : null}
     </View>
   );
-}
-
-// 「根拠：「代表取締役」」：设计稿（Chrome）这里「：」与「「」之间没有挤压（3x 实测差半个字宽），NsText 的相邻标点挤压会挤掉。
-// 拆成两个子段让 NsText 看不到这一对（共享层未改；已记入报告 needs_from_shared）。
-export function chromeColonBracket(text: string): ReactNode {
-  const at = text.indexOf("\uff1a\u300c");
-  return at < 0 ? text : [text.slice(0, at + 1), text.slice(at + 1)];
 }
 
 /** .frow：两栏并排（间距 10）。 */

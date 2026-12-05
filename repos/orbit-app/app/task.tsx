@@ -7,6 +7,7 @@ import { NsTaskCalendarScreen } from "../src/ns/pages/task-calendar/NsTaskCalend
 import { NsTaskPlanScreen } from "../src/ns/pages/task-plan/NsTaskPlanScreen";
 import { NsMemoListScreen } from "../src/ns/pages/task-memo/NsMemoListScreen";
 import { NsTaskScreen } from "../src/ns/pages/task/NsTaskScreen";
+import { NsPlanGoalScreen } from "../src/ns/pages/task-plan-flow/NsPlanGoalScreen";
 import { designState } from "../src/screens/add/design-state";
 import { TaskScreen } from "../src/screens/task/TaskScreen";
 
@@ -22,8 +23,9 @@ function TaskRoute() {
   const server = useOrbitApiBaseUrl();
   const params = useGlobalSearchParams<{ seg?: string | string[]; view?: string | string[]; entry?: string | string[]; section?: string | string[]; new?: string | string[]; design?: string | string[] }>();
   const seg = first(params.seg);
-  // The goal-intake entry and the older premise preview still use their own screens.
-  if (seg === "plan" && (first(params.new) === "1" || designState(params.design) === "premise")) return <TaskScreen />;
+  // C5 画板 37：目标输入（プランを作る）走新风格页；Tab 栏由 ShellTabBar 按 new=1 收起。旧的前提预览仍用原页面。
+  if (seg === "plan" && first(params.new) === "1") return <NsPlanGoalScreen />;
+  if (seg === "plan" && designState(params.design) === "premise") return <TaskScreen />;
   const scopeKey = JSON.stringify([auth.actorId, auth.cookieHeader, server.baseUrl]);
   const ready = focused && auth.ready && auth.signedIn && server.ready && auth.actorId;
   if (seg === "plan") return ready ? <NsTaskPlanScreen key={scopeKey} /> : null;
