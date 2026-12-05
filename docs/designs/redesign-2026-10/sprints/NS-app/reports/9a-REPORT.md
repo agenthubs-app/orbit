@@ -58,3 +58,9 @@
 - GitNexus 用指定目录索引。旧 MCP 不能打开不同存储版本，改用 CLI 后端。在线队列入口为 HIGH，3 个直接调用方、1 条可解析流程。人脈 View 和待读行是 CRITICAL，涉及旧 showcase 及真实人脈页。新参数为可选，原在线上传模块接口沿用。提交前完整 `detect_changes --scope all` 覆盖 29 文件、297 个符号和 22 条流程，风险 CRITICAL，无 partial 或 truncated。证据在 `9a-verification/detect-final.json` 与 `impact-*.json`。
 - 全局冷启动若停留在扫描页、人脈页以外，缺全局生命周期挂载。需要协调者授权或接入 `src/components/OrbitNotificationsCoordinator.tsx`，并按要求复跑共用层门禁。
 - App 版本及回归证据供 Bridge 协调。识别请求沿用既有服务端路径，Web 无所需改动或新增部署依赖。
+
+## 协调者复核（2026-12-05）
+- 原生门禁本机重跑：offline-scan 8/8；回归 network 8/8、network-add 74/74、global-states 56/56。3x 复量 8 带，最大轴 ≤1。
+- 相关测试（scan / 路由 / 离线清单）0 失败。
+- not_done（冷启动不在扫描页 / 人脈页时不自动恢复）已授权，放进 FIX1 B（全局单飞挂载）。
+- 证据：`/Volumes/ORICO/Dev/orbit-ns-colleague/gate/9a-coordinator-review/`。
