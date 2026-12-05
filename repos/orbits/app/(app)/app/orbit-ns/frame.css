@@ -56,6 +56,10 @@ html .ns-root > .m3.mw.ns-m > .mw-dock.lo { bottom: calc(24px + env(safe-area-in
 html .ns-root > .m3.mw.ns-m > :is(.iof-ovl, .iof-dr) { position: fixed; }
 html .ns-root > .m3.mw.ns-m > .iof-dr { padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px)); }
 html .ns-root > .m3.mw.ns-m > .iof-dr .gl { overflow-y: auto; overscroll-behavior: contain; }
+/* 额度圈位数自适应（12-05 真机反馈：100 顶到圈边）：圈不变（28，线宽 2.5，内径 23）；1–2 位保持 12px（最宽「88」≈15.4）；
+   3 位 9px / 字距 -0.2（「100」≈15.1），4 位 6.75px，数字与圈内边的空隙不小于 2 位数时。 */
+html .ns-root > .m3.mw.ns-m .iof-hd .iof-ring.d3 b { font-size: 9px; letter-spacing: -0.2px; }
+html .ns-root > .m3.mw.ns-m .iof-hd .iof-ring.d4 b { font-size: 6.75px; letter-spacing: -0.2px; }
 /* 12-05 纸白 A：手机回弹（iOS Safari 橡皮筋）露出的 html 底色与页面底一致；深色不动。 */
 @media (max-width: 1023.98px) {
   html:not([data-theme="dark"]):has(.ns-root > .m3.mw.ns-m) { background: #F8F8F6; }

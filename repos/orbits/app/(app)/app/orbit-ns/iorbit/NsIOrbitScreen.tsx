@@ -237,11 +237,11 @@ function SuggestStack({ items, t, page, disabled, onPick, initialOpen = false }:
   );
 }
 
-/** 额度圈（画板 19）：数字 = 本月剩余次数；弧 = 剩余比例；剩 ≤ 10 次 = 警示色；点开 = 现有用量面板。 */
+/** 额度圈（画板 19）：数字 = 本月剩余次数；弧 = 剩余比例；剩 ≤ 10 次 = 警示色；点开 = 现有用量面板。3 位起加 d3/d4 缩字（frame.css）。 */
 function QuotaRing({ left, total, t, onOpen, anchor }: { left: number; total: number; t: T; onOpen(): void; anchor: React.RefObject<HTMLSpanElement | null> }) {
   const r = 12.5, c = 2 * Math.PI * r, p = total > 0 ? Math.max(0, Math.min(1, left / total)) : 0;
   return (
-    <span ref={anchor} className={`ib3 iof-ring${left <= 10 ? " low" : ""}`} title={t(IO_TX.leftMonth, { n: left })} aria-label={t(IO_TX.leftMonth, { n: left })} {...go(onOpen)}>
+    <span ref={anchor} className={`ib3 iof-ring${left <= 10 ? " low" : ""}${String(left).length > 2 ? ` d${Math.min(String(left).length, 4)}` : ""}`} title={t(IO_TX.leftMonth, { n: left })} aria-label={t(IO_TX.leftMonth, { n: left })} {...go(onOpen)}>
       <svg className="rg" viewBox="0 0 28 28" aria-hidden="true"><circle className="tr" cx="14" cy="14" r={r} /><circle className="ar" cx="14" cy="14" r={r} strokeDasharray={`${(c * p).toFixed(1)} ${c.toFixed(1)}`} /></svg>
       <b>{left}</b>
     </span>
