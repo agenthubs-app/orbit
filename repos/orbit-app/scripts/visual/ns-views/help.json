@@ -41,6 +41,27 @@
       ],
       "designSnap": true,
       "wait": 2500
+    },
+    {
+      "id": "settings-help",
+      "design": "overlays-settings-mobile.html",
+      "board": "b77",
+      "path": "/showcase/ns/help?board=77",
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            44,
+            797
+          ],
+          "app": [
+            47,
+            797
+          ]
+        }
+      ],
+      "designSnap": true,
+      "wait": 2500
     }
   ],
   "attribution": "help-attribution.json"

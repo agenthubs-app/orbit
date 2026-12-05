@@ -184,7 +184,7 @@
 | `/profile/continue` | 补资料后继续跳转 | 无 | 跳到目标页 |
 | `/followups` | 旧跟进入口，跳到 Task 的 To-do 段「关系」分组 | 无（目标页见 app/task.tsx） | 跳到 /task?seg=todo&scope=relationship（可离线） |
 | `/settings/:section` | 尚未替换的设置占位（R18a） | 无 | 照常显示；静态路由优先 |
-| `/settings/help` | 设置中的公开帮助跳转（R18b） | 无 | 跳到 /help（可离线） |
+| `/settings/help` | 设置帮助（10a 画板 77） | 本地静态 FAQ；复用公开帮助搜索 | 登录后照常显示设置帮助；未登录跳到 /help |
 | `/settings/terms` | 设置中的公开利用規約跳转（R18b） | 无 | 跳到 /legal/terms（可离线） |
 | `/settings/privacy` | 设置中的公开プライバシー跳转（R18b） | 无 | 跳到 /legal/privacy（可离线） |
 | `/settings/api` | 服务器地址设置 | 本机保存的服务器地址；「检查连接」按需读 /api/health | 可以改地址；检查连接会显示连不上 |
@@ -211,7 +211,7 @@
 | `/showcase/ns/global-state` | NS 全局状态像素门禁页（E2 画板 36–38） | 内置示例 | 照常显示示例 |
 | `/showcase/ns/global-states` | NS 全局状态像素门禁页（D2b） | 内置示例 | 照常显示示例 |
 | `/showcase/ns/offline-scan` | NS 断网暂存名片像素门禁页（9a） | 内置示例 | 照常显示示例 |
-| `/showcase/ns/help` | NS 帮助像素门禁页（E2 画板 34–35） | 内置示例 | 照常显示示例 |
+| `/showcase/ns/help` | NS 帮助像素门禁页（E2 画板 34–35、10a 画板 77） | 内置示例 | 照常显示示例 |
 | `/showcase/ns/match-confirm` | NS マッチング情報の確認像素门禁页（G1 画板 82–85） | 内置示例 | 照常显示示例 |
 | `/showcase/ns/meeting-detail` | NS 面談の詳細像素门禁页（G1 画板 79–81） | 内置示例 | 照常显示示例 |
 | `/showcase/ns/onboarding` | NS 新用户引导像素门禁页（G1 画板 15–23） | 内置示例 | 照常显示示例 |

@@ -5587,6 +5587,7 @@ export const appCopyKinds: readonly (readonly [pattern: string, kind: string])[]
   ["helpNs.contact", "sentence"],
   ["helpNs.noResults", "label"],
   ["helpNs.count", "label"],
+  ["helpNs.questionBadge", "label"],
   // G1 (onboarding · match confirm · meeting detail)
   ["matchConfirmNs.identity", "label"],
   ["matchConfirmNs.business", "label"],
