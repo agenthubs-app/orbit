@@ -282,3 +282,9 @@ GitNexus 使用简报指定的 HOME。完整仓库索引多次发生 worker 超�
 通过仅用于验证的 `tsconfig.verify.json`，将 Zod 显式指到已安装的 App 依赖后，`npx tsc --noEmit --project …` 只剩 `tests/ios-scene-lifecycle-config.test.ts(47,16) TS18048`。日志为 `final-tsc-app-zod.log`。这两次检查的退出状态都已落盘。
 
 45 个终版运行时文件与开工版本逐文件比对，仅模块路径有差异，所有相对导入目标存在。证据为 `verify-runtime-paths.log`。
+
+## 协调者复核（2026-12-05）
+- 在 FIX1 之后合入主目录（3657080ad，无冲突）；`rg screens/me/` 在 src/app/tests/scripts 无残留引用。
+- tsc（主目录，Web 依赖齐全）只剩已知 `ios-scene-lifecycle-config.test.ts:47`；工作副本里的 Zod 报错是工作副本缺 `repos/orbits/node_modules` 链接所致。
+- 全量（合并后主目录）：4224 通过 / 56 失败 / 2 跳过，按用例名对比 D2b 前清单**零新增**（`gate/full-9b-merged.log`）。`scripts/visual/ns-views/settings-report.json` 里的 `screens/me/` 是历史报告文字，不是引用。
+- 7 个旧实现进 `tests/fixtures/legacy-me/` 的后续交主机：见 COLLEAGUE-ISSUES #14。

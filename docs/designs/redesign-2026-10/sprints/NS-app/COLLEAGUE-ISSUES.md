@@ -70,3 +70,8 @@ E4c 的 4 处行内粗体（「1件」「半分」「4割」及真实页的「{n
 
 ## #13 复核测试清单要含审计测试（2026-12-05，教训）
 D1 加网络调用、改了 `src/screens/ai/**` 行号，但测试清单只按文件名 grep，漏了 `tests/offline-read-inventory.test.ts` 与 native-consumer policies 测试，回归到 D2b 复核才发现（363ec210e 修回）。今后凡新增 `client.get/post` 或改动带行号键的旧屏，brief 与复核都要跑这两个审计测试并与基线比对。
+
+## #14 旧「我的」页搬进测试目录的 7 个旧实现（2026-12-05，9b 复核）
+- 9b 删了 `src/screens/me/`，但为保住旧测试，把 7 个旧实现（account-model、AccountEditorContent、AccountRow、AccountSuggestionsScreen、MyPageContent、MyPageScreen、permission-action）挪到 `tests/fixtures/legacy-me/`，这些代码已不在 App 里。
+- 对应的新页面差距：D3b 权限页仍是占位；G2 旧首页编辑的一些行为新页没有；A3 失败空态样例。
+- **交主机决定**：在新页面补上对应行为后把测试改指新页，或确认不要这些行为后删掉旧测试和 fixtures。在此之前这些测试只证明旧代码，不证明 App。
