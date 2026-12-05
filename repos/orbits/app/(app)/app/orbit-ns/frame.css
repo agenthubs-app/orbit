@@ -55,8 +55,8 @@ html .ns-root > .m3.mw.ns-m > .mw-dock { position: fixed; left: max(14px, calc(5
 html .ns-root > .m3.mw.ns-m > .mw-dock.lo { bottom: calc(24px + env(safe-area-inset-bottom, 0px)); }
 html .ns-root > .m3.mw.ns-m > :is(.iof-ovl, .iof-dr) { position: fixed; }
 html .ns-root > .m3.mw.ns-m > .iof-dr { padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px)); }
-/* 12-05 深夜（画板 24 f6a99729e）：抽屉标题行（高 52）与全屏层顶栏同一行。画板的 padding-top 44 = 画框里的状态栏；
-   网页没有画出来的状态栏，顶栏从窗口顶 0 开始，所以抽屉顶 = 安全区顶（浏览器里通常为 0），标题行与顶栏中线都在 26。 */
+/* 12-05 深夜（画板 24 7e5f86d30）：抽屉标题行（高 52）与全屏层顶栏同一行，画板 padding-top 0、状态栏 / 安全区交给实现：
+   网页里抽屉顶 = 安全区顶（浏览器里通常为 0），标题行与顶栏中线都在 26。 */
 html .ns-root > .m3.mw.ns-m > .iof-dr { padding-top: env(safe-area-inset-top, 0px); }
 html .ns-root > .m3.mw.ns-m > .iof-dr .gl { overflow-y: auto; overscroll-behavior: contain; }
 /* 额度圈位数自适应（12-05 真机反馈：100 顶到圈边）：圈不变（28，线宽 2.5，内径 23）；1–2 位保持 12px（最宽「88」≈15.4）；
