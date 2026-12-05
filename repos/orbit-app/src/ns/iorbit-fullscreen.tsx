@@ -49,9 +49,16 @@ export function NsQuotaRing({ left, total, label, onPress }: { left: number; tot
         {p > 0 ? <Circle cx={14} cy={14} r={r} fill="none" stroke={left <= 10 ? WARN[dark ? "dark" : "light"] : c.acc} strokeWidth={2.5} strokeLinecap="round"
           strokeDasharray={`${(len * p).toFixed(1)} ${len.toFixed(1)}`} /> : null}
       </Svg>
-      <NsText maxFontSizeMultiplier={1} style={s.ringNum}>{left}</NsText>
+      <NsText maxFontSizeMultiplier={1} style={[s.ringNum, ringNumSize(left)]}>{left}</NsText>
     </UiPressable>
   );
+}
+
+/** 圈内数字按位数缩字号（12-05 晚 用户：100 顶到圈边）：1–2 位 = 12；3 位起按「两位数宽」等比缩，
+ *  数字离圈内沿的间距不小于两位数时（Inter 600 数字约 0.633em：12px 两位 15.2 → 3 位 8px、4 位 6px）。行高不变，圈不变。 */
+export function ringNumSize(n: number): { fontSize: number } | null {
+  const digits = String(Math.max(0, Math.trunc(n))).length;
+  return digits <= 2 ? null : { fontSize: Math.floor((12 * 2) / digits) };
 }
 
 function HeadButton({ icon, label, onPress, testID, size = 18 }: { icon: IconName; label: string; onPress: () => void; testID: string; size?: 16 | 18 }) {
