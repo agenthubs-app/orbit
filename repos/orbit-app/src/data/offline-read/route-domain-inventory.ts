@@ -911,6 +911,8 @@ const surfaceKeys: readonly SurfaceKey[] = [
   ["src/screens/ai/AiConversationScreen.tsx","GET","/api/ai/conversations/sessions/:id"],
   ["src/screens/ai/AiConversationScreen.tsx","GET","/api/ai/entity-drafts"],
   ["src/screens/ai/AiConversationScreen.tsx","POST","/api/ai/entity-drafts/:id"],
+  // D1: stop the running answer (online only; cancel, never starts a generation).
+  ["src/screens/ai/AiConversationScreen.tsx","POST","/api/ai/runs/:id/transition"],
   ["src/api/agent-v1-client.ts","GET","/api/ai/conversations/protocol"],
   ["src/api/agent-v1-client.ts","POST","/api/ai/conversations"],
   ["src/api/agent-v1-client.ts","GET","/api/ai/conversations/sessions/:id"],
@@ -926,6 +928,8 @@ const surfaceKeys: readonly SurfaceKey[] = [
   ["src/screens/ai/AiScreen.tsx","GET","/api/ai/conversations/sessions"],
   ["src/screens/ai/AiScreen.tsx","GET","/api/today"],
   // NS iOrbit（2026-11-30）：页头「今月の会話」= 本月 agent_chat 用量（同套餐页来源）。
+  // D1: generation stage events, read only while a run is in progress (online).
+  ["src/ns/pages/iorbit/NsIOrbitAgentProgress.tsx","GET","/api/ai/conversations/sessions/:id/events"],
   ["src/ns/pages/iorbit/ns-iorbit-usage.ts","GET","/api/account/usage"],
   ["src/screens/chat/RelationshipChatDetailScreen.tsx","GET","/api/relationship-communication/conversations/:id/messages"],
   ["src/screens/chat/RelationshipChatScreen.tsx","GET","/api/relationship-communication/conversation-summaries"],

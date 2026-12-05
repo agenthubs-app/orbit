@@ -20,7 +20,7 @@ const usedComputedPathKeys = new Set<string>();
 
 const computedPathFamilies: Readonly<Record<string, readonly string[]>> = {
   // A3: no new computed transport paths; remapImportBatch reuses the registered import-api PATCH surface.
-  'src/screens/ai/AiConversationScreen.tsx:557': ['/api/ai/conversations', '/api/ai/conversations/:id'],
+  'src/screens/ai/AiConversationScreen.tsx:563': ['/api/ai/conversations', '/api/ai/conversations/:id'],
   // Sprint 0140: the hub's source form is QR only; card scan and manual add moved to their own pages.
   // R18a profile path optionally carries only the development design query; all mutations still target profile.
   'src/screens/me/account-api.ts:31': ['/api/profile'],
