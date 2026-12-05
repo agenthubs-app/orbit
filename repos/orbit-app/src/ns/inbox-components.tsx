@@ -271,8 +271,9 @@ export function NsOfflineLine({ lastSyncedAt, queued = false, t, language }: { l
 
 /** 整页对话的骨架：固定 .mw-nav（‹ 受信箱 · 对方头像 / 名字 / 会社 · 铃铛 36），下面一列，底部固定 .mw-actbar（不画标签栏）。
  *  顶栏滚动后同 NsStackScreen（页面底色 88% + 毛玻璃 + 细线）；键盘弹起时操作条贴在键盘上方（app-diff「键盘」一行）。 */
-export function NsThreadFrame({ backLabel, onBack, who, bell, children, actbar, refreshControl, initialOffset = 0, testID }: {
+export function NsThreadFrame({ backLabel, iconBack = false, onBack, who, bell, children, actbar, refreshControl, initialOffset = 0, testID }: {
   backLabel: string; onBack: () => void;
+  iconBack?: boolean;
   who: { initial: string; seed?: string | undefined; name: string; sub?: string | null | undefined } | null;
   bell: { label: string; muted: boolean; onPress: () => void } | null;
   children: ReactNode; actbar: ReactNode; refreshControl?: ReactElement<RefreshControlProps>; initialOffset?: number; testID?: string;
@@ -303,7 +304,7 @@ export function NsThreadFrame({ backLabel, onBack, who, bell, children, actbar, 
         <View style={s.nav}>
           <UiPressable testID="ns-nav-back" accessibilityRole="button" accessibilityLabel={backLabel} onPress={onBack} hitSlop={4} style={s.bk}>
             <Icon name="left" size={px(18)} color={c.ink2} />
-            <NsText maxFontSizeMultiplier={1} numberOfLines={1} style={s.bkText}>{backLabel}</NsText>
+            {iconBack ? null : <NsText maxFontSizeMultiplier={1} numberOfLines={1} style={s.bkText}>{backLabel}</NsText>}
           </UiPressable>
           <View style={s.who}>
             {who ? <>
@@ -417,25 +418,37 @@ export function NsSlotChips({ items, value, onPick, disabled = false }: { items:
 }
 
 /** .mw-actbar：底部固定回复条（卡面 · 上 1px 细线 · 内边距 10 14 26）：.mw-cmp 一行输入（随内容长高，最多 6 行）+ 「下書きを保存 / 送信」两等分。 */
-export function NsReplyBar({ value, onChangeText, placeholder, editable, saveLabel, onSave, saveDisabled, sendLabel, onSend, sendDisabled, note }: {
+export function NsReplyBar({ value, onChangeText, placeholder, editable, saveLabel, onSave, saveDisabled, sendLabel, onSend, sendDisabled, note, status, inline = false }: {
   value: string; onChangeText: (text: string) => void; placeholder: string; editable: boolean;
   saveLabel: string; onSave: () => void; saveDisabled: boolean; sendLabel: string; onSend: () => void; sendDisabled: boolean; note?: string | null | undefined;
+  status?: ReactNode;
+  inline?: boolean;
 }) {
-  const { s, c } = useStyles();
+  const { s, c, dark } = useStyles();
   const insets = useSafeAreaInsets();
   const { keyboardVisible } = useMobileViewport();
   const { width } = useWindowDimensions();
   // .bts：两个按钮 flex 1 1 0 + border-box（先各留左右内边距 12 / 14，剩下平分）——同 NsButtonRow 的算法，行宽 = 屏宽 − 28。
   const share = (width - 28 - 8 - 24 - 28) / 2;
-  return (
-    <View testID="ns-reply-bar" style={[s.actbar, { paddingBottom: keyboardVisible ? 10 : Math.max(26, insets.bottom) }]}>
-      {note ? <NsText accessibilityRole="alert" maxFontSizeMultiplier={1} style={s.small}>{note}</NsText> : null}
-      <View style={s.cmp}>
+  const form = (
+    <View testID="ns-reply-bar" style={[s.actbar, !status && s.replyDock, { paddingBottom: keyboardVisible ? 10 : Math.max(26, insets.bottom) }]}>
+      {note ? <NsText accessibilityRole="alert" maxFontSizeMultiplier={1} style={inline ? s.inlineNote : s.small}>{note}</NsText> : null}
+      <View style={[s.cmp, inline && s.cmpInline]}>
         {value ? null : <View pointerEvents="none" style={s.cmpPh}><NsText maxFontSizeMultiplier={1} numberOfLines={1} style={[s.cmpText, { color: c.ink2 }]}>{placeholder}</NsText></View>}
         <TextInput testID="ns-reply-input" value={value} onChangeText={onChangeText} editable={editable} multiline accessibilityLabel={placeholder}
           maxFontSizeMultiplier={1} style={s.cmpInput} />
+        {inline ? <>
+          <UiPressable testID="ns-reply-save" accessibilityRole="button" accessibilityLabel={saveLabel} disabled={saveDisabled} onPress={onSave}
+            hitSlop={6} style={[s.inlineSave, saveDisabled && s.dim]}>
+            <NsText maxFontSizeMultiplier={1} style={[s.sbtnText, s.inlineSaveText]}>{saveLabel}</NsText>
+          </UiPressable>
+          <UiPressable testID="ns-reply-send" accessibilityRole="button" accessibilityLabel={sendLabel} disabled={sendDisabled} onPress={onSend}
+            hitSlop={6} style={[s.inlineSend, sendDisabled && s.dimSend]}>
+            <Icon name="send" size={px(15)} color={dark ? c.pg : c.logoBg} />
+          </UiPressable>
+        </> : null}
       </View>
-      <View style={s.bts}>
+      {inline ? null : <View style={s.bts}>
         <UiPressable testID="ns-reply-save" accessibilityRole="button" accessibilityLabel={saveLabel} accessibilityState={{ disabled: saveDisabled }} disabled={saveDisabled} onPress={onSave}
           style={[s.abtn, s.abtnS, { width: 24 + share }, saveDisabled && s.dim]}>
           <NsText maxFontSizeMultiplier={1} numberOfLines={1} style={s.sbtnText}>{saveLabel}</NsText>
@@ -445,13 +458,19 @@ export function NsReplyBar({ value, onChangeText, placeholder, editable, saveLab
           <Icon name="send" size={px(15)} color="#FFFFFF" />
           <NsText maxFontSizeMultiplier={1} numberOfLines={1} style={[s.sbtnText, s.white]}>{sendLabel}</NsText>
         </UiPressable>
-      </View>
+      </View>}
     </View>
   );
+  return status ? <View style={s.replyDock}>
+    <View pointerEvents="none" style={s.replyStatus}>{status}</View>
+    {form}
+  </View> : form;
 }
 
 const useStyles = createNsStyles((c, dark) => StyleSheet.create({
   grow: { flex: 1 },
+  replyDock: { position: "absolute", left: 0, right: 0, bottom: 0 },
+  replyStatus: { paddingHorizontal: 14, marginBottom: 10, zIndex: 1 },
   shrink: { flexShrink: 1 },
   dim: { opacity: 0.5 },
   dimSend: { opacity: 0.85 },
@@ -572,10 +591,15 @@ const useStyles = createNsStyles((c, dark) => StyleSheet.create({
   chipText: { color: c.ink, fontSize: 12, lineHeight: 20 },
   chipTextOn: { color: dark ? c.acc : c.accInk, fontWeight: "600" },
   af: { flexDirection: "row", alignItems: "center", justifyContent: "flex-end", gap: 8 },
-  actbar: { position: "absolute", left: 0, right: 0, bottom: 0, gap: 8, paddingTop: 10, paddingHorizontal: 14, backgroundColor: c.card,
+  actbar: { gap: 8, paddingTop: 10, paddingHorizontal: 14, backgroundColor: c.card,
     boxShadow: `0 -1px 0 0 ${dark ? "rgba(255, 255, 255, 0.08)" : c.line}` },
   cmp: { minHeight: 44, flexDirection: "row", alignItems: "center", paddingTop: 4, paddingBottom: 4, paddingLeft: 12, paddingRight: 6, borderRadius: 12,
     backgroundColor: dark ? c.well : c.card, boxShadow: `inset 0 0 0 1px ${dark ? "rgba(255, 255, 255, 0.12)" : c.line2}` },
+  cmpInline: { gap: 4 },
+  inlineSave: { minHeight: 24, paddingHorizontal: 8, borderRadius: 6, alignItems: "center", justifyContent: "center", backgroundColor: c.ctlBg, boxShadow: c.liftSm, maxWidth: "44%" },
+  inlineSaveText: { fontSize: 12 },
+  inlineNote: { color: c.ink, fontWeight: "600", fontSize: 12, lineHeight: 18 },
+  inlineSend: { width: 32, height: 32, borderRadius: 16, alignItems: "center", justifyContent: "center", backgroundColor: c.acc },
   cmpPh: { position: "absolute", left: 12, right: 6, top: 12, height: 20 },
   cmpText: { fontSize: 14, lineHeight: 20 },
   cmpInput: { flex: 1, minHeight: 36, maxHeight: 128, paddingTop: 8, paddingBottom: 8, paddingHorizontal: 0, color: c.ink, fontSize: 14, lineHeight: 20, fontFamily: "NotoSansJP-Regular" },

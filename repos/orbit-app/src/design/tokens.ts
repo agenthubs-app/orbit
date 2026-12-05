@@ -110,3 +110,13 @@ export const shadows = {
 export function floatShadow(palette: OrbitColors) {
   return palette === darkColors ? shadows.floatDark : shadows.float;
 }
+
+// Global state overlays use the same toast colors in both themes.
+export const nsGlobalOverlay = {
+  toastBackground: "#1F1F22",
+  toastShadow: "0 12px 30px -10px rgba(0, 0, 0, 0.4)",
+  darkAccent: "#B8C4F4",
+  closeTint: "rgba(255, 255, 255, 0.7)",
+  menuScrim: "rgba(21, 16, 29, 0.38)",
+  darkQuestion: "#1E1B27",
+} as const;

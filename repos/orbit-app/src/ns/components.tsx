@@ -151,13 +151,16 @@ export function NsIll({ kind, size = "s" }: { kind: NsIllKind; size?: "s" | "m" 
 }
 
 /** .mw-add.raised.c.q4：一行四个入口块（插图 + 名字）。 */
-export function NsAddTiles({ items }: { items: { kind: NsIllKind; label: string; onPress: () => void; testID?: string }[] }) {
+export function NsAddTiles({ items, alignScanIllustration = false }: {
+  items: { kind: NsIllKind; label: string; onPress: () => void; testID?: string }[];
+  alignScanIllustration?: boolean;
+}) {
   const { s } = useStyles();
   return (
     <View style={s.tiles}>
       {items.map((it) => (
         <UiPressable key={it.label} testID={it.testID} accessibilityRole="button" accessibilityLabel={it.label} onPress={it.onPress} style={({ pressed }) => [s.tile, pressed && s.tilePressed]}>
-          <NsIll kind={it.kind} />
+          {alignScanIllustration && it.kind === "meishi" ? <View style={s.scanIllustration}><NsIll kind={it.kind} /></View> : <NsIll kind={it.kind} />}
           <NsText maxFontSizeMultiplier={1} numberOfLines={1} style={s.tileText}>{it.label}</NsText>
         </UiPressable>
       ))}
@@ -286,6 +289,7 @@ const useStyles = createNsStyles((c, dark) => StyleSheet.create({
   tile: { flex: 1, alignItems: "center", gap: 6, paddingTop: 12, paddingHorizontal: 4, paddingBottom: 10, borderRadius: nsSize.tileRadius, backgroundColor: c.card, boxShadow: c.lift },
   tilePressed: { boxShadow: c.press, ...(c.pressBg ? { backgroundColor: c.pressBg } : {}) },
   tileText: { color: c.ink, fontSize: 12, lineHeight: 16, fontWeight: "600", textAlign: "center" },
+  scanIllustration: { transform: [{ translateX: -2 / 3 }, { translateY: 1 / 3 }] },
   iconBtn: { borderRadius: 10, alignItems: "center", justifyContent: "center" },
   iconBtnFilled: { backgroundColor: c.ctlBg, borderRadius: c.ctlRadius, boxShadow: c.liftSm },
   ctlPressed: { boxShadow: c.press, ...(c.pressBg ? { backgroundColor: c.pressBg } : {}) },

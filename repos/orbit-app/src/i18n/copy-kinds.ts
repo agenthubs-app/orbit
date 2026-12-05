@@ -6,6 +6,22 @@
 import { hostCopyKinds } from "./host-kinds";
 
 export const appCopyKinds: readonly (readonly [pattern: string, kind: string])[] = [
+  ["globalStatesNs.offline", "banner"],
+  ["globalStatesNs.pending", "label"],
+  ["globalStatesNs.synced", "toast"],
+  ["globalStatesNs.sample", "banner"],
+  ["globalStatesNs.guide", "button"],
+  ["globalStatesNs.version", "banner"],
+  ["globalStatesNs.versionBody", "banner"],
+  ["globalStatesNs.reload", "button"],
+  ["globalStatesNs.slow", "banner"],
+  ["globalStatesNs.notificationFailed", "dialogTitle"],
+  ["globalStatesNs.notFound", "dialogTitle"],
+  ["globalStatesNs.error", "dialogTitle"],
+  ["globalStatesNs.needsNetwork", "dialogTitle"],
+  ["globalStatesNs.home", "button"],
+  ["globalStatesNs.editHome", "menu"],
+  ["globalStatesNs.*", "sentence"],
   ["searchNs.placeholder", "placeholder"],
   ["searchNs.empty", "label"],
   ["searchNs.failed", "label"],
