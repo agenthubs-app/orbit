@@ -120,6 +120,7 @@ function NsEventsLiveScreen() {
   // 地址：无 period = すべて；?period=upcoming / past = 对应筛选；旧链接 ?period=all 仍 = すべて。
   const [all, setAll] = useState(() => { const p = params?.get("period"); return !p || p === "all"; });
   const live = useNsEventsLive(query, search, all);
+  (require("../../../../rum/content-ready") as typeof import("../../../../rum/content-ready")).useContentReady("/app/events", live.vm && !live.vm.pending?.cards && !live.vm.pending?.head ? live.vm : null);
   // 条件写回地址栏（可分享、返回时还在）；不加历史记录。
   const first = useRef(true);
   useEffect(() => {

@@ -138,6 +138,7 @@ function NsTasksLiveScreen({ initialAdd }: { initialAdd: boolean }) {
   const [query, setQuery] = useState("");
   useEffect(() => { const id = window.setTimeout(() => setQuery(search), 250); return () => window.clearTimeout(id); }, [search]);
   const live = useNsTasksLive(scope, query);
+  (require("../../../../rum/content-ready") as typeof import("../../../../rum/content-ready")).useContentReady("/app/tasks?tab=todo", live.vm && !live.vm.listFailed ? live.vm : null);
   return <NsTasksView vm={live.vm ?? PENDING_TASKS} loading={!live.vm} live={live} scope={scope} setScope={setScope} search={search} setSearch={setSearch} initialSheet={initialAdd ? "add" : null} initialAdd={initialAdd} />;
 }
 

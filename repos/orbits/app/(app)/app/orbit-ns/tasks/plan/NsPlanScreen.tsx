@@ -49,6 +49,7 @@ export function NsPlanScreen({ fixture, overlay = null, fixtureEdit, planId = nu
 function NsPlanLiveScreen({ planId }: { planId: string | null }) {
   const { language } = useOrbitLanguage();
   const live = useNsPlanLive(planId, language as OrbitLanguage);
+  (require("../../../../../rum/content-ready") as typeof import("../../../../../rum/content-ready")).useContentReady("/app/tasks?tab=plan", live.vm.state === "plan" || live.vm.state === "none" ? live.vm : null);
   return <NsPlanView vm={live.vm} live={live} initialOverlay={null} />;
 }
 

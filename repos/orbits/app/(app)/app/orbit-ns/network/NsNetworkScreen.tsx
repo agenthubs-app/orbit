@@ -74,6 +74,7 @@ export function NsNetworkScreen({ fixture, nowIso, overlays, initialFilters, ini
       insight: { locked: true, left: 10 } }, tiers: null, monthlyAddedBars: [],
   } : undefined, [fixture, params]);
   const vm = emptyFixture ?? fixture ?? live.vm;
+  (require("../../../../rum/content-ready") as typeof import("../../../../rum/content-ready")).useContentReady("/app/contacts", !loading ? vm : null);
   // 读取中：network-detail 稿 A7「人脈 · 読み込み中（骨架）」（页名 / 页签 / 工具条先出，名单与分析是同高骨架）。
   return (
     <NsNetworkActions fixture={overlays} takeDeleted={!overlays} onRestored={live.reload} startManual={startManual} startInvite={startInvite}>

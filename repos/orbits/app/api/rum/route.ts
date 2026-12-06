@@ -1,3 +1,4 @@
+import { rumStore } from "../../rum/rum-store";
 import { RUM_ROUTES } from "../../rum/rum-routes";
 
 const routes = new Set<string>(RUM_ROUTES);
@@ -8,7 +9,7 @@ function valid(value: unknown): value is Record<string, string | number> {
   if (!value || typeof value !== "object" || Array.isArray(value)) return false;
   const r = value as Record<string, unknown>;
   return Object.keys(r).every(k => keys.has(k)) &&
-    ["TTFB", "FCP", "LCP", "INP", "CLS", "route-change"].includes(r.metric as string) &&
+    ["TTFB", "FCP", "LCP", "INP", "CLS", "route-change", "content-ready"].includes(r.metric as string) &&
     typeof r.value === "number" && Number.isFinite(r.value) && r.value >= 0 && r.value <= (r.metric === "CLS" ? 10 : 120000) &&
     (r.metric === "CLS" ? Math.abs(r.value * 1000 - Math.round(r.value * 1000)) < 1e-6 : Math.abs(r.value * 10 - Math.round(r.value * 10)) < 1e-8) &&
     ["good", "needs-improvement", "poor"].includes(r.rating as string) && routes.has(r.route as string) &&
@@ -62,6 +63,7 @@ export async function POST(request: Request) {
     if (!Array.isArray(records) || !records.length || records.length > 20 || !records.every(valid)) return empty();
     if (records.length > 1 && !reserve(ip, records.length - 1)) return empty();
     for (const record of records) console.log(`[rum] ${JSON.stringify(record)}`);
+    void rumStore.write(records).catch(() => {});
   } catch { /* Telemetry must never break navigation or emit rejected payloads. */ }
   return empty();
 }

@@ -1,3 +1,4 @@
+import { runDailyRumCleanup } from "../../app/rum/rum-retention";
 import { writeFile, unlink } from "node:fs/promises";
 import { isSelfhost } from "./index";
 import { selfhostPool } from "./database";
@@ -47,6 +48,7 @@ export async function runSelfhostWorker() {
     while (!stopping) {
       try {
         await runHourlyMaintenance(pool, async () => {
+          await runDailyRumCleanup(pool).catch(() => console.error("RUM daily cleanup failed"));
           const pass = await runConfiguredMaintenancePass("selfhost-hourly");
           if (pass.failed > 0) throw new Error("Maintenance pass incomplete");
         });

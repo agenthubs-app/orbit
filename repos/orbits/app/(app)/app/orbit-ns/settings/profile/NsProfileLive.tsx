@@ -13,6 +13,7 @@ export function NsProfileLive({ index = false }: { index?: boolean }) {
   const me = useNsSettingsMe(null);
   const { language } = useOrbitLanguage();
   const { state, reload } = useNsProfileLive(me, language);
+  (require("../../../../../rum/content-ready") as typeof import("../../../../../rum/content-ready")).useContentReady("/app/settings", index && state.kind === "ready" ? state.vm : null);
   if (state.kind === "ready") return <NsProfileScreen vm={state.vm} index={index} avatarEntry />;
   if (state.kind === "loading") return <NsProfileScreen vm={pendingProfile(me)} index={index} loading avatarEntry />;
   const body = state.kind === "error"

@@ -172,6 +172,7 @@ function NsInboxLiveScreen() {
   // 别的页面「メールを下書き」带来的新会话草稿（sessionStorage，inbox-bridge）：新风格还没有发起新会话的画板 → 交给旧页面（?compose=1，ns-routes nsKeepsOld）。
   useEffect(() => { try { if (sessionStorage.getItem("orbit:inbox:pending-compose")) router.replace("/app/inbox?compose=1"); } catch { /* 没有存储 = 没有草稿 */ } }, [router]);
   const live = useNsInboxLive();
+  (require("../../../../rum/content-ready") as typeof import("../../../../rum/content-ready")).useContentReady("/app/inbox", live.vm && (live.tab !== "notif" || live.vm.notifTotal !== null || live.vm.notifsMore) && (!live.vm.selectedThread || live.vm.thread) ? live.vm : null);
   return <NsInboxView vm={live.vm ?? PENDING_INBOX} loading={!live.vm} live={live} initialTab={live.tab} initialSheet={null} initialThread={Boolean(live.vm?.selectedThread) && hasThreadParam()} />;
 }
 const hasThreadParam = () => { try { return new URLSearchParams(window.location.search).has("thread"); } catch { return false; } };

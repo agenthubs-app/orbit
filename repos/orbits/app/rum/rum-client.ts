@@ -1,23 +1,24 @@
+import { observeContentReady } from "./content-ready";
 import { normalizeRumRoute } from "./rum-routes";
 
 // Deliberately no storage, user identity, URLs or resource entries in a payload.
 export const RUM_SAMPLE_RATE = 1;
 type Vital = { name: string; value: number; rating: string; navigationType: string; navigationURL?: string };
 type RecordValue = string | number;
-export function createRumClient() {
+export function createRumClient(build = "dev") {
   const queue: Record<string, RecordValue>[] = [];
   let landing: string | null;
   let pending: { path: string; start: number } | undefined;
   let pointer: { path: string; start: number } | undefined;
   let generation = 0;
   const sampled = Math.random() < RUM_SAMPLE_RATE;
-  function add(metric: string, value: number, rating: string, navType: string, route: string | null) {
+  function add(metric: string, value: number, rating: string, navType: string, route: string | null, at = Date.now()) {
     if (!sampled || !route || !Number.isFinite(value) || value < 0 || value > (metric === "CLS" ? 10 : 120000)) return;
     const connection = (navigator as Navigator & { connection?: { effectiveType?: string } }).connection?.effectiveType;
     queue.push({ metric, value: metric === "CLS" ? Math.round(value * 1000) / 1000 : Math.round(value * 10) / 10, rating, route, navType,
       device: innerWidth < 768 ? "mobile" : innerWidth < 1024 ? "tablet" : "desktop",
       ...(connection && /^(slow-2g|2g|3g|4g)$/.test(connection) ? { effectiveType: connection } : {}),
-      build: process.env.ORBIT_BUILD_AT || "dev", ts: Date.now() });
+      build, ts: at });
     // Bound memory when a tab stays visible for days.
     if (queue.length > 100) queue.shift();
   }
@@ -65,6 +66,7 @@ export function createRumClient() {
   }
   function listen() {
     landing = normalizeRumRoute(location.pathname);
+    const stopContent = observeContentReady(mark => add(mark.metric, mark.value, mark.rating, mark.navType, mark.route, mark.at));
     const hidden = () => { if (document.visibilityState === "hidden") queueMicrotask(flush); };
     document.addEventListener("pointerdown", down, true);
     document.addEventListener("click", click, true);
@@ -72,6 +74,7 @@ export function createRumClient() {
     window.addEventListener("pagehide", flush);
     return () => {
       generation++;
+      stopContent();
       document.removeEventListener("pointerdown", down, true);
       document.removeEventListener("click", click, true);
       document.removeEventListener("visibilitychange", hidden);

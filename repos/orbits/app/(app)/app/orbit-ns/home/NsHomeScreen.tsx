@@ -64,6 +64,7 @@ function NsHomeLiveScreen() {
   const now = new Date();
   // Do not paint the default cards and then move them after a cold customized-layout read.
   const vm = layout.state === "loading" ? { ...emptyNsHomeFrame(now), date: headDate(now, language) } : live.vm;
+  (require("../../../../rum/content-ready") as typeof import("../../../../rum/content-ready")).useContentReady("/app/home", layout.state !== "loading" && vm.me && vm.events && !vm.todoPending && vm.kpis.every(k => k.data !== null) ? vm : null);
   return <NsNetworkActions><NsHomeView vm={vm} closeGuide={live.closeGuide} /></NsNetworkActions>;
 }
 

@@ -1,17 +1,7 @@
-"use client";
+import RumLoader from "./rum-loader";
+import { rumRelease } from "./release";
 
-import { useEffect, useState, type ComponentType } from "react";
-
-// Keep web-vitals off the initial shared bundle. Its buffered observers still
-// collect initial-load timings when this chunk mounts after hydration.
+// Private release env is resolved on the server and passed as anonymous metadata.
 export default function Rum() {
-  const [Reporter, setReporter] = useState<ComponentType | null>(null);
-  useEffect(() => {
-    let active = true;
-    void import("./rum-reporter").then(module => {
-      if (active) setReporter(() => module.default);
-    }).catch(() => {});
-    return () => { active = false; };
-  }, []);
-  return Reporter ? <Reporter /> : null;
+  return <RumLoader build={rumRelease(process.env.ORBIT_RELEASE_SHA)} />;
 }

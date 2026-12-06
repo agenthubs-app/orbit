@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { rumStore } from "../../app/rum/rum-store";
 import { POST } from "../../app/api/rum/route";
 
 export const sample = { metric: "LCP", value: 123.4, rating: "good", route: "/app/contacts/[id]", navType: "navigate", device: "desktop", build: "2026-12-06T00:00:00.000Z", ts: 1796515200000 };
@@ -65,4 +66,16 @@ test("limits each IP to 60 records per minute; another IP and the next minute wo
   now += 60000;
   await POST(request([sample], { "x-real-ip": "rate-test" }));
   assert.equal(log.mock.callCount(), 62);
+});
+
+
+test("content-ready is persisted as one asynchronous batch; write failure never delays or changes 204", async t => {
+  const rows = [{ ...sample, metric: "content-ready", build: "abcdef123456" }];
+  t.mock.method(console, "log", () => {});
+  const write = t.mock.method(rumStore, "write", async () => { throw Error("database unavailable"); });
+  assert.equal((await POST(request(rows))).status, 204);
+  assert.equal(write.mock.callCount(), 1);
+  assert.deepEqual(write.mock.calls[0].arguments[0], rows);
+  write.mock.mockImplementation(() => new Promise<void>(() => {}));
+  assert.equal(await Promise.race([POST(request(rows)).then(r => r.status), new Promise(resolve => setTimeout(() => resolve("blocked"), 250))]), 204);
 });

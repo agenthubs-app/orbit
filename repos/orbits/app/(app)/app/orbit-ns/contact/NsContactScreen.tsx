@@ -37,6 +37,7 @@ export function NsContactScreen({ contactId, fixtureMode = false, fixture = null
   const live = useNsContactLive(contactId, !fixtureMode);
   const { language } = useOrbitLanguage();
   const vm = fixtureMode ? (language !== "ja" ? fixture?.locales?.[language] ?? fixture : fixture) : live.vm;
+  (require("../../../../rum/content-ready") as typeof import("../../../../rum/content-ready")).useContentReady(`/app/contacts/${encodeURIComponent(vm?.id ?? "")}`, live.state === "ready" ? vm : null);
   return (
     <NsNetworkActions fixture={actionsFixture}>
       <NsContactView vm={vm} state={fixtureMode ? (fixture ? "ready" : "loading") : live.state} live={fixtureMode ? null : live} initialSheet={initialSheet} initialToast={initialToast} overlayFixture={overlayFixture} />
