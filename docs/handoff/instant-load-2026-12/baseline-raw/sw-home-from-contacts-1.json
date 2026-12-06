@@ -1,0 +1,40 @@
+{
+ "name": "sw-home-from-contacts-1",
+ "from": "/app/contacts",
+ "to": "/app/home",
+ "urlChange": 223,
+ "firstDomChange": 12,
+ "contentReady": 12,
+ "reqCount": 4,
+ "lastReqEnd": 115,
+ "reqs": [
+  {
+   "path": "/api/version",
+   "start": 13,
+   "end": 47,
+   "xfer": 379,
+   "enc": 79
+  },
+  {
+   "path": "/api/inbox/summary",
+   "start": 18,
+   "end": 73,
+   "xfer": 508,
+   "enc": 208
+  },
+  {
+   "path": "/api/events//attendees/record?context=1&language=zh",
+   "start": 18,
+   "end": 73,
+   "xfer": 5986,
+   "enc": 5686
+  },
+  {
+   "path": "/api/events//venue?view=record",
+   "start": 75,
+   "end": 115,
+   "xfer": 559,
+   "enc": 259
+  }
+ ]
+}

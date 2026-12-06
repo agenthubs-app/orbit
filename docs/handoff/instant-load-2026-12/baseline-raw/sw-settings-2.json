@@ -1,0 +1,229 @@
+{
+ "name": "sw-settings-2",
+ "from": "/app/home",
+ "to": "/app/settings",
+ "urlChange": 31,
+ "firstDomChange": 6,
+ "contentReady": 555,
+ "reqCount": 31,
+ "lastReqEnd": 771,
+ "reqs": [
+  {
+   "path": "/app/settings?_rsc=_aef5SftYIA_JSiS",
+   "start": 1,
+   "end": 53,
+   "xfer": 1723,
+   "enc": 1423
+  },
+  {
+   "path": "/api/version",
+   "start": 6,
+   "end": 47,
+   "xfer": 379,
+   "enc": 79
+  },
+  {
+   "path": "/api/inbox/summary",
+   "start": 14,
+   "end": 74,
+   "xfer": 507,
+   "enc": 207
+  },
+  {
+   "path": "/api/account/usage",
+   "start": 14,
+   "end": 70,
+   "xfer": 665,
+   "enc": 365
+  },
+  {
+   "path": "/_next/static/chunks/app/(app)/app/settings/page-79175c44113f5929.js",
+   "start": 49,
+   "end": 50,
+   "xfer": 0,
+   "enc": 5124
+  },
+  {
+   "path": "/api/version",
+   "start": 312,
+   "end": 470,
+   "xfer": 379,
+   "enc": 79
+  },
+  {
+   "path": "/api/inbox/summary",
+   "start": 313,
+   "end": 538,
+   "xfer": 508,
+   "enc": 208
+  },
+  {
+   "path": "/api/account/usage",
+   "start": 313,
+   "end": 524,
+   "xfer": 665,
+   "enc": 365
+  },
+  {
+   "path": "/api/profile",
+   "start": 313,
+   "end": 528,
+   "xfer": 1599,
+   "enc": 1299
+  },
+  {
+   "path": "/api/events/mine?range=upcoming&limit=2",
+   "start": 313,
+   "end": 535,
+   "xfer": 413,
+   "enc": 113
+  },
+  {
+   "path": "/api/host/center",
+   "start": 314,
+   "end": 553,
+   "xfer": 1099,
+   "enc": 799
+  },
+  {
+   "path": "/app/settings/account?_rsc=ryw7pLy8HPAM-TLX",
+   "start": 406,
+   "end": 502,
+   "xfer": 520,
+   "enc": 220
+  },
+  {
+   "path": "/app/settings/plan?_rsc=ryw7pLy8HPAM-TLX",
+   "start": 407,
+   "end": 504,
+   "xfer": 518,
+   "enc": 218
+  },
+  {
+   "path": "/app/settings/iorbit?_rsc=ryw7pLy8HPAM-TLX",
+   "start": 407,
+   "end": 507,
+   "xfer": 520,
+   "enc": 220
+  },
+  {
+   "path": "/app/settings/tasks?_rsc=ryw7pLy8HPAM-TLX",
+   "start": 407,
+   "end": 504,
+   "xfer": 520,
+   "enc": 220
+  },
+  {
+   "path": "/app/settings/integrations?_rsc=ryw7pLy8HPAM-TLX",
+   "start": 502,
+   "end": 554,
+   "xfer": 524,
+   "enc": 224
+  },
+  {
+   "path": "/app/settings/agent-connections?_rsc=ryw7pLy8HPAM-TLX",
+   "start": 504,
+   "end": 634,
+   "xfer": 529,
+   "enc": 229
+  },
+  {
+   "path": "/app/settings/schedule?_rsc=ryw7pLy8HPAM-TLX",
+   "start": 504,
+   "end": 632,
+   "xfer": 521,
+   "enc": 221
+  },
+  {
+   "path": "/app/settings/notifications?_rsc=ryw7pLy8HPAM-TLX",
+   "start": 508,
+   "end": 634,
+   "xfer": 526,
+   "enc": 226
+  },
+  {
+   "path": "/app/settings/appearance?_rsc=ryw7pLy8HPAM-TLX",
+   "start": 556,
+   "end": 634,
+   "xfer": 522,
+   "enc": 222
+  },
+  {
+   "path": "/app/settings/permissions?_rsc=ryw7pLy8HPAM-TLX",
+   "start": 633,
+   "end": 680,
+   "xfer": 628,
+   "enc": 328
+  },
+  {
+   "path": "/app/settings/exports?_rsc=ryw7pLy8HPAM-TLX",
+   "start": 634,
+   "end": 682,
+   "xfer": 521,
+   "enc": 221
+  },
+  {
+   "path": "/app/settings/help?_rsc=ryw7pLy8HPAM-TLX",
+   "start": 635,
+   "end": 680,
+   "xfer": 518,
+   "enc": 218
+  },
+  {
+   "path": "/app/profile?_rsc=lWzi0zO0KeDi4eqk",
+   "start": 635,
+   "end": 666,
+   "xfer": 1707,
+   "enc": 1407
+  },
+  {
+   "path": "/_next/static/chunks/app/(app)/app/profile/page-03729c78302d9326.js",
+   "start": 667,
+   "end": 695,
+   "xfer": 5422,
+   "enc": 5122
+  },
+  {
+   "path": "/app/settings/account?_rsc=IDaboQ-eE2cv6eyV",
+   "start": 667,
+   "end": 723,
+   "xfer": 1862,
+   "enc": 1562
+  },
+  {
+   "path": "/app/settings/iorbit?_rsc=FO6kElvpcNctPpmH",
+   "start": 681,
+   "end": 771,
+   "xfer": 1804,
+   "enc": 1504
+  },
+  {
+   "path": "/_next/static/css/3ed4a32d4f96d606.css",
+   "start": 714,
+   "end": 771,
+   "xfer": 3820,
+   "enc": 3520
+  },
+  {
+   "path": "/_next/static/chunks/58695-a9d1353961990599.js",
+   "start": 714,
+   "end": 771,
+   "xfer": 10624,
+   "enc": 10324
+  },
+  {
+   "path": "/_next/static/chunks/21336-845f7722f44eb512.js",
+   "start": 714,
+   "end": 759,
+   "xfer": 9002,
+   "enc": 8702
+  },
+  {
+   "path": "/_next/static/chunks/app/(app)/app/settings/account/page-64eae064adfb7e83.js",
+   "start": 714,
+   "end": 758,
+   "xfer": 9720,
+   "enc": 9420
+  }
+ ]
+}

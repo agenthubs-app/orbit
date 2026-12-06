@@ -1,0 +1,11 @@
+{
+ "name": "sw-home-from-settings-1",
+ "from": "/app/home",
+ "to": "/app/home",
+ "urlChange": null,
+ "firstDomChange": null,
+ "contentReady": null,
+ "reqCount": 0,
+ "lastReqEnd": 0,
+ "reqs": []
+}

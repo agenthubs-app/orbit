@@ -1,0 +1,82 @@
+{
+ "name": "sw-events-1",
+ "from": "/app/home",
+ "to": "/app/events",
+ "urlChange": 207,
+ "firstDomChange": 8,
+ "contentReady": 318,
+ "reqCount": 10,
+ "lastReqEnd": 379,
+ "reqs": [
+  {
+   "path": "/app/events?_rsc=DdTgv4KRl7VVLkUD",
+   "start": 1,
+   "end": 46,
+   "xfer": 1748,
+   "enc": 1448
+  },
+  {
+   "path": "/api/version",
+   "start": 9,
+   "end": 43,
+   "xfer": 379,
+   "enc": 79
+  },
+  {
+   "path": "/api/inbox/summary",
+   "start": 13,
+   "end": 62,
+   "xfer": 508,
+   "enc": 208
+  },
+  {
+   "path": "/_next/static/chunks/25581-6ccf1e7ceffb37c3.js",
+   "start": 47,
+   "end": 47,
+   "xfer": 0,
+   "enc": 10219
+  },
+  {
+   "path": "/_next/static/chunks/app/(app)/app/events/page-27f09f54d7b5ec3f.js",
+   "start": 47,
+   "end": 47,
+   "xfer": 0,
+   "enc": 5466
+  },
+  {
+   "path": "/photos/29241211/pexels-photo-29241211.jpeg?auto=compress&cs=tinysrgb&w=1600",
+   "start": 308,
+   "end": 311,
+   "xfer": 0,
+   "enc": 0
+  },
+  {
+   "path": "/photos/31558042/pexels-photo-31558042.jpeg?auto=compress&cs=tinysrgb&w=1600",
+   "start": 308,
+   "end": 311,
+   "xfer": 0,
+   "enc": 0
+  },
+  {
+   "path": "/api/version",
+   "start": 319,
+   "end": 352,
+   "xfer": 379,
+   "enc": 79
+  },
+  {
+   "path": "/api/inbox/summary",
+   "start": 320,
+   "end": 357,
+   "xfer": 508,
+   "enc": 208
+  },
+  {
+   "path": "/api/events/assessments/availability",
+   "start": 321,
+   "end": 379,
+   "xfer": 399,
+   "enc": 99
+  }
+ ]
+}

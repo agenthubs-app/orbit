@@ -1,0 +1,11 @@
+{
+ "name": "sw-home-from-contacts-3",
+ "from": "/app/contacts",
+ "to": "/app/home",
+ "urlChange": 32,
+ "firstDomChange": 15,
+ "contentReady": 32,
+ "reqCount": 0,
+ "lastReqEnd": 0,
+ "reqs": []
+}

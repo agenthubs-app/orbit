@@ -1,0 +1,47 @@
+{
+ "name": "sw-home-from-inbox-1",
+ "from": "/app/inbox",
+ "to": "/app/home",
+ "urlChange": 207,
+ "firstDomChange": 8,
+ "contentReady": 8,
+ "reqCount": 5,
+ "lastReqEnd": 188,
+ "reqs": [
+  {
+   "path": "/api/version",
+   "start": 9,
+   "end": 134,
+   "xfer": 379,
+   "enc": 79
+  },
+  {
+   "path": "/api/account/me",
+   "start": 14,
+   "end": 160,
+   "xfer": 1085,
+   "enc": 785
+  },
+  {
+   "path": "/api/inbox/summary",
+   "start": 14,
+   "end": 163,
+   "xfer": 507,
+   "enc": 207
+  },
+  {
+   "path": "/api/events//attendees/record?context=1&language=zh",
+   "start": 15,
+   "end": 160,
+   "xfer": 5986,
+   "enc": 5686
+  },
+  {
+   "path": "/api/events//venue?view=record",
+   "start": 160,
+   "end": 188,
+   "xfer": 559,
+   "enc": 259
+  }
+ ]
+}

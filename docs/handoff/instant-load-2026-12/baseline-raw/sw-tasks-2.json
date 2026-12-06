@@ -1,0 +1,131 @@
+{
+ "name": "sw-tasks-2",
+ "from": "/app/home",
+ "to": "/app/tasks",
+ "urlChange": 31,
+ "firstDomChange": 8,
+ "contentReady": 505,
+ "reqCount": 17,
+ "lastReqEnd": 506,
+ "reqs": [
+  {
+   "path": "/app/tasks?_rsc=rsCqJH1aErAXbtTK",
+   "start": 1,
+   "end": 54,
+   "xfer": 1978,
+   "enc": 1678
+  },
+  {
+   "path": "/api/version",
+   "start": 12,
+   "end": 54,
+   "xfer": 379,
+   "enc": 79
+  },
+  {
+   "path": "/api/account/me",
+   "start": 17,
+   "end": 78,
+   "xfer": 1085,
+   "enc": 785
+  },
+  {
+   "path": "/api/inbox/summary",
+   "start": 17,
+   "end": 79,
+   "xfer": 507,
+   "enc": 207
+  },
+  {
+   "path": "/_next/static/css/4bf8752bf9737ceb.css",
+   "start": 43,
+   "end": 45,
+   "xfer": 0,
+   "enc": 15158
+  },
+  {
+   "path": "/_next/static/css/d57af531a9bc7e5c.css",
+   "start": 43,
+   "end": 45,
+   "xfer": 0,
+   "enc": 15858
+  },
+  {
+   "path": "/_next/static/css/2337178249035896.css",
+   "start": 43,
+   "end": 44,
+   "xfer": 0,
+   "enc": 5249
+  },
+  {
+   "path": "/_next/static/css/802993da4864de7e.css",
+   "start": 43,
+   "end": 45,
+   "xfer": 0,
+   "enc": 3785
+  },
+  {
+   "path": "/_next/static/chunks/13168-5a9bc96566aa38b9.js",
+   "start": 54,
+   "end": 56,
+   "xfer": 0,
+   "enc": 18839
+  },
+  {
+   "path": "/_next/static/chunks/app/(app)/app/tasks/page-2ee2102b8cb0aea6.js",
+   "start": 54,
+   "end": 57,
+   "xfer": 0,
+   "enc": 119417
+  },
+  {
+   "path": "/api/version",
+   "start": 313,
+   "end": 352,
+   "xfer": 379,
+   "enc": 79
+  },
+  {
+   "path": "/api/inbox/summary",
+   "start": 313,
+   "end": 391,
+   "xfer": 507,
+   "enc": 207
+  },
+  {
+   "path": "/api/tasks/page?status=open&scope=all&limit=1&today=2026-12-06&timeZone=Asia%2FTokyo&plannedThrough=2026-12-06&dueBefore=2026-12-06T15%3A00%3A00.000Z",
+   "start": 314,
+   "end": 398,
+   "xfer": 533,
+   "enc": 233
+  },
+  {
+   "path": "/api/tasks/page?status=open&scope=all&limit=1&today=2026-12-06&timeZone=Asia%2FTokyo&plannedThrough=2026-12-05&dueBefore=2026-12-05T15%3A00%3A00.000Z",
+   "start": 314,
+   "end": 384,
+   "xfer": 535,
+   "enc": 235
+  },
+  {
+   "path": "/api/tasks/page?status=open&scope=all&query=&limit=30&today=2026-12-06&timeZone=Asia%2FTokyo",
+   "start": 315,
+   "end": 391,
+   "xfer": 491,
+   "enc": 191
+  },
+  {
+   "path": "/api/tasks/page?status=completed&scope=all&limit=50&today=2026-12-06&timeZone=Asia%2FTokyo",
+   "start": 399,
+   "end": 500,
+   "xfer": 493,
+   "enc": 193
+  },
+  {
+   "path": "/_next/static/media/2b232c3abd8f9f9f.woff2",
+   "start": 504,
+   "end": 506,
+   "xfer": 0,
+   "enc": 58920
+  }
+ ]
+}

@@ -1,0 +1,229 @@
+{
+ "name": "sw-contacts-2",
+ "from": "/app/home",
+ "to": "/app/contacts",
+ "urlChange": 37,
+ "firstDomChange": 22,
+ "contentReady": 602,
+ "reqCount": 31,
+ "lastReqEnd": 981,
+ "reqs": [
+  {
+   "path": "/app/contacts?_rsc=YiR90r5ETJFLb2yG",
+   "start": 2,
+   "end": 48,
+   "xfer": 1926,
+   "enc": 1626
+  },
+  {
+   "path": "/_next/static/media/0802b9f0c00a9c03.woff2",
+   "start": 18,
+   "end": 21,
+   "xfer": 0,
+   "enc": 61592
+  },
+  {
+   "path": "/api/version",
+   "start": 25,
+   "end": 60,
+   "xfer": 379,
+   "enc": 79
+  },
+  {
+   "path": "/api/inbox/summary",
+   "start": 36,
+   "end": 79,
+   "xfer": 507,
+   "enc": 207
+  },
+  {
+   "path": "/_next/static/css/4669afc6c34f816c.css",
+   "start": 37,
+   "end": 41,
+   "xfer": 0,
+   "enc": 914
+  },
+  {
+   "path": "/_next/static/chunks/64904-f366f0aca2648bb9.js",
+   "start": 48,
+   "end": 52,
+   "xfer": 0,
+   "enc": 9750
+  },
+  {
+   "path": "/_next/static/chunks/20793-d08bcc98841f021f.js",
+   "start": 48,
+   "end": 52,
+   "xfer": 0,
+   "enc": 7725
+  },
+  {
+   "path": "/_next/static/chunks/app/(app)/app/contacts/page-c785870af9125841.js",
+   "start": 48,
+   "end": 52,
+   "xfer": 0,
+   "enc": 491
+  },
+  {
+   "path": "/api/version",
+   "start": 320,
+   "end": 351,
+   "xfer": 379,
+   "enc": 79
+  },
+  {
+   "path": "/api/inbox/summary",
+   "start": 321,
+   "end": 400,
+   "xfer": 508,
+   "enc": 208
+  },
+  {
+   "path": "/api/contacts/summary",
+   "start": 321,
+   "end": 477,
+   "xfer": 727,
+   "enc": 427
+  },
+  {
+   "path": "/api/contacts/goal-related-ids",
+   "start": 322,
+   "end": 425,
+   "xfer": 437,
+   "enc": 137
+  },
+  {
+   "path": "/api/contacts/page?sort=added&limit=3",
+   "start": 322,
+   "end": 516,
+   "xfer": 1315,
+   "enc": 1015
+  },
+  {
+   "path": "/api/contacts/page?needsFollowUp=1&limit=3&tiers=1",
+   "start": 322,
+   "end": 501,
+   "xfer": 415,
+   "enc": 115
+  },
+  {
+   "path": "/api/account/recommendation-basis",
+   "start": 323,
+   "end": 419,
+   "xfer": 375,
+   "enc": 75
+  },
+  {
+   "path": "/api/network/analysis",
+   "start": 323,
+   "end": 519,
+   "xfer": 1127,
+   "enc": 827
+  },
+  {
+   "path": "/api/invite-codes/current",
+   "start": 323,
+   "end": 421,
+   "xfer": 348,
+   "enc": 48
+  },
+  {
+   "path": "/api/contacts/page?limit=20&tiers=1",
+   "start": 518,
+   "end": 582,
+   "xfer": 3710,
+   "enc": 3410
+  },
+  {
+   "path": "/_next/static/media/4ff487bf8dba7b6a.woff2",
+   "start": 590,
+   "end": 596,
+   "xfer": 0,
+   "enc": 45076
+  },
+  {
+   "path": "/_next/static/media/bffa9bdb131c5419.woff2",
+   "start": 593,
+   "end": 600,
+   "xfer": 0,
+   "enc": 60508
+  },
+  {
+   "path": "/_next/static/media/10090b832a6cd9f3.woff2",
+   "start": 593,
+   "end": 601,
+   "xfer": 0,
+   "enc": 64264
+  },
+  {
+   "path": "/_next/static/media/c6a6f4c6a96fe034.woff2",
+   "start": 594,
+   "end": 601,
+   "xfer": 0,
+   "enc": 52368
+  },
+  {
+   "path": "/_next/static/media/89684f4b5e09bf2c.woff2",
+   "start": 594,
+   "end": 607,
+   "xfer": 0,
+   "enc": 61192
+  },
+  {
+   "path": "/_next/static/media/8c7dfcbd3d4c00c5.woff2",
+   "start": 594,
+   "end": 606,
+   "xfer": 0,
+   "enc": 61324
+  },
+  {
+   "path": "/_next/static/media/b00fff1696919bbd.woff2",
+   "start": 595,
+   "end": 607,
+   "xfer": 0,
+   "enc": 65184
+  },
+  {
+   "path": "/_next/static/media/11fe6c8d2419a0eb.woff2",
+   "start": 595,
+   "end": 608,
+   "xfer": 0,
+   "enc": 54432
+  },
+  {
+   "path": "/_next/static/media/58d80e3c5260adc4.woff2",
+   "start": 596,
+   "end": 612,
+   "xfer": 0,
+   "enc": 62472
+  },
+  {
+   "path": "/_next/static/media/5bf71def3b30abff.woff2",
+   "start": 596,
+   "end": 608,
+   "xfer": 0,
+   "enc": 33400
+  },
+  {
+   "path": "/_next/static/media/2395fcbf8d281e46.woff2",
+   "start": 598,
+   "end": 609,
+   "xfer": 0,
+   "enc": 45988
+  },
+  {
+   "path": "/app/contacts/dashboard?_rsc=eQwznxAixKzowHZc",
+   "start": 926,
+   "end": 952,
+   "xfer": 522,
+   "enc": 222
+  },
+  {
+   "path": "/app/contacts/dashboard?_rsc=8rx86zwnN6ech5Vi",
+   "start": 953,
+   "end": 981,
+   "xfer": 1018,
+   "enc": 718
+  }
+ ]
+}

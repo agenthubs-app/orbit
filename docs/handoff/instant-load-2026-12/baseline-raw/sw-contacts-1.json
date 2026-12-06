@@ -1,0 +1,208 @@
+{
+ "name": "sw-contacts-1",
+ "from": "/app/home",
+ "to": "/app/contacts",
+ "urlChange": 82,
+ "firstDomChange": 60,
+ "contentReady": 711,
+ "reqCount": 28,
+ "lastReqEnd": 734,
+ "reqs": [
+  {
+   "path": "/app/contacts?_rsc=YiR90r5ETJFLb2yG",
+   "start": 6,
+   "end": 87,
+   "xfer": 1926,
+   "enc": 1626
+  },
+  {
+   "path": "/api/version",
+   "start": 64,
+   "end": 100,
+   "xfer": 379,
+   "enc": 79
+  },
+  {
+   "path": "/api/inbox/summary",
+   "start": 81,
+   "end": 147,
+   "xfer": 508,
+   "enc": 208
+  },
+  {
+   "path": "/_next/static/css/4669afc6c34f816c.css",
+   "start": 83,
+   "end": 103,
+   "xfer": 0,
+   "enc": 914
+  },
+  {
+   "path": "/_next/static/chunks/64904-f366f0aca2648bb9.js",
+   "start": 87,
+   "end": 104,
+   "xfer": 0,
+   "enc": 9750
+  },
+  {
+   "path": "/_next/static/chunks/20793-d08bcc98841f021f.js",
+   "start": 88,
+   "end": 104,
+   "xfer": 0,
+   "enc": 7725
+  },
+  {
+   "path": "/_next/static/chunks/app/(app)/app/contacts/page-c785870af9125841.js",
+   "start": 88,
+   "end": 105,
+   "xfer": 0,
+   "enc": 491
+  },
+  {
+   "path": "/api/version",
+   "start": 364,
+   "end": 483,
+   "xfer": 379,
+   "enc": 79
+  },
+  {
+   "path": "/api/inbox/summary",
+   "start": 366,
+   "end": 532,
+   "xfer": 507,
+   "enc": 207
+  },
+  {
+   "path": "/api/contacts/summary",
+   "start": 367,
+   "end": 596,
+   "xfer": 727,
+   "enc": 427
+  },
+  {
+   "path": "/api/contacts/goal-related-ids",
+   "start": 368,
+   "end": 525,
+   "xfer": 436,
+   "enc": 136
+  },
+  {
+   "path": "/api/contacts/page?sort=added&limit=3",
+   "start": 369,
+   "end": 596,
+   "xfer": 1316,
+   "enc": 1016
+  },
+  {
+   "path": "/api/contacts/page?needsFollowUp=1&limit=3&tiers=1",
+   "start": 370,
+   "end": 595,
+   "xfer": 416,
+   "enc": 116
+  },
+  {
+   "path": "/api/account/recommendation-basis",
+   "start": 371,
+   "end": 523,
+   "xfer": 375,
+   "enc": 75
+  },
+  {
+   "path": "/api/network/analysis",
+   "start": 371,
+   "end": 638,
+   "xfer": 1127,
+   "enc": 827
+  },
+  {
+   "path": "/api/invite-codes/current",
+   "start": 372,
+   "end": 523,
+   "xfer": 348,
+   "enc": 48
+  },
+  {
+   "path": "/api/contacts/page?limit=20&tiers=1",
+   "start": 605,
+   "end": 677,
+   "xfer": 3706,
+   "enc": 3406
+  },
+  {
+   "path": "/_next/static/media/4ff487bf8dba7b6a.woff2",
+   "start": 695,
+   "end": 697,
+   "xfer": 0,
+   "enc": 45076
+  },
+  {
+   "path": "/_next/static/media/bffa9bdb131c5419.woff2",
+   "start": 698,
+   "end": 701,
+   "xfer": 0,
+   "enc": 60508
+  },
+  {
+   "path": "/_next/static/media/10090b832a6cd9f3.woff2",
+   "start": 701,
+   "end": 705,
+   "xfer": 0,
+   "enc": 64264
+  },
+  {
+   "path": "/_next/static/media/c6a6f4c6a96fe034.woff2",
+   "start": 701,
+   "end": 704,
+   "xfer": 0,
+   "enc": 52368
+  },
+  {
+   "path": "/_next/static/media/89684f4b5e09bf2c.woff2",
+   "start": 702,
+   "end": 707,
+   "xfer": 0,
+   "enc": 61192
+  },
+  {
+   "path": "/_next/static/media/8c7dfcbd3d4c00c5.woff2",
+   "start": 702,
+   "end": 708,
+   "xfer": 0,
+   "enc": 61324
+  },
+  {
+   "path": "/_next/static/media/11fe6c8d2419a0eb.woff2",
+   "start": 704,
+   "end": 720,
+   "xfer": 0,
+   "enc": 54432
+  },
+  {
+   "path": "/_next/static/media/b00fff1696919bbd.woff2",
+   "start": 704,
+   "end": 720,
+   "xfer": 0,
+   "enc": 65184
+  },
+  {
+   "path": "/_next/static/media/58d80e3c5260adc4.woff2",
+   "start": 707,
+   "end": 731,
+   "xfer": 0,
+   "enc": 62472
+  },
+  {
+   "path": "/_next/static/media/5bf71def3b30abff.woff2",
+   "start": 707,
+   "end": 729,
+   "xfer": 0,
+   "enc": 33400
+  },
+  {
+   "path": "/_next/static/media/2395fcbf8d281e46.woff2",
+   "start": 709,
+   "end": 734,
+   "xfer": 0,
+   "enc": 45988
+  }
+ ]
+}

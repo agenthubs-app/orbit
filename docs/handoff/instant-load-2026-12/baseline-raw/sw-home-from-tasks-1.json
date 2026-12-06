@@ -1,0 +1,40 @@
+{
+ "name": "sw-home-from-tasks-1",
+ "from": "/app/tasks",
+ "to": "/app/home",
+ "urlChange": 207,
+ "firstDomChange": 8,
+ "contentReady": 8,
+ "reqCount": 4,
+ "lastReqEnd": 123,
+ "reqs": [
+  {
+   "path": "/api/version",
+   "start": 8,
+   "end": 70,
+   "xfer": 379,
+   "enc": 79
+  },
+  {
+   "path": "/api/inbox/summary",
+   "start": 12,
+   "end": 93,
+   "xfer": 507,
+   "enc": 207
+  },
+  {
+   "path": "/api/events//attendees/record?context=1&language=zh",
+   "start": 13,
+   "end": 95,
+   "xfer": 5986,
+   "enc": 5686
+  },
+  {
+   "path": "/api/events//venue?view=record",
+   "start": 96,
+   "end": 123,
+   "xfer": 559,
+   "enc": 259
+  }
+ ]
+}

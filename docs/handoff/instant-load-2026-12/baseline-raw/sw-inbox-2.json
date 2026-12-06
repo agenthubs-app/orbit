@@ -1,0 +1,82 @@
+{
+ "name": "sw-inbox-2",
+ "from": "/app/home",
+ "to": "/app/inbox",
+ "urlChange": 33,
+ "firstDomChange": 18,
+ "contentReady": 574,
+ "reqCount": 10,
+ "lastReqEnd": 657,
+ "reqs": [
+  {
+   "path": "/app/inbox?_rsc=zYsHl0PozTLEedSs",
+   "start": 4,
+   "end": 48,
+   "xfer": 1723,
+   "enc": 1423
+  },
+  {
+   "path": "/api/version",
+   "start": 22,
+   "end": 50,
+   "xfer": 379,
+   "enc": 79
+  },
+  {
+   "path": "/_next/static/chunks/app/(app)/app/inbox/page-425676b5b5fb5a8d.js",
+   "start": 47,
+   "end": 48,
+   "xfer": 0,
+   "enc": 11259
+  },
+  {
+   "path": "/api/version",
+   "start": 313,
+   "end": 407,
+   "xfer": 379,
+   "enc": 79
+  },
+  {
+   "path": "/api/relationship-communication/conversation-summaries?limit=20",
+   "start": 315,
+   "end": 572,
+   "xfer": 441,
+   "enc": 141
+  },
+  {
+   "path": "/api/inbox/summary",
+   "start": 315,
+   "end": 641,
+   "xfer": 507,
+   "enc": 207
+  },
+  {
+   "path": "/api/inbox/delivery/preferences",
+   "start": 315,
+   "end": 641,
+   "xfer": 563,
+   "enc": 263
+  },
+  {
+   "path": "/api/inbox/delivery/usage",
+   "start": 315,
+   "end": 653,
+   "xfer": 392,
+   "enc": 92
+  },
+  {
+   "path": "/api/inbox/notifications?language=zh",
+   "start": 315,
+   "end": 653,
+   "xfer": 1922,
+   "enc": 1622
+  },
+  {
+   "path": "/api/inbox/notifications?language=zh&history=true",
+   "start": 315,
+   "end": 657,
+   "xfer": 2259,
+   "enc": 1959
+  }
+ ]
+}

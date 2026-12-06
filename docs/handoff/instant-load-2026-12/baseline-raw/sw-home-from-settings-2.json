@@ -1,0 +1,19 @@
+{
+ "name": "sw-home-from-settings-2",
+ "from": "/app/home",
+ "to": "/app/home",
+ "urlChange": null,
+ "firstDomChange": null,
+ "contentReady": null,
+ "reqCount": 1,
+ "lastReqEnd": 68,
+ "reqs": [
+  {
+   "path": "/app/home?_rsc=hHqLPEoe2zEWtE8g",
+   "start": 12,
+   "end": 68,
+   "xfer": 1714,
+   "enc": 1414
+  }
+ ]
+}
