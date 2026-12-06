@@ -144,6 +144,12 @@
 | PERF-9 | 每周恢复演练私钥只在本机（~/.orbit-secrets/backup-gpg），服务器定时器会跳过；改为本机定期手动跑 restore-drill.sh | 主机会话 | 主机会话 | 待做 | TRIAL-REPORT「systemd 与密钥保管」 | |
 | PERF-7 | 首次访问约 2 MB 中日文字体 | 同上 | 待定 | 待做 | findings G | |
 | PERF-10 | 真实用户测速 /api/rum 已上线（12-06 selfhost 部署 feba4e307，日志 `[rum]` 行 + `scripts/report-rum.mjs` 汇总）；web_vitals 表待授权（要生产迁移） | 主机会话 | 主机会话 | 待验 | `app/api/rum/route.ts`；真实上报 TTFB/FCP/LCP/CLS/INP/route-change 已在 web-green 日志看到 | c6c7e8c78 |
+| PERF-11 | 秒开方案总清单：docs/handoff/instant-load-2026-12/PLAN.md（v2，批次 M0/B0–B7/D1/A1–A4），按 PLAN 执行，每批部署后更新 RESULTS.md | 主机会话（12-06） | 主机会话 | 在做 | PLAN.md、BASELINE.md | |
+| PERF-12 | Web 共用组件防跳动（NsSlot 预留槽位、NsPageHead 数字宽度、主催页签改 router.push、按钮处理中 min-width、提示条改浮层、scrollbar-gutter） | 主机会话（12-07 全站扫描） | 主机会话 | 待做 | SHIFT-SWEEP.md Top5 | |
+| PERF-13 | App 共用层防跳动（外框键盘避让、失焦不卸载/返回保滚动、换参数保留旧数据、提示条浮层、控件宽度预留、会場轮询不抢页签、募集设置自动保存不推输入框、iOrbit 回答流式） | 主机会话（12-07 App 盘点） | 待定（App 共用层归同事线，主机排队） | 待做 | SHIFT-AUDIT-APP.md | |
+| PERF-14 | 生产「設定›iOrbit」两次进入都显示加载失败，但接口都 200，要查 | 主机会话（12-07 扫描） | 待定 | 待做 | SHIFT-SWEEP.md 顺带发现 | |
+| PERF-15 | 活动参加者「符合目标 2」页签下只列 1 人，徽标与列表不一致 | 同上 | 待定 | 待做 | 同上 | |
+| PERF-16 | 手机人脈筛选底部面板按 Esc 关不掉；手机首页骨架持续 3.4s+ | 同上 | 待定 | 待做 | 同上 | |
 
 ### 已完成
 
