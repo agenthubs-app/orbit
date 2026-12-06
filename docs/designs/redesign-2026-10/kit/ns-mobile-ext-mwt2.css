@@ -99,3 +99,9 @@ html .m3.mw .mwt4-ba b { color: var(--acc); font-weight: 600; }
 html .m3.mw .mwt4-chg { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px; align-items: start; padding: 8px 0; border-top: 1px solid var(--line); font-size: 14px; color: var(--ink); }
 html .m3.mw .mwt4-chg:first-child { border-top: 0; padding-top: 0; }
 html .m3.mw .mwt4-chg .t { font-size: 12px; line-height: 20px; padding: 0 6px; border-radius: 6px; background: color-mix(in oklab, var(--acc) 12%, transparent); color: var(--acc); white-space: nowrap; }
+/* 12-06c 変更点：左侧小方块（Step 号码 mwt4-n / 类型图标 mwt2-lt.s；删掉的变淡 + 删除线）· 断网 Toast 图标 */
+html .m3.mw .mwt4-chg.mwt4-chg2 { grid-template-columns: 24px auto minmax(0, 1fr); align-items: center; gap: 8px; }
+html .m3.mw .mwt4-chg2 > .mwt4-n { width: 24px; height: 24px; }
+html .m3.mw .mwt4-chg2 > span:last-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+html .m3.mw .mwt4-gone { color: var(--ink-3); text-decoration: line-through; opacity: .6; }
+html .m3.mw .tst svg.i.mwt4-off { color: rgba(255,255,255,.72); }

@@ -512,3 +512,8 @@ html .m3 .tk4-ba b { color: var(--acc); font-weight: 600; }
 html .m3 .tk4-chg { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px; align-items: start; padding: 8px 0; border-top: 1px solid var(--line); font-size: 12px; color: var(--ink); }
 html .m3 .tk4-chg:first-of-type { border-top: 0; }
 html .m3 .tk4-chg .t { font-size: 11px; line-height: 18px; padding: 0 6px; border-radius: 6px; background: var(--acc-soft, color-mix(in oklab, var(--acc) 12%, transparent)); color: var(--acc); white-space: nowrap; }
+/* 12-06c 変更点：左侧 24 小方块指明哪一行（Step = 号码 · 类型 = 字母 · イベント = 图标；删掉的变淡 + 删除线）（前缀 tk4-，接上） */
+html .m3 .tk4-chg.tk4-chg2 { grid-template-columns: 24px auto minmax(0, 1fr); align-items: center; gap: 10px; }
+html .m3 .tk4-chg2 > span:last-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+html .m3 .tk2-lt.tk4-gone { color: var(--ink-3); text-decoration: line-through; opacity: .6; }
+html .m3 .tst svg.i.tk4-off { color: rgba(255,255,255,.72); }
