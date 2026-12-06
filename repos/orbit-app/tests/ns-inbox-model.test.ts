@@ -64,3 +64,11 @@ test("old address parameters: compose / push delivery go to the old page; ?tab= 
   assert.equal(nsInboxTabParam("messages"), "msg");
   assert.equal(nsInboxTabParam(undefined), null);
 });
+
+test("event_after_add (#57): users icon, primary button 選ぶ", () => {
+  const n = notif({ sources: [{ sourceKind: "event_after_add", sourceId: "e1", sourceRevision: "1", occurredAt: "", readAt: "" }], target: { kind: "event", id: "e1", href: "/events/e1/after", status: "available" } });
+  assert.equal(nsNotifRow(n, t, now).icon, "users");
+  const d = nsNotifDetail(n, "/events/e1/after", t, () => null);
+  assert.equal(d.buttons[0]?.key, "open");
+  assert.equal(d.buttons[0]?.label, t("inbox.ns.chooseAfterAdd"));
+});

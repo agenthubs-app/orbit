@@ -9,7 +9,9 @@ export type InboxSourceKind = 'reminder_plan' | 'task' | 'schedule' | 'appointme
   | 'event_host_notice'
   // agent-design AG15 (设计稿 §5.3, §10 站内收件箱): what a scheduled task found (sourceId = the run), a change waiting for
   // the owner's click (sourceId = the card), and a proposal from a connected external agent (AG17 writes these).
-  | 'automation_result' | 'agent_card' | 'external_proposal';
+  | 'automation_result' | 'agent_card' | 'external_proposal'
+  // AE-WEB2 (12-06 会后加人脉): 活动结束次日 08:00「会った人を人脈に追加」(sourceId = eventId, revision = scheduledFor).
+  | 'event_after_add';
 export interface InboxNotificationSource {
   sourceKind: InboxSourceKind;
   sourceId: string;

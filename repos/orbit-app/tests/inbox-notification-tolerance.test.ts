@@ -75,3 +75,15 @@ test('an exchange notification renders and carries the live-page or contact link
  const html=renderToHtml(React.createElement(NotificationInboxList,{data:data!,onOpen:()=>{},onRefresh:()=>{},onMore:()=>{},onFilter:()=>{},filter:'all',busy:false,error:''}));
  assert.ok(html.includes('Avery Lin 想和你交换名片'));assert.ok(html.includes('佐藤 葵 接受了你的名片交换'));
 });
+
+// PF-APP2 (12-06 会后加人脈, design #57): the server's event_after_add reminder must survive the
+// tolerant read (it used to be dropped as an unknown source kind) and render in the list.
+test('a post-event add-people reminder (event_after_add) is kept and renders',()=>{
+ const afterAdd={...row('aa','会った人を人脈に追加'),kind:'reminder',origin:'business',sources:[{sourceKind:'event_after_add',sourceId:'event_1',sourceRevision:'2026-12-06T23:00:00.000Z',objectId:'event_1',occurredAt:at,readAt:at}],target:{kind:'event',id:'event_1',href:'/events/event_1/after?add=1',status:'available'},actions:['read','dismiss']};
+ const data=notificationInboxData({enabled:true,items:[afterAdd,row('n1','发送报价资料')],unreadCount:2,nextCursor:null,asOf:at},'a');
+ assert.deepEqual(data?.items.map(item=>item.id),['aa','n1']);
+ assert.equal(data?.items[0]?.sources[0]?.sourceKind,'event_after_add');
+ const html=renderToHtml(React.createElement(NotificationInboxList,{data:data!,onOpen:()=>{},onRefresh:()=>{},onMore:()=>{},onFilter:()=>{},filter:'all',busy:false,error:''}));
+ assert.ok(html.includes('会った人を人脈に追加'));
+ assert.equal(notificationDetailData(afterAdd,'a','aa')?.id,'aa','a direct detail link opens it too');
+});
