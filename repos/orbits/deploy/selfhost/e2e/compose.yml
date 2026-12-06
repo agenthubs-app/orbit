@@ -7,6 +7,7 @@ x-runtime: &runtime
   working_dir: /app
   env_file: ${SELFHOST_ENV_FILE:?local fake env required}
   environment:
+    COS_FORCE_PATH_STYLE: 'true'
     ORBIT_SELFHOST_E2E: local-only
     NODE_OPTIONS: --import=/app/deploy/selfhost/e2e/preload.mjs
   volumes:
@@ -20,6 +21,7 @@ services:
     <<: *runtime
     command: [node, node_modules/next/dist/bin/next, dev, --webpack, --hostname, 0.0.0.0, --port, '3000']
     environment:
+      COS_FORCE_PATH_STYLE: 'true'
       ORBIT_SELFHOST_E2E: local-only
       NODE_OPTIONS: --import=/app/deploy/selfhost/e2e/preload.mjs --max-old-space-size=2048
       NODE_ENV: development
@@ -38,6 +40,7 @@ services:
     <<: *runtime
     command: [node, --import, tsx, deploy/selfhost/worker.ts]
     environment:
+      COS_FORCE_PATH_STYLE: 'true'
       ORBIT_SELFHOST_E2E: local-only
       NODE_OPTIONS: --import=/app/deploy/selfhost/e2e/preload.mjs
       NODE_ENV: production

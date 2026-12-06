@@ -2,6 +2,14 @@
 services:
   web-blue:
     ports: ["127.0.0.1:3300:3000"]
+    environment:
+      COS_FORCE_PATH_STYLE: 'true'
+  web-green:
+    environment:
+      COS_FORCE_PATH_STYLE: 'true'
+  worker:
+    environment:
+      COS_FORCE_PATH_STYLE: 'true'
   s3:
     image: motoserver/moto:5.1.17
     networks: [backend]

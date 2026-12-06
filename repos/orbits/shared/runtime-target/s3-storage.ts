@@ -3,6 +3,8 @@ import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
 import type { RuntimeEnv } from "./index";
 
 export function s3Configuration(env: RuntimeEnv = process.env) {
+  const pathStyle = env.COS_FORCE_PATH_STYLE?.trim() || "false";
+  if (pathStyle !== "true" && pathStyle !== "false") throw new Error("COS_FORCE_PATH_STYLE must be true or false");
   const required = (name: string) => {
     if (!env[name]?.trim()) throw new Error(`Missing selfhost storage variable: ${name}`);
     return env[name]!.trim();
@@ -12,7 +14,7 @@ export function s3Configuration(env: RuntimeEnv = process.env) {
     client: {
       endpoint: env.COS_ENDPOINT || "https://cos.ap-tokyo.myqcloud.com",
       region: env.COS_REGION || "ap-tokyo",
-      forcePathStyle: true,
+      forcePathStyle: pathStyle === "true",
       // COS/S3-compatible services need not support optional AWS checksum trailers.
       requestChecksumCalculation: "WHEN_REQUIRED" as const,
       responseChecksumValidation: "WHEN_REQUIRED" as const,

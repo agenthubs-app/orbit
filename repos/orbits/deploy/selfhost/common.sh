@@ -16,7 +16,21 @@ load_selfhost_env() {
   export AWS_DEFAULT_REGION="${COS_REGION:-ap-tokyo}"
 }
 dc() { docker compose --env-file "${SELFHOST_ENV_FILE:-$SELFHOST_SCRIPT_DIR/.env.selfhost}" --env-file "$SELFHOST_SCRIPT_DIR/release.env" -f "${SELFHOST_COMPOSE_FILE:-$SELFHOST_SCRIPT_DIR/docker-compose.yml}" "$@"; }
-s3() { aws --endpoint-url "${COS_ENDPOINT:-https://cos.ap-tokyo.myqcloud.com}" s3 "$@"; }
+s3() (
+  # Isolate addressing from the operator's AWS profile. COS rejects path-style;
+  # local Moto/MinIO substitutes must opt in explicitly, just like the SDK.
+  case "${COS_FORCE_PATH_STYLE:-false}" in
+    false) style=virtual ;;
+    true) style=path ;;
+    *) echo 'COS_FORCE_PATH_STYLE must be true or false' >&2; exit 1 ;;
+  esac
+  umask 077
+  config=$(mktemp)
+  trap 'rm -f "$config"' EXIT
+  printf '[default]\ns3 =\n    addressing_style = %s\n    signature_version = s3v4\n' "$style" > "$config"
+  AWS_CONFIG_FILE="$config" AWS_PROFILE=default AWS_DEFAULT_PROFILE=default \
+    aws --endpoint-url "${COS_ENDPOINT:-https://cos.ap-tokyo.myqcloud.com}" s3 "$@"
+)
 counts() { dc exec -T postgres psql -XAt -F $'\t' -v ON_ERROR_STOP=1 -U "$POSTGRES_USER" -d "$1" < "$SELFHOST_SCRIPT_DIR/row-counts.sql" | LC_ALL=C sort; }
 
 require_tools() {

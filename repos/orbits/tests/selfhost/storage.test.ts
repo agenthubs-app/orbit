@@ -48,13 +48,21 @@ test("missing private object returns null; access denied fails closed", async ()
   await assert.rejects(storage.get("a"));
 });
 
-test("signed private GET expires and is generated without a network request", async () => {
-  const client = new S3Client({ region: "ap-tokyo", endpoint: "https://cos.ap-tokyo.myqcloud.com", forcePathStyle: true,
-    credentials: { accessKeyId: "test-only", secretAccessKey: "test-only" } });
-  const storage = createS3Storage(client, "test-bucket");
-  const url = new URL(await storage.signedReadUrl("private/a.jpg", 120));
-  assert.equal(url.searchParams.get("X-Amz-Expires"), "120");
-  assert.equal(url.pathname, "/test-bucket/private/a.jpg");
-  assert.ok(url.searchParams.get("X-Amz-Signature"));
-  await assert.rejects(storage.signedReadUrl("a", 0)); client.destroy();
+test("COS defaults to virtual-hosted addressing; local substitutes explicitly opt into path-style", async () => {
+  const env = { COS_BUCKET: "orbit-files-1552079014", COS_ACCESS_KEY_ID: "test-only", COS_SECRET_ACCESS_KEY: "test-only" };
+  for (const style of [undefined, "false", "true"]) {
+    const config = s3Configuration({ ...env, COS_FORCE_PATH_STYLE: style });
+    assert.equal(config.client.forcePathStyle, style === "true");
+    const client = new S3Client(config.client);
+    try {
+      const storage = createS3Storage(client, config.bucket);
+      const url = new URL(await storage.signedReadUrl("private/a.jpg", 120));
+      assert.equal(url.hostname, style === "true" ? "cos.ap-tokyo.myqcloud.com" : `${env.COS_BUCKET}.cos.ap-tokyo.myqcloud.com`);
+      assert.equal(url.pathname, style === "true" ? `/${env.COS_BUCKET}/private/a.jpg` : "/private/a.jpg");
+      assert.equal(url.searchParams.get("X-Amz-Expires"), "120");
+      assert.ok(url.searchParams.get("X-Amz-Signature"));
+      await assert.rejects(storage.signedReadUrl("a", 0));
+    } finally { client.destroy(); }
+  }
+  assert.throws(() => s3Configuration({ ...env, COS_FORCE_PATH_STYLE: "treu" }), /COS_FORCE_PATH_STYLE/);
 });

@@ -22,6 +22,8 @@ PG 队列为 `FOR UPDATE SKIP LOCKED`，成功 ACK 或保留期结束才终止�
 
 COS 使用私有桶与 S3 API，真实 endpoint/凭据由服务器的 `COS_*` 提供。普通读取经现有路由流式返回；签名 GET 默认5m、最长1h。名片复用服务端中转，mode 返回 `directUpload:false`，Blob token 接口在 selfhost 返回404；图片10MiB、PDF50MiB等业务限制不变。封面存站内 API URL，卡片/ZIP 保存 key，历史 Blob URL 在适配器内解析为原 key。禁止任意外部 URL 和路径穿越。
 
+`COS_FORCE_PATH_STYLE` 默认 `false`：真实 COS 使用 virtual-hosted URL（`https://<bucket>.cos.ap-tokyo.myqcloud.com/<key>`），SDK 普通请求与签名 URL 使用同一配置。真实 COS 拒绝 path-style。本地 Moto/MinIO 必须显式设为 `true`；本地 compose 与 e2e 示例已设置。仅接受 `true` / `false`。备份和恢复共用的 AWS CLI 入口为每次调用创建权限 600 的独立临时配置，固定相同的 addressing style 与 SigV4，调用结束即删除，不受操作员已有 AWS profile 的 path 配置影响。Blob 迁移脚本复用相同 SDK 配置；本批未运行生产迁移。
+
 历史 Blob 对象迁移仍需另行授权：
 
 ```sh
