@@ -61,4 +61,9 @@ export const RX = {
  purpose: { ja: "参加目的", zh: "参加目的", en: "Purpose" },
  offer: { ja: "提供できること", zh: "我能提供", en: "I can offer" },
  topics: { ja: "話したいテーマ", zh: "想聊的话题", en: "Topics" },
+ // 12-06 会后加人脉：会場の記録 横幅 + 参加者 多选
+ bannerN: { ja: "おすすめの {n}人がまだ人脈にいません", zh: "推荐的 {n} 人还不在人脉里", en: "{n} recommended people to add" },
+ namesEtc: { ja: "{names} ほか", zh: "{names} 等", en: "{names} and others" },
+ selectMode: { ja: "選択", zh: "选择", en: "Select" },
+ clearSel: { ja: "選択を解除", zh: "取消选择", en: "Clear selection" },
 } satisfies Record<string, NsText>;

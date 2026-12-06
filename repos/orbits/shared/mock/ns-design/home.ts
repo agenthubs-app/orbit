@@ -84,5 +84,7 @@ export function nsHomeDesignFixture(variant: NsHomeFixtureVariant = "default"): 
     venue: variant === "pre" || variant === "in"
       ? { pre: variant === "pre", cover: IMG("29241211", 200), sub: variant === "pre" ? "日中創業交流会 Vol.5 · 18:30 開始 · 勝どき" : "日中創業交流会 Vol.5 · Round 1 · 残り 32分", href: "/app/events" }
       : null,
+    // 12-06 hA / mobile #7：活動終了後 横条（おすすめの 5人がまだ人脈にいません）
+    after: variant === "after" ? { eventId: "fx-event", title: "日中創業交流会 Vol.5", cover: IMG("29241211", 200), href: "/app/events/fx-event/after", sample: { source: "recs", n: 5 } } : null,
   }, dictionary);
 }

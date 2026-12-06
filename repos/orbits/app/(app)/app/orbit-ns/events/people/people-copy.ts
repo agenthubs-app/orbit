@@ -8,7 +8,6 @@ const pick = (v: { ja: string; zh: string; en: string }): NsText => ({ ja: v.ja,
 export const PPX = {
   title: { ja: "参加者", zh: "参加者", en: "Attendees" },
   publicOnly: { ja: "プロフィールを公開している人のみ表示", zh: "只显示公开资料的人", en: "Only people with a public profile" },
-  bulk: { ja: "参加者をまとめて人脈に追加", zh: "把参加者一次加入人脉", en: "Add attendees to network at once" },
   goal: { ja: "目標に合う", zh: "符合目标", en: "Fits your goal" },
   known: { ja: "知り合い", zh: "认识的人", en: "People you know" },
   all: { ja: "すべて", zh: "全部", en: "All" },

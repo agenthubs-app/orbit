@@ -31,7 +31,9 @@ export interface RecordVM {
  flow: { at: string; label: string; flex: number; round: number | null; table: string | null }[];
  counts: { met: number; known: number; wanted: number; wantedTotal: number };
  roster?: RecordRosterResult;
- fixture?: { details: Record<string, RecordDetail>; mobileSkeletons?: number; totalPages?: number };
+ fixture?: { details: Record<string, RecordDetail>; mobileSkeletons?: number; totalPages?: number;
+  // 12-06 会后加人脉 boards: ?banner=1 draws the after-event banner with the design's sample; ?select=1 preselects rows.
+  banner?: { n: number; people: RecordPerson[] } | null; select?: string[] };
 }
 const tableOnly = (v: string) => v.split("-")[0]!;
 const minutes = (v: string) => { const [h, m] = v.split(":").map(Number); return (h ?? 0) * 60 + (m ?? 0); };

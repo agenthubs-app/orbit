@@ -49,7 +49,8 @@ export interface NsVenueQr { cells: boolean[]; size: number; number: string | nu
 export type NsVenueMobileCard = "table" | "want" | "next" | "qr" | "later";
 
 export interface NsVenueVM {
-  record?: { full: import("./record-vm").RecordVM; empty: import("./record-vm").RecordVM; /** 12-04 #48：陳 思遠 面板带メモ。 */ memo?: import("./record-vm").RecordVM };
+  record?: { full: import("./record-vm").RecordVM; empty: import("./record-vm").RecordVM; /** 12-04 #48：陳 思遠 面板带メモ。 */ memo?: import("./record-vm").RecordVM;
+    /** 12-06 #48 / #50：横幅示例与预选的人（只给设计门禁用）。 */ banner?: { n: number; people: import("./record-vm").RecordPerson[] }; select?: string[] };
   eventId: string;
   /** 活动全名（现場卡）。 */
   title: string;

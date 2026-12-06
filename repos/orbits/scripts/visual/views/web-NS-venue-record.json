@@ -1577,6 +1577,84 @@
         }
       ],
       "viewport": true
+    },
+    {
+      "id": "V1-banner-1440-light",
+      "app": "/app/events/fx-event/live?view=record&banner=1",
+      "design": "new-style/ja-web-desktop_2026-11-29/events-detail-new-style.html",
+      "board-index": 47,
+      "width": 1440,
+      "themes": [
+        "light"
+      ],
+      "steps": [
+        {
+          "eval": "new Promise((resolve, reject) => { const end = Date.now() + 120000; const check = () => { if ([...document.querySelectorAll('[data-record-ready=\"true\"]')].some(el => el.getClientRects().length)) resolve(true); else if (Date.now() >= end) reject(new Error(\"record hydration timeout\")); else setTimeout(check, 100); }; check(); })",
+          "wait": 0
+        }
+      ],
+      "note": "12-06 #48 横幅；稿只画到 Round 1，只比页头+横幅+页签",
+      "region": "0,0,1440,380",
+      "design-region": "0,0,1440,380"
+    },
+    {
+      "id": "V1-banner-390-light",
+      "app": "/app/events/fx-event/live?view=record&banner=1",
+      "design": "new-style/ja-web-mobile_2026-11-30/events-detail-mobile.html",
+      "board-index": 116,
+      "width": 390,
+      "themes": [
+        "light"
+      ],
+      "steps": [
+        {
+          "eval": "new Promise((resolve, reject) => { const end = Date.now() + 120000; const check = () => { if ([...document.querySelectorAll('[data-record-ready=\"true\"]')].some(el => el.getClientRects().length)) resolve(true); else if (Date.now() >= end) reject(new Error(\"record hydration timeout\")); else setTimeout(check, 100); }; check(); })",
+          "wait": 0
+        }
+      ],
+      "note": "12-06 手机 #56 矮卡；稿只画 Round 1，比到 Round 1 卡",
+      "region": "0,0,390,800",
+      "design-region": "0,0,390,800"
+    },
+    {
+      "id": "V1-select-1440-light",
+      "app": "/app/events/fx-event/live?view=record&select=1",
+      "design": "new-style/ja-web-desktop_2026-11-29/events-detail-new-style.html",
+      "board-index": 49,
+      "width": 1440,
+      "themes": [
+        "light"
+      ],
+      "steps": [
+        {
+          "eval": "new Promise((resolve, reject) => { const end = Date.now() + 120000; const check = () => { if ([...document.querySelectorAll('[data-record-ready=\"true\"]')].some(el => el.getClientRects().length)) resolve(true); else if (Date.now() >= end) reject(new Error(\"record hydration timeout\")); else setTimeout(check, 100); }; check(); })",
+          "wait": 0
+        },
+        {
+          "click": "[data-record-tab=\"people\"]:visible"
+        }
+      ],
+      "note": "V1-select-1440-light"
+    },
+    {
+      "id": "V1-select-390-light",
+      "app": "/app/events/fx-event/live?view=record&select=1",
+      "design": "new-style/ja-web-mobile_2026-11-30/events-detail-mobile.html",
+      "board-index": 122,
+      "width": 390,
+      "themes": [
+        "light"
+      ],
+      "steps": [
+        {
+          "eval": "new Promise((resolve, reject) => { const end = Date.now() + 120000; const check = () => { if ([...document.querySelectorAll('[data-record-ready=\"true\"]')].some(el => el.getClientRects().length)) resolve(true); else if (Date.now() >= end) reject(new Error(\"record hydration timeout\")); else setTimeout(check, 100); }; check(); })",
+          "wait": 0
+        },
+        {
+          "click": "[data-record-tab=\"people\"]:visible"
+        }
+      ],
+      "note": "V1-select-390-light"
     }
   ],
   "_note": " V2：电脑 #37–42 / 手机记录及 #44–45（浅深）逐画板覆盖 ja/zh/en；三语示例数据沿用既有 data-i18n 机制。"

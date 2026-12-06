@@ -41,7 +41,6 @@ export function nsPeopleVM(data: EventOverviewResponse): NsPeopleVM {
     backLabel: data.title,
     counts: data.attendeeCounts,
     mix: null,
-    bulk: false,
     people: open ? data.attendees.map((p) => person(p, masked)) : [],
     totalForPager: null,
     detail: null,

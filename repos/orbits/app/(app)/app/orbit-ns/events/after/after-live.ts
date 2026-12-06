@@ -50,7 +50,7 @@ export function nsAfterVM(data: EventAfterResponse, language: OrbitLanguage, exc
     summary: summaryText ? { text: summaryText, label: data.aiDraft ? AX.ai : "", basis: null, editable: false } : null,
     steps: rows,
     tabs: steps.length > 8 ? { all: steps.length, checked: rows.filter((r) => r.checked).length, notDrafted: steps.length - drafts.length } : null,
-    bulk: null,
+    add: null,
     voice: false,
     makeDraft: false,
     event: { cover: null, title: data.title, sub: date },

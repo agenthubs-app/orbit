@@ -14,7 +14,6 @@ export function nsPeopleDesignFixture(variant: NsPeopleFixtureVariant = "default
     backLabel: "日中創業交流会 Vol.5",
     counts: { planFit: 10, known: 2, all: 48 },
     mix: { say: { n: 6 }, parts: [{ l: FOUNDER, n: 18, c: "a1" }, { l: INVESTOR, n: 11, c: "a2" }, { l: { ja: "事業会社", zh: "企业", en: "Corporate" }, n: 9, c: "a3" }, { l: PPX.other, n: 10, c: "a4" }] },
-    bulk: true,
     people: [
       p("p1", "陳", "陳 思遠", "越境 EC · 創業者", "goal", FOUNDER, "日本の物流パートナーを探しています"),
       p("p2", "林", "林 美和", "不動産ファンド · VP", "goal", INVESTOR, "クロスボーダー案件に投資しています"),

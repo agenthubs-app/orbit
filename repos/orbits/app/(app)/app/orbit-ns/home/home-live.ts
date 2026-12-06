@@ -215,6 +215,17 @@ function homeVenue(upcoming: MyEventsResponse, now: Date, lang: OrbitLanguage): 
   return { pre, cover: today.coverUrl ?? null, sub, href: `/app/events/${encodeURIComponent(today.eventId)}/live` };
 }
 
+/** 12-06：本人参加确定、已结束 7 天内最近的一场 → ふりかえり 横条候选（人数另读会場の記録）。 */
+function homeAfter(past: MyEventsResponse, now: Date): NsHomeVM["after"] {
+  const nowMs = now.getTime();
+  const hit = past.items
+    .filter((e) => (e.status === "registered" || attendedItem(e)) && !e.privateEvent && !e.eventId.startsWith("assessment:"))
+    .map((e) => ({ e, end: Date.parse(e.endsAt ?? e.startsAt) + (e.endsAt ? 0 : 3 * 3_600_000) }))
+    .filter((x) => Number.isFinite(x.end) && x.end <= nowMs && nowMs - x.end < 7 * 86_400_000)
+    .sort((a, b) => b.end - a.end)[0]?.e;
+  return hit ? { eventId: hit.eventId, title: hit.title, cover: hit.coverUrl ?? null, href: `/app/events/${encodeURIComponent(hit.eventId)}/after` } : null;
+}
+
 export interface NsHomeLive { vm: NsHomeFrameVM; closeGuide: () => void }
 
 /** 各卡只等待自己依赖的资源；静态框架与本地日期不等待网络。 */
@@ -277,6 +288,7 @@ export function useNsHomeLive(): NsHomeLive {
       todoPending: todo.kind === "loading" || (!todoView?.rows.length && summary.kind === "loading"),
       nudges: [secretary, upcoming, discover].some(r => r.kind === "loading") ? null : homeNudges(ready<SecretaryPreviewDTO>(secretary), eventIndex, now, lang),
       venue: upData ? homeVenue(upData, now, lang) : null,
+      after: pastData ? homeAfter(pastData, now) : null,
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [nowMs, lang, guideClosed, session?.name, ...all.map((r) => (r.kind === "ready" ? r.data : r.kind))]);

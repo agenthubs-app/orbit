@@ -1616,6 +1616,188 @@
    ],
    "note": "手机 49 · 会場モード · 今夜の予定（面板・深色）（12-04 補画）",
    "viewport": true
+  },
+  {
+   "id": "W-NS-EVD-A05L",
+   "app": "/app/events/fx-event/after?nsfx=add",
+   "design": "new-style/ja-web-desktop_2026-11-29/events-detail-new-style.html",
+   "board-index": 42,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "12-06 会った人を人脈に追加（おすすめ） · 电脑 · 浅色",
+   "steps": [
+    {
+     "eval": "(() => { const s = document.createElement('style'); s.textContent = '[data-orbit-2026-host]:has([data-match-confirm]){display:none!important}'; document.head.appendChild(s); })()",
+     "wait": 300
+    }
+   ]
+  },
+  {
+   "id": "W-NS-EVD-AM05L",
+   "app": "/app/events/fx-event/after?nsfx=add",
+   "design": "new-style/ja-web-mobile_2026-11-30/events-detail-mobile.html",
+   "board-index": 106,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "12-06 会った人を人脈に追加（おすすめ） · 手机 · 浅色",
+   "steps": [
+    {
+     "eval": "(() => { const s = document.createElement('style'); s.textContent = '[data-orbit-2026-host]:has([data-match-confirm]){display:none!important}'; document.head.appendChild(s); })()",
+     "wait": 300
+    }
+   ]
+  },
+  {
+   "id": "W-NS-EVD-A06L",
+   "app": "/app/events/fx-event/after?nsfx=pick",
+   "design": "new-style/ja-web-desktop_2026-11-29/events-detail-new-style.html",
+   "board-index": 43,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "12-06 参加者から選ぶ · 电脑 · 浅色",
+   "steps": [
+    {
+     "eval": "(() => { const s = document.createElement('style'); s.textContent = '[data-orbit-2026-host]:has([data-match-confirm]){display:none!important}'; document.head.appendChild(s); })()",
+     "wait": 300
+    }
+   ]
+  },
+  {
+   "id": "W-NS-EVD-AM06L",
+   "app": "/app/events/fx-event/after?nsfx=pick",
+   "design": "new-style/ja-web-mobile_2026-11-30/events-detail-mobile.html",
+   "board-index": 108,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "12-06 参加者から選ぶ · 手机 · 浅色",
+   "steps": [
+    {
+     "eval": "(() => { const s = document.createElement('style'); s.textContent = '[data-orbit-2026-host]:has([data-match-confirm]){display:none!important}'; document.head.appendChild(s); })()",
+     "wait": 300
+    },
+    {
+     "eval": "new Promise((resolve, reject) => { const end = Date.now() + 60000; const check = () => { if (document.querySelector(\".mw-actbar\")) resolve(true); else if (Date.now() >= end) reject(new Error('fixture overlay timeout')); else setTimeout(check, 100); }; check(); })",
+     "wait": 300
+    }
+   ]
+  },
+  {
+   "id": "W-NS-EVD-A07L",
+   "app": "/app/events/fx-event/after?nsfx=industry",
+   "design": "new-style/ja-web-desktop_2026-11-29/events-detail-new-style.html",
+   "board-index": 44,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "12-06 業界で絞り込む / 絞り込み 面板 · 电脑 · 浅色",
+   "steps": [
+    {
+     "eval": "(() => { const s = document.createElement('style'); s.textContent = '[data-orbit-2026-host]:has([data-match-confirm]){display:none!important}'; document.head.appendChild(s); })()",
+     "wait": 300
+    },
+    {
+     "eval": "new Promise((resolve, reject) => { const end = Date.now() + 60000; const check = () => { if (document.querySelector(\".ev7-pop\")) resolve(true); else if (Date.now() >= end) reject(new Error('fixture overlay timeout')); else setTimeout(check, 100); }; check(); })",
+     "wait": 300
+    }
+   ]
+  },
+  {
+   "id": "W-NS-EVD-AM07L",
+   "app": "/app/events/fx-event/after?nsfx=industry",
+   "design": "new-style/ja-web-mobile_2026-11-30/events-detail-mobile.html",
+   "board-index": 110,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "12-06 業界で絞り込む / 絞り込み 面板 · 手机 · 浅色",
+   "steps": [
+    {
+     "eval": "(() => { const s = document.createElement('style'); s.textContent = '[data-orbit-2026-host]:has([data-match-confirm]){display:none!important}'; document.head.appendChild(s); })()",
+     "wait": 300
+    },
+    {
+     "eval": "new Promise((resolve, reject) => { const end = Date.now() + 60000; const check = () => { if (document.querySelector(\".mw-sheet\")) resolve(true); else if (Date.now() >= end) reject(new Error('fixture overlay timeout')); else setTimeout(check, 100); }; check(); })",
+     "wait": 300
+    }
+   ]
+  },
+  {
+   "id": "W-NS-EVD-A08L",
+   "app": "/app/events/fx-event/after?nsfx=norec",
+   "design": "new-style/ja-web-desktop_2026-11-29/events-detail-new-style.html",
+   "board-index": 45,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "12-06 おすすめなし（同じテーブル） · 电脑 · 浅色",
+   "steps": [
+    {
+     "eval": "(() => { const s = document.createElement('style'); s.textContent = '[data-orbit-2026-host]:has([data-match-confirm]){display:none!important}'; document.head.appendChild(s); })()",
+     "wait": 300
+    }
+   ]
+  },
+  {
+   "id": "W-NS-EVD-AM08L",
+   "app": "/app/events/fx-event/after?nsfx=norec",
+   "design": "new-style/ja-web-mobile_2026-11-30/events-detail-mobile.html",
+   "board-index": 112,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "12-06 おすすめなし（同じテーブル） · 手机 · 浅色",
+   "steps": [
+    {
+     "eval": "(() => { const s = document.createElement('style'); s.textContent = '[data-orbit-2026-host]:has([data-match-confirm]){display:none!important}'; document.head.appendChild(s); })()",
+     "wait": 300
+    }
+   ]
+  },
+  {
+   "id": "W-NS-EVD-A09L",
+   "app": "/app/events/fx-event/after?nsfx=done",
+   "design": "new-style/ja-web-desktop_2026-11-29/events-detail-new-style.html",
+   "board-index": 46,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "12-06 人脈に追加（完了） · 电脑 · 浅色",
+   "steps": [
+    {
+     "eval": "(() => { const s = document.createElement('style'); s.textContent = '[data-orbit-2026-host]:has([data-match-confirm]){display:none!important}'; document.head.appendChild(s); })()",
+     "wait": 300
+    }
+   ]
+  },
+  {
+   "id": "W-NS-EVD-AM09L",
+   "app": "/app/events/fx-event/after?nsfx=done",
+   "design": "new-style/ja-web-mobile_2026-11-30/events-detail-mobile.html",
+   "board-index": 114,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "12-06 人脈に追加（完了） · 手机 · 浅色",
+   "steps": [
+    {
+     "eval": "(() => { const s = document.createElement('style'); s.textContent = '[data-orbit-2026-host]:has([data-match-confirm]){display:none!important}'; document.head.appendChild(s); })()",
+     "wait": 300
+    }
+   ]
   }
  ]
 }

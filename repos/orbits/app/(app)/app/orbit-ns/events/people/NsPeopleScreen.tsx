@@ -110,7 +110,7 @@ function PeopleView({ vm, data, design = false }: { vm: NsPeopleVM; data?: Event
   const desktop = (
     <>
       <Back href={back} label={vm.backLabel} />
-      <Ph title={t(PPX.title)} sub={t(PPX.publicOnly)} acts={vm.bulk ? <span className="btnS"><I n="users" />{t(PPX.bulk)}</span> : undefined} />
+      <Ph title={t(PPX.title)} sub={t(PPX.publicOnly)} />
       {vm.locked ? <div className="card ev2-empty"><div className="none2"><I n="lock" /><b>{t(vm.locked)}</b></div></div> : (
         <>
           <div className="ptabs"><span className="seg3">{segs.map(([k, l, n]) => <span key={k} className={filter === k ? "on" : ""} {...go(() => { setFilter(k); setPage(0); })}>{t(l)} <i><NsCountSkeleton loading={false} sample="00">{n}</NsCountSkeleton></i></span>)}</span><span className="sp" /><div className="tb">{search}</div></div>
