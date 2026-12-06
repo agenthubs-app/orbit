@@ -1,6 +1,6 @@
 # 自托管运维交接（selfhost-02）
 
-本目录提供自托管代码与本地验收方案。本批不连接 Vercel、Neon、orbit-tokyo 或真 COS，不读取生产密钥，不发布或切流。验证版本、审计逐条表、证据和提交边界见 [REPORT.md](REPORT.md)。本地完整操作见 [e2e/README.md](e2e/README.md)。
+本目录提供自托管代码与验收方案。selfhost-02 的本地验收见 [REPORT.md](REPORT.md)；selfhost-04 已在隔离试运行服务器接入真 COS，公网复测与证据见 [TRIAL-REPORT.md](TRIAL-REPORT.md)。这些结果不构成生产发布或切流授权。本地完整操作见 [e2e/README.md](e2e/README.md)。
 
 ## 已接通的运行路径
 
