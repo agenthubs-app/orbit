@@ -23,8 +23,8 @@
             76
           ],
           "app": [
-            752.0,
-            76.0
+            752,
+            76
           ]
         }
       ],
@@ -72,12 +72,12 @@
         {
           "name": "bar",
           "design": [
-            1018.0,
-            76.0
+            1018,
+            76
           ],
           "app": [
-            752.0,
-            76.0
+            752,
+            76
           ]
         }
       ],
@@ -94,11 +94,11 @@
           "name": "page",
           "design": [
             694,
-            250.0
+            250
           ],
           "app": [
-            444.0,
-            250.0
+            444,
+            250
           ]
         }
       ],
@@ -136,11 +136,11 @@
           "name": "bar",
           "design": [
             1155,
-            120.0
+            120
           ],
           "app": [
-            708.0,
-            120.0
+            708,
+            120
           ]
         }
       ],
@@ -201,11 +201,11 @@
           "name": "page",
           "design": [
             694,
-            230.0
+            230
           ],
           "app": [
-            502.0,
-            230.0
+            502,
+            230
           ]
         }
       ],
@@ -243,22 +243,22 @@
           "name": "page",
           "design": [
             44,
-            650
+            630
           ],
           "app": [
             47,
-            650
+            630
           ]
         },
         {
           "name": "bar",
           "design": [
-            2368.0,
-            102.0
+            2320,
+            150
           ],
           "app": [
-            726.0,
-            102.0
+            678,
+            150
           ]
         }
       ],
@@ -275,11 +275,11 @@
           "name": "page",
           "design": [
             694,
-            500
+            480
           ],
           "app": [
             197,
-            500
+            480
           ]
         }
       ],
@@ -296,11 +296,11 @@
           "name": "page",
           "design": [
             1194,
-            500
+            480
           ],
           "app": [
             197,
-            500
+            480
           ]
         }
       ],
@@ -317,11 +317,11 @@
           "name": "page",
           "design": [
             1694,
-            500
+            480
           ],
           "app": [
             197,
-            500
+            480
           ]
         }
       ],
@@ -338,11 +338,11 @@
           "name": "page",
           "design": [
             2194,
-            126.0
+            110
           ],
           "app": [
-            568.0,
-            126.0
+            568,
+            110
           ]
         }
       ],
@@ -359,22 +359,22 @@
           "name": "page",
           "design": [
             44,
-            650
+            630
           ],
           "app": [
             47,
-            650
+            630
           ]
         },
         {
           "name": "bar",
           "design": [
-            2492.0,
-            102.0
+            2444,
+            150
           ],
           "app": [
-            726.0,
-            102.0
+            678,
+            150
           ]
         }
       ],
@@ -391,11 +391,11 @@
           "name": "page",
           "design": [
             694,
-            500
+            480
           ],
           "app": [
             197,
-            500
+            480
           ]
         }
       ],
@@ -412,11 +412,11 @@
           "name": "page",
           "design": [
             1194,
-            500
+            480
           ],
           "app": [
             197,
-            500
+            480
           ]
         }
       ],
@@ -433,11 +433,11 @@
           "name": "page",
           "design": [
             1694,
-            500
+            480
           ],
           "app": [
             197,
-            500
+            480
           ]
         }
       ],
@@ -454,11 +454,11 @@
           "name": "page",
           "design": [
             2194,
-            250.0
+            234
           ],
           "app": [
-            444.0,
-            250.0
+            444,
+            234
           ]
         }
       ],
@@ -475,22 +475,22 @@
           "name": "page",
           "design": [
             44,
-            650
+            612
           ],
           "app": [
             47,
-            650
+            612
           ]
         },
         {
           "name": "bar",
           "design": [
-            2448.0,
-            120.0
+            2400,
+            168
           ],
           "app": [
-            708.0,
-            120.0
+            660,
+            168
           ]
         }
       ],
@@ -507,11 +507,11 @@
           "name": "page",
           "design": [
             694,
-            500
+            463
           ],
           "app": [
             197,
-            500
+            463
           ]
         }
       ],
@@ -528,11 +528,11 @@
           "name": "page",
           "design": [
             1194,
-            500
+            463
           ],
           "app": [
             197,
-            500
+            463
           ]
         }
       ],
@@ -549,11 +549,11 @@
           "name": "page",
           "design": [
             1694,
-            500
+            463
           ],
           "app": [
             197,
-            500
+            463
           ]
         }
       ],
@@ -570,11 +570,11 @@
           "name": "page",
           "design": [
             2194,
-            224.0
+            190
           ],
           "app": [
-            470.0,
-            224.0
+            470,
+            190
           ]
         }
       ],
@@ -1026,6 +1026,260 @@
       ],
       "design": "task-detail-mobile.html",
       "board": "b60",
+      "wait": 12000,
+      "designSnap": true
+    },
+    {
+      "id": "rev-58",
+      "path": "/showcase/ns/task-plan-review?board=58",
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            44,
+            670
+          ],
+          "app": [
+            47,
+            670
+          ]
+        },
+        {
+          "name": "bar",
+          "design": [
+            1040,
+            102
+          ],
+          "app": [
+            726,
+            102
+          ]
+        }
+      ],
+      "design": "task-detail-mobile.html",
+      "board": "b58",
+      "wait": 12000,
+      "designSnap": true
+    },
+    {
+      "id": "rev-58-scroll-1",
+      "path": "/showcase/ns/task-plan-review?board=58&y=301",
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            714,
+            300
+          ],
+          "app": [
+            416,
+            300
+          ]
+        }
+      ],
+      "design": "task-detail-mobile.html",
+      "board": "b58",
+      "wait": 12000,
+      "designSnap": true
+    },
+    {
+      "id": "rev-59",
+      "path": "/showcase/ns/task-plan-review?board=59",
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            44,
+            650
+          ],
+          "app": [
+            47,
+            650
+          ]
+        },
+        {
+          "name": "bar",
+          "design": [
+            925,
+            124
+          ],
+          "app": [
+            704,
+            124
+          ]
+        }
+      ],
+      "design": "task-detail-mobile.html",
+      "board": "b59",
+      "wait": 12000,
+      "designSnap": true
+    },
+    {
+      "id": "rev-59-scroll-1",
+      "path": "/showcase/ns/task-plan-review?board=59&y=208",
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            694,
+            205
+          ],
+          "app": [
+            489,
+            205
+          ]
+        }
+      ],
+      "design": "task-detail-mobile.html",
+      "board": "b59",
+      "wait": 12000,
+      "designSnap": true
+    },
+    {
+      "id": "rev-61",
+      "path": "/showcase/ns/task-plan-review?board=61",
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            44,
+            650
+          ],
+          "app": [
+            47,
+            650
+          ]
+        },
+        {
+          "name": "bar",
+          "design": [
+            768,
+            76
+          ],
+          "app": [
+            752,
+            76
+          ]
+        }
+      ],
+      "design": "task-detail-mobile.html",
+      "board": "b61",
+      "wait": 12000,
+      "designSnap": true
+    },
+    {
+      "id": "edit-62",
+      "path": "/showcase/ns/task-plan-edit?board=62",
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            44,
+            670
+          ],
+          "app": [
+            47,
+            670
+          ]
+        },
+        {
+          "name": "bar",
+          "design": [
+            1769,
+            102
+          ],
+          "app": [
+            726,
+            102
+          ]
+        }
+      ],
+      "design": "task-detail-mobile.html",
+      "board": "b62",
+      "wait": 12000,
+      "designSnap": true
+    },
+    {
+      "id": "edit-62-scroll-1",
+      "path": "/showcase/ns/task-plan-edit?board=62&y=500",
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            714,
+            500
+          ],
+          "app": [
+            217,
+            500
+          ]
+        }
+      ],
+      "design": "task-detail-mobile.html",
+      "board": "b62",
+      "wait": 12000,
+      "designSnap": true
+    },
+    {
+      "id": "edit-62-scroll-2",
+      "path": "/showcase/ns/task-plan-edit?board=62&y=1000",
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            1214,
+            500
+          ],
+          "app": [
+            217,
+            500
+          ]
+        }
+      ],
+      "design": "task-detail-mobile.html",
+      "board": "b62",
+      "wait": 12000,
+      "designSnap": true
+    },
+    {
+      "id": "edit-62-scroll-3",
+      "path": "/showcase/ns/task-plan-edit?board=62&y=1030",
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            1714,
+            39
+          ],
+          "app": [
+            687,
+            39
+          ]
+        }
+      ],
+      "design": "task-detail-mobile.html",
+      "board": "b62",
+      "wait": 12000,
+      "designSnap": true
+    },
+    {
+      "id": "edit-63",
+      "path": "/showcase/ns/task-plan-edit?board=63",
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            44,
+            650
+          ],
+          "app": [
+            47,
+            650
+          ]
+        }
+      ],
+      "design": "task-detail-mobile.html",
+      "board": "b63",
       "wait": 12000,
       "designSnap": true
     }

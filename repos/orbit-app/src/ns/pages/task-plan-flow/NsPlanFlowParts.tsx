@@ -146,10 +146,12 @@ export function PremiseEditCard({vm,a,busy}:{vm:PremiseEditVM;a:PremiseActions;b
 }
 
 /** 画板 60：確定済み（确认卡 → 確定した方案 → この会話の記録 → 只读说明）。 */
+/** 画板 60 / 61 顶部「✓ 标题 + 一行说明」卡。 */
+export function CheckCard({title,note}:{title:string;note:string}){const {s,c}=useFlowStyles();return <PlanCard><View style={p.chkRow}><View style={[p.chkCircle,{backgroundColor:c.acc}]}><Check/></View><FlowText style={[s.grow,{fontSize:12,lineHeight:18,color:c.ink2}]}><FlowText style={{fontSize:12,lineHeight:18,fontWeight:'600',color:c.ink}}>{title}</FlowText>{'\n'}{note}</FlowText></View></PlanCard>;}
 export function PlannedCards({vm}:{vm:PlannedVM}){
  const {s,c}=useFlowStyles(),t=useT();
  return <>
-  <PlanCard><View style={p.chkRow}><View style={[p.chkCircle,{backgroundColor:c.acc}]}><Check/></View><FlowText style={[s.grow,{fontSize:12,lineHeight:18,color:c.ink2}]}><FlowText style={{fontSize:12,lineHeight:18,fontWeight:'600',color:c.ink}}>{t('plannedTitle')}</FlowText>{'\n'}{vm.note}</FlowText></View></PlanCard>
+  <CheckCard title={t('plannedTitle')} note={vm.note}/>
   <PlanCard><PlanHead compact title={t('plannedPlan')}/><View><FlowText style={s.p14Bold}>{vm.conclusion}</FlowText></View>{vm.types.map(v=><View key={v.letter} style={p.typeRow}><PlanTypeIcon letter={v.letter}/><FlowText numberOfLines={1} style={[s.bold,s.grow]}>{v.name}</FlowText>{/* 右对齐的「n 人 · n 点」：CSS 落在 1/3pt 处，3x 实测右缘差 1 设备像素 */}<FlowText style={[s.fieldLabel,{transform:[{translateX:1/3}]}]}>{v.value}</FlowText></View>)}</PlanCard>
   {vm.history.length?<PlanCard><PlanHead title={t('historyTitle')}/><View>{vm.history.map(h=><View key={h.label} style={p.kv}><FlowText style={[p.kvLabel,{color:c.ink2}]}>{h.label}</FlowText><FlowText style={[s.body,s.grow]}>{h.value}</FlowText></View>)}</View></PlanCard>:null}
   <View style={{paddingHorizontal:14}}><FlowText style={s.p12}>{t('plannedReadOnly')}</FlowText></View>

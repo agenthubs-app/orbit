@@ -4,9 +4,10 @@ import {useIsFocused,useRouter} from 'expo-router';
 import type {PlanDraftView,PlanIntakeView} from '../../../api/contract/plan-v2';
 import {useOrbitApiBaseUrl} from '../../../api/ApiBaseUrlProvider';
 import {useOrbitAuthSession} from '../../../api/AuthSessionProvider';
-import {planTaskSegmentHref} from '../../../api/compute/plan-href';
+import {planDraftEditHref,planTaskSegmentHref} from '../../../api/compute/plan-href';
 import {openMainTab} from '../../../components/shell-navigation';
 import {presentConfirm} from '../../../components/ui/feedback-requests';
+import {useToast} from '../../../components/ui/Toast';
 import {useOrbitLocale} from '../../../i18n/OrbitLocaleContext';
 import {useStandardCopy} from '../../../i18n/standard-copy';
 import {usePlanApi,type PlanResult} from '../../../screens/plan/plan-api';
@@ -22,7 +23,7 @@ import {bgLocalOf,flowAnswers,flowBackground,flowDraft,flowKnown,flowPlanned,flo
 type AddState={tab:'net'|'man';query:string;candidates:PlanMemberCandidate[]|null;results:ContactCandidate[]|null;failed:boolean;selected:string[];name:string;relation:PlanMemberRelation|null;caps:string[];otherOn:boolean;other:string;also:boolean};
 const ADD0:AddState={tab:'net',query:'',candidates:null,results:null,failed:false,selected:[],name:'',relation:null,caps:[],otherOn:false,other:'',also:false};
 export function NsPlanFlowScreen({intakeId}:{intakeId:string}){
- const api=usePlanApi(),router=useRouter(),auth=useOrbitAuthSession(),server=useOrbitApiBaseUrl(),focused=useIsFocused(),{language,t}=useOrbitLocale(),copy=useStandardCopy(),failureText=useFailureText();
+ const api=usePlanApi(),router=useRouter(),auth=useOrbitAuthSession(),server=useOrbitApiBaseUrl(),focused=useIsFocused(),{language,t}=useOrbitLocale(),copy=useStandardCopy(),failureText=useFailureText(),toast=useToast();
  const [intake,setIntake]=useState<PlanIntakeView|null>(null),[draft,setDraft]=useState<PlanDraftView|null>(null),[error,setError]=useState(''),[busy,setBusy]=useState(false),[failed,setFailed]=useState(false),[generating,setGenerating]=useState(false),[level,setLevel]=useState<number|null>(null),[answers,setAnswers]=useState<Record<string,AnswerDraft>>({}),[fixText,setFixText]=useState(''),[adjust,setAdjust]=useState<DraftAdjustState|null>(null),[editPremise,setEditPremise]=useState(false),[editing,setEditing]=useState<'me'|'team'|null>(null),[loadedScope,setLoadedScope]=useState('');
  const [local,setLocal]=useState<BgLocal|null>(null),[sheet,setSheet]=useState<'add'|'reopen'|'redo'|null>(null),[premiseRow,setPremiseRow]=useState<{key:string;option:string|null;text:string}|null>(null);
  const [add,setAdd]=useState<AddState>(ADD0),addKey=useRef<{fingerprint:string;key:string}|null>(null),addSeq=useRef(0),seen=useRef('');
@@ -82,6 +83,8 @@ export function NsPlanFlowScreen({intakeId}:{intakeId:string}){
  actions.bg={stance:v=>setLocal(p=>p&&{...p,stance:v}),wants:v=>setLocal(p=>p&&{...p,wants:v}),mode:m=>setLocal(p=>p&&{...p,mode:m}),toggleCap:(id,cap)=>setLocal(p=>p&&{...p,team:toggleCapability(p.team,id,cap)}),openAdd:()=>{setAdd(ADD0);addKey.current=null;setSheet('add');},editBlock:b=>{if(intake)setLocal(bgLocalOf(intake));setEditing(b);}};
  actions.confirmBlock=()=>void confirmBlock();actions.saveEdit=()=>void confirmBlock();actions.cancelEdit=cancelEdit;
  actions.reopen=()=>setSheet('reopen');actions.redo=()=>setSheet('redo');actions.makeDraft=()=>{setEditPremise(false);setPremiseRow(null);void makeDraft();};
+ // PF-APP2：初版「手動で編集」→ 手动编辑页；已用过 / 稿不是 open → Toast（画板 42–44 12-06 补）。
+ actions.manual=()=>{if(!draft)return;if(!draft.manualEditAvailable||draft.status!=='open'){toast.info(flowText(language,'manualUsedToast'));return;}router.push(planDraftEditHref('app',draft.draftId) as never);};
  actions.openPlan=()=>openMainTab(router,planTaskSegmentHref('app',intake?.planId??draft?.planId??undefined));
  actions.premise={row:key=>{const r=intake?.premise?.find(x=>x.key===key);if(!r)return;const value=r.guessed?'':r.value,picked=premiseOptions(kind,key,language).find(o=>value===o.label||value.startsWith(`${o.label} · `))??null;setPremiseRow({key,option:picked?.id??null,text:picked?value.slice(picked.label.length).replace(/^ · /u,''):value});},option:(key,id)=>setPremiseRow(p=>p&&p.key===key?{...p,option:p.option===id?null:id}:p),text:(key,text)=>setPremiseRow(p=>p&&p.key===key?{...p,text}:p),cancel:()=>setPremiseRow(null),apply:()=>{if(!premiseRow||!intake)return;const chosen=premiseOptions(kind,premiseRow.key,language).find(o=>o.id===premiseRow.option)?.label??null,value=[chosen,premiseRow.text.trim()||null].filter(Boolean).join(' · ');if(!value)return;void write(()=>api.premise(intakeId,premiseRow.key,value,newIdempotencyKey('premise')),v=>{applyIntake(v);setPremiseRow(null);setEditPremise(false);});}};
  actions.sheet={close:()=>setSheet(null),confirm:()=>{if(sheet==='redo'){setSheet(null);setPremiseRow(null);setEditPremise(true);return;}if(sheet==='reopen'){if(!intake)return;void write(()=>api.reopenBackground(intakeId,intake.updatedAt,newIdempotencyKey('reopen')),v=>{setSheet(null);setDraft(null);setAdjust(null);setFailed(false);applyIntake(v);});return;}void submitAdd();},tab:v=>setAdd(p=>({...p,tab:v})),query:v=>setAdd(p=>({...p,query:v})),pick:id=>setAdd(p=>({...p,selected:p.selected.includes(id)?p.selected.filter(x=>x!==id):p.selected.length>=PLAN_NETWORK_ADD_LIMIT?p.selected:[...p.selected,id]})),name:v=>setAdd(p=>({...p,name:v})),relation:r=>setAdd(p=>({...p,relation:r})),cap:c=>setAdd(p=>({...p,caps:p.caps.includes(c)?p.caps.filter(x=>x!==c):[...p.caps,c]})),otherToggle:()=>setAdd(p=>({...p,otherOn:!p.otherOn})),other:v=>setAdd(p=>({...p,other:v})),alsoNetwork:()=>setAdd(p=>({...p,also:!p.also}))};
