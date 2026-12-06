@@ -1,0 +1,827 @@
+{
+ "_note": "新风格 プランを作る（PF-WEB · task-detail 稿 #37–#44、#48–#56、#59 / 手机 37–44、49–57、60）像素门禁清单。演示数据 = 设计稿示例（shared/mock/ns-design/tasks-plan-flow.ts，ORBIT_REDESIGN_MOCK 含 ns-planGoal / ns-planFlow，非生产，不调接口不触发 AI）；流程页 intakeId=ns-design，?nsfx= 选画板。电脑稿浅 / 深是稿内切换（design-click theme2）。dev server 须开 ORBIT_NS=planGoal,planFlow。#57/#58/#60（方案を見直す）不在本批。",
+ "defaults": {
+  "app-origin": "http://localhost:3042",
+  "login": "qa@orbit.test",
+  "grid": 100,
+  "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])"
+ },
+ "sources": [
+  "repos/orbits/app/(app)/app/orbit-ns/**",
+  "repos/orbits/scripts/visual/compare-redesign.mjs",
+  "repos/orbits/scripts/visual/redesign-pixel-lib.mjs",
+  "repos/orbits/shared/mock/ns-design/tasks-plan-flow.ts"
+ ],
+ "views": [
+  {
+   "id": "W-NS-PF-GOALL",
+   "app": "/app/tasks?tab=plan&new=1",
+   "design": "new-style/ja-web-desktop_2026-11-29/task-detail-new-style.html",
+   "board-index": 36,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "プランを作る · ① 目標 · 电脑 #37 · 浅色"
+  },
+  {
+   "id": "W-NS-PF-GOALD",
+   "app": "/app/tasks?tab=plan&new=1",
+   "design": "new-style/ja-web-desktop_2026-11-29/task-detail-new-style.html",
+   "board-index": 36,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "note": "プランを作る · ① 目標 · 电脑 #37 · 深色（稿内切换）",
+   "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]"
+  },
+  {
+   "id": "W-NS-PF-MGOALL",
+   "app": "/app/tasks?tab=plan&new=1",
+   "design": "new-style/ja-web-mobile_2026-11-30/task-detail-mobile.html",
+   "board-index": 72,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "手机 プランを作る · ① 目標 · 37 · 浅色"
+  },
+  {
+   "id": "W-NS-PF-MGOALD",
+   "app": "/app/tasks?tab=plan&new=1",
+   "design": "new-style/ja-web-mobile_2026-11-30/task-detail-mobile.html",
+   "board-index": 73,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "手机 プランを作る · ① 目標 · 37 · 深色"
+  },
+  {
+   "id": "W-NS-PF-PURPOSEL",
+   "app": "/app/plans/flow/ns-design?nsfx=purpose",
+   "design": "new-style/ja-web-desktop_2026-11-29/task-detail-new-style.html",
+   "board-index": 37,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "プランを作る · 背景 · 目的 · 电脑 #38 · 浅色"
+  },
+  {
+   "id": "W-NS-PF-PURPOSED",
+   "app": "/app/plans/flow/ns-design?nsfx=purpose",
+   "design": "new-style/ja-web-desktop_2026-11-29/task-detail-new-style.html",
+   "board-index": 37,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "note": "プランを作る · 背景 · 目的 · 电脑 #38 · 深色（稿内切换）",
+   "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]"
+  },
+  {
+   "id": "W-NS-PF-MPURPOSEL",
+   "app": "/app/plans/flow/ns-design?nsfx=purpose",
+   "design": "new-style/ja-web-mobile_2026-11-30/task-detail-mobile.html",
+   "board-index": 74,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "手机 プランを作る · 背景 · 目的 · 38 · 浅色"
+  },
+  {
+   "id": "W-NS-PF-MPURPOSED",
+   "app": "/app/plans/flow/ns-design?nsfx=purpose",
+   "design": "new-style/ja-web-mobile_2026-11-30/task-detail-mobile.html",
+   "board-index": 75,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "手机 プランを作る · 背景 · 目的 · 38 · 深色"
+  },
+  {
+   "id": "W-NS-PF-QUESTIONSL",
+   "app": "/app/plans/flow/ns-design?nsfx=questions",
+   "design": "new-style/ja-web-desktop_2026-11-29/task-detail-new-style.html",
+   "board-index": 38,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "プランを作る · 質問 · 电脑 #39 · 浅色"
+  },
+  {
+   "id": "W-NS-PF-QUESTIONSD",
+   "app": "/app/plans/flow/ns-design?nsfx=questions",
+   "design": "new-style/ja-web-desktop_2026-11-29/task-detail-new-style.html",
+   "board-index": 38,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "note": "プランを作る · 質問 · 电脑 #39 · 深色（稿内切换）",
+   "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]"
+  },
+  {
+   "id": "W-NS-PF-MQUESTIONSL",
+   "app": "/app/plans/flow/ns-design?nsfx=questions",
+   "design": "new-style/ja-web-mobile_2026-11-30/task-detail-mobile.html",
+   "board-index": 76,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "手机 プランを作る · 質問 · 39 · 浅色"
+  },
+  {
+   "id": "W-NS-PF-MQUESTIONSD",
+   "app": "/app/plans/flow/ns-design?nsfx=questions",
+   "design": "new-style/ja-web-mobile_2026-11-30/task-detail-mobile.html",
+   "board-index": 77,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "手机 プランを作る · 質問 · 39 · 深色"
+  },
+  {
+   "id": "W-NS-PF-GENERATINGL",
+   "app": "/app/plans/flow/ns-design?nsfx=generating",
+   "design": "new-style/ja-web-desktop_2026-11-29/task-detail-new-style.html",
+   "board-index": 39,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "プランを作る · 初版 生成中 · 电脑 #40 · 浅色"
+  },
+  {
+   "id": "W-NS-PF-GENERATINGD",
+   "app": "/app/plans/flow/ns-design?nsfx=generating",
+   "design": "new-style/ja-web-desktop_2026-11-29/task-detail-new-style.html",
+   "board-index": 39,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "note": "プランを作る · 初版 生成中 · 电脑 #40 · 深色（稿内切换）",
+   "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]"
+  },
+  {
+   "id": "W-NS-PF-MGENERATINGL",
+   "app": "/app/plans/flow/ns-design?nsfx=generating",
+   "design": "new-style/ja-web-mobile_2026-11-30/task-detail-mobile.html",
+   "board-index": 78,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "手机 プランを作る · 初版 生成中 · 40 · 浅色"
+  },
+  {
+   "id": "W-NS-PF-MGENERATINGD",
+   "app": "/app/plans/flow/ns-design?nsfx=generating",
+   "design": "new-style/ja-web-mobile_2026-11-30/task-detail-mobile.html",
+   "board-index": 79,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "手机 プランを作る · 初版 生成中 · 40 · 深色"
+  },
+  {
+   "id": "W-NS-PF-FAILEDL",
+   "app": "/app/plans/flow/ns-design?nsfx=failed",
+   "design": "new-style/ja-web-desktop_2026-11-29/task-detail-new-style.html",
+   "board-index": 40,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "プランを作る · 初版 失敗 · 电脑 #41 · 浅色"
+  },
+  {
+   "id": "W-NS-PF-FAILEDD",
+   "app": "/app/plans/flow/ns-design?nsfx=failed",
+   "design": "new-style/ja-web-desktop_2026-11-29/task-detail-new-style.html",
+   "board-index": 40,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "note": "プランを作る · 初版 失敗 · 电脑 #41 · 深色（稿内切换）",
+   "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]"
+  },
+  {
+   "id": "W-NS-PF-MFAILEDL",
+   "app": "/app/plans/flow/ns-design?nsfx=failed",
+   "design": "new-style/ja-web-mobile_2026-11-30/task-detail-mobile.html",
+   "board-index": 80,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "手机 プランを作る · 初版 失敗 · 41 · 浅色"
+  },
+  {
+   "id": "W-NS-PF-MFAILEDD",
+   "app": "/app/plans/flow/ns-design?nsfx=failed",
+   "design": "new-style/ja-web-mobile_2026-11-30/task-detail-mobile.html",
+   "board-index": 81,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "手机 プランを作る · 初版 失敗 · 41 · 深色"
+  },
+  {
+   "id": "W-NS-PF-DRAFTL",
+   "app": "/app/plans/flow/ns-design?nsfx=draft",
+   "design": "new-style/ja-web-desktop_2026-11-29/task-detail-new-style.html",
+   "board-index": 41,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "プランを作る · 初版 · 电脑 #42 · 浅色"
+  },
+  {
+   "id": "W-NS-PF-DRAFTD",
+   "app": "/app/plans/flow/ns-design?nsfx=draft",
+   "design": "new-style/ja-web-desktop_2026-11-29/task-detail-new-style.html",
+   "board-index": 41,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "note": "プランを作る · 初版 · 电脑 #42 · 深色（稿内切换）",
+   "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]"
+  },
+  {
+   "id": "W-NS-PF-MDRAFTL",
+   "app": "/app/plans/flow/ns-design?nsfx=draft",
+   "design": "new-style/ja-web-mobile_2026-11-30/task-detail-mobile.html",
+   "board-index": 82,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "手机 プランを作る · 初版 · 42 · 浅色"
+  },
+  {
+   "id": "W-NS-PF-MDRAFTD",
+   "app": "/app/plans/flow/ns-design?nsfx=draft",
+   "design": "new-style/ja-web-mobile_2026-11-30/task-detail-mobile.html",
+   "board-index": 83,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "手机 プランを作る · 初版 · 42 · 深色"
+  },
+  {
+   "id": "W-NS-PF-FIXEDL",
+   "app": "/app/plans/flow/ns-design?nsfx=fixed",
+   "design": "new-style/ja-web-desktop_2026-11-29/task-detail-new-style.html",
+   "board-index": 42,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "プランを作る · AI 修正 1 回 · 电脑 #43 · 浅色"
+  },
+  {
+   "id": "W-NS-PF-FIXEDD",
+   "app": "/app/plans/flow/ns-design?nsfx=fixed",
+   "design": "new-style/ja-web-desktop_2026-11-29/task-detail-new-style.html",
+   "board-index": 42,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "note": "プランを作る · AI 修正 1 回 · 电脑 #43 · 深色（稿内切换）",
+   "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]"
+  },
+  {
+   "id": "W-NS-PF-MFIXEDL",
+   "app": "/app/plans/flow/ns-design?nsfx=fixed",
+   "design": "new-style/ja-web-mobile_2026-11-30/task-detail-mobile.html",
+   "board-index": 84,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "手机 プランを作る · AI 修正 1 回 · 43 · 浅色"
+  },
+  {
+   "id": "W-NS-PF-MFIXEDD",
+   "app": "/app/plans/flow/ns-design?nsfx=fixed",
+   "design": "new-style/ja-web-mobile_2026-11-30/task-detail-mobile.html",
+   "board-index": 85,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "手机 プランを作る · AI 修正 1 回 · 43 · 深色"
+  },
+  {
+   "id": "W-NS-PF-USEDL",
+   "app": "/app/plans/flow/ns-design?nsfx=used",
+   "design": "new-style/ja-web-desktop_2026-11-29/task-detail-new-style.html",
+   "board-index": 43,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "プランを作る · AI 修正 使い切り · 电脑 #44 · 浅色"
+  },
+  {
+   "id": "W-NS-PF-USEDD",
+   "app": "/app/plans/flow/ns-design?nsfx=used",
+   "design": "new-style/ja-web-desktop_2026-11-29/task-detail-new-style.html",
+   "board-index": 43,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "note": "プランを作る · AI 修正 使い切り · 电脑 #44 · 深色（稿内切换）",
+   "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]"
+  },
+  {
+   "id": "W-NS-PF-MUSEDL",
+   "app": "/app/plans/flow/ns-design?nsfx=used",
+   "design": "new-style/ja-web-mobile_2026-11-30/task-detail-mobile.html",
+   "board-index": 86,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "手机 プランを作る · AI 修正 使い切り · 44 · 浅色"
+  },
+  {
+   "id": "W-NS-PF-MUSEDD",
+   "app": "/app/plans/flow/ns-design?nsfx=used",
+   "design": "new-style/ja-web-mobile_2026-11-30/task-detail-mobile.html",
+   "board-index": 87,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "手机 プランを作る · AI 修正 使い切り · 44 · 深色"
+  },
+  {
+   "id": "W-NS-PF-MEL",
+   "app": "/app/plans/flow/ns-design?nsfx=me",
+   "design": "new-style/ja-web-desktop_2026-11-29/task-detail-new-style.html",
+   "board-index": 47,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "プランを作る · 背景 · わたし · 电脑 #48 · 浅色"
+  },
+  {
+   "id": "W-NS-PF-MED",
+   "app": "/app/plans/flow/ns-design?nsfx=me",
+   "design": "new-style/ja-web-desktop_2026-11-29/task-detail-new-style.html",
+   "board-index": 47,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "note": "プランを作る · 背景 · わたし · 电脑 #48 · 深色（稿内切换）",
+   "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]"
+  },
+  {
+   "id": "W-NS-PF-MMEL",
+   "app": "/app/plans/flow/ns-design?nsfx=me",
+   "design": "new-style/ja-web-mobile_2026-11-30/task-detail-mobile.html",
+   "board-index": 96,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "手机 プランを作る · 背景 · わたし · 49 · 浅色"
+  },
+  {
+   "id": "W-NS-PF-MMED",
+   "app": "/app/plans/flow/ns-design?nsfx=me",
+   "design": "new-style/ja-web-mobile_2026-11-30/task-detail-mobile.html",
+   "board-index": 97,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "手机 プランを作る · 背景 · わたし · 49 · 深色"
+  },
+  {
+   "id": "W-NS-PF-MEEDITL",
+   "app": "/app/plans/flow/ns-design?nsfx=meEdit",
+   "design": "new-style/ja-web-desktop_2026-11-29/task-detail-new-style.html",
+   "board-index": 48,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "プランを作る · わたし 再編集 · 电脑 #49 · 浅色"
+  },
+  {
+   "id": "W-NS-PF-MEEDITD",
+   "app": "/app/plans/flow/ns-design?nsfx=meEdit",
+   "design": "new-style/ja-web-desktop_2026-11-29/task-detail-new-style.html",
+   "board-index": 48,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "note": "プランを作る · わたし 再編集 · 电脑 #49 · 深色（稿内切换）",
+   "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]"
+  },
+  {
+   "id": "W-NS-PF-MMEEDITL",
+   "app": "/app/plans/flow/ns-design?nsfx=meEdit",
+   "design": "new-style/ja-web-mobile_2026-11-30/task-detail-mobile.html",
+   "board-index": 98,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "手机 プランを作る · わたし 再編集 · 50 · 浅色"
+  },
+  {
+   "id": "W-NS-PF-MMEEDITD",
+   "app": "/app/plans/flow/ns-design?nsfx=meEdit",
+   "design": "new-style/ja-web-mobile_2026-11-30/task-detail-mobile.html",
+   "board-index": 99,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "手机 プランを作る · わたし 再編集 · 50 · 深色"
+  },
+  {
+   "id": "W-NS-PF-TEAML",
+   "app": "/app/plans/flow/ns-design?nsfx=team",
+   "design": "new-style/ja-web-desktop_2026-11-29/task-detail-new-style.html",
+   "board-index": 49,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "プランを作る · 背景 · チーム · 电脑 #50 · 浅色"
+  },
+  {
+   "id": "W-NS-PF-TEAMD",
+   "app": "/app/plans/flow/ns-design?nsfx=team",
+   "design": "new-style/ja-web-desktop_2026-11-29/task-detail-new-style.html",
+   "board-index": 49,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "note": "プランを作る · 背景 · チーム · 电脑 #50 · 深色（稿内切换）",
+   "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]"
+  },
+  {
+   "id": "W-NS-PF-MTEAML",
+   "app": "/app/plans/flow/ns-design?nsfx=team",
+   "design": "new-style/ja-web-mobile_2026-11-30/task-detail-mobile.html",
+   "board-index": 100,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "手机 プランを作る · 背景 · チーム · 51 · 浅色"
+  },
+  {
+   "id": "W-NS-PF-MTEAMD",
+   "app": "/app/plans/flow/ns-design?nsfx=team",
+   "design": "new-style/ja-web-mobile_2026-11-30/task-detail-mobile.html",
+   "board-index": 101,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "手机 プランを作る · 背景 · チーム · 51 · 深色"
+  },
+  {
+   "id": "W-NS-PF-ADDNETL",
+   "app": "/app/plans/flow/ns-design?nsfx=addNet",
+   "design": "new-style/ja-web-desktop_2026-11-29/task-detail-new-style.html",
+   "board-index": 50,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "プランを作る · メンバー追加 · 人脈 · 电脑 #51 · 浅色"
+  },
+  {
+   "id": "W-NS-PF-ADDNETD",
+   "app": "/app/plans/flow/ns-design?nsfx=addNet",
+   "design": "new-style/ja-web-desktop_2026-11-29/task-detail-new-style.html",
+   "board-index": 50,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "note": "プランを作る · メンバー追加 · 人脈 · 电脑 #51 · 深色（稿内切换）",
+   "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]"
+  },
+  {
+   "id": "W-NS-PF-MADDNETL",
+   "app": "/app/plans/flow/ns-design?nsfx=addNet",
+   "design": "new-style/ja-web-mobile_2026-11-30/task-detail-mobile.html",
+   "board-index": 102,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "手机 プランを作る · メンバー追加 · 人脈 · 52 · 浅色"
+  },
+  {
+   "id": "W-NS-PF-MADDNETD",
+   "app": "/app/plans/flow/ns-design?nsfx=addNet",
+   "design": "new-style/ja-web-mobile_2026-11-30/task-detail-mobile.html",
+   "board-index": 103,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "手机 プランを作る · メンバー追加 · 人脈 · 52 · 深色"
+  },
+  {
+   "id": "W-NS-PF-ADDMANL",
+   "app": "/app/plans/flow/ns-design?nsfx=addMan",
+   "design": "new-style/ja-web-desktop_2026-11-29/task-detail-new-style.html",
+   "board-index": 51,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "プランを作る · メンバー追加 · 手入力 · 电脑 #52 · 浅色"
+  },
+  {
+   "id": "W-NS-PF-ADDMAND",
+   "app": "/app/plans/flow/ns-design?nsfx=addMan",
+   "design": "new-style/ja-web-desktop_2026-11-29/task-detail-new-style.html",
+   "board-index": 51,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "note": "プランを作る · メンバー追加 · 手入力 · 电脑 #52 · 深色（稿内切换）",
+   "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]"
+  },
+  {
+   "id": "W-NS-PF-MADDMANL",
+   "app": "/app/plans/flow/ns-design?nsfx=addMan",
+   "design": "new-style/ja-web-mobile_2026-11-30/task-detail-mobile.html",
+   "board-index": 104,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "手机 プランを作る · メンバー追加 · 手入力 · 53 · 浅色"
+  },
+  {
+   "id": "W-NS-PF-MADDMAND",
+   "app": "/app/plans/flow/ns-design?nsfx=addMan",
+   "design": "new-style/ja-web-mobile_2026-11-30/task-detail-mobile.html",
+   "board-index": 105,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "手机 プランを作る · メンバー追加 · 手入力 · 53 · 深色"
+  },
+  {
+   "id": "W-NS-PF-TEAMEDITL",
+   "app": "/app/plans/flow/ns-design?nsfx=teamEdit",
+   "design": "new-style/ja-web-desktop_2026-11-29/task-detail-new-style.html",
+   "board-index": 52,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "プランを作る · チーム 再編集 · 电脑 #53 · 浅色"
+  },
+  {
+   "id": "W-NS-PF-TEAMEDITD",
+   "app": "/app/plans/flow/ns-design?nsfx=teamEdit",
+   "design": "new-style/ja-web-desktop_2026-11-29/task-detail-new-style.html",
+   "board-index": 52,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "note": "プランを作る · チーム 再編集 · 电脑 #53 · 深色（稿内切换）",
+   "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]"
+  },
+  {
+   "id": "W-NS-PF-MTEAMEDITL",
+   "app": "/app/plans/flow/ns-design?nsfx=teamEdit",
+   "design": "new-style/ja-web-mobile_2026-11-30/task-detail-mobile.html",
+   "board-index": 106,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "手机 プランを作る · チーム 再編集 · 54 · 浅色"
+  },
+  {
+   "id": "W-NS-PF-MTEAMEDITD",
+   "app": "/app/plans/flow/ns-design?nsfx=teamEdit",
+   "design": "new-style/ja-web-mobile_2026-11-30/task-detail-mobile.html",
+   "board-index": 107,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "手机 プランを作る · チーム 再編集 · 54 · 深色"
+  },
+  {
+   "id": "W-NS-PF-REOPENL",
+   "app": "/app/plans/flow/ns-design?nsfx=reopen",
+   "design": "new-style/ja-web-desktop_2026-11-29/task-detail-new-style.html",
+   "board-index": 53,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "プランを作る · 背景を直す 確認 · 电脑 #54 · 浅色"
+  },
+  {
+   "id": "W-NS-PF-REOPEND",
+   "app": "/app/plans/flow/ns-design?nsfx=reopen",
+   "design": "new-style/ja-web-desktop_2026-11-29/task-detail-new-style.html",
+   "board-index": 53,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "note": "プランを作る · 背景を直す 確認 · 电脑 #54 · 深色（稿内切换）",
+   "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]"
+  },
+  {
+   "id": "W-NS-PF-MREOPENL",
+   "app": "/app/plans/flow/ns-design?nsfx=reopen",
+   "design": "new-style/ja-web-mobile_2026-11-30/task-detail-mobile.html",
+   "board-index": 108,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "手机 プランを作る · 背景を直す 確認 · 55 · 浅色"
+  },
+  {
+   "id": "W-NS-PF-MREOPEND",
+   "app": "/app/plans/flow/ns-design?nsfx=reopen",
+   "design": "new-style/ja-web-mobile_2026-11-30/task-detail-mobile.html",
+   "board-index": 109,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "手机 プランを作る · 背景を直す 確認 · 55 · 深色"
+  },
+  {
+   "id": "W-NS-PF-PREMISEL",
+   "app": "/app/plans/flow/ns-design?nsfx=premise",
+   "design": "new-style/ja-web-desktop_2026-11-29/task-detail-new-style.html",
+   "board-index": 54,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "プランを作る · 前提を直す · 电脑 #55 · 浅色"
+  },
+  {
+   "id": "W-NS-PF-PREMISED",
+   "app": "/app/plans/flow/ns-design?nsfx=premise",
+   "design": "new-style/ja-web-desktop_2026-11-29/task-detail-new-style.html",
+   "board-index": 54,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "note": "プランを作る · 前提を直す · 电脑 #55 · 深色（稿内切换）",
+   "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]"
+  },
+  {
+   "id": "W-NS-PF-MPREMISEL",
+   "app": "/app/plans/flow/ns-design?nsfx=premise",
+   "design": "new-style/ja-web-mobile_2026-11-30/task-detail-mobile.html",
+   "board-index": 110,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "手机 プランを作る · 前提を直す · 56 · 浅色"
+  },
+  {
+   "id": "W-NS-PF-MPREMISED",
+   "app": "/app/plans/flow/ns-design?nsfx=premise",
+   "design": "new-style/ja-web-mobile_2026-11-30/task-detail-mobile.html",
+   "board-index": 111,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "手机 プランを作る · 前提を直す · 56 · 深色"
+  },
+  {
+   "id": "W-NS-PF-DISCARDL",
+   "app": "/app/plans/flow/ns-design?nsfx=discard",
+   "design": "new-style/ja-web-desktop_2026-11-29/task-detail-new-style.html",
+   "board-index": 55,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "プランを作る · 案を破棄 確認 · 电脑 #56 · 浅色"
+  },
+  {
+   "id": "W-NS-PF-DISCARDD",
+   "app": "/app/plans/flow/ns-design?nsfx=discard",
+   "design": "new-style/ja-web-desktop_2026-11-29/task-detail-new-style.html",
+   "board-index": 55,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "note": "プランを作る · 案を破棄 確認 · 电脑 #56 · 深色（稿内切换）",
+   "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]"
+  },
+  {
+   "id": "W-NS-PF-MDISCARDL",
+   "app": "/app/plans/flow/ns-design?nsfx=discard",
+   "design": "new-style/ja-web-mobile_2026-11-30/task-detail-mobile.html",
+   "board-index": 112,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "手机 プランを作る · 案を破棄 確認 · 57 · 浅色"
+  },
+  {
+   "id": "W-NS-PF-MDISCARDD",
+   "app": "/app/plans/flow/ns-design?nsfx=discard",
+   "design": "new-style/ja-web-mobile_2026-11-30/task-detail-mobile.html",
+   "board-index": 113,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "手机 プランを作る · 案を破棄 確認 · 57 · 深色"
+  },
+  {
+   "id": "W-NS-PF-PLANNEDL",
+   "app": "/app/plans/flow/ns-design?nsfx=planned",
+   "design": "new-style/ja-web-desktop_2026-11-29/task-detail-new-style.html",
+   "board-index": 58,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "プランを作る · 確定済み · 电脑 #59 · 浅色"
+  },
+  {
+   "id": "W-NS-PF-PLANNEDD",
+   "app": "/app/plans/flow/ns-design?nsfx=planned",
+   "design": "new-style/ja-web-desktop_2026-11-29/task-detail-new-style.html",
+   "board-index": 58,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "note": "プランを作る · 確定済み · 电脑 #59 · 深色（稿内切换）",
+   "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]"
+  },
+  {
+   "id": "W-NS-PF-MPLANNEDL",
+   "app": "/app/plans/flow/ns-design?nsfx=planned",
+   "design": "new-style/ja-web-mobile_2026-11-30/task-detail-mobile.html",
+   "board-index": 118,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "手机 プランを作る · 確定済み · 60 · 浅色"
+  },
+  {
+   "id": "W-NS-PF-MPLANNEDD",
+   "app": "/app/plans/flow/ns-design?nsfx=planned",
+   "design": "new-style/ja-web-mobile_2026-11-30/task-detail-mobile.html",
+   "board-index": 119,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "手机 プランを作る · 確定済み · 60 · 深色"
+  }
+ ]
+}

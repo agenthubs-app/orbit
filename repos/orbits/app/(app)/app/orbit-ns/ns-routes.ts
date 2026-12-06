@@ -78,6 +78,10 @@ export const NS_PAGES = {
   taskPlan: /^\/app\/tasks\/?$/u,
   planType: /^\/app\/plans\/(?!(?:flow|drafts|legacy)(?:\/|$))[^/]+\/types\/[^/]+\/?$/u,
   planDone: /^\/app\/plans\/(?!(?:flow|drafts|legacy)(?:\/|$))[^/]+\/done\/?$/u,
+  // プランを作る（PF-WEB · task-detail 稿 #37–#44、#48–#56、#59 / 手机 37–44、49–57、60）：① 目標 = /app/tasks?tab=plan&new=1（NS_OLD_WHEN 分开）、
+  // ②–④ 流程 = /app/plans/flow/<intakeId>。&legacy=1 = 旧页面（新稿没画的：目标上限、旧版 v2 草稿）。
+  planGoal: /^\/app\/tasks\/?$/u,
+  planFlow: /^\/app\/plans\/flow\/[^/]+\/?$/u,
   // NSW4-E part 3（task-detail 稿 #7 / 手机 8、#46 / 手机 48）：カレンダー「予定を追加」（?tab=calendar&new=1）与 メモ「メモを追加 / 編集」（?tab=memo&new=1 · &edit=1&memo=<id>）
   // = 新页面 + 浮层打开（由 NS_OLD_WHEN 分开：taskCalendar / taskMemo 只管不带这些参数的页签）。
   taskCalendarAdd: /^\/app\/tasks\/?$/u,
@@ -104,7 +108,7 @@ export const NS_PAGES = {
 export type NsPageKey = keyof typeof NS_PAGES;
 
 /** 已接好真实数据的页面。没接好的页面只在本机演示数据下（非生产 + ORBIT_REDESIGN_MOCK 含 ns-<键>）开新风格，绝不给真实用户看演示数据。 */
-const NS_LIVE_READY: ReadonlySet<NsPageKey> = new Set(["network", "home", "events", "tasks", "inbox", "agent", "contact", "analysis", "drill", "scan", "scanBatch", "add", "import", "importBatch", "suggestions", "eventGoing", "eventAssess", "eventDetail", "eventRegister", "eventLive", "eventPrep", "eventPeople", "eventAfter", "taskCalendar", "taskMemo", "taskDetail", "settingsPermissions", "organizerPublic", "authLanding", "authLogin", "authSignup", "authForgot", "authReset", "verifyEmail", "onboarding", "start", "taskPlan", "planType", "planDone", "settingsPlan", "taskCalendarAdd", "taskMemoEdit", "settings", "profile", "settingsTaskList", "settingsTaskCreate", "settingsIntegrations", "settingsAgent", "settingsNotificationPrefs", "settingsAppearance", "settingsSchedule", "settingsIorbit", "settingsAccount", "settingsDelete", "settingsPending", "settingsDeleted", "settingsHelp",
+const NS_LIVE_READY: ReadonlySet<NsPageKey> = new Set(["network", "home", "events", "tasks", "inbox", "agent", "contact", "analysis", "drill", "scan", "scanBatch", "add", "import", "importBatch", "suggestions", "eventGoing", "eventAssess", "eventDetail", "eventRegister", "eventLive", "eventPrep", "eventPeople", "eventAfter", "taskCalendar", "taskMemo", "taskDetail", "settingsPermissions", "organizerPublic", "authLanding", "authLogin", "authSignup", "authForgot", "authReset", "verifyEmail", "onboarding", "start", "taskPlan", "planType", "planDone", "planGoal", "planFlow", "settingsPlan", "taskCalendarAdd", "taskMemoEdit", "settings", "profile", "settingsTaskList", "settingsTaskCreate", "settingsIntegrations", "settingsAgent", "settingsNotificationPrefs", "settingsAppearance", "settingsSchedule", "settingsIorbit", "settingsAccount", "settingsDelete", "settingsPending", "settingsDeleted", "settingsHelp",
   // 12-01 用户：「没有真实用户，可以先开」——主办方 H1–H4 接真实数据后放开（H5 报告 / 共同运营仍只用示例数据）。
   "hostCenter", "hostNew", "hostEdit", "hostOps", "hostProfiles", "hostMatching", "hostPeople", "hostCheckin", "hostSetup",
   // 12-01：新风格 ⌘K（G2a / G2c）接真实搜索后放开。
@@ -140,6 +144,9 @@ const NS_OLD_WHEN: Partial<Record<NsPageKey, (search: URLSearchParams) => boolea
   import: (search) => search.get("method") === "event",
   // taskPlan（NSW4-E part 2）：只管 プラン 页签；目標入力（?new=1，プランを作る ① 本批未换新）仍走旧页面。
   taskPlan: (search) => search.get("tab") !== "plan" || search.has("new"),
+  // planGoal（PF-WEB）：只管 ?tab=plan&new=1；&legacy=1（目标上限等新稿没画的）仍旧页面。
+  planGoal: (search) => search.get("tab") !== "plan" || search.get("new") !== "1" || search.has("legacy"),
+  planFlow: (search) => search.has("legacy"),
   settingsProfileEditor: (search) => !search.has("edit") || !["edit", "error", "discard"].includes(search.get("nsfx") ?? "") || search.has("design"),
   // G1a: the settings-specific shared editor is pending; explicit edit links retain the legacy page and shell.
   profile: (search) => search.has("edit") || search.has("design"),
