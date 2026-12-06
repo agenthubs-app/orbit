@@ -5,8 +5,8 @@ import { withOrbitPrivateRoute } from "../../../src/components/OrbitRouteAccessB
 import { NsPlanFlowScreen } from "../../../src/ns/pages/task-plan-flow/NsPlanFlowScreen";
 
 // R23: the plan generation flow (Web /app/plans/flow/[intakeId]). Full screen, pushed
-// from below, no tab bar; online-only (docs/offline/page-inventory.md). C5 画板 38–44 起是新风格页；
-// 没画稿的状态由 NsPlanFlowScreen 内部退回旧 PlanFlowScreen。
+// from below, no tab bar; online-only (docs/offline/page-inventory.md). 新风格页（画板 37–44、49–57、60）；
+// 不认识的数据由 NsPlanFlowScreen 显示新风格的错误态，不再退回旧 PlanFlowScreen。
 function PlanFlowRoute() {
   const params = useLocalSearchParams<{ intakeId?: string | string[] }>();
   const intakeId = (Array.isArray(params.intakeId) ? params.intakeId[0] : params.intakeId) ?? "";

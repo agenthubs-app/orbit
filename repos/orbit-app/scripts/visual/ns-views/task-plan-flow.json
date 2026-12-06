@@ -19,8 +19,8 @@
         {
           "name": "bar",
           "design": [
-            1077.0,
-            76.0
+            1123,
+            76
           ],
           "app": [
             752.0,
@@ -35,17 +35,17 @@
     },
     {
       "id": "flow-37-scroll-1",
-      "path": "/showcase/ns/task-plan-flow?board=37&y=312.0",
+      "path": "/showcase/ns/task-plan-flow?board=37&y=358",
       "regions": [
         {
           "name": "page",
           "design": [
             694,
-            309.0
+            355
           ],
           "app": [
-            385.0,
-            309.0
+            339,
+            355
           ]
         }
       ],
@@ -149,7 +149,7 @@
       "wait": 12000,
       "designSnap": true,
       "designCss": "#b39 .m3.mw .mw-v { padding-bottom:150.5px !important; }",
-      "alignmentReason": "Footer-only comparison: add 0.5pt to the unmeasured background bottom padding (150\u2192150.5) so the reference actbar starts at integer y=1155; its contents, size, fonts and colours are unchanged. Main body uses the unmodified design."
+      "alignmentReason": "Footer-only comparison: add 0.5pt to the unmeasured background bottom padding (150→150.5) so the reference actbar starts at integer y=1155; its contents, size, fonts and colours are unchanged. Main body uses the unmodified design."
     },
     {
       "id": "flow-39-scroll-1",
@@ -580,6 +580,452 @@
       ],
       "design": "task-detail-mobile.html",
       "board": "b44",
+      "wait": 12000,
+      "designSnap": true
+    },
+    {
+      "id": "flow-49",
+      "path": "/showcase/ns/task-plan-flow?board=49",
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            44,
+            650
+          ],
+          "app": [
+            47,
+            650
+          ]
+        },
+        {
+          "name": "bar",
+          "design": [
+            1016,
+            76
+          ],
+          "app": [
+            752,
+            76
+          ]
+        }
+      ],
+      "design": "task-detail-mobile.html",
+      "board": "b49",
+      "wait": 12000,
+      "designSnap": true
+    },
+    {
+      "id": "flow-49-scroll-1",
+      "path": "/showcase/ns/task-plan-flow?board=49&y=251",
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            694,
+            248
+          ],
+          "app": [
+            446,
+            248
+          ]
+        }
+      ],
+      "design": "task-detail-mobile.html",
+      "board": "b49",
+      "wait": 12000,
+      "designSnap": true
+    },
+    {
+      "id": "flow-50",
+      "path": "/showcase/ns/task-plan-flow?board=50",
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            44,
+            650
+          ],
+          "app": [
+            47,
+            650
+          ]
+        },
+        {
+          "name": "bar",
+          "design": [
+            986,
+            102
+          ],
+          "app": [
+            726,
+            102
+          ]
+        }
+      ],
+      "design": "task-detail-mobile.html",
+      "board": "b50",
+      "wait": 12000,
+      "designSnap": true
+    },
+    {
+      "id": "flow-50-scroll-1",
+      "path": "/showcase/ns/task-plan-flow?board=50&y=247",
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            694,
+            244
+          ],
+          "app": [
+            450,
+            244
+          ]
+        }
+      ],
+      "design": "task-detail-mobile.html",
+      "board": "b50",
+      "wait": 12000,
+      "designSnap": true
+    },
+    {
+      "id": "flow-51",
+      "path": "/showcase/ns/task-plan-flow?board=51",
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            44,
+            650
+          ],
+          "app": [
+            47,
+            650
+          ]
+        },
+        {
+          "name": "bar",
+          "design": [
+            1209,
+            76
+          ],
+          "app": [
+            752,
+            76
+          ]
+        }
+      ],
+      "design": "task-detail-mobile.html",
+      "board": "b51",
+      "wait": 12000,
+      "designSnap": true
+    },
+    {
+      "id": "flow-51-scroll-1",
+      "path": "/showcase/ns/task-plan-flow?board=51&y=444",
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            694,
+            441
+          ],
+          "app": [
+            253,
+            441
+          ]
+        }
+      ],
+      "design": "task-detail-mobile.html",
+      "board": "b51",
+      "wait": 12000,
+      "designSnap": true
+    },
+    {
+      "id": "flow-52",
+      "path": "/showcase/ns/task-plan-flow?board=52",
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            44,
+            150
+          ],
+          "app": [
+            47,
+            150
+          ]
+        },
+        {
+          "name": "sheet",
+          "design": [
+            204,
+            640
+          ],
+          "app": [
+            204,
+            640
+          ]
+        }
+      ],
+      "design": "task-detail-mobile.html",
+      "board": "b52",
+      "wait": 12000,
+      "designSnap": true
+    },
+    {
+      "id": "flow-53",
+      "path": "/showcase/ns/task-plan-flow?board=53",
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            44,
+            150
+          ],
+          "app": [
+            47,
+            150
+          ]
+        },
+        {
+          "name": "sheet",
+          "design": [
+            171,
+            673
+          ],
+          "app": [
+            171,
+            673
+          ]
+        }
+      ],
+      "design": "task-detail-mobile.html",
+      "board": "b53",
+      "wait": 12000,
+      "designSnap": true
+    },
+    {
+      "id": "flow-54",
+      "path": "/showcase/ns/task-plan-flow?board=54",
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            44,
+            650
+          ],
+          "app": [
+            47,
+            650
+          ]
+        },
+        {
+          "name": "bar",
+          "design": [
+            1179,
+            102
+          ],
+          "app": [
+            726,
+            102
+          ]
+        }
+      ],
+      "design": "task-detail-mobile.html",
+      "board": "b54",
+      "wait": 12000,
+      "designSnap": true
+    },
+    {
+      "id": "flow-54-scroll-1",
+      "path": "/showcase/ns/task-plan-flow?board=54&y=440",
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            694,
+            437
+          ],
+          "app": [
+            257,
+            437
+          ]
+        }
+      ],
+      "design": "task-detail-mobile.html",
+      "board": "b54",
+      "wait": 12000,
+      "designSnap": true
+    },
+    {
+      "id": "flow-55",
+      "path": "/showcase/ns/task-plan-flow?board=55",
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            44,
+            150
+          ],
+          "app": [
+            47,
+            150
+          ]
+        },
+        {
+          "name": "sheet",
+          "design": [
+            564,
+            280
+          ],
+          "app": [
+            564,
+            280
+          ]
+        }
+      ],
+      "design": "task-detail-mobile.html",
+      "board": "b55",
+      "wait": 12000,
+      "designSnap": true
+    },
+    {
+      "id": "flow-56",
+      "path": "/showcase/ns/task-plan-flow?board=56",
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            44,
+            650
+          ],
+          "app": [
+            47,
+            650
+          ]
+        },
+        {
+          "name": "bar",
+          "design": [
+            818,
+            102
+          ],
+          "app": [
+            726,
+            102
+          ]
+        }
+      ],
+      "design": "task-detail-mobile.html",
+      "board": "b56",
+      "wait": 12000,
+      "designSnap": true
+    },
+    {
+      "id": "flow-56-scroll-1",
+      "path": "/showcase/ns/task-plan-flow?board=56&y=79",
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            694,
+            76
+          ],
+          "app": [
+            618,
+            76
+          ]
+        }
+      ],
+      "design": "task-detail-mobile.html",
+      "board": "b56",
+      "wait": 12000,
+      "designSnap": true
+    },
+    {
+      "id": "flow-57",
+      "path": "/showcase/ns/task-plan-flow?board=57",
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            44,
+            150
+          ],
+          "app": [
+            47,
+            150
+          ]
+        },
+        {
+          "name": "sheet",
+          "design": [
+            586,
+            258
+          ],
+          "app": [
+            586,
+            258
+          ]
+        }
+      ],
+      "design": "task-detail-mobile.html",
+      "board": "b57",
+      "wait": 12000,
+      "designSnap": true
+    },
+    {
+      "id": "flow-60",
+      "path": "/showcase/ns/task-plan-flow?board=60",
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            44,
+            650
+          ],
+          "app": [
+            47,
+            650
+          ]
+        },
+        {
+          "name": "bar",
+          "design": [
+            948,
+            76
+          ],
+          "app": [
+            752,
+            76
+          ]
+        }
+      ],
+      "design": "task-detail-mobile.html",
+      "board": "b60",
+      "wait": 12000,
+      "designSnap": true
+    },
+    {
+      "id": "flow-60-scroll-1",
+      "path": "/showcase/ns/task-plan-flow?board=60&y=183",
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            694,
+            180
+          ],
+          "app": [
+            514,
+            180
+          ]
+        }
+      ],
+      "design": "task-detail-mobile.html",
+      "board": "b60",
       "wait": 12000,
       "designSnap": true
     }

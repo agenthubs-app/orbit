@@ -1,9 +1,15 @@
 {
   "flow-37-scroll-1-light-page": {
-    "3": "[raster] 带 3，区域 y=270–360 设备像素；原始 3x 墨迹投影 dx=0、dy=0，逐文本/图标/形状的轮廓及四边界最大偏差 1 设备像素（≤1）。已检查浅深 triptych、实色和折行；不放行省略号、附件基线或标点挤压差异。原图 SHA256、量法和逐项结果见 task-plan-flow-raster-3x.json。"
+    "1": "[raster] 带 1，区域 y=90–180 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 7320/7360。逐项结果见 task-plan-flow-raster-3x-pfapp.json。",
+    "3": "[raster] 带 3，区域 y=270–360 设备像素；原始 3x 墨迹投影 dx=0、dy=0，逐文本/图标/形状的轮廓及四边界最大偏差 1 设备像素（≤1）。已检查浅深 triptych、实色和折行；不放行省略号、附件基线或标点挤压差异。原图 SHA256、量法和逐项结果见 task-plan-flow-raster-3x.json。",
+    "4": "[raster] 带 4，区域 y=360–450 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 3304/3305。逐项结果见 task-plan-flow-raster-3x-pfapp.json。",
+    "6": "[raster] 带 6，区域 y=540–630 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 7650/7612。逐项结果见 task-plan-flow-raster-3x-pfapp.json。"
   },
   "flow-37-scroll-1-dark-page": {
-    "3": "[raster] 带 3，区域 y=270–360 设备像素；原始 3x 墨迹投影 dx=0、dy=0，逐文本/图标/形状的轮廓及四边界最大偏差 1 设备像素（≤1）。已检查浅深 triptych、实色和折行；不放行省略号、附件基线或标点挤压差异。原图 SHA256、量法和逐项结果见 task-plan-flow-raster-3x.json。"
+    "1": "[raster] 带 1，区域 y=90–180 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 7379/7457。逐项结果见 task-plan-flow-raster-3x-pfapp.json。",
+    "3": "[raster] 带 3，区域 y=270–360 设备像素；原始 3x 墨迹投影 dx=0、dy=0，逐文本/图标/形状的轮廓及四边界最大偏差 1 设备像素（≤1）。已检查浅深 triptych、实色和折行；不放行省略号、附件基线或标点挤压差异。原图 SHA256、量法和逐项结果见 task-plan-flow-raster-3x.json。",
+    "4": "[raster] 带 4，区域 y=360–450 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 3293/3298。逐项结果见 task-plan-flow-raster-3x-pfapp.json。",
+    "6": "[raster] 带 6，区域 y=540–630 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 7694/7723。逐项结果见 task-plan-flow-raster-3x-pfapp.json。"
   },
   "flow-38-light-page": {
     "10": "[raster] 带 10，区域 y=900–990 设备像素；原始 3x 墨迹投影 dx=0、dy=0，逐文本/图标/形状的轮廓及四边界最大偏差 1 设备像素（≤1）。已检查浅深 triptych、实色和折行；不放行省略号、附件基线或标点挤压差异。原图 SHA256、量法和逐项结果见 task-plan-flow-raster-3x.json。",
@@ -57,16 +63,17 @@
     "13": "[raster] 带 13，区域 y=1170–1260 设备像素；原始 3x 墨迹投影 dx=0、dy=0，逐文本/图标/形状的轮廓及四边界最大偏差 1 设备像素（≤1）。已检查浅深 triptych、实色和折行；不放行省略号、附件基线或标点挤压差异。原图 SHA256、量法和逐项结果见 task-plan-flow-raster-3x.json。"
   },
   "flow-42-light-page": {
-    "7": "[raster] 带 7，区域 y=630–720 设备像素；原始 3x 墨迹投影 dx=0、dy=0，逐文本/图标/形状的轮廓及四边界最大偏差 1 设备像素（≤1）。已检查浅深 triptych、实色和折行；不放行省略号、附件基线或标点挤压差异。原图 SHA256、量法和逐项结果见 task-plan-flow-raster-3x.json。",
-    "8": "[raster] 带 8，区域 y=720–810 设备像素；原始 3x 墨迹投影 dx=0、dy=0，逐文本/图标/形状的轮廓及四边界最大偏差 1 设备像素（≤1）。已检查浅深 triptych、实色和折行；不放行省略号、附件基线或标点挤压差异。原图 SHA256、量法和逐项结果见 task-plan-flow-raster-3x.json。",
     "4": "[raster] 带4 y=120-150pt：同一内容逐块对齐，字形 / 圆角 / 投影抗锯齿差（P2 共用 NsText 冒号挤压修复 + 文中引用号改叠加后复测）（mismatch 0.0226）；3x 原图按 65pt 分块 ±5 设备像素整数平移实测最大 1 设备像素（残差 0.016）。证据：/Users/li/orbit-sprint-evidence/new-style/app-P2/c5-full（bm.mjs）",
     "5": "[raster] 带5 y=150-180pt：同一内容逐块对齐，字形 / 圆角 / 投影抗锯齿差（P2 共用 NsText 冒号挤压修复 + 文中引用号改叠加后复测）（mismatch 0.0231）；3x 原图按 65pt 分块 ±5 设备像素整数平移实测最大 1 设备像素（残差 0.011）。证据：/Users/li/orbit-sprint-evidence/new-style/app-P2/c5-full（bm.mjs）",
+    "7": "[raster] 带 7，区域 y=630–720 设备像素；原始 3x 墨迹投影 dx=0、dy=0，逐文本/图标/形状的轮廓及四边界最大偏差 1 设备像素（≤1）。已检查浅深 triptych、实色和折行；不放行省略号、附件基线或标点挤压差异。原图 SHA256、量法和逐项结果见 task-plan-flow-raster-3x.json。",
+    "8": "[raster] 带 8，区域 y=720–810 设备像素；原始 3x 墨迹投影 dx=0、dy=0，逐文本/图标/形状的轮廓及四边界最大偏差 1 设备像素（≤1）。已检查浅深 triptych、实色和折行；不放行省略号、附件基线或标点挤压差异。原图 SHA256、量法和逐项结果见 task-plan-flow-raster-3x.json。",
     "9": "[raster] 带9 y=270-300pt：同一内容逐块对齐，字形 / 圆角 / 投影抗锯齿差（P2 共用 NsText 冒号挤压修复 + 文中引用号改叠加后复测）（mismatch 0.0309）；3x 原图按 65pt 分块 ±5 设备像素整数平移实测最大 1 设备像素（残差 0.028）。证据：/Users/li/orbit-sprint-evidence/new-style/app-P2/c5-full（bm.mjs）",
     "10": "[raster] 带10 y=300-330pt：同一内容逐块对齐，字形 / 圆角 / 投影抗锯齿差（P2 共用 NsText 冒号挤压修复 + 文中引用号改叠加后复测）（mismatch 0.0306）；3x 原图按 65pt 分块 ±5 设备像素整数平移实测最大 0 设备像素（残差 0.033）。证据：/Users/li/orbit-sprint-evidence/new-style/app-P2/c5-full（bm.mjs）",
     "11": "[raster] 带11 y=330-360pt：同一内容逐块对齐，字形 / 圆角 / 投影抗锯齿差（P2 共用 NsText 冒号挤压修复 + 文中引用号改叠加后复测）（mismatch 0.0597）；3x 原图按 65pt 分块 ±5 设备像素整数平移实测最大 1 设备像素（残差 0.043）。证据：/Users/li/orbit-sprint-evidence/new-style/app-P2/c5-full（bm.mjs）",
     "12": "[raster] 带12 y=360-390pt：同一内容逐块对齐，字形 / 圆角 / 投影抗锯齿差（P2 共用 NsText 冒号挤压修复 + 文中引用号改叠加后复测）（mismatch 0.0759）；3x 原图按 65pt 分块 ±5 设备像素整数平移实测最大 1 设备像素（残差 0.043）。证据：/Users/li/orbit-sprint-evidence/new-style/app-P2/c5-full（bm.mjs）",
     "13": "[raster] 带13 y=390-420pt：同一内容逐块对齐，字形 / 圆角 / 投影抗锯齿差（P2 共用 NsText 冒号挤压修复 + 文中引用号改叠加后复测）（mismatch 0.0219）；3x 原图按 65pt 分块 ±5 设备像素整数平移实测最大 1 设备像素（残差 0.010）。证据：/Users/li/orbit-sprint-evidence/new-style/app-P2/c5-full（bm.mjs）",
-    "18": "[raster] 带18 y=540-570pt：同一内容逐块对齐，字形 / 圆角 / 投影抗锯齿差（P2 共用 NsText 冒号挤压修复 + 文中引用号改叠加后复测）（mismatch 0.0403）；3x 原图按 65pt 分块 ±5 设备像素整数平移实测最大 1 设备像素（残差 0.037）。证据：/Users/li/orbit-sprint-evidence/new-style/app-P2/c5-full（bm.mjs）"
+    "18": "[raster] 带18 y=540-570pt：同一内容逐块对齐，字形 / 圆角 / 投影抗锯齿差（P2 共用 NsText 冒号挤压修复 + 文中引用号改叠加后复测）（mismatch 0.0403）；3x 原图按 65pt 分块 ±5 设备像素整数平移实测最大 1 设备像素（残差 0.037）。证据：/Users/li/orbit-sprint-evidence/new-style/app-P2/c5-full（bm.mjs）",
+    "21": "[raster] 带 21，区域 y=1890–1950 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 2554/2445。逐项结果见 task-plan-flow-raster-3x-pfapp.json。"
   },
   "flow-42-light-bar": {
     "0": "[raster] 带 0，区域 y=0–90 设备像素；原始 3x 墨迹投影 dx=0、dy=0，逐文本/图标/形状的轮廓及四边界最大偏差 1 设备像素（≤1）。已检查浅深 triptych、实色和折行；不放行省略号、附件基线或标点挤压差异。原图 SHA256、量法和逐项结果见 task-plan-flow-raster-3x.json。",
@@ -74,10 +81,10 @@
   },
   "flow-42-dark-page": {
     "0": "[raster] 带 0，区域 y=0–90 设备像素；原始 3x 墨迹投影 dx=0、dy=0，逐文本/图标/形状的轮廓及四边界最大偏差 1 设备像素（≤1）。已检查浅深 triptych、实色和折行；不放行省略号、附件基线或标点挤压差异。原图 SHA256、量法和逐项结果见 task-plan-flow-raster-3x.json。",
-    "7": "[raster] 带 7，区域 y=630–720 设备像素；原始 3x 墨迹投影 dx=0、dy=0，逐文本/图标/形状的轮廓及四边界最大偏差 1 设备像素（≤1）。已检查浅深 triptych、实色和折行；不放行省略号、附件基线或标点挤压差异。原图 SHA256、量法和逐项结果见 task-plan-flow-raster-3x.json。",
-    "8": "[raster] 带 8，区域 y=720–810 设备像素；原始 3x 墨迹投影 dx=0、dy=0，逐文本/图标/形状的轮廓及四边界最大偏差 1 设备像素（≤1）。已检查浅深 triptych、实色和折行；不放行省略号、附件基线或标点挤压差异。原图 SHA256、量法和逐项结果见 task-plan-flow-raster-3x.json。",
     "4": "[raster] 带4 y=120-150pt：同一内容逐块对齐，字形 / 圆角 / 投影抗锯齿差（P2 共用 NsText 冒号挤压修复 + 文中引用号改叠加后复测）（mismatch 0.0217）；3x 原图按 65pt 分块 ±5 设备像素整数平移实测最大 1 设备像素（残差 0.016）。证据：/Users/li/orbit-sprint-evidence/new-style/app-P2/c5-full（bm.mjs）",
     "5": "[raster] 带5 y=150-180pt：同一内容逐块对齐，字形 / 圆角 / 投影抗锯齿差（P2 共用 NsText 冒号挤压修复 + 文中引用号改叠加后复测）（mismatch 0.0225）；3x 原图按 65pt 分块 ±5 设备像素整数平移实测最大 1 设备像素（残差 0.011）。证据：/Users/li/orbit-sprint-evidence/new-style/app-P2/c5-full（bm.mjs）",
+    "7": "[raster] 带 7，区域 y=630–720 设备像素；原始 3x 墨迹投影 dx=0、dy=0，逐文本/图标/形状的轮廓及四边界最大偏差 1 设备像素（≤1）。已检查浅深 triptych、实色和折行；不放行省略号、附件基线或标点挤压差异。原图 SHA256、量法和逐项结果见 task-plan-flow-raster-3x.json。",
+    "8": "[raster] 带 8，区域 y=720–810 设备像素；原始 3x 墨迹投影 dx=0、dy=0，逐文本/图标/形状的轮廓及四边界最大偏差 1 设备像素（≤1）。已检查浅深 triptych、实色和折行；不放行省略号、附件基线或标点挤压差异。原图 SHA256、量法和逐项结果见 task-plan-flow-raster-3x.json。",
     "9": "[raster] 带9 y=270-300pt：同一内容逐块对齐，字形 / 圆角 / 投影抗锯齿差（P2 共用 NsText 冒号挤压修复 + 文中引用号改叠加后复测）（mismatch 0.0297）；3x 原图按 65pt 分块 ±5 设备像素整数平移实测最大 1 设备像素（残差 0.028）。证据：/Users/li/orbit-sprint-evidence/new-style/app-P2/c5-full（bm.mjs）",
     "10": "[raster] 带10 y=300-330pt：同一内容逐块对齐，字形 / 圆角 / 投影抗锯齿差（P2 共用 NsText 冒号挤压修复 + 文中引用号改叠加后复测）（mismatch 0.0297）；3x 原图按 65pt 分块 ±5 设备像素整数平移实测最大 0 设备像素（残差 0.033）。证据：/Users/li/orbit-sprint-evidence/new-style/app-P2/c5-full（bm.mjs）",
     "11": "[raster] 带11 y=330-360pt：同一内容逐块对齐，字形 / 圆角 / 投影抗锯齿差（P2 共用 NsText 冒号挤压修复 + 文中引用号改叠加后复测）（mismatch 0.0583）；3x 原图按 65pt 分块 ±5 设备像素整数平移实测最大 1 设备像素（残差 0.042）。证据：/Users/li/orbit-sprint-evidence/new-style/app-P2/c5-full（bm.mjs）",
@@ -90,14 +97,14 @@
     "0": "[raster] 带 0，区域 y=0–90 设备像素；原始 3x 墨迹投影 dx=0、dy=0，逐文本/图标/形状的轮廓及四边界最大偏差 1 设备像素（≤1）。已检查浅深 triptych、实色和折行；不放行省略号、附件基线或标点挤压差异。原图 SHA256、量法和逐项结果见 task-plan-flow-raster-3x.json。"
   },
   "flow-42-scroll-1-light-page": {
-    "3": "[raster] 带 3，区域 y=270–360 设备像素；原始 3x 墨迹投影 dx=0、dy=0，逐文本/图标/形状的轮廓及四边界最大偏差 1 设备像素（≤1）。已检查浅深 triptych、实色和折行；不放行省略号、附件基线或标点挤压差异。原图 SHA256、量法和逐项结果见 task-plan-flow-raster-3x.json。",
     "2": "[raster] 带2 y=60-90pt：同一内容逐块对齐，字形 / 圆角 / 投影抗锯齿差（P1 把返回文案 Task 改为 タスク 后复测）（mismatch 0.0221）；3x 原图按 65pt 分块 ±5 设备像素整数平移实测最大 0 设备像素（残差 0.052）。证据：/Users/li/orbit-sprint-evidence/new-style/app-P1/c5/task-plan-flow（bm.mjs）",
+    "3": "[raster] 带 3，区域 y=270–360 设备像素；原始 3x 墨迹投影 dx=0、dy=0，逐文本/图标/形状的轮廓及四边界最大偏差 1 设备像素（≤1）。已检查浅深 triptych、实色和折行；不放行省略号、附件基线或标点挤压差异。原图 SHA256、量法和逐项结果见 task-plan-flow-raster-3x.json。",
     "6": "[raster] 带6 y=180-210pt：同一内容逐块对齐，字形 / 圆角 / 投影抗锯齿差（P1 把返回文案 Task 改为 タスク 后复测）（mismatch 0.0246）；3x 原图按 65pt 分块 ±5 设备像素整数平移实测最大 0 设备像素（残差 0.056）。证据：/Users/li/orbit-sprint-evidence/new-style/app-P1/c5/task-plan-flow（bm.mjs）",
     "16": "[raster] 带16 y=480-500pt：同一内容逐块对齐，字形 / 圆角 / 投影抗锯齿差（P1 把返回文案 Task 改为 タスク 后复测）（mismatch 0.0222）；3x 原图按 65pt 分块 ±5 设备像素整数平移实测最大 1 设备像素（残差 0.055）。证据：/Users/li/orbit-sprint-evidence/new-style/app-P1/c5/task-plan-flow（bm.mjs）"
   },
   "flow-42-scroll-1-dark-page": {
-    "3": "[raster] 带 3，区域 y=270–360 设备像素；原始 3x 墨迹投影 dx=0、dy=0，逐文本/图标/形状的轮廓及四边界最大偏差 1 设备像素（≤1）。已检查浅深 triptych、实色和折行；不放行省略号、附件基线或标点挤压差异。原图 SHA256、量法和逐项结果见 task-plan-flow-raster-3x.json。",
     "2": "[raster] 带2 y=60-90pt：同一内容逐块对齐，字形 / 圆角 / 投影抗锯齿差（P1 把返回文案 Task 改为 タスク 后复测）（mismatch 0.0213）；3x 原图按 65pt 分块 ±5 设备像素整数平移实测最大 0 设备像素（残差 0.052）。证据：/Users/li/orbit-sprint-evidence/new-style/app-P1/c5/task-plan-flow（bm.mjs）",
+    "3": "[raster] 带 3，区域 y=270–360 设备像素；原始 3x 墨迹投影 dx=0、dy=0，逐文本/图标/形状的轮廓及四边界最大偏差 1 设备像素（≤1）。已检查浅深 triptych、实色和折行；不放行省略号、附件基线或标点挤压差异。原图 SHA256、量法和逐项结果见 task-plan-flow-raster-3x.json。",
     "6": "[raster] 带6 y=180-210pt：同一内容逐块对齐，字形 / 圆角 / 投影抗锯齿差（P1 把返回文案 Task 改为 タスク 后复测）（mismatch 0.0254）；3x 原图按 65pt 分块 ±5 设备像素整数平移实测最大 0 设备像素（残差 0.057）。证据：/Users/li/orbit-sprint-evidence/new-style/app-P1/c5/task-plan-flow（bm.mjs）",
     "16": "[raster] 带16 y=480-500pt：同一内容逐块对齐，字形 / 圆角 / 投影抗锯齿差（P1 把返回文案 Task 改为 タスク 后复测）（mismatch 0.0223）；3x 原图按 65pt 分块 ±5 设备像素整数平移实测最大 1 设备像素（残差 0.055）。证据：/Users/li/orbit-sprint-evidence/new-style/app-P1/c5/task-plan-flow（bm.mjs）"
   },
@@ -106,22 +113,22 @@
     "14": "[raster] 带 14，区域 y=1260–1350 设备像素；原始 3x 墨迹投影 dx=-1、dy=0，逐文本/图标/形状的轮廓及四边界最大偏差 1 设备像素（≤1）。已检查浅深 triptych、实色和折行；不放行省略号、附件基线或标点挤压差异。原图 SHA256、量法和逐项结果见 task-plan-flow-raster-3x.json。"
   },
   "flow-42-scroll-3-light-page": {
+    "0": "[raster] 带0 y=0-30pt：同一内容逐块对齐，字形 / 圆角 / 投影抗锯齿差（P2 共用 NsText 冒号挤压修复 + 文中引用号改叠加后复测）（mismatch 0.0281）；3x 原图按 65pt 分块 ±5 设备像素整数平移实测最大 1 设备像素（残差 0.042）。证据：/Users/li/orbit-sprint-evidence/new-style/app-P2/c5-full（bm.mjs）",
     "10": "[raster] 带 10，区域 y=900–990 设备像素；原始 3x 墨迹投影 dx=0、dy=0，逐文本/图标/形状的轮廓及四边界最大偏差 1 设备像素（≤1）。已检查浅深 triptych、实色和折行；不放行省略号、附件基线或标点挤压差异。原图 SHA256、量法和逐项结果见 task-plan-flow-raster-3x.json。",
     "11": "[raster] 带 11，区域 y=990–1080 设备像素；原始 3x 墨迹投影 dx=0、dy=0，逐文本/图标/形状的轮廓及四边界最大偏差 1 设备像素（≤1）。已检查浅深 triptych、实色和折行；不放行省略号、附件基线或标点挤压差异。原图 SHA256、量法和逐项结果见 task-plan-flow-raster-3x.json。",
-    "0": "[raster] 带0 y=0-30pt：同一内容逐块对齐，字形 / 圆角 / 投影抗锯齿差（P2 共用 NsText 冒号挤压修复 + 文中引用号改叠加后复测）（mismatch 0.0281）；3x 原图按 65pt 分块 ±5 设备像素整数平移实测最大 1 设备像素（残差 0.042）。证据：/Users/li/orbit-sprint-evidence/new-style/app-P2/c5-full（bm.mjs）",
     "15": "[raster] 带15 y=450-480pt：同一内容逐块对齐，字形 / 圆角 / 投影抗锯齿差（P2 共用 NsText 冒号挤压修复 + 文中引用号改叠加后复测）（mismatch 0.0344）；3x 原图按 65pt 分块 ±5 设备像素整数平移实测最大 1 设备像素（残差 0.058）。证据：/Users/li/orbit-sprint-evidence/new-style/app-P2/c5-full（bm.mjs）"
   },
   "flow-42-scroll-3-dark-page": {
+    "0": "[raster] 带0 y=0-30pt：同一内容逐块对齐，字形 / 圆角 / 投影抗锯齿差（P2 共用 NsText 冒号挤压修复 + 文中引用号改叠加后复测）（mismatch 0.0288）；3x 原图按 65pt 分块 ±5 设备像素整数平移实测最大 1 设备像素（残差 0.043）。证据：/Users/li/orbit-sprint-evidence/new-style/app-P2/c5-full（bm.mjs）",
     "10": "[raster] 带 10，区域 y=900–990 设备像素；原始 3x 墨迹投影 dx=0、dy=0，逐文本/图标/形状的轮廓及四边界最大偏差 1 设备像素（≤1）。已检查浅深 triptych、实色和折行；不放行省略号、附件基线或标点挤压差异。原图 SHA256、量法和逐项结果见 task-plan-flow-raster-3x.json。",
     "11": "[raster] 带 11，区域 y=990–1080 设备像素；原始 3x 墨迹投影 dx=0、dy=0，逐文本/图标/形状的轮廓及四边界最大偏差 1 设备像素（≤1）。已检查浅深 triptych、实色和折行；不放行省略号、附件基线或标点挤压差异。原图 SHA256、量法和逐项结果见 task-plan-flow-raster-3x.json。",
-    "0": "[raster] 带0 y=0-30pt：同一内容逐块对齐，字形 / 圆角 / 投影抗锯齿差（P2 共用 NsText 冒号挤压修复 + 文中引用号改叠加后复测）（mismatch 0.0288）；3x 原图按 65pt 分块 ±5 设备像素整数平移实测最大 1 设备像素（残差 0.043）。证据：/Users/li/orbit-sprint-evidence/new-style/app-P2/c5-full（bm.mjs）",
     "15": "[raster] 带15 y=450-480pt：同一内容逐块对齐，字形 / 圆角 / 投影抗锯齿差（P2 共用 NsText 冒号挤压修复 + 文中引用号改叠加后复测）（mismatch 0.0353）；3x 原图按 65pt 分块 ±5 设备像素整数平移实测最大 1 设备像素（残差 0.059）。证据：/Users/li/orbit-sprint-evidence/new-style/app-P2/c5-full（bm.mjs）"
   },
   "flow-43-light-page": {
     "4": "[raster] 带 4，区域 y=360–450 设备像素；原始 3x 墨迹投影 dx=0、dy=0，逐文本/图标/形状的轮廓及四边界最大偏差 1 设备像素（≤1）。已检查浅深 triptych、实色和折行；不放行省略号、附件基线或标点挤压差异。原图 SHA256、量法和逐项结果见 task-plan-flow-raster-3x.json。",
+    "7": "[raster] 带7 y=210-240pt：同一内容逐块对齐，字形 / 圆角 / 投影抗锯齿差（P2 共用 NsText 冒号挤压修复 + 文中引用号改叠加后复测）（mismatch 0.0456）；3x 原图按 65pt 分块 ±5 设备像素整数平移实测最大 1 设备像素（残差 0.051）。证据：/Users/li/orbit-sprint-evidence/new-style/app-P2/c5-full（bm.mjs）",
     "9": "[raster] 带 9，区域 y=810–900 设备像素；原始 3x 墨迹投影 dx=0、dy=0，逐文本/图标/形状的轮廓及四边界最大偏差 1 设备像素（≤1）。已检查浅深 triptych、实色和折行；不放行省略号、附件基线或标点挤压差异。原图 SHA256、量法和逐项结果见 task-plan-flow-raster-3x.json。",
     "10": "[raster] 带 10，区域 y=900–990 设备像素；原始 3x 墨迹投影 dx=0、dy=0，逐文本/图标/形状的轮廓及四边界最大偏差 1 设备像素（≤1）。已检查浅深 triptych、实色和折行；不放行省略号、附件基线或标点挤压差异。原图 SHA256、量法和逐项结果见 task-plan-flow-raster-3x.json。",
-    "7": "[raster] 带7 y=210-240pt：同一内容逐块对齐，字形 / 圆角 / 投影抗锯齿差（P2 共用 NsText 冒号挤压修复 + 文中引用号改叠加后复测）（mismatch 0.0456）；3x 原图按 65pt 分块 ±5 设备像素整数平移实测最大 1 设备像素（残差 0.051）。证据：/Users/li/orbit-sprint-evidence/new-style/app-P2/c5-full（bm.mjs）",
     "12": "[raster] 带12 y=360-390pt：同一内容逐块对齐，字形 / 圆角 / 投影抗锯齿差（P2 共用 NsText 冒号挤压修复 + 文中引用号改叠加后复测）（mismatch 0.0605）；3x 原图按 65pt 分块 ±5 设备像素整数平移实测最大 1 设备像素（残差 0.089）。证据：/Users/li/orbit-sprint-evidence/new-style/app-P2/c5-full（bm.mjs）",
     "13": "[raster] 带13 y=390-420pt：同一内容逐块对齐，字形 / 圆角 / 投影抗锯齿差（P2 共用 NsText 冒号挤压修复 + 文中引用号改叠加后复测）（mismatch 0.0574）；3x 原图按 65pt 分块 ±5 设备像素整数平移实测最大 1 设备像素（残差 0.050）。证据：/Users/li/orbit-sprint-evidence/new-style/app-P2/c5-full（bm.mjs）",
     "14": "[raster] 带14 y=420-450pt：同一内容逐块对齐，字形 / 圆角 / 投影抗锯齿差（P2 共用 NsText 冒号挤压修复 + 文中引用号改叠加后复测）（mismatch 0.0342）；3x 原图按 65pt 分块 ±5 设备像素整数平移实测最大 1 设备像素（残差 0.050）。证据：/Users/li/orbit-sprint-evidence/new-style/app-P2/c5-full（bm.mjs）",
@@ -135,9 +142,9 @@
   "flow-43-dark-page": {
     "0": "[raster] 带 0，区域 y=0–90 设备像素；原始 3x 墨迹投影 dx=0、dy=0，逐文本/图标/形状的轮廓及四边界最大偏差 1 设备像素（≤1）。已检查浅深 triptych、实色和折行；不放行省略号、附件基线或标点挤压差异。原图 SHA256、量法和逐项结果见 task-plan-flow-raster-3x.json。",
     "4": "[raster] 带 4，区域 y=360–450 设备像素；原始 3x 墨迹投影 dx=0、dy=0，逐文本/图标/形状的轮廓及四边界最大偏差 1 设备像素（≤1）。已检查浅深 triptych、实色和折行；不放行省略号、附件基线或标点挤压差异。原图 SHA256、量法和逐项结果见 task-plan-flow-raster-3x.json。",
+    "7": "[raster] 带7 y=210-240pt：同一内容逐块对齐，字形 / 圆角 / 投影抗锯齿差（P2 共用 NsText 冒号挤压修复 + 文中引用号改叠加后复测）（mismatch 0.0442）；3x 原图按 65pt 分块 ±5 设备像素整数平移实测最大 1 设备像素（残差 0.050）。证据：/Users/li/orbit-sprint-evidence/new-style/app-P2/c5-full（bm.mjs）",
     "9": "[raster] 带 9，区域 y=810–900 设备像素；原始 3x 墨迹投影 dx=0、dy=0，逐文本/图标/形状的轮廓及四边界最大偏差 1 设备像素（≤1）。已检查浅深 triptych、实色和折行；不放行省略号、附件基线或标点挤压差异。原图 SHA256、量法和逐项结果见 task-plan-flow-raster-3x.json。",
     "10": "[raster] 带 10，区域 y=900–990 设备像素；原始 3x 墨迹投影 dx=0、dy=0，逐文本/图标/形状的轮廓及四边界最大偏差 1 设备像素（≤1）。已检查浅深 triptych、实色和折行；不放行省略号、附件基线或标点挤压差异。原图 SHA256、量法和逐项结果见 task-plan-flow-raster-3x.json。",
-    "7": "[raster] 带7 y=210-240pt：同一内容逐块对齐，字形 / 圆角 / 投影抗锯齿差（P2 共用 NsText 冒号挤压修复 + 文中引用号改叠加后复测）（mismatch 0.0442）；3x 原图按 65pt 分块 ±5 设备像素整数平移实测最大 1 设备像素（残差 0.050）。证据：/Users/li/orbit-sprint-evidence/new-style/app-P2/c5-full（bm.mjs）",
     "12": "[raster] 带12 y=360-390pt：同一内容逐块对齐，字形 / 圆角 / 投影抗锯齿差（P2 共用 NsText 冒号挤压修复 + 文中引用号改叠加后复测）（mismatch 0.0585）；3x 原图按 65pt 分块 ±5 设备像素整数平移实测最大 1 设备像素（残差 0.089）。证据：/Users/li/orbit-sprint-evidence/new-style/app-P2/c5-full（bm.mjs）",
     "13": "[raster] 带13 y=390-420pt：同一内容逐块对齐，字形 / 圆角 / 投影抗锯齿差（P2 共用 NsText 冒号挤压修复 + 文中引用号改叠加后复测）（mismatch 0.0559）；3x 原图按 65pt 分块 ±5 设备像素整数平移实测最大 1 设备像素（残差 0.049）。证据：/Users/li/orbit-sprint-evidence/new-style/app-P2/c5-full（bm.mjs）",
     "14": "[raster] 带14 y=420-450pt：同一内容逐块对齐，字形 / 圆角 / 投影抗锯齿差（P2 共用 NsText 冒号挤压修复 + 文中引用号改叠加后复测）（mismatch 0.0327）；3x 原图按 65pt 分块 ±5 设备像素整数平移实测最大 1 设备像素（残差 0.048）。证据：/Users/li/orbit-sprint-evidence/new-style/app-P2/c5-full（bm.mjs）",
@@ -148,34 +155,34 @@
     "0": "[raster] 带 0，区域 y=0–90 设备像素；原始 3x 墨迹投影 dx=0、dy=0，逐文本/图标/形状的轮廓及四边界最大偏差 1 设备像素（≤1）。已检查浅深 triptych、实色和折行；不放行省略号、附件基线或标点挤压差异。原图 SHA256、量法和逐项结果见 task-plan-flow-raster-3x.json。"
   },
   "flow-43-scroll-2-light-page": {
+    "1": "[raster] 带1 y=30-60pt：同一内容逐块对齐，字形 / 圆角 / 投影抗锯齿差（P1 把返回文案 Task 改为 タスク 后复测）（mismatch 0.022）；3x 原图按 65pt 分块 ±5 设备像素整数平移实测最大 1 设备像素（残差 0.067）。证据：/Users/li/orbit-sprint-evidence/new-style/app-P1/c5/task-plan-flow（bm.mjs）",
     "5": "[raster] 带 5，区域 y=450–540 设备像素；原始 3x 墨迹投影 dx=0、dy=0，逐文本/图标/形状的轮廓及四边界最大偏差 1 设备像素（≤1）。已检查浅深 triptych、实色和折行；不放行省略号、附件基线或标点挤压差异。原图 SHA256、量法和逐项结果见 task-plan-flow-raster-3x.json。",
-    "12": "[raster] 带 12，区域 y=1080–1170 设备像素；原始 3x 墨迹投影 dx=0、dy=0，逐文本/图标/形状的轮廓及四边界最大偏差 1 设备像素（≤1）。已检查浅深 triptych、实色和折行；不放行省略号、附件基线或标点挤压差异。原图 SHA256、量法和逐项结果见 task-plan-flow-raster-3x.json。",
-    "1": "[raster] 带1 y=30-60pt：同一内容逐块对齐，字形 / 圆角 / 投影抗锯齿差（P1 把返回文案 Task 改为 タスク 后复测）（mismatch 0.022）；3x 原图按 65pt 分块 ±5 设备像素整数平移实测最大 1 设备像素（残差 0.067）。证据：/Users/li/orbit-sprint-evidence/new-style/app-P1/c5/task-plan-flow（bm.mjs）"
+    "12": "[raster] 带 12，区域 y=1080–1170 设备像素；原始 3x 墨迹投影 dx=0、dy=0，逐文本/图标/形状的轮廓及四边界最大偏差 1 设备像素（≤1）。已检查浅深 triptych、实色和折行；不放行省略号、附件基线或标点挤压差异。原图 SHA256、量法和逐项结果见 task-plan-flow-raster-3x.json。"
   },
   "flow-43-scroll-2-dark-page": {
+    "1": "[raster] 带1 y=30-60pt：同一内容逐块对齐，字形 / 圆角 / 投影抗锯齿差（P1 把返回文案 Task 改为 タスク 后复测）（mismatch 0.0216）；3x 原图按 65pt 分块 ±5 设备像素整数平移实测最大 1 设备像素（残差 0.067）。证据：/Users/li/orbit-sprint-evidence/new-style/app-P1/c5/task-plan-flow（bm.mjs）",
     "5": "[raster] 带 5，区域 y=450–540 设备像素；原始 3x 墨迹投影 dx=0、dy=0，逐文本/图标/形状的轮廓及四边界最大偏差 1 设备像素（≤1）。已检查浅深 triptych、实色和折行；不放行省略号、附件基线或标点挤压差异。原图 SHA256、量法和逐项结果见 task-plan-flow-raster-3x.json。",
-    "12": "[raster] 带 12，区域 y=1080–1170 设备像素；原始 3x 墨迹投影 dx=0、dy=0，逐文本/图标/形状的轮廓及四边界最大偏差 1 设备像素（≤1）。已检查浅深 triptych、实色和折行；不放行省略号、附件基线或标点挤压差异。原图 SHA256、量法和逐项结果见 task-plan-flow-raster-3x.json。",
-    "1": "[raster] 带1 y=30-60pt：同一内容逐块对齐，字形 / 圆角 / 投影抗锯齿差（P1 把返回文案 Task 改为 タスク 后复测）（mismatch 0.0216）；3x 原图按 65pt 分块 ±5 设备像素整数平移实测最大 1 设备像素（残差 0.067）。证据：/Users/li/orbit-sprint-evidence/new-style/app-P1/c5/task-plan-flow（bm.mjs）"
+    "12": "[raster] 带 12，区域 y=1080–1170 设备像素；原始 3x 墨迹投影 dx=0、dy=0，逐文本/图标/形状的轮廓及四边界最大偏差 1 设备像素（≤1）。已检查浅深 triptych、实色和折行；不放行省略号、附件基线或标点挤压差异。原图 SHA256、量法和逐项结果见 task-plan-flow-raster-3x.json。"
   },
   "flow-43-scroll-3-light-page": {
     "0": "[raster] 带 0，区域 y=0–90 设备像素；原始 3x 墨迹投影 dx=-1、dy=0，逐文本/图标/形状的轮廓及四边界最大偏差 1 设备像素（≤1）。已检查浅深 triptych、实色和折行；不放行省略号、附件基线或标点挤压差异。原图 SHA256、量法和逐项结果见 task-plan-flow-raster-3x.json。",
+    "2": "[raster] 带2 y=60-90pt：同一内容逐块对齐，字形 / 圆角 / 投影抗锯齿差（P2 共用 NsText 冒号挤压修复 + 文中引用号改叠加后复测）（mismatch 0.0281）；3x 原图按 65pt 分块 ±5 设备像素整数平移实测最大 1 设备像素（残差 0.055）。证据：/Users/li/orbit-sprint-evidence/new-style/app-P2/c5-full（bm.mjs）",
     "7": "[raster] 带 7，区域 y=630–720 设备像素；原始 3x 墨迹投影 dx=0、dy=0，逐文本/图标/形状的轮廓及四边界最大偏差 1 设备像素（≤1）。已检查浅深 triptych、实色和折行；不放行省略号、附件基线或标点挤压差异。原图 SHA256、量法和逐项结果见 task-plan-flow-raster-3x.json。",
     "14": "[raster] 带 14，区域 y=1260–1350 设备像素；原始 3x 墨迹投影 dx=0、dy=0，逐文本/图标/形状的轮廓及四边界最大偏差 1 设备像素（≤1）。已检查浅深 triptych、实色和折行；不放行省略号、附件基线或标点挤压差异。原图 SHA256、量法和逐项结果见 task-plan-flow-raster-3x.json。",
-    "15": "[raster] 带 15，区域 y=1350–1440 设备像素；原始 3x 墨迹投影 dx=0、dy=0，逐文本/图标/形状的轮廓及四边界最大偏差 1 设备像素（≤1）。已检查浅深 triptych、实色和折行；不放行省略号、附件基线或标点挤压差异。原图 SHA256、量法和逐项结果见 task-plan-flow-raster-3x.json。",
-    "2": "[raster] 带2 y=60-90pt：同一内容逐块对齐，字形 / 圆角 / 投影抗锯齿差（P2 共用 NsText 冒号挤压修复 + 文中引用号改叠加后复测）（mismatch 0.0281）；3x 原图按 65pt 分块 ±5 设备像素整数平移实测最大 1 设备像素（残差 0.055）。证据：/Users/li/orbit-sprint-evidence/new-style/app-P2/c5-full（bm.mjs）"
+    "15": "[raster] 带 15，区域 y=1350–1440 设备像素；原始 3x 墨迹投影 dx=0、dy=0，逐文本/图标/形状的轮廓及四边界最大偏差 1 设备像素（≤1）。已检查浅深 triptych、实色和折行；不放行省略号、附件基线或标点挤压差异。原图 SHA256、量法和逐项结果见 task-plan-flow-raster-3x.json。"
   },
   "flow-43-scroll-3-dark-page": {
+    "0": "[raster] 带0 y=0-30pt：同一内容逐块对齐，字形 / 圆角 / 投影抗锯齿差（P2 共用 NsText 冒号挤压修复 + 文中引用号改叠加后复测）（mismatch 0.0428）；3x 原图按 65pt 分块 ±5 设备像素整数平移实测最大 1 设备像素（残差 0.034）。证据：/Users/li/orbit-sprint-evidence/new-style/app-P2/c5-full（bm.mjs）",
+    "2": "[raster] 带2 y=60-90pt：同一内容逐块对齐，字形 / 圆角 / 投影抗锯齿差（P2 共用 NsText 冒号挤压修复 + 文中引用号改叠加后复测）（mismatch 0.0288）；3x 原图按 65pt 分块 ±5 设备像素整数平移实测最大 1 设备像素（残差 0.056）。证据：/Users/li/orbit-sprint-evidence/new-style/app-P2/c5-full（bm.mjs）",
     "7": "[raster] 带 7，区域 y=630–720 设备像素；原始 3x 墨迹投影 dx=0、dy=0，逐文本/图标/形状的轮廓及四边界最大偏差 1 设备像素（≤1）。已检查浅深 triptych、实色和折行；不放行省略号、附件基线或标点挤压差异。原图 SHA256、量法和逐项结果见 task-plan-flow-raster-3x.json。",
     "14": "[raster] 带 14，区域 y=1260–1350 设备像素；原始 3x 墨迹投影 dx=0、dy=0，逐文本/图标/形状的轮廓及四边界最大偏差 1 设备像素（≤1）。已检查浅深 triptych、实色和折行；不放行省略号、附件基线或标点挤压差异。原图 SHA256、量法和逐项结果见 task-plan-flow-raster-3x.json。",
-    "15": "[raster] 带 15，区域 y=1350–1440 设备像素；原始 3x 墨迹投影 dx=0、dy=0，逐文本/图标/形状的轮廓及四边界最大偏差 1 设备像素（≤1）。已检查浅深 triptych、实色和折行；不放行省略号、附件基线或标点挤压差异。原图 SHA256、量法和逐项结果见 task-plan-flow-raster-3x.json。",
-    "0": "[raster] 带0 y=0-30pt：同一内容逐块对齐，字形 / 圆角 / 投影抗锯齿差（P2 共用 NsText 冒号挤压修复 + 文中引用号改叠加后复测）（mismatch 0.0428）；3x 原图按 65pt 分块 ±5 设备像素整数平移实测最大 1 设备像素（残差 0.034）。证据：/Users/li/orbit-sprint-evidence/new-style/app-P2/c5-full（bm.mjs）",
-    "2": "[raster] 带2 y=60-90pt：同一内容逐块对齐，字形 / 圆角 / 投影抗锯齿差（P2 共用 NsText 冒号挤压修复 + 文中引用号改叠加后复测）（mismatch 0.0288）；3x 原图按 65pt 分块 ±5 设备像素整数平移实测最大 1 设备像素（残差 0.056）。证据：/Users/li/orbit-sprint-evidence/new-style/app-P2/c5-full（bm.mjs）"
+    "15": "[raster] 带 15，区域 y=1350–1440 设备像素；原始 3x 墨迹投影 dx=0、dy=0，逐文本/图标/形状的轮廓及四边界最大偏差 1 设备像素（≤1）。已检查浅深 triptych、实色和折行；不放行省略号、附件基线或标点挤压差异。原图 SHA256、量法和逐项结果见 task-plan-flow-raster-3x.json。"
   },
   "flow-44-light-page": {
-    "7": "[raster] 带 7，区域 y=630–720 设备像素；原始 3x 墨迹投影 dx=0、dy=0，逐文本/图标/形状的轮廓及四边界最大偏差 1 设备像素（≤1）。已检查浅深 triptych、实色和折行；不放行省略号、附件基线或标点挤压差异。原图 SHA256、量法和逐项结果见 task-plan-flow-raster-3x.json。",
-    "8": "[raster] 带 8，区域 y=720–810 设备像素；原始 3x 墨迹投影 dx=0、dy=0，逐文本/图标/形状的轮廓及四边界最大偏差 1 设备像素（≤1）。已检查浅深 triptych、实色和折行；不放行省略号、附件基线或标点挤压差异。原图 SHA256、量法和逐项结果见 task-plan-flow-raster-3x.json。",
     "4": "[raster] 带4 y=120-150pt：同一内容逐块对齐，字形 / 圆角 / 投影抗锯齿差（P2 共用 NsText 冒号挤压修复 + 文中引用号改叠加后复测）（mismatch 0.0226）；3x 原图按 65pt 分块 ±5 设备像素整数平移实测最大 1 设备像素（残差 0.016）。证据：/Users/li/orbit-sprint-evidence/new-style/app-P2/c5-full（bm.mjs）",
     "5": "[raster] 带5 y=150-180pt：同一内容逐块对齐，字形 / 圆角 / 投影抗锯齿差（P2 共用 NsText 冒号挤压修复 + 文中引用号改叠加后复测）（mismatch 0.0231）；3x 原图按 65pt 分块 ±5 设备像素整数平移实测最大 1 设备像素（残差 0.011）。证据：/Users/li/orbit-sprint-evidence/new-style/app-P2/c5-full（bm.mjs）",
+    "7": "[raster] 带 7，区域 y=630–720 设备像素；原始 3x 墨迹投影 dx=0、dy=0，逐文本/图标/形状的轮廓及四边界最大偏差 1 设备像素（≤1）。已检查浅深 triptych、实色和折行；不放行省略号、附件基线或标点挤压差异。原图 SHA256、量法和逐项结果见 task-plan-flow-raster-3x.json。",
+    "8": "[raster] 带 8，区域 y=720–810 设备像素；原始 3x 墨迹投影 dx=0、dy=0，逐文本/图标/形状的轮廓及四边界最大偏差 1 设备像素（≤1）。已检查浅深 triptych、实色和折行；不放行省略号、附件基线或标点挤压差异。原图 SHA256、量法和逐项结果见 task-plan-flow-raster-3x.json。",
     "9": "[raster] 带9 y=270-300pt：同一内容逐块对齐，字形 / 圆角 / 投影抗锯齿差（P2 共用 NsText 冒号挤压修复 + 文中引用号改叠加后复测）（mismatch 0.0309）；3x 原图按 65pt 分块 ±5 设备像素整数平移实测最大 1 设备像素（残差 0.028）。证据：/Users/li/orbit-sprint-evidence/new-style/app-P2/c5-full（bm.mjs）",
     "10": "[raster] 带10 y=300-330pt：同一内容逐块对齐，字形 / 圆角 / 投影抗锯齿差（P2 共用 NsText 冒号挤压修复 + 文中引用号改叠加后复测）（mismatch 0.0306）；3x 原图按 65pt 分块 ±5 设备像素整数平移实测最大 0 设备像素（残差 0.033）。证据：/Users/li/orbit-sprint-evidence/new-style/app-P2/c5-full（bm.mjs）",
     "11": "[raster] 带11 y=330-360pt：同一内容逐块对齐，字形 / 圆角 / 投影抗锯齿差（P2 共用 NsText 冒号挤压修复 + 文中引用号改叠加后复测）（mismatch 0.0597）；3x 原图按 65pt 分块 ±5 设备像素整数平移实测最大 1 设备像素（残差 0.043）。证据：/Users/li/orbit-sprint-evidence/new-style/app-P2/c5-full（bm.mjs）",
@@ -188,10 +195,10 @@
   },
   "flow-44-dark-page": {
     "0": "[raster] 带 0，区域 y=0–90 设备像素；原始 3x 墨迹投影 dx=0、dy=0，逐文本/图标/形状的轮廓及四边界最大偏差 1 设备像素（≤1）。已检查浅深 triptych、实色和折行；不放行省略号、附件基线或标点挤压差异。原图 SHA256、量法和逐项结果见 task-plan-flow-raster-3x.json。",
-    "7": "[raster] 带 7，区域 y=630–720 设备像素；原始 3x 墨迹投影 dx=0、dy=0，逐文本/图标/形状的轮廓及四边界最大偏差 1 设备像素（≤1）。已检查浅深 triptych、实色和折行；不放行省略号、附件基线或标点挤压差异。原图 SHA256、量法和逐项结果见 task-plan-flow-raster-3x.json。",
-    "8": "[raster] 带 8，区域 y=720–810 设备像素；原始 3x 墨迹投影 dx=0、dy=0，逐文本/图标/形状的轮廓及四边界最大偏差 1 设备像素（≤1）。已检查浅深 triptych、实色和折行；不放行省略号、附件基线或标点挤压差异。原图 SHA256、量法和逐项结果见 task-plan-flow-raster-3x.json。",
     "4": "[raster] 带4 y=120-150pt：同一内容逐块对齐，字形 / 圆角 / 投影抗锯齿差（P2 共用 NsText 冒号挤压修复 + 文中引用号改叠加后复测）（mismatch 0.0217）；3x 原图按 65pt 分块 ±5 设备像素整数平移实测最大 1 设备像素（残差 0.016）。证据：/Users/li/orbit-sprint-evidence/new-style/app-P2/c5-full（bm.mjs）",
     "5": "[raster] 带5 y=150-180pt：同一内容逐块对齐，字形 / 圆角 / 投影抗锯齿差（P2 共用 NsText 冒号挤压修复 + 文中引用号改叠加后复测）（mismatch 0.0225）；3x 原图按 65pt 分块 ±5 设备像素整数平移实测最大 1 设备像素（残差 0.011）。证据：/Users/li/orbit-sprint-evidence/new-style/app-P2/c5-full（bm.mjs）",
+    "7": "[raster] 带 7，区域 y=630–720 设备像素；原始 3x 墨迹投影 dx=0、dy=0，逐文本/图标/形状的轮廓及四边界最大偏差 1 设备像素（≤1）。已检查浅深 triptych、实色和折行；不放行省略号、附件基线或标点挤压差异。原图 SHA256、量法和逐项结果见 task-plan-flow-raster-3x.json。",
+    "8": "[raster] 带 8，区域 y=720–810 设备像素；原始 3x 墨迹投影 dx=0、dy=0，逐文本/图标/形状的轮廓及四边界最大偏差 1 设备像素（≤1）。已检查浅深 triptych、实色和折行；不放行省略号、附件基线或标点挤压差异。原图 SHA256、量法和逐项结果见 task-plan-flow-raster-3x.json。",
     "9": "[raster] 带9 y=270-300pt：同一内容逐块对齐，字形 / 圆角 / 投影抗锯齿差（P2 共用 NsText 冒号挤压修复 + 文中引用号改叠加后复测）（mismatch 0.0297）；3x 原图按 65pt 分块 ±5 设备像素整数平移实测最大 1 设备像素（残差 0.028）。证据：/Users/li/orbit-sprint-evidence/new-style/app-P2/c5-full（bm.mjs）",
     "10": "[raster] 带10 y=300-330pt：同一内容逐块对齐，字形 / 圆角 / 投影抗锯齿差（P2 共用 NsText 冒号挤压修复 + 文中引用号改叠加后复测）（mismatch 0.0297）；3x 原图按 65pt 分块 ±5 设备像素整数平移实测最大 0 设备像素（残差 0.033）。证据：/Users/li/orbit-sprint-evidence/new-style/app-P2/c5-full（bm.mjs）",
     "11": "[raster] 带11 y=330-360pt：同一内容逐块对齐，字形 / 圆角 / 投影抗锯齿差（P2 共用 NsText 冒号挤压修复 + 文中引用号改叠加后复测）（mismatch 0.0583）；3x 原图按 65pt 分块 ±5 设备像素整数平移实测最大 1 设备像素（残差 0.042）。证据：/Users/li/orbit-sprint-evidence/new-style/app-P2/c5-full（bm.mjs）",
@@ -204,14 +211,14 @@
     "0": "[raster] 带 0，区域 y=0–90 设备像素；原始 3x 墨迹投影 dx=0、dy=0，逐文本/图标/形状的轮廓及四边界最大偏差 1 设备像素（≤1）。已检查浅深 triptych、实色和折行；不放行省略号、附件基线或标点挤压差异。原图 SHA256、量法和逐项结果见 task-plan-flow-raster-3x.json。"
   },
   "flow-44-scroll-1-light-page": {
-    "3": "[raster] 带 3，区域 y=270–360 设备像素；原始 3x 墨迹投影 dx=0、dy=0，逐文本/图标/形状的轮廓及四边界最大偏差 1 设备像素（≤1）。已检查浅深 triptych、实色和折行；不放行省略号、附件基线或标点挤压差异。原图 SHA256、量法和逐项结果见 task-plan-flow-raster-3x.json。",
     "2": "[raster] 带2 y=60-90pt：同一内容逐块对齐，字形 / 圆角 / 投影抗锯齿差（P1 把返回文案 Task 改为 タスク 后复测）（mismatch 0.0221）；3x 原图按 65pt 分块 ±5 设备像素整数平移实测最大 0 设备像素（残差 0.052）。证据：/Users/li/orbit-sprint-evidence/new-style/app-P1/c5/task-plan-flow（bm.mjs）",
+    "3": "[raster] 带 3，区域 y=270–360 设备像素；原始 3x 墨迹投影 dx=0、dy=0，逐文本/图标/形状的轮廓及四边界最大偏差 1 设备像素（≤1）。已检查浅深 triptych、实色和折行；不放行省略号、附件基线或标点挤压差异。原图 SHA256、量法和逐项结果见 task-plan-flow-raster-3x.json。",
     "6": "[raster] 带6 y=180-210pt：同一内容逐块对齐，字形 / 圆角 / 投影抗锯齿差（P1 把返回文案 Task 改为 タスク 后复测）（mismatch 0.0246）；3x 原图按 65pt 分块 ±5 设备像素整数平移实测最大 0 设备像素（残差 0.056）。证据：/Users/li/orbit-sprint-evidence/new-style/app-P1/c5/task-plan-flow（bm.mjs）",
     "16": "[raster] 带16 y=480-500pt：同一内容逐块对齐，字形 / 圆角 / 投影抗锯齿差（P1 把返回文案 Task 改为 タスク 后复测）（mismatch 0.0344）；3x 原图按 65pt 分块 ±5 设备像素整数平移实测最大 1 设备像素（残差 0.050）。证据：/Users/li/orbit-sprint-evidence/new-style/app-P1/c5/task-plan-flow（bm.mjs）"
   },
   "flow-44-scroll-1-dark-page": {
-    "3": "[raster] 带 3，区域 y=270–360 设备像素；原始 3x 墨迹投影 dx=0、dy=0，逐文本/图标/形状的轮廓及四边界最大偏差 1 设备像素（≤1）。已检查浅深 triptych、实色和折行；不放行省略号、附件基线或标点挤压差异。原图 SHA256、量法和逐项结果见 task-plan-flow-raster-3x.json。",
     "2": "[raster] 带2 y=60-90pt：同一内容逐块对齐，字形 / 圆角 / 投影抗锯齿差（P1 把返回文案 Task 改为 タスク 后复测）（mismatch 0.0213）；3x 原图按 65pt 分块 ±5 设备像素整数平移实测最大 0 设备像素（残差 0.052）。证据：/Users/li/orbit-sprint-evidence/new-style/app-P1/c5/task-plan-flow（bm.mjs）",
+    "3": "[raster] 带 3，区域 y=270–360 设备像素；原始 3x 墨迹投影 dx=0、dy=0，逐文本/图标/形状的轮廓及四边界最大偏差 1 设备像素（≤1）。已检查浅深 triptych、实色和折行；不放行省略号、附件基线或标点挤压差异。原图 SHA256、量法和逐项结果见 task-plan-flow-raster-3x.json。",
     "6": "[raster] 带6 y=180-210pt：同一内容逐块对齐，字形 / 圆角 / 投影抗锯齿差（P1 把返回文案 Task 改为 タスク 后复测）（mismatch 0.0254）；3x 原图按 65pt 分块 ±5 设备像素整数平移实测最大 0 设备像素（残差 0.057）。证据：/Users/li/orbit-sprint-evidence/new-style/app-P1/c5/task-plan-flow（bm.mjs）",
     "16": "[raster] 带16 y=480-500pt：同一内容逐块对齐，字形 / 圆角 / 投影抗锯齿差（P1 把返回文案 Task 改为 タスク 后复测）（mismatch 0.0354）；3x 原图按 65pt 分块 ±5 设备像素整数平移实测最大 1 设备像素（残差 0.050）。证据：/Users/li/orbit-sprint-evidence/new-style/app-P1/c5/task-plan-flow（bm.mjs）"
   },
@@ -258,8 +265,8 @@
     "6": "[raster] 带6 y=180-210pt：同一内容逐块对齐，字形 / 圆角 / 投影抗锯齿差（P1 把返回文案 Task 改为 タスク 后复测）（mismatch 0.0212）；3x 原图按 65pt 分块 ±5 设备像素整数平移实测最大 1 设备像素（残差 0.041）。证据：/Users/li/orbit-sprint-evidence/new-style/app-P1/c5/task-plan-flow（bm.mjs）"
   },
   "flow-44-scroll-2-dark-page": {
-    "14": "[raster] 带14 y=420-450pt：同一内容逐块对齐，字形 / 圆角 / 投影抗锯齿差（P1 把返回文案 Task 改为 タスク 后复测）（mismatch 0.0471）；3x 原图按 65pt 分块 ±5 设备像素整数平移实测最大 1 设备像素（残差 0.037）。证据：/Users/li/orbit-sprint-evidence/new-style/app-P1/c5/task-plan-flow（bm.mjs）",
-    "10": "[raster] 带10 y=300-330pt：同一内容逐块对齐，字形抗锯齿差（P2 全量复跑时在 0.02 阈值边缘）（mismatch 0.023）；3x 原图按 65pt 分块 ±5 设备像素整数平移实测最大 0 设备像素（残差 0.052）。证据：/Users/li/orbit-sprint-evidence/new-style/app-P2/full/task-plan-flow（bm.mjs）"
+    "10": "[raster] 带10 y=300-330pt：同一内容逐块对齐，字形抗锯齿差（P2 全量复跑时在 0.02 阈值边缘）（mismatch 0.023）；3x 原图按 65pt 分块 ±5 设备像素整数平移实测最大 0 设备像素（残差 0.052）。证据：/Users/li/orbit-sprint-evidence/new-style/app-P2/full/task-plan-flow（bm.mjs）",
+    "14": "[raster] 带14 y=420-450pt：同一内容逐块对齐，字形 / 圆角 / 投影抗锯齿差（P1 把返回文案 Task 改为 タスク 后复测）（mismatch 0.0471）；3x 原图按 65pt 分块 ±5 设备像素整数平移实测最大 1 设备像素（残差 0.037）。证据：/Users/li/orbit-sprint-evidence/new-style/app-P1/c5/task-plan-flow（bm.mjs）"
   },
   "flow-44-scroll-4-dark-page": {
     "2": "[raster] 带2 y=60-90pt：同一内容逐块对齐，字形 / 圆角 / 投影抗锯齿差（P1 把返回文案 Task 改为 タスク 后复测）（mismatch 0.0263）；3x 原图按 65pt 分块 ±5 设备像素整数平移实测最大 1 设备像素（残差 0.049）。证据：/Users/li/orbit-sprint-evidence/new-style/app-P1/c5/task-plan-flow（bm.mjs）"
@@ -275,5 +282,153 @@
   },
   "flow-42-scroll-2-dark-page": {
     "14": "[raster] 带14 y=420-450pt：同一内容逐块对齐，字形 / 圆角 / 投影抗锯齿差（P2 共用 NsText 冒号挤压修复 + 文中引用号改叠加后复测）（mismatch 0.0404）；3x 原图按 65pt 分块 ±5 设备像素整数平移实测最大 1 设备像素（残差 0.037）。证据：/Users/li/orbit-sprint-evidence/new-style/app-P2/c5-full（bm.mjs）"
+  },
+  "flow-37-light-page": {
+    "8": "[raster] 带 8，区域 y=720–810 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 7686/7670。逐项结果见 task-plan-flow-raster-3x-pfapp.json。",
+    "10": "[raster] 带 10，区域 y=900–990 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 5533/5510。逐项结果见 task-plan-flow-raster-3x-pfapp.json。"
+  },
+  "flow-37-dark-page": {
+    "8": "[raster] 带 8，区域 y=720–810 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 7606/7614。逐项结果见 task-plan-flow-raster-3x-pfapp.json。",
+    "10": "[raster] 带 10，区域 y=900–990 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 5856/5689。逐项结果见 task-plan-flow-raster-3x-pfapp.json。"
+  },
+  "flow-55-light-sheet": {
+    "2": "[raster] 带 2，区域 y=180–270 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 5921/5941。逐项结果见 task-plan-flow-raster-3x-pfapp.json。",
+    "5": "[raster] 带 5，区域 y=450–540 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 9262/9287。逐项结果见 task-plan-flow-raster-3x-pfapp.json。"
+  },
+  "flow-55-dark-sheet": {
+    "2": "[raster] 带 2，区域 y=180–270 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 5820/5875。逐项结果见 task-plan-flow-raster-3x-pfapp.json。",
+    "3": "[raster] 带 3，区域 y=270–360 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 3512/3532。逐项结果见 task-plan-flow-raster-3x-pfapp.json。",
+    "5": "[raster] 带 5，区域 y=450–540 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 9065/9075。逐项结果见 task-plan-flow-raster-3x-pfapp.json。"
+  },
+  "flow-57-light-sheet": {
+    "5": "[raster] 带 5，区域 y=450–540 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 4483/4483。逐项结果见 task-plan-flow-raster-3x-pfapp.json。"
+  },
+  "flow-57-dark-sheet": {
+    "5": "[raster] 带 5，区域 y=450–540 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 4397/4384。逐项结果见 task-plan-flow-raster-3x-pfapp.json。"
+  },
+  "flow-49-light-page": {
+    "6": "[raster] 带 6，区域 y=540–630 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 4514/4548。逐项结果见 task-plan-flow-raster-3x-pfapp.json。",
+    "16": "[raster] 带 16，区域 y=1440–1530 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 8249/8212。逐项结果见 task-plan-flow-raster-3x-pfapp.json。",
+    "17": "[raster] 带 17，区域 y=1530–1620 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 4418/4378。逐项结果见 task-plan-flow-raster-3x-pfapp.json。",
+    "18": "[raster] 带 18，区域 y=1620–1710 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 6789/6826。逐项结果见 task-plan-flow-raster-3x-pfapp.json。",
+    "19": "[raster] 带 19，区域 y=1710–1800 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 4093/4058。逐项结果见 task-plan-flow-raster-3x-pfapp.json。"
+  },
+  "flow-49-dark-page": {
+    "3": "[raster] 带 3，区域 y=270–360 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 4760/4755。逐项结果见 task-plan-flow-raster-3x-pfapp.json。",
+    "6": "[raster] 带 6，区域 y=540–630 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 4616/4648。逐项结果见 task-plan-flow-raster-3x-pfapp.json。",
+    "16": "[raster] 带 16，区域 y=1440–1530 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 8124/8144。逐项结果见 task-plan-flow-raster-3x-pfapp.json。",
+    "17": "[raster] 带 17，区域 y=1530–1620 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 4226/4217。逐项结果见 task-plan-flow-raster-3x-pfapp.json。",
+    "18": "[raster] 带 18，区域 y=1620–1710 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 6586/6598。逐项结果见 task-plan-flow-raster-3x-pfapp.json。",
+    "19": "[raster] 带 19，区域 y=1710–1800 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 4004/3985。逐项结果见 task-plan-flow-raster-3x-pfapp.json。"
+  },
+  "flow-49-scroll-1-light-page": {
+    "2": "[raster] 带 2，区域 y=180–270 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 5425/5434。逐项结果见 task-plan-flow-raster-3x-pfapp.json。"
+  },
+  "flow-50-light-page": {
+    "17": "[raster] 带 17，区域 y=1530–1620 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 6727/6723。逐项结果见 task-plan-flow-raster-3x-pfapp.json。"
+  },
+  "flow-50-light-bar": {
+    "0": "[raster] 带 0，区域 y=0–90 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 4195/4140。逐项结果见 task-plan-flow-raster-3x-pfapp.json。"
+  },
+  "flow-50-dark-page": {
+    "3": "[raster] 带 3，区域 y=270–360 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 4760/4755。逐项结果见 task-plan-flow-raster-3x-pfapp.json。",
+    "8": "[raster] 带 8，区域 y=720–810 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 13295/13218。逐项结果见 task-plan-flow-raster-3x-pfapp.json。",
+    "17": "[raster] 带 17，区域 y=1530–1620 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 6947/7097。逐项结果见 task-plan-flow-raster-3x-pfapp.json。"
+  },
+  "flow-50-dark-bar": {
+    "0": "[raster] 带 0，区域 y=0–90 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 4346/4274。逐项结果见 task-plan-flow-raster-3x-pfapp.json。"
+  },
+  "flow-51-light-page": {
+    "15": "[raster] 带 15，区域 y=1350–1440 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 2520/2469。逐项结果见 task-plan-flow-raster-3x-pfapp.json。",
+    "16": "[raster] 带 16，区域 y=1440–1530 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 2805/2675。逐项结果见 task-plan-flow-raster-3x-pfapp.json。",
+    "17": "[raster] 带 17，区域 y=1530–1620 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 3581/3577。逐项结果见 task-plan-flow-raster-3x-pfapp.json。",
+    "18": "[raster] 带 18，区域 y=1620–1710 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 4005/3981。逐项结果见 task-plan-flow-raster-3x-pfapp.json。",
+    "19": "[raster] 带 19，区域 y=1710–1800 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 2427/2438。逐项结果见 task-plan-flow-raster-3x-pfapp.json。",
+    "20": "[raster] 带 20，区域 y=1800–1890 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 4710/4894。逐项结果见 task-plan-flow-raster-3x-pfapp.json。"
+  },
+  "flow-51-dark-page": {
+    "3": "[raster] 带 3，区域 y=270–360 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 4760/4755。逐项结果见 task-plan-flow-raster-3x-pfapp.json。",
+    "15": "[raster] 带 15，区域 y=1350–1440 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 2529/2483。逐项结果见 task-plan-flow-raster-3x-pfapp.json。",
+    "16": "[raster] 带 16，区域 y=1440–1530 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 2735/2660。逐项结果见 task-plan-flow-raster-3x-pfapp.json。",
+    "17": "[raster] 带 17，区域 y=1530–1620 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 3609/3731。逐项结果见 task-plan-flow-raster-3x-pfapp.json。",
+    "18": "[raster] 带 18，区域 y=1620–1710 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 4004/4121。逐项结果见 task-plan-flow-raster-3x-pfapp.json。",
+    "19": "[raster] 带 19，区域 y=1710–1800 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 2435/2422。逐项结果见 task-plan-flow-raster-3x-pfapp.json。",
+    "20": "[raster] 带 20，区域 y=1800–1890 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 4726/5158。逐项结果见 task-plan-flow-raster-3x-pfapp.json。"
+  },
+  "flow-51-scroll-1-light-page": {
+    "0": "[raster] 带 0，区域 y=0–90 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 3848/3800。逐项结果见 task-plan-flow-raster-3x-pfapp.json。",
+    "2": "[raster] 带 2，区域 y=180–270 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 4432/4418。逐项结果见 task-plan-flow-raster-3x-pfapp.json。",
+    "3": "[raster] 带 3，区域 y=270–360 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 4084/4041。逐项结果见 task-plan-flow-raster-3x-pfapp.json。",
+    "11": "[raster] 带 11，区域 y=990–1080 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 6521/6502。逐项结果见 task-plan-flow-raster-3x-pfapp.json。"
+  },
+  "flow-51-scroll-1-dark-page": {
+    "0": "[raster] 带 0，区域 y=0–90 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 3826/3943。逐项结果见 task-plan-flow-raster-3x-pfapp.json。",
+    "2": "[raster] 带 2，区域 y=180–270 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 4578/4543。逐项结果见 task-plan-flow-raster-3x-pfapp.json。",
+    "3": "[raster] 带 3，区域 y=270–360 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 4013/4000。逐项结果见 task-plan-flow-raster-3x-pfapp.json。"
+  },
+  "flow-52-light-sheet": {
+    "14": "[raster] 带 14，区域 y=1260–1350 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 5097/5054。逐项结果见 task-plan-flow-raster-3x-pfapp.json。",
+    "16": "[raster] 带 16，区域 y=1440–1530 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 7374/7326。逐项结果见 task-plan-flow-raster-3x-pfapp.json。",
+    "19": "[raster] 带 19，区域 y=1710–1800 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 34932/34854。逐项结果见 task-plan-flow-raster-3x-pfapp.json。"
+  },
+  "flow-52-dark-sheet": {
+    "14": "[raster] 带 14，区域 y=1260–1350 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 9655/9613。逐项结果见 task-plan-flow-raster-3x-pfapp.json。",
+    "16": "[raster] 带 16，区域 y=1440–1530 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 11081/11155。逐项结果见 task-plan-flow-raster-3x-pfapp.json。",
+    "19": "[raster] 带 19，区域 y=1710–1800 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 37895/37915。逐项结果见 task-plan-flow-raster-3x-pfapp.json。"
+  },
+  "flow-54-light-page": {
+    "15": "[raster] 带 15，区域 y=1350–1440 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 2520/2469。逐项结果见 task-plan-flow-raster-3x-pfapp.json。",
+    "16": "[raster] 带 16，区域 y=1440–1530 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 2805/2675。逐项结果见 task-plan-flow-raster-3x-pfapp.json。",
+    "17": "[raster] 带 17，区域 y=1530–1620 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 3581/3577。逐项结果见 task-plan-flow-raster-3x-pfapp.json。",
+    "18": "[raster] 带 18，区域 y=1620–1710 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 4005/3981。逐项结果见 task-plan-flow-raster-3x-pfapp.json。",
+    "20": "[raster] 带 20，区域 y=1800–1890 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 4710/4894。逐项结果见 task-plan-flow-raster-3x-pfapp.json。"
+  },
+  "flow-54-light-bar": {
+    "0": "[raster] 带 0，区域 y=0–90 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 4195/4140。逐项结果见 task-plan-flow-raster-3x-pfapp.json。"
+  },
+  "flow-54-dark-page": {
+    "3": "[raster] 带 3，区域 y=270–360 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 4760/4755。逐项结果见 task-plan-flow-raster-3x-pfapp.json。",
+    "15": "[raster] 带 15，区域 y=1350–1440 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 2529/2483。逐项结果见 task-plan-flow-raster-3x-pfapp.json。",
+    "16": "[raster] 带 16，区域 y=1440–1530 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 2735/2660。逐项结果见 task-plan-flow-raster-3x-pfapp.json。",
+    "17": "[raster] 带 17，区域 y=1530–1620 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 3609/3731。逐项结果见 task-plan-flow-raster-3x-pfapp.json。",
+    "18": "[raster] 带 18，区域 y=1620–1710 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 4004/4121。逐项结果见 task-plan-flow-raster-3x-pfapp.json。",
+    "20": "[raster] 带 20，区域 y=1800–1890 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 4726/5158。逐项结果见 task-plan-flow-raster-3x-pfapp.json。"
+  },
+  "flow-54-dark-bar": {
+    "0": "[raster] 带 0，区域 y=0–90 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 4346/4274。逐项结果见 task-plan-flow-raster-3x-pfapp.json。"
+  },
+  "flow-54-scroll-1-light-page": {
+    "0": "[raster] 带 0，区域 y=0–90 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 3848/3800。逐项结果见 task-plan-flow-raster-3x-pfapp.json。",
+    "2": "[raster] 带 2，区域 y=180–270 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 4432/4418。逐项结果见 task-plan-flow-raster-3x-pfapp.json。"
+  },
+  "flow-54-scroll-1-dark-page": {
+    "0": "[raster] 带 0，区域 y=0–90 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 3826/3943。逐项结果见 task-plan-flow-raster-3x-pfapp.json。",
+    "2": "[raster] 带 2，区域 y=180–270 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 4578/4543。逐项结果见 task-plan-flow-raster-3x-pfapp.json。"
+  },
+  "flow-56-light-page": {
+    "6": "[raster] 带 6，区域 y=540–630 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 6391/6375。逐项结果见 task-plan-flow-raster-3x-pfapp.json。",
+    "12": "[raster] 带 12，区域 y=1080–1170 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 18956/19016。逐项结果见 task-plan-flow-raster-3x-pfapp.json。",
+    "21": "[raster] 带 21，区域 y=1890–1950 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 5510/5565。逐项结果见 task-plan-flow-raster-3x-pfapp.json。"
+  },
+  "flow-56-light-bar": {
+    "1": "[raster] 带 1，区域 y=90–180 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 32099/32087。逐项结果见 task-plan-flow-raster-3x-pfapp.json。"
+  },
+  "flow-56-dark-page": {
+    "6": "[raster] 带 6，区域 y=540–630 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 6301/6313。逐项结果见 task-plan-flow-raster-3x-pfapp.json。",
+    "12": "[raster] 带 12，区域 y=1080–1170 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 21823/21885。逐项结果见 task-plan-flow-raster-3x-pfapp.json。"
+  },
+  "flow-56-dark-bar": {
+    "0": "[raster] 带 0，区域 y=0–90 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 4941/4832。逐项结果见 task-plan-flow-raster-3x-pfapp.json。",
+    "1": "[raster] 带 1，区域 y=90–180 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 31767/31776。逐项结果见 task-plan-flow-raster-3x-pfapp.json。"
+  },
+  "flow-60-light-page": {
+    "4": "[raster] 带 4，区域 y=360–450 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 4530/5087。逐项结果见 task-plan-flow-raster-3x-pfapp.json。",
+    "8": "[raster] 带 8，区域 y=720–810 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 17749/17755。逐项结果见 task-plan-flow-raster-3x-pfapp.json。",
+    "14": "[raster] 带 14，区域 y=1260–1350 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 5227/4950。逐项结果见 task-plan-flow-raster-3x-pfapp.json。"
+  },
+  "flow-60-dark-page": {
+    "4": "[raster] 带 4，区域 y=360–450 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 0 设备像素（≤1），两侧墨迹量 4589/4990。逐项结果见 task-plan-flow-raster-3x-pfapp.json。",
+    "8": "[raster] 带 8，区域 y=720–810 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 17453/17545。逐项结果见 task-plan-flow-raster-3x-pfapp.json。",
+    "14": "[raster] 带 14，区域 y=1260–1350 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 5137/4942。逐项结果见 task-plan-flow-raster-3x-pfapp.json。"
   }
 }

@@ -42,6 +42,7 @@ import type {
   PlanReviewView,
   ContactManualFactResult,
   PlanHomeView,
+  PlanMemberCandidatesResponse,
 } from "../../api/contract/plan-v2";
 import { contactsListPath } from "../../api/endpoints";
 import {
@@ -58,6 +59,7 @@ import {
   planDraftViewSchema,
   planGoalKindResultSchema,
   planIntakeListResponseSchema,
+  planMemberCandidatesResponseSchema,
   planIntakeViewSchema,
   planV2SummaryResponseSchema,
   planAchievementViewSchema,
@@ -96,6 +98,10 @@ export interface PlanApi {
   /** QA-A2: drop an unfinished plan flow. */
   abandonIntake(intakeId: string, idempotencyKey: string): Promise<PlanResult<{ intakeId: string; abandoned: true }>>;
   retryBackground(intakeId: string, idempotencyKey: string): Promise<PlanResult<PlanIntakeView>>;
+  /** PF-APP 画板 55：出题后重新打开背景（回答 / 前提 / 初版作废，不调 AI）。 */
+  reopenBackground(intakeId: string, expectedUpdatedAt: string, idempotencyKey: string): Promise<PlanResult<PlanIntakeView>>;
+  /** PF-APP 画板 52：「人脈から選ぶ」默认候补（只读，不调 AI）。 */
+  memberCandidates(intakeId: string): Promise<PlanResult<PlanMemberCandidatesResponse>>;
   confirmBlock(intakeId: string, body: PlanIntakeBlockRequest): Promise<PlanResult<PlanIntakeView>>;
   addMembers(intakeId: string, body: PlanIntakeMembersRequest): Promise<PlanResult<PlanIntakeView>>;
   ladder(intakeId: string, wants: string, idempotencyKey: string): Promise<PlanResult<PlanIntakeView>>;
@@ -239,6 +245,8 @@ export function createPlanApi(client: OrbitApiClient, language: string): PlanApi
     premise: (id, key, value, idempotencyKey) => call("patch", intake(id, "/premise"), planIntakeViewSchema, { idempotencyKey, key, value }),
     questions: (id, idempotencyKey) => call("post", intake(id, "/questions"), planIntakeViewSchema, { idempotencyKey }),
     retryBackground: (id, idempotencyKey) => call("post", intake(id, "/background"), planIntakeViewSchema, { idempotencyKey }),
+    reopenBackground: (id, expectedUpdatedAt, idempotencyKey) => call("post", intake(id, "/background/reopen"), planIntakeViewSchema, { expectedUpdatedAt, idempotencyKey }),
+    memberCandidates: (id) => call("get", intake(id, "/member-candidates"), planMemberCandidatesResponseSchema),
     async searchContacts(query) {
       const result = await client.get<unknown>(contactsListPath({ query }), { headers });
       if (!result.success) return { failure: planFailureOf(result), ok: false };
