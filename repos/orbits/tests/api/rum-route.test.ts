@@ -30,6 +30,15 @@ test("oversized, malformed, cross-site, missing-origin and non-anonymous records
   for (const req of invalid) assert.equal((await POST(req)).status, 204);
   assert.equal(log.mock.callCount(), 0);
 });
+test("CLS keeps three decimals; other metrics keep one", async (t) => {
+  const logs: string[] = [];
+  t.mock.method(console, "log", (line: string) => logs.push(line));
+  assert.equal((await POST(request([{ ...sample, metric: "CLS", value: 0.037 }]))).status, 204);
+  assert.equal((await POST(request([{ ...sample, metric: "CLS", value: 0.0371 }]))).status, 204);
+  assert.equal((await POST(request([{ ...sample, value: 12.34 }]))).status, 204);
+  assert.equal(logs.length, 1);
+  assert.match(logs[0], /"value":0.037/);
+});
 test("stream limit applies to bytes even without content-length", async (t) => {
   const log = t.mock.method(console, "log", () => {});
   const stream = new ReadableStream({ start(c) { c.enqueue(new TextEncoder().encode(" ".repeat(8192))); c.enqueue(new TextEncoder().encode(JSON.stringify([sample]))); c.close(); } });

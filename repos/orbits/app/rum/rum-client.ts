@@ -14,7 +14,7 @@ export function createRumClient() {
   function add(metric: string, value: number, rating: string, navType: string, route: string | null) {
     if (!sampled || !route || !Number.isFinite(value) || value < 0 || value > (metric === "CLS" ? 10 : 120000)) return;
     const connection = (navigator as Navigator & { connection?: { effectiveType?: string } }).connection?.effectiveType;
-    queue.push({ metric, value: Math.round(value * 10) / 10, rating, route, navType,
+    queue.push({ metric, value: metric === "CLS" ? Math.round(value * 1000) / 1000 : Math.round(value * 10) / 10, rating, route, navType,
       device: innerWidth < 768 ? "mobile" : innerWidth < 1024 ? "tablet" : "desktop",
       ...(connection && /^(slow-2g|2g|3g|4g)$/.test(connection) ? { effectiveType: connection } : {}),
       build: process.env.ORBIT_BUILD_AT || "dev", ts: Date.now() });

@@ -8,7 +8,7 @@ export const WEB_VITALS_SCHEMA_DRAFT_SQL = `
 create table if not exists web_vitals (
   id bigint generated always as identity primary key,
   metric text not null check (metric in ('TTFB','FCP','LCP','INP','CLS','route-change')),
-  value numeric(10,1) not null check (value >= 0 and value <= case when metric = 'CLS' then 10 else 120000 end),
+  value numeric(10,3) not null check (value >= 0 and value <= case when metric = 'CLS' then 10 else 120000 end),
   rating text not null check (rating in ('good','needs-improvement','poor')),
   route text not null,
   nav_type text not null check (nav_type in ('navigate','reload','back-forward','prerender','soft')),

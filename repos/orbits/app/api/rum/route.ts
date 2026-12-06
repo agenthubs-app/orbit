@@ -10,7 +10,7 @@ function valid(value: unknown): value is Record<string, string | number> {
   return Object.keys(r).every(k => keys.has(k)) &&
     ["TTFB", "FCP", "LCP", "INP", "CLS", "route-change"].includes(r.metric as string) &&
     typeof r.value === "number" && Number.isFinite(r.value) && r.value >= 0 && r.value <= (r.metric === "CLS" ? 10 : 120000) &&
-    Math.abs(r.value * 10 - Math.round(r.value * 10)) < 1e-8 &&
+    (r.metric === "CLS" ? Math.abs(r.value * 1000 - Math.round(r.value * 1000)) < 1e-6 : Math.abs(r.value * 10 - Math.round(r.value * 10)) < 1e-8) &&
     ["good", "needs-improvement", "poor"].includes(r.rating as string) && routes.has(r.route as string) &&
     ["navigate", "reload", "back-forward", "prerender", "soft"].includes(r.navType as string) &&
     ["mobile", "tablet", "desktop"].includes(r.device as string) &&
