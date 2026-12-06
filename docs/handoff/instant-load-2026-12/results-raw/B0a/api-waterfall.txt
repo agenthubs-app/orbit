@@ -1,0 +1,15 @@
+# B0a 后 desk-*-1 的 API 瀑布摘要：path start ttfb end wait(服务器等待) enc dec layer（ms 相对导航开始，字节）
+## home-1 (HTML zstd 19806/160307)
+/api/changes 289 366 369 70 227 321 1 | /api/profile 318 529 530 170 | /api/version 318 423 423 63 | /api/account/me 322 533 535 173 | /api/inbox/summary 322 561 562 201 | /api/home/layout 323 523 523 163 | /api/events//attendees/record 323 527 527 157 5114 22720 | /api/contacts/summary 324 717 717 353 | /api/events/mine?past 324 612 613 249 | /api/events/mine?upcoming 324 616 617 252 | /api/events/discover 325 727 727 363 | /api/todo/page 325 692 692 328 | /api/inbox/secretary/preview 325 609 610 245 | /api/home/guide-progress 326 575 575 211 | /api/guide/state 326 507 507 143 | /api/events//venue?view=record 530 649 649 112 (layer2) | cover.webp 742 (192248)
+## contacts-1 (HTML 21586/260835)
+/api/changes 421-458 w28 | profile/version/me/inbox-summary/summary/goal-related-ids/page?added/page?followup/recommendation-basis/network-analysis/invite-codes 457–786 (wait 54–314; network/analysis 314) | /api/contacts/page?limit=20&tiers=1 763-943 w179 (layer3)
+## events-1 (HTML 19018/147875)
+/api/changes 192-242 | 外壳4个 200–358 | discover 207-612 w404 | mine×2 207-369 | assessments/availability 208-355 | cover 616
+## plan-1 (HTML 18169/106273)
+/api/changes 265-600 w334 | 外壳+todo/events/contacts/tasks×2/plans summary 287–784 (wait 227–494) | layer2: tasks completed 656-828, plans/v2 695-858, plans/v2/<id> 695-931
+## inbox-1 (HTML 18440/144622)
+/api/changes 362-407 | profile/version/me 377-493 | layer2 (496 开始): conversation-summaries/inbox-summary/delivery prefs/usage/notifications×2 → 703–711 (wait ~205)
+## settings-1 (HTML 19909/137023)
+/api/changes 166-206 | profile×2/me/inbox-summary/account-usage/events-mine/host-center 177–945（本次 wait 538–747，第 2/3 次 120–170：首次慢）
+## eventdetail-1 (HTML 17658/95716)
+/api/changes 193-499 | 外壳 203–531 | overview 205-1399 w1187 | layer2: attendees/record 1458-2116 w656 (3781/31432), host overview 1458-1566 | cover 1461

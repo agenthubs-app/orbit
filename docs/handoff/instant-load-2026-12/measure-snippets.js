@@ -30,7 +30,7 @@ async function orbitCollect(name) {
     const res = performance.getEntriesByType("resource");
     const lastEnd = Math.max(0, ...res.map(r => r.responseEnd));
     const now = performance.now();
-    if (!visibleBusy() && now - lastMut > 400) { if (readyAt == null) readyAt = Math.max(lastMut, urlAt); // 内容就绪不早于 URL 变化 } else readyAt = null;
+    if (!visibleBusy() && now - lastMut > 400) { if (readyAt == null) readyAt = lastMut; } else readyAt = null;
     if (readyAt != null && now - lastEnd > 2000 && document.readyState === "complete") break;
   }
   mo.disconnect();
@@ -92,7 +92,7 @@ async function orbitSwitch(name, target) {
     await new Promise(r => setTimeout(r, 30)); // 不用 rAF：窗格隐藏时 rAF 停摆会卡死
     const now = performance.now();
     if (urlAt == null && location.pathname + location.search !== from) urlAt = now;
-    if (urlAt != null && !visibleBusy() && now - lastMut > 400) { readyAt = Math.max(lastMut, urlAt); // 内容就绪不早于 URL 变化 const res = performance.getEntriesByType("resource").filter(r => r.startTime >= t0); const le = Math.max(0, ...res.map(r => r.responseEnd)); if (now - le > 1000) break; }
+    if (urlAt != null && !visibleBusy() && now - lastMut > 400) { readyAt = Math.max(lastMut, urlAt); /* 内容就绪不早于 URL 变化 */ const res = performance.getEntriesByType("resource").filter(r => r.startTime >= t0); const le = Math.max(0, ...res.map(r => r.responseEnd)); if (now - le > 1000) break; }
   }
   mo.disconnect();
   const reqs = performance.getEntriesByType("resource").filter(r => r.startTime >= t0).map(r => ({ path: new URL(r.name).pathname + new URL(r.name).search, start: Math.round(r.startTime - t0), end: Math.round(r.responseEnd - t0), xfer: r.transferSize, enc: r.encodedBodySize }));

@@ -1,0 +1,29 @@
+{
+  "_note": "B0a 后重量（2026-12-07 01:08–01:10 JST，生产 0b3050b47，镜像 app 子树=f29ac763e）。内置浏览器窗格 1440x900，热缓存，同 measure-snippets.js orbitCollect。字段：name ttfb fcp lcp contentReady reqCount apiCount jsEncKB(缓存条目) fontKB transferKB docEnc docDec。完整 JSON（含每个 API 瀑布）只留在窗格 sessionStorage orbitPerf:*，未整份落盘；API 瀑布摘要见 api-waterfall.txt。",
+  "runs": [
+    "desk-home-1 167 288 848 740 151 17 1190 613 35 19806 160307",
+    "desk-home-2 55 152 668 570 151 17 1190 613 35 19806 160307",
+    "desk-home-3 119 232 756 654 150 17 1190 613 35 19839 160307",
+    "desk-contacts-1 116 364 1032 981 157 13 1201 1265 34 21586 260835",
+    "desk-contacts-2 58 164 908 864 185 13 1201 1265 40 27910 260878",
+    "desk-contacts-3 53 196 888 849 185 13 1201 1265 37 24950 260878",
+    "desk-events-1 59 196 764 620 180 10 1199 1265 26 19018 147875",
+    "desk-events-2 86 208 716 594 180 10 1199 1265 26 19012 147875",
+    "desk-events-3 48 132 732 599 180 10 1199 1265 26 18980 147875",
+    "desk-plan-1 81 172 980 937 186 14 1319 1323 32 18169 106273",
+    "desk-plan-2 51 184 804 768 186 14 1319 1323 32 18169 106273",
+    "desk-plan-3 47 184 812 777 186 14 1319 1323 32 18177 106273",
+    "desk-inbox-1 63 340 740 709 176 10 1195 1323 28 18440 144622",
+    "desk-inbox-2 268 404 748 719 176 10 1195 1323 28 18409 144622",
+    "desk-inbox-3 59 168 612 584 176 10 1195 1323 28 18405 144622",
+    "desk-settings-1 51 184 848 950 219 9 1351 1323 27 19909 137023",
+    "desk-settings-2 102 260 432 421 219 9 1351 1323 27 19908 137023",
+    "desk-settings-3 46 180 364 341 219 9 1351 1323 27 19908 137023",
+    "desk-eventdetail-1 87 160 1652 2124 195 9 1249 1411 31 17658 95716",
+    "desk-eventdetail-2 160 260 1136 1816 198 9 1249 1411 31 17657 95716",
+    "desk-eventdetail-3 44 148 992 1456 198 9 1249 1411 31 17668 95716"
+  ],
+  "_staticReloadNote": "每页第 1 次加载用到的同源 JS/CSS/字体，用 fetch(cache:'reload') 重新下载一遍后取 encodedBodySize（=首访真实压缩后大小，JS/CSS 为 Caddy 预压 br）。单位 KB。",
+  "staticFirstVisitKB": {"desk-home-1":{"js":983,"jsDec":3787,"css":212,"font":613},"desk-contacts-1":{"js":993,"jsDec":3823,"css":212,"font":1266},"desk-events-1":{"js":992,"jsDec":3824,"css":212,"font":1266},"desk-plan-1":{"js":1085,"jsDec":4208,"css":246,"font":1323},"desk-inbox-1":{"js":987,"jsDec":3798,"css":212,"font":1323},"desk-settings-1":{"js":1119,"jsDec":4239,"css":215,"font":1323},"desk-eventdetail-1":{"js":1033,"jsDec":3975,"css":214,"font":1411}},
+  "curlSmoke": {"html_zstd":"GET / 与 /app/account/login: content-encoding zstd","html_gzip":"gzip","js":"content-encoding br, cache-control public, max-age=31536000, immutable","old_chunk_webpack-c7d6b6f801329ff4.js":"200 br","missing_chunk":"404 无 immutable","www_http":"301 -> https://orbitailink.com/app/home?a=1","www_https":"301 同上","rum":"204","login":"200","home_unauth":"307"}
+}
