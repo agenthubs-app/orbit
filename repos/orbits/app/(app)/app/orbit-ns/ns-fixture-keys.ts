@@ -8,3 +8,5 @@ export const NS_CONTACT_DESIGN_ID = "ns-design";
 export const NS_PLAN_TYPE_DESIGN_ID = "ns-design";
 /** 门禁地址里的 プランを作る 流程 intakeId（/app/plans/flow/ns-design?nsfx=<画板>；PF-WEB）。 */
 export const NS_PLAN_FLOW_DESIGN_ID = "ns-design";
+/** 门禁地址里的 方案を見直す planId / 手動で編集 draftId（/app/plans/ns-design/review?nsfx=…、/app/plans/drafts/ns-design/edit?nsfx=…；PF-WEB2）。 */
+export const NS_PLAN_REVIEW_DESIGN_ID = "ns-design";

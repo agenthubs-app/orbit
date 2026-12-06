@@ -15,6 +15,7 @@ test("ns-routes: プランを作る (planGoal / planFlow) take over ?tab=plan&ne
   assert.equal(nsPageFor("/app/plans/flow/x1", on), "planFlow");
   assert.equal(nsPageFor("/app/plans/flow/x1", on, new URLSearchParams("legacy=1")), null);
   assert.equal(nsPageFor("/app/plans/drafts/d1/edit", on), null);
+  assert.equal(nsPageFor("/app/plans/p1/review", on), null);
   assert.equal(nsKeepsOld("planGoal", { new: "1", tab: "plan" }), false);
   assert.equal(nsKeepsOld("planGoal", { tab: "plan" }), true);
   assert.equal(nsKeepsOld("planGoal", { legacy: "1", new: "1", tab: "plan" }), true);
@@ -24,4 +25,24 @@ test("ns-routes: プランを作る (planGoal / planFlow) take over ?tab=plan&ne
   assert.equal(nsPageFor("/app/plans/flow/x1", ["taskPlan"]), null);
   assert.equal(nsLoadingActive("planGoal"), "sparkle");
   assert.equal(nsLoadingActive("planFlow"), "sparkle");
+});
+
+test("ns-routes: 方案を見直す / プランを手動で編集 (planReview / planEdit, PF-WEB2) take over /app/plans/<id>/review and /app/plans/drafts/<id>/edit; &legacy=1 keeps the old pages", () => {
+  assert.deepEqual(nsEnabledPages({ NODE_ENV: "production", ORBIT_NS: "planReview,planEdit" }), ["planReview", "planEdit"]);
+  const on = ["taskPlan", "planType", "planDone", "planGoal", "planFlow", "planReview", "planEdit"];
+  assert.equal(nsPageFor("/app/plans/p1/review", on), "planReview");
+  assert.equal(nsPageFor("/app/plans/p1/review", on, new URLSearchParams("draft=d1")), "planReview");
+  assert.equal(nsPageFor("/app/plans/p1/review", on, new URLSearchParams("draft=d1&legacy=1")), null);
+  assert.equal(nsPageFor("/app/plans/drafts/d1/edit", on), "planEdit");
+  assert.equal(nsPageFor("/app/plans/drafts/d1/edit", on, new URLSearchParams("legacy=1")), null);
+  // drafts / flow / legacy are not plan ids; types / done stay with their own pages.
+  assert.equal(nsPageFor("/app/plans/drafts/review", on), null);
+  assert.equal(nsPageFor("/app/plans/flow/review", on), "planFlow");
+  assert.equal(nsPageFor("/app/plans/p1/done", on), "planDone");
+  assert.equal(nsPageFor("/app/plans/p1/types/t1", on), "planType");
+  assert.equal(nsKeepsOld("planReview", { draft: "d1" }), false);
+  assert.equal(nsKeepsOld("planEdit", { legacy: "1" }), true);
+  assert.equal(nsPageFor("/app/plans/p1/review", ["planFlow"]), null);
+  assert.equal(nsLoadingActive("planReview"), "sparkle");
+  assert.equal(nsLoadingActive("planEdit"), "sparkle");
 });

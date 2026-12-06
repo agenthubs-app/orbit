@@ -14,7 +14,7 @@ import type { OrbitLanguage } from "../../../../../../shared/contract/language";
 import type {
   PlanConfirmResult, PlanDraftView, PlanIntakeMembersRequest, PlanIntakeView, PlanMemberCandidatesResponse, PlanMemberRelation, PlanPremiseRow, PlanSource, PlanStance, PlanV2Detail,
 } from "../../../../../../shared/contract/plan-v2";
-import { planTaskSegmentHref } from "../../../../../../shared/compute/plan-href";
+import { planDraftEditHref, planTaskSegmentHref } from "../../../../../../shared/compute/plan-href";
 import { PLAN_GOAL_KIND_COPY, PLAN_QUESTION_COPY } from "../../../../../../shared/compute/plan-template-copy";
 import { PLAN_GOAL_TEMPLATES } from "../../../../../../shared/compute/plan-templates";
 import { isPlanV3 } from "../../../../../../features/plans/v2/v3-fields";
@@ -70,7 +70,7 @@ export interface FlowAct {
   answer(id: string, v: string): void; answerText(id: string, v: string): void; submitAnswers(): void;
   editPrem(key: string | null): void; premValue(v: string): void; applyPrem(): void; makeDraft(): void; openPremise(): void; discardGo(): void;
   count(key: string, d: number): void; points(key: string, d: number): void; toggle(key: string): void;
-  redraft(): void; confirmDraft(): void; fixText(v: string): void; fixSend(): void; fill(): void; openPlan(): void;
+  redraft(): void; manualEdit(): void; confirmDraft(): void; fixText(v: string): void; fixSend(): void; fill(): void; openPlan(): void;
   addTab(tab: "net" | "man"): void; addQuery(v: string): void; addPick(id: string): void;
   addManName(v: string): void; addManRelation(r: FlowRelation): void; addManCap(id: string): void; addManOther(): void; addManOtherText(v: string): void; addManNet(): void; addSubmit(): void;
 }
@@ -340,6 +340,8 @@ export function useNsPlanFlowLive(intakeId: string): { vm: FlowVM | null; act: F
     fixSend,
     fixText: setFixInput,
     makeDraft,
+    // 12-06b：初版の「手動で編集」→ 旧页同一个编辑页（/app/plans/drafts/<id>/edit）。
+    manualEdit: () => { if (draft && draft.manualEditAvailable && draft.status === "open" && !busy) router.push(planDraftEditHref("web", draft.draftId)); },
     openAdd: () => { setAdd(ADD0); setOverlay("addNet"); },
     openPlan: () => { if (intake?.planId) router.push(planTaskSegmentHref("web", intake.planId)); },
     openPremise: () => { if (hasDraft && draft) setOverlay("discard"); else setPremiseOpen(true); },
@@ -481,6 +483,7 @@ export function useNsPlanFlowLive(intakeId: string): { vm: FlowVM | null; act: F
       basedOn: { a: answerRows.length, s: sources.length },
       body: content.summary ? { refs: content.summary.refs.flatMap((r) => (r.ref.kind === "source" && sourceNo.has(r.ref.sourceId) ? [{ at: r.end, n: sourceNo.get(r.ref.sourceId)! }] : [])).sort((x, y) => x.at - y.at), text: content.summary.text } : { refs: [], text: "" },
       canRedraft: left > 0 && draft.manualEditAvailable && !busy,
+      manualEdit: draft.manualEditAvailable && draft.status === "open" && !busy,
       confidence: content.confidence?.level ?? null,
       draftId: draft.draftId,
       event: { count: content.event.targetCount, points: content.event.allocation },

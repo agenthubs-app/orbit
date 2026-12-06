@@ -116,7 +116,7 @@ function draft(v: "draft" | "fixed" | "used"): FlowDraft {
     banner: v === "fixed" ? { m: 3, n: 1, unchanged: "ステージ・CVC・CFO" } : null,
     basedOn: { a: 3, s: 6 },
     body: { refs: [{ at: BODY[0]!.length, n: 2 }, { at: BODY[0]!.length + BODY[1]!.length, n: 4 }], text: BODY.join("") },
-    canRedraft: true, confidence: "mid", draftId: "ns-design-draft",
+    canRedraft: true, confidence: "mid", draftId: "ns-design-draft", manualEdit: true,
     event: { count: 2, points: 15 },
     fix: { history, limit: 3, used: { draft: 0, fixed: 1, used: 3 }[v] },
     fixInput: "",

@@ -75,6 +75,8 @@ export interface FlowDraft {
   sourceCount: number;
   /** 作り直す 可用（还有 AI 修正次数 · 没手动编辑过）。 */
   canRedraft: boolean;
+  /** 「手動で編集」可点（= manualEditAvailable，12-06b 补画）；不可点时灰掉 + Tooltip「手動編集はもう使いました」。 */
+  manualEdit: boolean;
   /** 「プランが使ったあなたの情報」卡头的「前提を直す」。设计稿 #42–#44 没画（门禁示例 = false）；真实页面要能回前提 → true。 */
   premFix: boolean;
 }

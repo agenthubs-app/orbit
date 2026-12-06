@@ -10,7 +10,7 @@ export function nsLoadingActive(key: NsPageKey): Active | null {
   if (key.startsWith("host")) return "host";
   if (key === "home") return "home";
   if (USERS.has(key)) return "users";
-  if (key === "agent" || key === "planGoal" || key === "planFlow") return "sparkle";
+  if (key === "agent" || key === "planGoal" || key === "planFlow" || key === "planReview" || key === "planEdit") return "sparkle";
   if (key === "events" || key.startsWith("event")) return "calendar";
   if (key === "tasks" || key.startsWith("task") || key === "planType" || key === "planDone") return "task";
   if (key === "inbox" || key === "inboxSource") return "inbox";

@@ -19,7 +19,7 @@ import { useEscape, useMobile } from "../../overlays/ns-overlay";
 import { I, NsInputOverlay, TASK_RCOL, go } from "../task-frame";
 import { FC } from "./flow-copy";
 import { useNsPlanFlowLive, type FlowAct } from "./flow-live";
-import { BarM, FieldBox, FlowHeadD, FlowNavM, FlowStepsM, GridD, MdlD, SheetM, off } from "./flow-parts";
+import { BarM, FieldBox, FlowHeadD, FlowNavM, FlowStepsM, GridD, ImpRow, KvM, LtM, MdlD, SheetM, XS, off } from "./flow-parts";
 import { FLOW_RELATIONS, FLOW_SHADES, FLOW_STANCES, type FlowAdd, type FlowBg, type FlowDraft, type FlowKnown, type FlowPremRow, type FlowQuestion, type FlowStance, type FlowVM } from "./flow-vm";
 
 type T = NsTextFn;
@@ -144,7 +144,7 @@ function TeamFormD({ bg, a, t }: { bg: FlowBg; a: FlowAct; t: T }) {
       <div className="thead tk4-cap" style={{ "--n": n } as CSSProperties}><span>{t(FC.capsHead, { k: t(tm.kind), n: tm.caps.length })}</span>
         {tm.members.map((m) => <div key={m.id} className="tk4-mh"><span><Av cls="avM xs" t={m.t} seed={m.seed} />{m.name}</span><span className={`ptag ${m.src === "profile" ? "goal" : "plain"}`}>{m.self ? t(FC.you) : t(SRC_TEXT[m.src])}</span></div>)}
         <span className="btn3 xs" {...go(a.openAdd)}><I n="plus" />{t(FC.add)}</span><span /></div>
-      {tm.caps.map((c, i) => { const cnt = tm.ck[i]!.filter(Boolean).length; return <div key={c.id} className="crow tk4-cap" style={{ "--n": n } as CSSProperties}><div className="nm"><b>{t(c.label)}{bg.editing && tm.changed[i] ? <Mk t={t} /> : null}</b></div>
+      {tm.caps.map((c, i) => { const cnt = tm.ck[i]!.filter(Boolean).length; return <div key={c.id} className="tk4-cr" style={{ "--n": n } as CSSProperties}><div className="nm"><b>{t(c.label)}{bg.editing && tm.changed[i] ? <Mk t={t} /> : null}</b></div>
         {tm.ck[i]!.map((v, j) => <span key={j} className="ckslot" {...go(() => a.toggleCk(i, j))}><i className={`ck ${v ? "dn" : ""}`}>{v ? <I n="check" /> : null}</i></span>)}<span />{cnt ? <span className="tk4-cnt">{t(FC.nPeople, { n: cnt })}</span> : <span className="ptag goal">{t(FC.gap)}</span>}</div>; })}
     </div></div>
     <div className="tk2-pa" style={{ marginTop: 12 }}>{bg.editing ? null : <span className="nt"><I n="info" />{t(FC.teamNote)}</span>}<EditActsD bg={bg} a={a} t={t} go={FC.teamGo} /></div></div></div>;
@@ -217,11 +217,11 @@ function DraftD({ dr, a, t }: { dr: FlowDraft; a: FlowAct; t: T }) {
     <div className="card"><div className="ch"><b>{t(FC.stageTitle)}</b><span className="sp" /><span>{t(FC.stageHint)}</span></div><div className="tk2-stg">
       {dr.stages.map((s, i) => <div key={i}><small>Step {i + 1}</small><b>{s.title}</b><span>{t(FC.doneWhen, { c: s.done })}</span><div className="tys">{s.letters.map((x) => <i key={x} className="tk2-lt s">{x}</i>)}</div></div>)}</div></div>
     <div className={`bnr${bad ? " bad" : ""}`}><I n={bad ? "alert" : "check"} /><span>{bad ? t(FC.badTotal, { n: dr.total }) : t(FC.confirmNote)}</span>{bad ? <span className="sub">{t(FC.badSub)}</span> : null}<span className="sp" />
-      <span className={`btn3${dr.canRedraft ? "" : " tk2-dis"}`} {...go(a.redraft)}>{t(FC.redraft)}</span><span className={`btn3 p${bad ? " tk2-dis" : ""}`} {...go(a.confirmDraft)}>{t(FC.confirmGo)}</span></div>
+      <span className={`btn3${dr.canRedraft ? "" : " tk2-dis"}`} {...go(a.redraft)}>{t(FC.redraft)}</span><span className={`btn3${dr.manualEdit ? "" : " tk2-dis"}`} title={dr.manualEdit ? undefined : t(FC.manualUsedTip)} {...go(a.manualEdit)}><I n="pen" />{t(FC.manualGo)}</span><span className={`btn3 p${bad ? " tk2-dis" : ""}`} {...go(a.confirmDraft)}>{t(FC.confirmGo)}</span></div>
   </>;
   const r = <>
     <div className="card"><div className="ch"><b><I n="sparkle" />{" "}{t(FC.aiFix)}</b><span className="sp" /><span className="tk2-qc">{Array.from({ length: dr.fix.limit }, (_, i) => <i key={i} className={i < dr.fix.used ? "u" : ""} />)}<span>{t(FC.leftN, { n: left })}</span></span></div>
-      {used ? <><div className="tk2-li"><span><I n="info" /><b>{t(FC.usedTitle, { n: dr.fix.limit })}</b></span><span><I n="pen" />{t(FC.usedBody)}</span></div>
+      {used ? <><div className="tk2-li"><span><I n="info" /><b>{t(FC.usedTitle)}</b></span><span><I n="pen" />{t(FC.usedBody)}</span></div>
         <div className="cmpz tk2-dis" style={{ marginTop: 12 }}><span className="ta">{t(FC.usedPh)}</span><span className="btn3 p">{t(FC.fixGo)}</span></div></>
         : <><p className="tk2-s">{t(FC.fixLead)}</p><p className="tk2-s" style={{ marginTop: 4 }}>{t(FC.fixEx)}</p>
           <div className="cmpz" style={{ marginTop: 12 }}><NsInputOverlay cls="ta" value={dr.fixInput} placeholder={t(FC.fixPh)} onChange={a.fixText} onEnter={a.fixSend} /><span className="btn3 p" {...go(a.fixSend)}>{t(FC.fixGo)}</span></div>
@@ -239,11 +239,8 @@ function DraftD({ dr, a, t }: { dr: FlowDraft; a: FlowAct; t: T }) {
 
 /* ============ 手机 ============ */
 
-const XS = ({ children, p = false, on }: { children: ReactNode; p?: boolean; on?: () => void }) => <span className={`btn3 xs${p ? " p" : ""}`} {...(on ? go(on) : {})}>{children}</span>;
-const KvM = ({ l, v, b, wrap = false }: { l: ReactNode; v: ReactNode; b?: ReactNode; wrap?: boolean }) => <div className={`mw-kv${wrap ? " t" : ""}`}><span className="l">{l}</span><div className="v">{v}</div>{b}</div>;
 const longVal = (v: string) => [...v].length > 16;
 const PbM = ({ p }: { p: string }) => <span className="mw-pb w" style={{ "--p": p } as CSSProperties}><i /></span>;
-const LtM = ({ icon, s = false }: { icon: string; s?: boolean }) => <i className={`mwt2-lt ic ${s ? "s" : ""}`}><I n={icon} /></i>;
 const Pick = ({ on, b, s, cb = false, onClick }: { on: boolean; b: string; s?: string; cb?: boolean; onClick: () => void }) => <div className={`mw-pick${on ? " on" : ""}`} {...go(onClick)}><span className={`opt ${cb ? "cb" : "rd"}${on ? " on" : ""}`}><i>{on && cb ? <I n="check" /> : null}</i></span><div className="m"><b>{b}</b>{s ? <span>{s}</span> : null}</div></div>;
 
 function mobileBody(vm: FlowVM, a: FlowAct, t: T): { body: ReactNode; bar: ReactNode } {
@@ -392,7 +389,7 @@ function draftM(dr: FlowDraft, a: FlowAct, t: T): { body: ReactNode; bar: ReactN
       {dr.stages.map((s, i) => <div key={i}><span className="ic">{i + 1}</span><div className="m"><b>Step {i + 1} · {s.title}</b><span>{t(FC.doneWhen, { c: s.done })}</span><span className="mw-lts">{s.letters.map((l) => <LtM key={l} icon={dr.types.find((x) => x.letter === l)?.icon ?? "user"} s />)}</span></div></div>)}</div></div>
     <div className="card"><div className="ch"><b><I n="sparkle" />{t(FC.aiFix)}</b><span className="sp" /><span className="mw-pips">{Array.from({ length: dr.fix.limit }, (_, i) => <i key={i} className={i < dr.fix.used ? "on" : ""} />)}</span><span>{t(FC.leftN, { n: left })}</span></div>
       <div className="mw-stack">{used
-        ? <><div className="mw-ul s"><span><I n="info" /><span><b>{t(FC.usedTitle, { n: dr.fix.limit })}</b></span></span><span><I n="pen" /><span>{t(FC.usedBody)}</span></span></div><div className="mw-cmp off"><span className="ta">{t(FC.usedPh)}</span><span className="btn3 xs p">{t(FC.fixGo)}</span></div></>
+        ? <><div className="mw-ul s"><span><I n="info" /><span><b>{t(FC.usedTitle)}</b></span></span><span><I n="pen" /><span>{t(FC.usedBody)}</span></span></div><div className="mw-cmp off"><span className="ta">{t(FC.usedPh)}</span><span className="btn3 xs p">{t(FC.fixGo)}</span></div></>
         : <><div><div className="mw-p s">{t(FC.fixLead)}</div><div className="mw-p s">{t(FC.fixEx)}</div></div><div className="mw-cmp"><NsInputOverlay cls="ta" value={dr.fixInput} placeholder={t(FC.fixPh)} onChange={a.fixText} onEnter={a.fixSend} /><XS p on={a.fixSend}>{t(FC.fixGo)}</XS></div><div className="mw-p s">{t(FC.fixNote)}</div></>}
         {dr.fix.history.length ? <div><div className="mw-grp">{t(FC.history)}</div><div className="mw-ul n">{dr.fix.history.map((h, i) => <div key={i}><i>{i + 1}</i><div>{h}</div></div>)}</div></div> : null}</div></div>
     <div className="card"><div className="ch"><b>{t(FC.usedInfo)}</b>{dr.premFix ? <><span className="sp" /><XS on={a.openPremise}>{t(FC.premFix)}</XS></> : null}</div><div className="mw-stack s"><div>
@@ -402,7 +399,7 @@ function draftM(dr: FlowDraft, a: FlowAct, t: T): { body: ReactNode; bar: ReactN
       {dr.sources.map((s) => <div key={s.n} className="mw-row"><span className="mw-ic sq"><I n="link" /></span><div className="m"><b>{s.title}</b><div className="s"><span>{s.sub}</span></div></div><span className="r"><span className="mw-ref">{s.n}</span></span></div>)}</div> : null}
   </>;
   const nt = bad ? <><I n="alert" />{t(FC.badTotal, { n: dr.total })} · {t(FC.badSub)}</> : <><I n="check" />{t(FC.confirmNote)}</>;
-  const bar = <BarM nt={nt} rows={[<><span className={`btnS ${dr.canRedraft ? "" : "off"}`} {...go(a.redraft)}>{t(FC.redraft)}</span><span className={`btnP ${bad ? "off" : ""}`} {...go(a.confirmDraft)}>{t(FC.confirmGo)}</span></>]} />;
+  const bar = <BarM nt={nt} rows={[<><span className={`btnS ${dr.canRedraft ? "" : "off"}`} {...go(a.redraft)}>{t(FC.redraft)}</span><span className={`btnS ${dr.manualEdit ? "" : "off"}`} {...go(a.manualEdit)}><I n="pen" />{t(FC.manualGo)}</span></>, <span key="c" className={`btnP ${bad ? "off" : ""}`} {...go(a.confirmDraft)}>{t(FC.confirmGo)}</span>]} />;
   return { bar, body };
 }
 
@@ -431,11 +428,6 @@ function overlayLayer(vm: FlowVM, a: FlowAct, t: T, mobile: boolean, close: () =
   if (!vm.add) return null;
   return <AddLayer add={vm.add} tab={vm.overlay === "addNet" ? "net" : "man"} a={a} t={t} mobile={mobile} close={close} focus={vm.designOnly} />;
 }
-
-/** 设计稿行内样式带 !important（覆盖 kit 的 .crow.tk2-cd 列宽）：React style 不支持，用 ref 写。 */
-const ImpRow = ({ cols, className, children, onClick }: { cols: string; className: string; children: ReactNode; onClick: () => void }) => (
-  <div className={className} ref={(el) => { el?.style.setProperty("grid-template-columns", cols, "important"); }} {...go(onClick)}>{children}</div>
-);
 
 function AddLayer({ add, tab, a, t, mobile, close, focus }: { add: FlowAdd; tab: "net" | "man"; a: FlowAct; t: T; mobile: boolean; close: () => void; focus: boolean }) {
   const man = add.man;
