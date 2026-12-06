@@ -22,6 +22,7 @@ export interface RecordPerson {
     showRecommendation?: boolean;
     mobileQuote?: string;
     mobileWhy?: string;
+    memo?: string | null;
 }
 export interface RecordRound {
     round: number;
@@ -54,6 +55,8 @@ export interface RecordDetail {
     contacts: RecordRow[];
 }
 export interface RecordVM {
+    /** Absent when the record projection has no question metadata. */
+    questionCount?: number;
     eventId: string;
     title: string;
     short: string;

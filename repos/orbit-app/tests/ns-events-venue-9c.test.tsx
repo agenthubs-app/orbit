@@ -113,6 +113,8 @@ test("9c record reads and edits the same private attendee memo", async (t) => {
   });
   const input = page.getByRole("textbox", memoLabel);
   await input.waitFor({ timeout: 2000 });
+  // The field now exists before the memo read settles (IL-APP-SHEET).
+  await page.waitForFunction(() => document.querySelector('textarea')?.value === "次の打合せ");
   assert.equal(await input.inputValue(), "次の打合せ");
   await input.fill("次の打合せは金曜日");
   await input.blur();

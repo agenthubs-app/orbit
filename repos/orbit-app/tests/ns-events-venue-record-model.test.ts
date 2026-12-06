@@ -12,3 +12,10 @@ test('single-person read is lazy and uses only record projection; add keeps even
 test('localized Chinese table queries retain UI copy while matching the shipped SQL table projection',()=>{const p=new URLSearchParams(recordQuery({q:'E号桌',shared:false,wanted:false,outside:false}));assert.equal(p.get('q'),'Table E');});
 test('wanted pips keep the six-dot board geometry and bound large real counts to one mini card',async()=>{const model=await import('../src/ns/pages/events-venue-record/ns-events-venue-record-model') as unknown as {recordPips:(total:number,known:number,width:number)=>{count:number;filled:number;gap:number;size:number}};assert.equal(typeof model.recordPips,'function');assert.deepEqual(model.recordPips(6,2,95.333),{count:6,filled:2,gap:3,size:14});for(const total of [7,20,41,1000]){const p=model.recordPips(total,Math.floor(total/4),95.333);assert.ok(p.count<=40);assert.ok(p.count*p.size+(p.count-1)*p.gap<=95.334);assert.ok(p.size>0&&p.filled>=0&&p.filled<=p.count)}});
 test('future contact methods do not discard readable profile facts or original answers',()=>{const p=recordProfileSchema.parse({attendeeId:'a',name:'A',answers:[{q:'Q',a:'Original'}],contactId:'c',contactDetails:[{kind:'future',value:'unsupported'},{kind:'email',value:'a@example.test'}],addedAtEventId:null});assert.equal(p.contactId,'c');assert.equal(p.answers[0]!.a,'Original');assert.deepEqual(p.contactDetails,[{kind:'email',value:'a@example.test'}])});
+test('deduplicating a recommendation does not discard a memo already present in the roster',()=>{
+ const raw=journeyVenue('ended','app'), person=raw.attendees[0]!;
+ for(const memo of ['已有备注',null]){
+  const data=recordResponseSchema.parse({...raw,attendees:[{...person,memo}],recommendations:[{...person,memo:undefined}],nextOrder:[]});
+  assert.equal(recordVM(data,'ja').people.find(p=>p.id===person.attendeeId)?.memo,memo);
+ }
+});

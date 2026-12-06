@@ -12,12 +12,13 @@ import { venueCopy } from "./venue-copy";
 const maxLength = 200;
 export type VenueMemoWrite = (text: string) => Promise<EventsResult<EventVenueMemoResult>>;
 
-export function NsVenueMemo({ initial, initialTime, layout, write, offline }: {
+export function NsVenueMemo({ initial, initialTime, layout, write, offline, readOnly = false }: {
   initial: string | null;
   initialTime?: string | null;
   layout: "card" | "group";
   write?: VenueMemoWrite;
   offline?: boolean;
+  readOnly?: boolean;
 }) {
   const { language, t } = useOrbitLocale();
   const { c } = useEventDetailStyles();
@@ -73,6 +74,7 @@ export function NsVenueMemo({ initial, initialTime, layout, write, offline }: {
         ) : null}
         <TextInput
           accessibilityLabel={title}
+          editable={!readOnly}
           multiline
           maxLength={maxLength}
           value={draft}
@@ -80,7 +82,7 @@ export function NsVenueMemo({ initial, initialTime, layout, write, offline }: {
           onFocus={() => setFocused(true)}
           onBlur={() => {
             setFocused(false);
-            if (!write) return;
+            if (readOnly || !write) return;
             if (offline && draft.trim() !== saved.current) {
               setError("network");
               return;
