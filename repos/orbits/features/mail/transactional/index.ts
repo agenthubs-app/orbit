@@ -1,6 +1,7 @@
+import { deploymentEnvironment } from "../../../shared/runtime-target";
 /**
  * R17（host/DESIGN.md §2.10「邮件模块」）：Orbit 名义的定型事务邮件（复用 SMTP 配置）。Owner: 甲 (R17).
- * - **非生产强制重定向**：只要不是生产部署（`VERCEL_ENV=production` 且 `NODE_ENV=production`），收件人一律换成
+ * - **非生产强制重定向**：只要不是生产部署（平台部署环境为 production 且 `NODE_ENV=production`），收件人一律换成
  *   `ORBIT_MAIL_REDIRECT_TO`；没配就不发（记日志）。由代码保证、有测试，不靠约定。
  * - 只发定型文（模板在调用方）；不发 CSV 名单、不发给非用户地址（调用方只传有账号者的邮箱）。
  * - 日志只写协议级错误码，不写收件人、正文。
@@ -30,7 +31,7 @@ export interface TransactionalMailer {
 }
 
 export function isProductionMailEnvironment(env: Env = process.env): boolean {
-  return env.NODE_ENV === "production" && env.VERCEL_ENV === "production";
+  return env.NODE_ENV === "production" && deploymentEnvironment(env) === "production";
 }
 
 /** 实际收件人：生产原样；非生产 → 重定向地址或 null（不发）。 */

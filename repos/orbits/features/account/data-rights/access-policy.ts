@@ -1,3 +1,4 @@
+import { deploymentEnvironment } from "../../../shared/runtime-target";
 import type { TransactionalSqlExecutor } from "../../../shared/storage/transactional-postgres";
 import { createConfiguredTransactionalPostgresRuntime } from "../../../shared/storage/transactional-postgres";
 
@@ -51,7 +52,7 @@ export function invalidateAccountRightsAccessState(userId?: string): void {
 export async function readConfiguredAccountRightsAccessState(userId: string): Promise<AccountRightsAccessState> {
   try {
     const runtime = createConfiguredTransactionalPostgresRuntime();
-    if (!runtime) return process.env.VERCEL_ENV === "production" ? "unavailable" : "active";
+    if (!runtime) return deploymentEnvironment() === "production" ? "unavailable" : "active";
     return await readAccountRightsAccessState({ db: runtime.client, workspaceId: runtime.workspaceId, userId });
   } catch { return "unavailable"; }
 }

@@ -1,3 +1,4 @@
+import { deploymentCommitSha } from "../../../shared/runtime-target";
 /**
  * `/app` 分组 layout。
  *
@@ -41,7 +42,7 @@ export default async function AppLayout({ children }: { children: ReactNode }) {
     acceptLanguage: requestHeaders.get("accept-language"),
   });
   // Capture the build that produced this page, before the live endpoint can change.
-  const build = process.env.VERCEL_GIT_COMMIT_SHA?.trim();
+  const build = deploymentCommitSha()?.trim();
   const currentBuildId = build && /^[a-f\d]{7,40}$/iu.test(build) ? build : undefined;
   const nsPages = nsEnabledPages();
 

@@ -36,7 +36,7 @@ source "$root/release.env"
 previous=$ORBIT_ACTIVE_SLOT
 next=green; [[ "$previous" == green ]] && next=blue
 image="orbit-selfhost:$sha"
-docker build --build-arg "NEXT_PUBLIC_APP_URL=${NEXT_PUBLIC_APP_URL:-}" -t "$image" -f "$script/Dockerfile" "$release/src"
+docker build --build-arg "ORBIT_RELEASE_SHA=$sha" --build-arg "NEXT_PUBLIC_APP_URL=${NEXT_PUBLIC_APP_URL:-}" -t "$image" -f "$script/Dockerfile" "$release/src"
 cp "$root/release.env" "$release/previous.env"
 cp "$root/caddy/upstream.caddy" "$release/previous-upstream.caddy"
 rollback() {

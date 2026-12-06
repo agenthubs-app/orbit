@@ -1,3 +1,4 @@
+import { deploymentEnvironment } from "../../../shared/runtime-target";
 /**
  * 登录前展示页 ⑤「いま申し込めるイベント」(2026-11-22 landing v2)：真实的公开活动，只读这一屏要显示的列。
  *
@@ -106,7 +107,7 @@ async function readFromDatabase(now: Date): Promise<LandingEvent[] | null> {
 
 /** Pixel gate only: non-production with `ORBIT_REDESIGN_MOCK` naming `landing-events` (or `all`) shows the drawing's three sample events. */
 export function landingEventsFixtureEnabled(env: Record<string, string | undefined> = process.env): boolean {
-  if (env.NODE_ENV === "production" || env.VERCEL_ENV === "production") return false;
+  if (env.NODE_ENV === "production" || deploymentEnvironment(env) === "production") return false;
   const listed = (env.ORBIT_REDESIGN_MOCK ?? "").split(",").map((entry) => entry.trim());
   return listed.includes("all") || listed.includes("landing-events");
 }

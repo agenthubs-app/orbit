@@ -1,77 +1,148 @@
-# selfhost-01 验收记录
+# selfhost-02 验收报告
 
-状态：基础设施代码已实现；产品全部入口自动投递、完整容器名片冒烟和生产切换条件未关闭。没有连接生产、读取生产配置/密钥目录、执行云端写入或远程部署。
+范围：自托管7文件8处接线、指定目录的 VERCEL* 运行时审计、本地端到端与加密备份/恢复。未连接 Vercel、Neon、orbit-tokyo、真 COS，未读取 `~/.orbit-secrets/`，未部署/推送/迁移生产，未调用付费 AI、未发真实邮件。
 
-## 已实现
+## 代码与版本边界
 
-- 显式 `ORBIT_RUNTIME_TARGET=selfhost` 分派；默认 SDK 参数/消息、原 Vercel cron 和 vercel.json 不变。
-- 自建 PG SKIP LOCKED 队列：原保留期限、独立幂等窗口、租约续期与令牌 fencing、至少一次消费，单独 worker 复用五份处理函数。已逐字核对与 HEAD 的原 handler body 和 retry policy 一致。
-- COS S3 私有 put/get/delete/list/签名 GET，原 key/历史 Blob URL 兼容；卡片中转复用原接口，token 在 selfhost 关闭。导出 ZIP 禁止覆盖与原 actor/path 校验保留。
-- 小时维护的数据库会话锁、持久小时标记、失败重试；selfhost 常驻池 max4/事务3/queue3，默认 pool 不变。
-- standalone Dockerfile（Node24；仓库已有依赖要求 >=24；selfhost 构建 heap5120MiB、cpus2）、蓝绿 compose/Caddy、worker 就绪检查、失败回退、备份/恢复/Neon导入/Blob复制准备脚本、环境变量名清单与 systemd timer。
+- 本批原始 HEAD：`ebcfe1db0ed092dc5319c0b0fee83d78d4e9addb`。第一轮干净类型/测试树来自 `480526b0d9522ee80722d44c0cbddab7856984d9`；最终已追加 `b627d4a54` 整合树加本批文件复核，353/353与tsc再次通过，维护为24 ok / 0 failed / 4正常skip。完整SHA见 integrated-source-head，未改文件的Git blob校验见 integrated-export-check.json。原始到480526b0d的后端目录差异只有界面mock fixture；最终整合树包含已提交AE-WEB2，lockfile相同；证据 `intervening-backend-files.txt` / `dependency-lock-comparison.exit`。
+- 本地容器使用原始干净导出加本批后端改动，web 是 Next dev（Node24），worker 是同一冻结源码的独立进程。Linux 依赖来自上一批同锁文件依赖的独立 tools 镜像，保留了可重新 `npm ci` 构建的 e2e/Dockerfile。没有将工作区环境文件或其他会话 UI 改动装进容器。不是最新生产 standalone 镜像或 TLS/代理验收。
+- 固定 PG18，实际 `PostgreSQL 18.7 (Debian 18.7-1.pgdg13+5)`；提供的 schema-only 129表导入成功，`migrate.ts` 加3张队列表，业务库共132表。schema SQL 未提交。
+- 8处条件已启用 selfhost；数据库 profile 已在 selfhost-01 处理，本批核对 selfhost 优先、常驻参数不变。默认 Vercel 分支保留；`ORBIT_DEPLOY_ENV` / `ORBIT_RELEASE_SHA` / 可选 `ORBIT_REGION` 不要求伪造 VERCEL*。
+- `deploy.sh` 把归档 commit SHA 作为 Docker build arg 写入镜像两阶段 ENV；运行时 env 示例不再用空 ORBIT_RELEASE_SHA 覆盖镜像身份。生产库 pin、邮件重定向、数据权利保护、fixture gate 与版本/ETag 都走平台等价 helper。
 
-## 验证与证据
+## 验证结果
 
-证据均在本机 `/tmp/selfhost-01-*`，没有把构建日志、密钥或 harness 产物放进仓库。
+全部证据位于本机 `/tmp/selfhost-02/`（本机对应 `/private/tmp/selfhost-02/`），产物/测试密钥不提交。
 
-| 项目 | 改前 | 改后 | 证据 |
+| 项目 | 改前/初始 | 最终 | 证据文件 |
 | --- | --- | --- | --- |
-| 指定相关现有测试（20 文件） | 57 pass / 0 fail / 52 skip | 57 pass / 0 fail / 52 skip | baseline-tests.log / after-tests.log；文件清单 tests.txt |
-| event-ops cloud worker + ingest transport 补充测试 | 未单独跑前基线 | 11/11 pass；与20文件最终合跑68pass/0fail/52skip | supplemental-tests.log / final-tests.log |
-| 新 selfhost 测试（实际本地 PG16 + Moto S3） | 无 | 17/17 pass / 0 skip | new-tests.log；单独 S3 实测 s3-integration.log |
-| 原样 tsc -p tsconfig.build.json | exit2，9 个生成文件语法错误 | exit2，同样9错误，日志逐字相同 | baseline-tsc.log / final-tsc.log，cmp exit0 |
-| 排除损坏生成目录的源码 typecheck | 未跑前基线 | exit0 | source-tsc.log / source-tsc.exit；临时 tsconfig 在 /tmp |
-| compose config（生产结构、本地替身结构） | 无 | 通过（本地版本参数16） | compose.log / compose-local.log / compose-smoke-config.log |
-| Caddy 容器实校验 | 无 | Valid configuration | caddy.log |
-| 隔离 compose PostgreSQL + S3 + web + worker | 无 | web/worker/PG healthy；API200、静态CSS200；无效名片wake已ACK | compose-up.log / compose-app-up.log / compose-ps.json / container-smoke.log |
-| selfhost Docker / TypeScript | 初轮OOM；后续构建上下文/类型声明缺项 | 基于起始HEAD+本批文件的最终构建通过，未关闭类型检查 | docker-build-isolated.log |
-| maintenance 实际业务 pass | 空本地业务库 | 6 ok / 6 fail / 15 skip，未通过业务验收 | compose-app-logs.log |
-| 五份 shell 语法/ShellCheck + 四脚本 offline dry-run | 无 | 全部 exit0；ShellCheck动态env/本地展开说明已标明 | 命令见 README；shellcheck-final.log；Blob offline plan 见 blob-plan.log |
-| 加密备份执行/恢复 | 无 | 未完整验证；本机缺 gpg，local-only 尝试未到加密/上传阶段 | backup-local.log / gpg.log；脚本已增加依赖预检查 |
+| 指定相关组 + 原 selfhost 测试（真实PG18/S3） | 初始化完整后174 pass / 0 fail / 0 skip | 与其他受影响测试、新增3例合并：353 pass / 0 fail / 0 skip | baseline-pg-ready-tests.log / final-tests.log、对应 .exit=0；最终整合复跑 integrated-tests.log / integrated-tests.exit=0；final-tests.txt |
+| 其他受影响现有测试 | 148 pass / 0 fail / 31可选数据库场景skip | 合并组中已全部启用、零skip | baseline-affected-ready-tests.log / final-tests.log |
+| 收尾补查：发信消费者、请求日志、计划fixture | 独立PG18复跑34 pass / 0 fail / 0 skip | 同4文件加新增部署测试37 pass / 0 fail / 0 skip（新增3例与主组重复，不重复累计） | baseline-extra-pg-tests.log / extra-pg-tests.log、对应 .exit=0；extra-tests.txt |
+| 干净导出树 `tsc -p tsconfig.build.json` | exit0 | exit0 | baseline-clean-tsc.log / final-clean-tsc.log / integrated-clean-tsc.log、对应 .exit=0 |
+| 新增部署语义测试 | 无 | 3/3：平台变量优先级、生产围栏/邮件/删除保护、SHA与两类ETag失效 | deployment-tests.log；也包含于353例 |
+| 名片完整链 | 私有S3写入与图片路由字节一致，但PG队列0条，按预期断言失败 | 鉴权上传→PG队列4条→worker OCR桩→同一item extracted、批次ready_for_review、姓名回读一致 | card-baseline-final.log / card-baseline.json / card-upload.log / card.json / card-completed.log / card-completed.json / ai-stub.jsonl |
+| 密码重置 | 原入口只对 VERCEL 开队列 | HTTP202→真实PG消息→worker ACK→Mailpit实际收到，链接使用 ORBIT_PUBLIC_ORIGIN | password-reset-request.log / password-reset-queued.json / password-reset-delivered.log / password-reset-delivered.json |
+| 活动封面 | 存储能力已在上一批准备 | 登录创建测试主办资料/活动→上传→站内流式642字节与S3对象完全相同，匿名S3为403 | cover.log / cover.json |
+| 手动维护与小时去重 | 上一批6失败；本批启用入口后又发现迁移历史缺失 | 最终整合树24 ok / 0 failed / 4正常skip（原27项版本23 ok）；当前小时已成功时两次调度均false、不重复执行 | maintenance-manual.log / maintenance-integrated.log / maintenance-pass.json；原始排错见下表 |
+| worker SIGKILL/重启 | 无业务正例 | 真实租约自然到期后，原任务 aba2b9ec… attempts 1→2、ACK，同一item抽取草稿回读成功；exit137非OOM | crash-upload.log / crash-capture.log / crash-killed-state.json / crash-lease-before.json / crash-lease-after.json / crash-verify.log / crash-draft.log |
+| 备份/恢复真实执行 | 上一批缺GPG，未到加密/上传 | 最终脚本直接执行，无CLI shim：PG导出快照→GPG加密→Moto daily/weekly→临时库恢复→132表行数一致→删临时库，exit0 | backup-final.log / restore-final.log、对应 .exit=0；schema-data初轮日志另存 |
+| 本地网络边界 | 无 | web/worker 仅内网，外部测试网地址返回ENETUNREACH；固定TCP gateway仅转发4个服务端口 | network-isolation.log / e2e-compose-final.log |
+| shell/compose/offline命令 | 上一批脚本 | bash语法通过；4脚本dry-run均无远程连接；compose解析通过 | *-dry-run.log / e2e-compose-final.log / shellcheck.log |
 
-隔离 selfhost 镜像使用起始提交 `936e5bcfb` 加本批文件，避免混入本轮运行中另一会话改动的 UI。镜像 TypeScript 检查通过、静态页面51/51生成、standalone 镜像导出成功：`orbit-selfhost:selfhost-01-test`，image config `sha256:fea601b08b2f0d06bc8dd8177f2cbe17d08309085870a2eda78fdc8266572376`。日志 `/tmp/selfhost-01-docker-build-isolated.log`。
+使用仓库测试入口 `node scripts/run-node-tests.mjs <指定文件…>`，包含 CSS stub 与付费 AI boundary。最终组开启的本地 URL 仅为 127.0.0.1:55482 的 `orbit_cutover_test_20260917` / `orbit_selfhost_01_test`，S3 为127.0.0.1:59082。整组测试/完整类型检查/索引刷新均按 heavy 通道串行等待；没有取消排队或重启共享开发服务器。
 
-原样类型错误位于 `scripts/demo-judge/out/next/dev/types/routes.d.ts` 与 `validator.ts`，均非本批文件，没有越界删除/改写。排除目录后的源码检查不是原门禁通过。未跑无关全量测试；“约30个固定失败”是批次提供的历史信息，不能当成本轮全量基线。
+初始工作区的原样 tsc 有9个既有 `scripts/demo-judge/out/next/dev/types` 语法错误，未改这些范围外生成物；干净树前后均通过。额外测试初轮遗漏 CSS preload，以及新建专用测试库缺 public.orbit_records 的失败均保留日志；使用仓库 runner、运行现有本地表迁移后重跑通过，不归为产品回归。
 
-新测试覆盖：并发相同幂等键仅投一份，ACK 后窗口仍有效，无键的显式业务重试投新消息；60s 等待、deliveryCount、延迟/过期、租约失效重投和旧消费者不能 ACK；维护锁并发不重入、完成小时不重复、失败可重试；S3 真正 HTTP 上传/流式读/拒绝覆盖/列举/签名GET/匿名403/删除/404，以及 mock 下异常透传、路径校验；原重试回调与 selfhost 公开回调隔离、上传中转模式与禁止 Blob token。
+## 维护失败归因与 schema-only 初始化
 
-Docker 首次 Node22 构建在编译阶段 heap OOM，日志 docker-build.log；Node24、3GiB heap 已完成编译但 TypeScript 子进程再次 OOM；5GiB 复验完成类型分析后发现镜像已排除 tests，而原 build 配置仍检查依赖 tests 的评测脚本。已为 selfhost 建立限定运行时代码的独立 tsconfig（不关闭检查），最终复验见下方收尾。第四轮工作区构建还遇到另一会话未提交 UI 的类型错误，以及新 tsconfig 初版遗漏的认证类型声明；已补 types 目录，并以隔离源码的成功构建验证本批，不修改别人的 UI。当前工作区后续提交已推进，不能把起始版本的隔离构建宣称为最新全仓集成通过。原镜像里的 fontconfig 警告未导致 LQIP 步骤失败；没有修改 UI 或字体系统。MinIO DockerHub 拉取失败、Quay返回401；改为官方 Moto 测试镜像，生产仍使用 COS。
+上一批6个 generic error 均在独立空本地库逐项复现，不凭空推断。证据 `maintenance-empty-diagnosis.log`；完整结构库逐项结果 `maintenance-baseline.log`，最终 `maintenance-pass.json`。
 
-## GitNexus
+| 原失败任务 | 实际错误 | 完整结构与最终结果 |
+| --- | --- | --- |
+| canonical_reminder_dispatch | 42P01 orbit_records不存在 | ok，0失败 |
+| agent_run_retention | 42P01 orbit_records不存在 | ok，0失败 |
+| host-notice-delivery | 42P01 event_host_notice_outbox不存在 | ok，0失败 |
+| host-event-auto-archive | 42P01 event_ops_events不存在 | ok，0失败 |
+| agent_automation_dispatch | 42P01 agent_automation_due不存在 | ok，0失败 |
+| read_cost_rollup | 42P01 orbit_read_cost_reconciliation不存在 | ok，0失败；无Neon API配置，不发云端查询 |
 
-绑定仓库 orbit（`/Users/li/work/orbit`），同一工作区，起始 HEAD `936e5bc`；初始索引 `aca2b4e` 落后87提交，已按 index-only 刷新，并在新增适配层后再次刷新。图的执行流生成有候选/深度预算限制，不能把未列出的业务链路判成不存在。
+schema-only 不含迁移台账数据：名片首次使用报42P07 bc_ingest_batches已存在；启用event-ops redispatch后又暴露 event_ops_events、invite_codes、event_assessments 重复建表，影响5个维护项。证据 `maintenance-enabled-diagnosis.log`。
 
-改前 impact：
+本地 seed 在独立参照库运行现有迁移，验证名片/活动运营/邀请码/活动评估的必需列、约束、索引均已存在且定义一致，保留其他模块的加法结构，才补测试库缺失的历史记录。第一次名片比对7表、5条历史；推广后的模块比对14表、补22条，之后再次运行原迁移校验 checksum。证据 `ingest-schema-comparison.json` / `schema-only-comparison.json` / `seed-all-ledgers.log`；参照库已删除。没有改业务迁移或在生产盲填版本。迁入真实数据时须保留原迁移历史，不使用此fixture操作替代生产数据迁移。
 
-- `resolveDatabaseRuntimeProfile` CRITICAL（676 impacted，4 direct）：`getConfiguredPlanMatchingRuntime`、`liveBackend`、`createConfiguredPostgresLiveRecordStore`、`createConfiguredTransactionalPostgresRuntime`；认证、同步、联系人及活动读链被间接影响。`runtimeKind` CRITICAL（238 impacted，1 direct）。
-- `enqueueCardBatch` CRITICAL（62 impacted，6 direct）：queued wrappers、worker continuation；`publishEventOperationsWake` CRITICAL（46 impacted，4 direct）：cloud tick、repository/service 与 maintenance。
-- `usesPrivateBusinessCardBlob` HIGH（28 impacted，3 direct）：getConfiguredIngestV2、batch image store、upload runtime；`createBusinessCardBatchImageStore` HIGH（25 impacted，5 direct）：卡片读接口、batch service、queue tick、v1 preparation。
-- 私有图像/写入 journal 文件 MEDIUM；读取源、ZIP、上传 handler、配置发布器 LOW。
-- HTTP 路由、next.config、若干动态调用投递函数 UNKNOWN：已文本核对 vercel.json 路由注册、密码重置 API、agent dispatch/service factory、封面 handler 及路由规则；零调用不作安全证明。
+最终4个skip为3个计划日任务 `done_today` 与未配置本地push的 `push_token_key`；不是 schema_missing / queue_unavailable 或未解释失败。手工维护实际执行了完整 pass；随后小时调度返回false是已有成功标记的去重验证。
 
-原始 impact 与 query 证据：`/tmp/selfhost-01-impact/`、impact-profile.json、impact-runtimeKind-summary.json、query.json。提交前 detect-changes scope=all（包含其他会话原有改动）首轮报告 46files/28symbols/7flows/HIGH，raw payload 无 partial/truncated；最终检查见收尾。其他会话的 UI/文档/tsconfig 改动不属于本批，不提交。
+## VERCEL* 全量审计
 
-## 需要共享负责人/后续授权
+范围：app/、features/、shared/、proxy.ts、auth.ts、next.config.js；lib/不存在。改前34个运行时读取位置，原始扫描 `vercel-audit-before.txt`，改后扫描 `vercel-audit-after.txt`。字段名字符串/注释/类型也检查，未把注释算成运行时读取。a=队列/存储/调度；b=生产环境策略（另具名记录纯日志位置元信息，不把region当生产标志）；c=站点地址；d=版本/提交；e=仅构建/测试。
 
-- README 具名的 **8处条件、7个范围外文件**：v1/v2 名片 wrapper+journal wake、event-ops runtime/repository、agent factory、password reset API、maintenance configured-tasks。未获本批文件授权，未编辑；这些条件仍可阻止 selfhost 从产品操作自动投递。
-- 协调者按范围更新 Bridge 台账：Web 基础设施适配；App HTTP/DTO 未改；本端提交见 git log；真实跨端业务与部署尚未联验。
-- 未来授权后查 Neon PostgreSQL major，再填 POSTGRES_MAJOR；本次本地16不能证明生产版本。不得在未经核实的版本上导入生产备份。
-- 将 Vercel 现有模块/feature/mail/encryption/policy 配置搬至服务器，新增 COS 与备份公钥/恢复私钥、domain/ACME；本批只列变量名，不读取真值。
-- 仅新增队列表/去重表/调度表 DDL；未执行生产迁移。共享负责人审阅并在授权发布流程中执行。
-- 未审计生产历史绝对 Blob URL；迁移脚本有离线只读查找 SQL，只有原 key/站内 API URL 和适配器读的历史 Blob URL可确认无需改写。直接浏览器 URL 的精确字段改写须另行审计，不能编造 SQL 更新。
+| 文件（改前行 → 当前行） | 原变量 | 分类 | 处理 |
+| --- | --- | --- | --- |
+| `app/showcase/layout.tsx:8` → `8` | VERCEL_ENV | b | 完整环境传给 visibility gate；production/preview 判定由平台等价 helper 处理。 |
+| `app/showcase/visibility.ts:5` → `5` | VERCEL_ENV | b | selfhost 使用 ORBIT_DEPLOY_ENV；未选 selfhost 时仍读取 VERCEL_ENV；原 NODE_ENV 条件保持。 |
+| `app/telemetry/web/route.ts:32` → `33` | VERCEL_REGION | b（日志位置） | selfhost 使用可选 ORBIT_REGION；未配置仍无区域值，默认 Vercel 变量不变。 |
+| `shared/storage/database-runtime-profile.ts:54` → `54` | VERCEL | a | selfhost-01 已处理；本批核对优先 selfhost，保留 Vercel fallback。 |
+| `features/acquisition/business-card-batch-service.ts:649` → `650` | VERCEL | a | 已扩展 selfhost 启用条件；默认 Vercel 条件保留。 |
+| `shared/storage/live-database-config.ts:33` → `34` | VERCEL_ENV | b | selfhost 使用 ORBIT_DEPLOY_ENV；未选 selfhost 时仍读取 VERCEL_ENV；原 NODE_ENV 条件保持。 |
+| `shared/observability/request-timing.ts:65` → `66,136` | VERCEL_REGION | b（日志位置） | selfhost 使用可选 ORBIT_REGION；未配置仍无区域值，默认 Vercel 变量不变。 |
+| `shared/observability/request-timing.ts:135` → `66,136` | VERCEL_REGION | b（日志位置） | selfhost 使用可选 ORBIT_REGION；未配置仍无区域值，默认 Vercel 变量不变。 |
+| `features/acquisition/storage/business-card-batch-image-store.ts:45` → `45` | VERCEL | a | selfhost-01 已处理；本批核对优先 selfhost，保留 Vercel fallback。 |
+| `features/acquisition/storage/business-card-private-blob-store.ts:53` → `53` | VERCEL | a | selfhost-01 已处理；本批核对优先 selfhost，保留 Vercel fallback。 |
+| `features/acquisition/business-card-ingest-v2/configured.ts:57` → `58,77` | VERCEL | a | 已扩展 selfhost 启用条件；默认 Vercel 条件保留。 |
+| `features/acquisition/business-card-ingest-v2/configured.ts:76` → `58,77` | VERCEL | a | 已扩展 selfhost 启用条件；默认 Vercel 条件保留。 |
+| `features/redesign-contracts/app-version-live.ts:40` → `41` | VERCEL_GIT_COMMIT_SHA | d | selfhost 使用 ORBIT_RELEASE_SHA；Vercel 保留原变量；显式 ETag override 顺序不变。 |
+| `features/operations/maintenance/configured-tasks.ts:59` → `61` | VERCEL | a | 已扩展 selfhost 启用条件；默认 Vercel 条件保留。 |
+| `features/notifications/canonical-reminder-wake.ts:327` → `327` | VERCEL | a | selfhost-01 已处理；本批核对优先 selfhost，保留 Vercel fallback。 |
+| `features/agent/runtime/service-factory.ts:204` → `205` | VERCEL | a | 已扩展 selfhost 启用条件；默认 Vercel 条件保留。 |
+| `app/i/_landing/design-fixture.ts:10` → `11` | VERCEL_ENV | b | selfhost 使用 ORBIT_DEPLOY_ENV；未选 selfhost 时仍读取 VERCEL_ENV；原 NODE_ENV 条件保持。 |
+| `app/api/tasks/plan-aware-conditional-read.ts:48` → `49` | VERCEL_GIT_COMMIT_SHA | d | selfhost 使用 ORBIT_RELEASE_SHA；Vercel 保留原变量；显式 ETag override 顺序不变。 |
+| `features/events/host/cover-image.ts:139` → `139` | VERCEL | a | selfhost-01 已处理；本批核对优先 selfhost，保留 Vercel fallback。 |
+| `features/events/event-operations/queue.ts:104` → `104` | VERCEL | a | selfhost-01 已处理；本批核对优先 selfhost，保留 Vercel fallback。 |
+| `features/events/event-operations/runtime.ts:58` → `59` | VERCEL | a | 已扩展 selfhost 启用条件；默认 Vercel 条件保留。 |
+| `features/events/event-operations/repository.ts:407` → `408` | VERCEL | a | 已扩展 selfhost 启用条件；默认 Vercel 条件保留。 |
+| `app/api/auth/password-reset/request/route.ts:14` → `15` | VERCEL | a | 已扩展 selfhost 启用条件；默认 Vercel 条件保留。 |
+| `app/(app)/app/layout.tsx:44` → `45` | VERCEL_GIT_COMMIT_SHA | d | selfhost 使用 ORBIT_RELEASE_SHA；Vercel 保留原变量；显式 ETag override 顺序不变。 |
+| `features/account/data-rights/storage/configured.ts:8` → `9` | VERCEL_ENV | b | selfhost 使用 ORBIT_DEPLOY_ENV；未选 selfhost 时仍读取 VERCEL_ENV；原 NODE_ENV 条件保持。 |
+| `app/api/_shared/conditional-read.ts:54` → `55` | VERCEL_GIT_COMMIT_SHA | d | selfhost 使用 ORBIT_RELEASE_SHA；Vercel 保留原变量；显式 ETag override 顺序不变。 |
+| `features/events/journey/landing-events.ts:109` → `110` | VERCEL_ENV | b | selfhost 使用 ORBIT_DEPLOY_ENV；未选 selfhost 时仍读取 VERCEL_ENV；原 NODE_ENV 条件保持。 |
+| `features/account/data-rights/purge/local-gate.ts:34` → `35` | VERCEL_ENV | b | selfhost 使用 ORBIT_DEPLOY_ENV；未选 selfhost 时仍读取 VERCEL_ENV；原 NODE_ENV 条件保持。 |
+| `features/account/data-rights/images.ts:53` → `53` | VERCEL | a | selfhost-01 已处理；本批核对优先 selfhost，保留 Vercel fallback。 |
+| `features/account/data-rights/access-policy.ts:54` → `55` | VERCEL_ENV | b | selfhost 使用 ORBIT_DEPLOY_ENV；未选 selfhost 时仍读取 VERCEL_ENV；原 NODE_ENV 条件保持。 |
+| `app/api/version/route.ts:5` → `6` | VERCEL_DEPLOYMENT_ID | d | selfhost 使用 ORBIT_RELEASE_SHA；Vercel 保留原变量；显式 ETag override 顺序不变。 |
+| `features/mail/transactional/index.ts:33` → `34` | VERCEL_ENV | b | selfhost 使用 ORBIT_DEPLOY_ENV；未选 selfhost 时仍读取 VERCEL_ENV；原 NODE_ENV 条件保持。 |
+| `app/(app)/app/contacts/new/_add/import-design-gate.ts:14` → `15` | VERCEL_ENV | b | selfhost 使用 ORBIT_DEPLOY_ENV；未选 selfhost 时仍读取 VERCEL_ENV；原 NODE_ENV 条件保持。 |
+| `app/(app)/app/contacts/new/_add/scan-design-fixture-gate.ts:7` → `8` | VERCEL_ENV | b | selfhost 使用 ORBIT_DEPLOY_ENV；未选 selfhost 时仍读取 VERCEL_ENV；原 NODE_ENV 条件保持。 |
 
-## 工程偏离
+集中等价读取位于 `shared/runtime-target/index.ts`：selfhost 分别读 ORBIT_DEPLOY_ENV / ORBIT_RELEASE_SHA / ORBIT_REGION，否则原样读 VERCEL_ENV / VERCEL_GIT_COMMIT_SHA / VERCEL_REGION。应用版本接口自己的 VERCEL_DEPLOYMENT_ID fallback 保留。普通覆盖项 ORBIT_READ_ETAG_VERSION 的优先级不变。
 
-按 BRIEF 允许选择自写小表+SKIP LOCKED：为了直接保留当前 SDK 的“按消息expiry截止、没有固定重试次数”、独立24h幂等窗口和现有 retry 动态等待，不引入另一套队列默认重试/清理策略。没有声称 pg-boss 不支持这些语义。相关风险由实际 PostgreSQL 并发/租约/幂等测试覆盖，尚不能替代真实业务端到端。
+c：指定范围没有 VERCEL_URL / VERCEL_PROJECT_PRODUCTION_URL 读取；沿用已有 ORBIT_PUBLIC_ORIGIN，已在真实重置邮件中核对 `https://selfhost.local.test/…`。未发现其他 VERCEL_GIT_* 或 VERCEL_OIDC_TOKEN 运行时读取。auth.ts、proxy.ts、next.config.js 无 VERCEL* 读取；cookie secure 的既有 URL/NODE_ENV 规则未改。e：原扫描中的其余命中是注释/类型；本批 e2e/preload.mjs 另有测试专用 VERCEL/VERCEL_ENV 检查，仅为拒绝伪造平台标志，不是生产读取路径。
 
-本地 S3 替身选择 Moto（MinIO镜像不可拉取），不是生产存储变更。没有做新的产品取舍。
+## 命令与证据复跑
 
-## 容器验证边界与收尾
+完整准备和逐步命令见 e2e/README.md；本批外部变量为：
 
-- 本地构建与启动使用假数据库密码、假S3凭据，AI凭据名检查为空（container-ai-env.log）；没有挂载个人HOME或生产环境文件。container-smoke.log 中的 `aiCalls:0` 不是调用计费仪表，实际证据是无效wake在业务验证前被丢弃、外部AI凭据未配置；没有用该数字证明名片AI流程完成。
-- 队列冒烟只是无效wake的真实投递/轮询/ACK，不是名片上传→OCR→队列处理。完整名片产品链受7个范围外文件的8处条件限制，未完成。
-- maintenance在仅准备队列表/空业务库时，实跑6失败、15跳过；日志明确包含 queue_unavailable/schema_missing 等，6个 generic error 未逐项查明，不能全部主观归因为缺schema。没有修范围外业务迁移或逻辑。调度锁/失败释放/小时去重的本地Postgres测试通过，不等于维护业务已通过。
-- 本批自建Compose服务/数据卷与独立Moto容器已清理，临时PG已停止；证据日志保留在 /tmp。没有停止共享开发服务器。Docker测试镜像保留供复核。
-- 最终提交仅包含本批文件；提交号以 git log 的 selfhost commit 为准，不推送、不部署。
+```sh
+export SELFHOST_SOURCE_DIR=/tmp/selfhost-02/runtime-source
+export SELFHOST_EVIDENCE_DIR=/tmp/selfhost-02
+export SELFHOST_ENV_FILE=/tmp/selfhost-02/e2e.env
+# 以下均使用 -f deploy/selfhost/e2e/compose.yml，与默认生产compose分离。
+docker compose -f deploy/selfhost/e2e/compose.yml exec -T postgres psql -U orbit -d orbit_selfhost_02 -v ON_ERROR_STOP=1 < /private/tmp/claude-501/s/697486968379/scratchpad/schema/prod-schema.sql
+docker compose -f deploy/selfhost/e2e/compose.yml run --rm --no-deps web node --import tsx deploy/selfhost/migrate.ts
+docker compose -f deploy/selfhost/e2e/compose.yml run --rm --no-deps worker node --import tsx deploy/selfhost/e2e/seed.ts
+node deploy/selfhost/e2e/exercise.mjs upload-card
+node deploy/selfhost/e2e/exercise.mjs check-card
+node deploy/selfhost/e2e/exercise.mjs reset
+node deploy/selfhost/e2e/exercise.mjs check-mail
+node deploy/selfhost/e2e/exercise.mjs cover
+docker compose -f deploy/selfhost/e2e/compose.yml run --rm --no-deps worker node --import tsx deploy/selfhost/e2e/maintenance.ts
+# crash.mjs capture/verify + SIGKILL 的顺序见 e2e/README.md。
+```
 
-最终图检查（提交前）：CLI scope=all 为103文件/300符号/40流程/CRITICAL，紧接的raw检查为105文件/304符号/40流程/CRITICAL（其他会话仍在编辑）；raw列出全部304符号，无 partial/truncated。证据 detect-final.log / detect-final-raw.json。暂存区精确69个本批路径，git diff --cached --check通过。全工作区CRITICAL风险未降级，不据此声明全仓集成通过。最终镜像manifest ID：`sha256:e7160f8c030a3caae8c181a6b611128a1864dbd8ab732acc25dc4dfec438eb30`。
+备份使用本机安装的真 gpg/aws/GNU date、临时 cv25519 加密子密钥，GNUPGHOME单独chmod700；`backup.env` 只含本地假值，COS_ENDPOINT改为127.0.0.1:59082。最终两次命令为：
+
+```sh
+PATH="/opt/homebrew/opt/coreutils/libexec/gnubin:$PATH" \
+SELFHOST_ENV_FILE=/tmp/selfhost-02/backup.env \
+SELFHOST_COMPOSE_FILE="$PWD/deploy/selfhost/e2e/compose.yml" \
+GNUPGHOME=/tmp/selfhost-02/gnupg bash deploy/selfhost/backup.sh --execute
+# 同一环境、S3容器不重建：
+PATH="/opt/homebrew/opt/coreutils/libexec/gnubin:$PATH" \
+SELFHOST_ENV_FILE=/tmp/selfhost-02/backup.env \
+SELFHOST_COMPOSE_FILE="$PWD/deploy/selfhost/e2e/compose.yml" \
+GNUPGHOME=/tmp/selfhost-02/gnupg bash deploy/selfhost/restore-drill.sh --execute
+```
+
+最初恢复试跑与本地网络重配重叠，S3短暂不可达，未计通过；修正为独立固定网关并按顺序重跑后通过。早期仅改compose选择路径的CLI adapter试跑日志单列，最终日志不使用该adapter，更没有用本机文件夹模拟S3或伪造pg_dump/restore。
+
+## 图分析与提交边界
+
+绑定 orbit（/Users/li/work/orbit，同一工作区）。改前具名 impact 的调用者包括 v1/v2 queued wrapper/上传 handlers/worker tick、活动运营service与repository、agent入口、production数据库装配等。风险按工具原始 risk 报告，不用 riskSharedAxes 降级。完整重查通过 `IMPACT_MAX_CHUNKS=3000`、足够大的limit消除查询 enrichment cap / pagination partial；原始结果在 impact/full-*.json，摘要 graph-full-summary.log。大量跨域调用与流程使多个入口为CRITICAL；Next自动路由、shell脚本、部分未映射fixture的UNKNOWN已结合路由文件/脚本入口/源码调用核对，不以零调用证明无风险。
+
+初次刷新受系统内存争用终止后转 heavy 串行；一次增量刷新完成但FTS出现 Invalid UTF-8，且新提交使快照落后。最终强制重建与提交前 scope=all 检查结果：强制重建exit0，FTS profile=full、graph/FTS均available（index-final.log）；scope=all预检51文件/294符号/85流程/CRITICAL（detect-before-stage.json）；暂存后复查风险仍为CRITICAL，raw无partial/truncated，CLI同样exit0；精确统计随其他会话工作区变化，最终值见 detect-final.json / detect-final-cli.log。索引标记7b1e10de6，期间HEAD已推进到b627d4a54；本批可执行源码与索引记录的内容hash匹配，env示例未入图、文档后续更新单列，见index-content-check.json。不把提交号落后误称内容一致以外的全仓证明。全工作区包含其他会话改动；不把全工作区风险误称本批独有，也不把有预算限制的流程未列出视为不存在。
+
+维护任务文件曾含另一会话AE-WEB2未提交内容；本批隔离验收只覆盖本批两处接线，未覆盖/夹带其他会话改动。AE-WEB2随后由其所属提交 `60c4297f6` 收口，当前本文件相对HEAD只剩selfhost import和queueAvailable条件；整合树另实跑28项维护，新增共享项同样成功。本批按路径提交，仅包含本批文件，Co-Authored-By按规则。
+
+本批没有产品/设计取舍，未改UI、契约或App。Bridge台账由协调者登记。本地验证与上线前真实服务/TLS/跨端验收的边界见 README 最后一节。
+
+本地资源收尾：本批compose容器、网络、PG/依赖数据卷已 down -v；收尾补跑仅重建独立PG和本地网关，完成后再次 down -v（cleanup-extra-pg.log）。临时GPG agent/keyring已删除，日志/结构比对/队列与Mailpit证据保留，见 cleanup-compose.log / cleanup.log。未停止共享Web/App服务器。

@@ -1,3 +1,4 @@
+import { deploymentCommitSha } from "../../shared/runtime-target";
 import type { AppVersionContract } from "../../shared/contract/account";
 import { z } from "zod";
 
@@ -37,7 +38,7 @@ export function readLiveAppVersion(): AppVersionContract {
   const validUntil = until && INSTANT.safeParse(until).success ? until : undefined;
   if (until && !validUntil) console.error("[app-version] maintenance until is invalid; omitting the time");
 
-  const build = process.env.VERCEL_GIT_COMMIT_SHA?.trim();
+  const build = deploymentCommitSha()?.trim();
   if (build && !GIT_SHA.test(build)) console.error("[app-version] web build identity is invalid; omitting it");
 
   return {

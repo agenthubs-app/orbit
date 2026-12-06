@@ -1,3 +1,4 @@
+import { isSelfhost } from "../../../shared/runtime-target";
 import type { LiveDatabaseEnv } from "../../../shared/storage/live-database-config";
 import {
   publishEventOperationsWake,
@@ -404,7 +405,7 @@ export function createConfiguredEventOperationsRepository({
 
   const configuredEnv = env ?? process.env;
   const defaultNotifier: EventOperationsWorkerWakeNotifier | undefined =
-    configuredEnv.VERCEL === "1"
+    isSelfhost(configuredEnv) || configuredEnv.VERCEL === "1"
       ? async ({ reason, workspaceId }) => {
           await publishEventOperationsWake({
             enabled: true,

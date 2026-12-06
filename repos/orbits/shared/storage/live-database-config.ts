@@ -1,3 +1,4 @@
+import { deploymentEnvironment } from "../runtime-target";
 export type LiveDatabaseTarget = "cloud" | "local";
 
 export interface LiveDatabaseConnectionConfig {
@@ -30,7 +31,7 @@ export function resolveLiveDatabaseConnectionConfig(
 ): LiveDatabaseConnectionConfig | null {
   // 围栏最外层：生产环境必须显式钉死目标库和 workspace，先于任何目标选择。
   // 放在最前面，是为了让"切换开关"无法把未钉死的生产蒙混过去。
-  if (env.VERCEL_ENV === "production" &&
+  if (deploymentEnvironment(env) === "production" &&
       (!readEnv(env, "ORBIT_EXPECTED_DATABASE_HOST") || !readEnv(env, "ORBIT_EXPECTED_WORKSPACE_ID"))) {
     throw new Error("Production database target must be explicitly pinned.");
   }

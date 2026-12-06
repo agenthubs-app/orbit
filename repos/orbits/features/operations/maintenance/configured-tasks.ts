@@ -1,3 +1,4 @@
+import { isSelfhost } from "../../../shared/runtime-target";
 import { createConfiguredPostgresLiveRecordStore } from "../../../shared/storage/configured-live-record-store";
 import {
   getConfiguredEventOperationsDispatchRuntime,
@@ -57,7 +58,7 @@ export function createConfiguredMaintenanceTasks({
   env = process.env,
   workerId = "maintenance",
 }: { env?: NodeJS.ProcessEnv; workerId?: string } = {}): MaintenanceTask[] {
-  const queueAvailable = env.VERCEL === "1";
+  const queueAvailable = isSelfhost(env) || env.VERCEL === "1";
   // W0017：3 个计划日任务共用一个把关（每个东京自然日最多真正执行一次，一轮 pass 只读一次当日状态）。
   const planDailyGate = createPlanDailyRunGate({
     resolveStore: () => getConfiguredPlanMatchingRuntime()?.dailyRuns ?? null,

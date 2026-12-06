@@ -1,0 +1,71 @@
+name: orbit-selfhost-02
+x-runtime: &runtime
+  image: ${SELFHOST_E2E_IMAGE:-orbit-selfhost:selfhost-02-tools}
+  build:
+    context: ../../..
+    dockerfile: deploy/selfhost/e2e/Dockerfile
+  working_dir: /app
+  env_file: ${SELFHOST_ENV_FILE:?local fake env required}
+  environment:
+    ORBIT_SELFHOST_E2E: local-only
+    NODE_OPTIONS: --import=/app/deploy/selfhost/e2e/preload.mjs
+  volumes:
+    - ${SELFHOST_SOURCE_DIR:?clean source required}:/app
+    - modules:/app/node_modules
+    - ${SELFHOST_EVIDENCE_DIR:?evidence dir required}:/evidence
+    - ${SELFHOST_EVIDENCE_DIR}/certs:/certs:ro
+  networks: [default]
+services:
+  web:
+    <<: *runtime
+    command: [node, node_modules/next/dist/bin/next, dev, --webpack, --hostname, 0.0.0.0, --port, '3000']
+    environment:
+      ORBIT_SELFHOST_E2E: local-only
+      NODE_OPTIONS: --import=/app/deploy/selfhost/e2e/preload.mjs --max-old-space-size=2048
+      NODE_ENV: development
+  gateway:
+    image: ${SELFHOST_E2E_IMAGE:-orbit-selfhost:selfhost-02-tools}
+    command: [node, /gateway.mjs]
+    volumes:
+      - ${SELFHOST_SOURCE_DIR}/deploy/selfhost/e2e/gateway.mjs:/gateway.mjs:ro
+    networks: [default, ingress]
+    ports:
+      - '127.0.0.1:3382:3000'
+      - '127.0.0.1:59082:5000'
+      - '127.0.0.1:58082:8025'
+      - '127.0.0.1:55482:5432'
+  worker:
+    <<: *runtime
+    command: [node, --import, tsx, deploy/selfhost/worker.ts]
+    environment:
+      ORBIT_SELFHOST_E2E: local-only
+      NODE_OPTIONS: --import=/app/deploy/selfhost/e2e/preload.mjs
+      NODE_ENV: production
+  postgres:
+    image: postgres:18
+    environment:
+      POSTGRES_USER: orbit
+      POSTGRES_PASSWORD: local-only
+      POSTGRES_DB: orbit_selfhost_02
+    volumes: [pg18:/var/lib/postgresql]
+    healthcheck:
+      test: [CMD-SHELL, pg_isready -U orbit -d orbit_selfhost_02]
+      interval: 2s
+      retries: 30
+  s3:
+    image: motoserver/moto:5.1.17
+  smtp:
+    image: axllent/mailpit:v1.27.10
+    environment:
+      MP_SMTP_AUTH_ACCEPT_ANY: 'true'
+      MP_SMTP_AUTH_ALLOW_INSECURE: 'true'
+      MP_SMTP_TLS_CERT: /certs/smtp.crt
+      MP_SMTP_TLS_KEY: /certs/smtp.key
+    volumes: ['${SELFHOST_EVIDENCE_DIR}/certs:/certs:ro']
+volumes:
+  pg18:
+  modules:
+networks:
+  default:
+    internal: true
+  ingress:

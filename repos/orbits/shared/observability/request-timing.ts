@@ -1,3 +1,4 @@
+import { deploymentRegion } from "../runtime-target";
 /**
  * P0 measurement (docs/2026-11-21-data-access-redesign.md §5 P0): per request, how many new database
  * connections were opened and how long they took, plus which instance served it (age, n-th request,
@@ -62,7 +63,7 @@ function timingFor(ledger: ReadLedger): RequestTiming {
       connectMs: 0,
       instanceAgeMs: Math.max(0, ledger.startedAt.getTime() - current.processStartedAt),
       instanceSeq: current.seq,
-      region: process.env.VERCEL_REGION ?? null,
+      region: deploymentRegion() ?? null,
     };
     current.byLedger.set(ledger, timing);
   }
@@ -132,7 +133,7 @@ export function installPgConnectTiming(
             failed,
             attributed: Boolean(ledger),
             route: ledger?.route ?? null,
-            region: process.env.VERCEL_REGION ?? null,
+            region: deploymentRegion() ?? null,
           }),
         );
       } catch {

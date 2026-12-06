@@ -1,3 +1,4 @@
+import { isSelfhost } from "../../../shared/runtime-target";
 import { enqueueAgentAction } from "./action-queue";
 import { withAgentBackgroundDispatch } from "./background-dispatch";
 import { createStorageContactArchiveActionWriter } from "../../contacts/action-writer";
@@ -201,7 +202,7 @@ export function createOrbitAgentRuntimeService(
   const cardReader = todoReader || contactReader ? { ...(todoReader ?? { read: async () => null }), contacts: contactReader } : null;
   const base = createAgentRuntimeService({ cardReader, executors, repository });
   const timed = automationStorage ? withCardExpiryTimers(base, { ownerId: actorId, storage: automationStorage }) : base;
-  const service = mode === "live" && process.env.VERCEL === "1"
+  const service = mode === "live" && (isSelfhost() || process.env.VERCEL === "1")
     ? withAgentBackgroundDispatch(timed, actorId, enqueueAgentAction)
     : timed;
   cachedServices.set(cacheKey, service);

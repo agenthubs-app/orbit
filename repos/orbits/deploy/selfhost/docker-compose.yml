@@ -6,6 +6,7 @@ x-app: &app
     dockerfile: deploy/selfhost/Dockerfile
     args:
       NEXT_PUBLIC_APP_URL: ${NEXT_PUBLIC_APP_URL:-}
+      ORBIT_RELEASE_SHA: ${ORBIT_RELEASE_SHA:-}
   env_file: .env.selfhost
   restart: unless-stopped
   init: true
@@ -40,11 +41,11 @@ services:
       retries: 6
       start_period: 30s
   postgres:
-    # Required rather than guessing the inaccessible production major version.
-    image: postgres:${POSTGRES_MAJOR:?Set the verified Neon PostgreSQL major version}-bookworm
+    # Verified source is PostgreSQL 18.7; never import into another major.
+    image: postgres:18
     env_file: .env.selfhost
     environment:
-      PGDATA: /var/lib/postgresql/${POSTGRES_MAJOR}/docker
+      PGDATA: /var/lib/postgresql/18/docker
     restart: unless-stopped
     ports: ["127.0.0.1:5432:5432"]
     networks: [backend]
@@ -58,7 +59,7 @@ services:
     image: caddy:2-alpine
     env_file: .env.selfhost
     environment:
-      PGDATA: /var/lib/postgresql/${POSTGRES_MAJOR}/docker
+      PGDATA: /var/lib/postgresql/18/docker
     restart: unless-stopped
     ports: ["80:80", "443:443", "443:443/udp"]
     networks: [backend]

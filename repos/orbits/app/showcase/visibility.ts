@@ -1,7 +1,8 @@
-// RD-15: component and icon showcases are visible locally and on Vercel preview /
-// staging, hidden in production. A production build outside Vercel (no
-// VERCEL_ENV) is treated as production: the showcase fails closed.
-export function shouldHideShowcase(env: { NODE_ENV?: string; VERCEL_ENV?: string }) {
-  if (env.VERCEL_ENV) return env.VERCEL_ENV === "production";
+import { deploymentEnvironment } from "../../shared/runtime-target";
+// RD-15: deployment environment decides preview/staging versus production.
+// Without a deployment environment, production builds fail closed.
+export function shouldHideShowcase(env: Record<string, string | undefined>) {
+  const deployEnv = deploymentEnvironment(env);
+  if (deployEnv) return deployEnv === "production";
   return env.NODE_ENV === "production";
 }

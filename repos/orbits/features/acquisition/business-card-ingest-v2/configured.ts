@@ -1,3 +1,4 @@
+import { isSelfhost } from "../../../shared/runtime-target";
 import { Pool } from "pg";
 import { meterPostgresPool } from "../../../shared/storage/metered-postgres-pool";
 import { withQueuedCardIngest } from "../business-card-queue-dispatch";
@@ -54,7 +55,7 @@ export function getConfiguredIngestV2(): ConfiguredIngest | null {
       async beforePut(objectKey) {
         await ready;
         await registerCardImageWrite({ pool, workspaceId: config.workspaceId, objectKey,
-          ...(process.env.VERCEL === "1" ? {} : { wake: async () => {} }),
+          ...((isSelfhost() || process.env.VERCEL === "1") ? {} : { wake: async () => {} }),
         });
       },
       async reap() {
@@ -73,7 +74,7 @@ export function getConfiguredIngestV2(): ConfiguredIngest | null {
   })();
   globalCache.__orbitIngestV2 = {
     pool,
-    repository: process.env.VERCEL === "1" ? withQueuedCardIngest(repository) : repository,
+    repository: (isSelfhost() || process.env.VERCEL === "1") ? withQueuedCardIngest(repository) : repository,
     store,
     workspaceId: config.workspaceId,
     ready,

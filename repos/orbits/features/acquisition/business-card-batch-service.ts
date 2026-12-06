@@ -1,3 +1,4 @@
+import { isSelfhost } from "../../shared/runtime-target";
 import { persistNewBusinessCardBatch } from "./storage/business-card-new-batch";
 import { randomUUID } from "node:crypto";
 import { AppError } from "../../shared/errors/app-error";
@@ -646,5 +647,5 @@ export function createConfiguredBusinessCardBatchService({
       workspaceId: config.workspaceId,
     }),
   });
-  return (env ?? process.env).VERCEL === "1" ? withQueuedCardBatches(service) : service;
+  return (isSelfhost(env) || (env ?? process.env).VERCEL === "1") ? withQueuedCardBatches(service) : service;
 }

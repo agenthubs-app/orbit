@@ -1,3 +1,4 @@
+import { deploymentRegion } from "../../../shared/runtime-target";
 /**
  * P0 browser timing beacon (shared/observability/web-metrics.ts). Outside `/api` on purpose: the proxy
  * (and its per-request session check against the database) does not run here, so a beacon costs no
@@ -29,7 +30,7 @@ export async function POST(request: Request): Promise<Response> {
   }
   const metric = parseWebMetric(parsed);
   if (metric) {
-    console.info(JSON.stringify({ event: "web_timing", region: process.env.VERCEL_REGION ?? null, ...metric }));
+    console.info(JSON.stringify({ event: "web_timing", region: deploymentRegion() ?? null, ...metric }));
   }
   return noContent();
 }

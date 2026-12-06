@@ -1,3 +1,4 @@
+import { deploymentCommitSha } from "../../../shared/runtime-target";
 import { createHash } from "node:crypto";
 
 import {
@@ -45,7 +46,7 @@ type WatermarkRow = {
 
 function version(dependencies: ConditionalReadDependencies): string {
   return dependencies.version ?? (process.env.ORBIT_READ_ETAG_VERSION?.trim()
-    || process.env.VERCEL_GIT_COMMIT_SHA?.trim() || "dev");
+    || deploymentCommitSha()?.trim() || "dev");
 }
 
 export async function conditionalTaskListRead(

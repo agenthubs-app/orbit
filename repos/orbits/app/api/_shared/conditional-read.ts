@@ -1,3 +1,4 @@
+import { deploymentCommitSha } from "../../../shared/runtime-target";
 import { createHash } from "node:crypto";
 import { NextResponse } from "next/server";
 import { failure, runtimeBoundaryHeaders } from "../../../shared/api/envelope";
@@ -51,7 +52,7 @@ export const CONDITIONAL_READ_HEADERS = {
 } as const;
 
 function readVersion(env: NodeJS.ProcessEnv = process.env): string {
-  return env.ORBIT_READ_ETAG_VERSION?.trim() || env.VERCEL_GIT_COMMIT_SHA?.trim() || "dev";
+  return env.ORBIT_READ_ETAG_VERSION?.trim() || deploymentCommitSha(env)?.trim() || "dev";
 }
 
 function etagMatches(header: string | null, etag: string): boolean {

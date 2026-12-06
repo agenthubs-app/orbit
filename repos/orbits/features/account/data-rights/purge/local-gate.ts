@@ -1,3 +1,4 @@
+import { deploymentEnvironment } from "../../../../shared/runtime-target";
 import { AsyncLocalStorage } from "node:async_hooks";
 
 import type { TransactionalSqlExecutor } from "../../../../shared/storage/transactional-postgres";
@@ -31,7 +32,7 @@ function inControlledScope(): boolean {
 
 export function assertLocalAccountPurgeTarget(env: Record<string, string | undefined> = process.env): void {
   if (inControlledScope()) return;
-  if (env.ORBIT_DATABASE_TARGET !== "local" || env.NODE_ENV === "production" || env.VERCEL_ENV === "production") {
+  if (env.ORBIT_DATABASE_TARGET !== "local" || env.NODE_ENV === "production" || deploymentEnvironment(env) === "production") {
     throw new Error("LOCAL_PURGE_DISABLED");
   }
   let url: URL;

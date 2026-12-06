@@ -1,3 +1,4 @@
+import { isSelfhost } from "../../../shared/runtime-target";
 import { requireEventCapability } from "../event-access/guard";
 import { createConfiguredEventAccessService } from "../event-access/runtime";
 import { createConfiguredEventCoreService } from "../core/runtime";
@@ -55,7 +56,7 @@ export function createConfiguredEventOperationsService(): EventOperationsService
           : null;
       },
     },
-    notifyWorker: process.env.VERCEL === "1"
+    notifyWorker: isSelfhost() || process.env.VERCEL === "1"
       ? async ({ reason }) => {
           const configuredRuntime = createConfiguredEventOperationsPostgresRuntime();
           if (!configuredRuntime) return;
