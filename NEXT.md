@@ -134,12 +134,14 @@
 
 | # | 要做什么 | 发现人 | 负责人 | 状态 | 证据 | 提交 |
 |---|---|---|---|---|---|---|
-| PERF-1 | 数据库（Neon）空闲 5 分钟就睡，改成不睡或延长。动正式库，要批准，可能要付费套餐 | Xin（12-05 调查） | Xin | 待定 | findings A | |
+| PERF-1 | 数据库（Neon）空闲 5 分钟就睡，改成不睡或延长。12-06 改为整体搬到腾讯云东京自托管（库与程序同机，常开），随 PERF-6 一起解决 | Xin（12-05 调查） | 主机会话 | 待验 | `repos/orbits/deploy/selfhost/TRIAL-REPORT.md` | c59aab2b9 |
 | PERF-2 | 新风格导航用普通 `<Link>` 一打开就预取约 20 页，恢复延后预取（`ShellLink` + `useDeferredShellPrefetch`） | 同上 | 待定 | 待做 | findings B；`orbit-ns/NsShell.tsx` | |
 | PERF-3 | 首屏数据随页面一起下发（11-21 方案「Web 首屏取舍」） | 同上 | 待定 | 待做 | findings C | |
 | PERF-4 | 每个请求只查一次登录（11-21 方案「鉴权统一」） | 同上 | 待定 | 待做 | findings D | |
 | PERF-5 | 慢接口瘦身（`events/mine` upcoming、`events/discover`、`todo/page`），首页布局本地缓存 | 同上 | 待定 | 待做 | findings E | |
-| PERF-6 | 服务器和库搬到东京（最后考虑；Neon 有没有东京未核实） | 同上 | Xin | 待定 | findings F | |
+| PERF-6 | 服务器和库搬到东京。12-06 22:48 已切：腾讯云东京轻量 43.167.11.53，Vercel 已暂停、Neon 原库保留；公网 /api/health 191→57ms。**以后部署用 `deploy/selfhost/deploy.sh --execute`，不再部署 Vercel** | 同上 | 主机会话 | 待验 | `repos/orbits/deploy/selfhost/README.md`、TRIAL-REPORT | ebcfe1db0…c59aab2b9 |
+| PERF-8 | 切换后观察一周（约 12-13），无问题再列清单请 Xin 确认：退订 Vercel Pro、删 Neon 项目、删试运行库 orbit_selfhost_02 | 主机会话 | 主机会话 | 待做 | 同上 | |
+| PERF-9 | 每周恢复演练私钥只在本机（~/.orbit-secrets/backup-gpg），服务器定时器会跳过；改为本机定期手动跑 restore-drill.sh | 主机会话 | 主机会话 | 待做 | TRIAL-REPORT「systemd 与密钥保管」 | |
 | PERF-7 | 首次访问约 2 MB 中日文字体 | 同上 | 待定 | 待做 | findings G | |
 
 ### 已完成
