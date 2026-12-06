@@ -400,19 +400,53 @@ async function openTodosAbout(turn: ToolTurn, contactId: string): Promise<Record
  * added again unless the model says it is another one (`not_duplicate`). The open to-dos read are kept so the answer can
  * point at the one that exists. (Ported from t04m4.) v3: open to-dos about the same person written in another writing
  * system are returned apart (`other_language`) — the model judges whether one says the same thing.
+ * v5g: `not_duplicate` counts only after this check has shown the model an open to-do this turn (already_open /
+ * other_language). Set before that (an eval case: the model saw the to-do through list_todos and set it on its own
+ * when asked to add it "again"), the check runs anyway and the model gets its answer first.
+ * v5h (H1): the check showing an open to-do about a contact is remembered per contact across turns (the turn memo,
+ * duplicateShownFor): told last turn "one already exists", the user insisting now is not stopped again. Per contact, not
+ * the whole conversation — one shown duplicate never lets other people's to-dos through.
  */
-async function existingTodos(turn: ToolTurn, ops: Record<string, unknown>[]): Promise<{ same: Record<string, unknown>[]; other: Record<string, unknown>[] }> {
+const duplicateShown = new WeakSet<ToolTurn>();
+const shownContacts = new WeakMap<ToolTurn, Set<string>>();
+
+/** v5h (H1): the contacts this turn's duplicate check showed an open to-do about (kept in the turn memo by loop.ts). */
+export function duplicateShownFor(turn: ToolTurn): string[] {
+  return [...(shownContacts.get(turn) ?? [])];
+}
+
+/** v5h (H1): contacts an earlier turn of this conversation showed an open to-do about. */
+function shownEarlier(turn: ToolTurn): Set<string> {
+  return new Set((turn.sessionState?.toolTurns ?? []).filter((memo) => memo.requestId !== turn.input.requestId).flatMap((memo) => memo.duplicateShownFor ?? []));
+}
+
+async function existingTodos(turn: ToolTurn, ops: Record<string, unknown>[]): Promise<{ same: Record<string, unknown>[]; other: Record<string, unknown>[]; gated: boolean }> {
   const same: Record<string, unknown>[] = [];
   const other: Record<string, unknown>[] = [];
+  const earlier = shownEarlier(turn);
+  // v5h (H2): an item marked not_duplicate that the check still found a to-do for
+  let gated = false;
   for (const op of ops) {
     const title = str(op.title);
-    if ((str(op.action) ?? "create") !== "create" || !title || bool(op.not_duplicate) === true) continue;
+    if ((str(op.action) ?? "create") !== "create" || !title) continue;
+    const insisted = bool(op.not_duplicate) === true;
+    if (insisted && duplicateShown.has(turn)) continue;
+    let before = false;
     for (const raw of strList(op.people).slice(0, 3)) {
       let id: string;
       try {
         id = idOf(raw, "contact");
       } catch {
         continue;
+      }
+      // v5h (H1): an earlier turn showed this person's open to-do: the user was told, not_duplicate counts
+      if (insisted && earlier.has(id)) {
+        emitTrace({ type: "tools.not_duplicate_after_earlier_turn" });
+        continue;
+      }
+      if (insisted && !before) {
+        before = true;
+        emitTrace({ type: "tools.not_duplicate_before_check" });
       }
       for (const view of await openTodosAbout(turn, id)) {
         const existing = String(view.fields.title ?? "");
@@ -421,16 +455,23 @@ async function existingTodos(turn: ToolTurn, ops: Record<string, unknown>[]): Pr
         if (!kind) continue;
         keepViews(turn, [view], { list: false });
         kind.push({ new_title: title, ...(await itemOf(turn, view)) });
+        shownContacts.set(turn, (shownContacts.get(turn) ?? new Set<string>()).add(id));
+        if (insisted) gated = true;
       }
     }
   }
-  return { other: other.slice(0, 5), same };
+  return { gated, other: other.slice(0, 5), same };
 }
+
+/** v5h (H2): said instead when the item already carried not_duplicate — the first stop is not the final word. */
+const GATED = "NOT proposed yet: no card item was made. You set not_duplicate before this check showed the open to-do; this is the one that exists (already_open / other_language). If the user has already been told it exists (in this message or earlier in the conversation) and still wants a separate one, call propose_todo again now with not_duplicate: true on that item. Otherwise tell the user it already exists (its title and its date) and show it (its ref in the records block).";
 
 export async function proposeTodo(turn: ToolTurn, args: Args): Promise<Record<string, unknown>> {
   const ops = opsOf(turn, args);
   for (const op of ops) onlyKeys(op, TODO_KEYS[str(op.action) ?? "create"] ?? ["action"], `to-do ${str(op.action) ?? "create"}`);
-  const { same: existing, other } = await existingTodos(turn, ops);
+  const { same: existing, other, gated } = await existingTodos(turn, ops);
+  if (existing.length || other.length) duplicateShown.add(turn);
+  if (gated) return { ...(existing.length ? { already_open: existing } : {}), error: GATED, ...(other.length ? { other_language: other } : {}) };
   if (existing.length) return { already_open: existing, error: "NOT proposed: no card item was made and there is no card for it. An open to-do about the same person already says this. Tell the user it already exists (its title and its date) and show it (its ref in the records block) instead of adding it again; do not ask. If the user's words give it a different date or title than it has, say so and offer to change that one instead (no card this turn). Only if the user clearly wants a separate one, call propose_todo again with not_duplicate: true on that item." };
   if (other.length) return { error: "NOT proposed yet: no card item was made. Open to-dos about the same person are written in another language, so code cannot tell whether one already says this; read them (other_language). If one says the same thing: do not add it — tell the user it already exists (its title and its date) and show it (its ref in the records block); if the user's words give it a different date, offer to change that one (or propose an update of it if they asked for a change). If none says the same thing, call propose_todo again with not_duplicate: true on that item.", other_language: other };
   const held: Held[] = [];

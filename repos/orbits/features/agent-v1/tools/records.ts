@@ -50,9 +50,21 @@ export function idOf(value: string, kind: string): string {
   return value;
 }
 
+/**
+ * D9: the prefix a kind's record ids carry (ref "todo:task:abc" → id "task:abc"). The model sometimes passes only the
+ * hex part ("abc"), which matched nothing and read as "no such record"; a bare id is tried as given and with the prefix.
+ */
+const RECORD_PREFIX: Record<string, string> = { contact: "contact", memo: "note", schedule: "personal", todo: "task" };
+
+/** The ids to look up for one id: as given, and with the kind's record prefix when it has none. */
+export function idCandidates(id: string, kind: string): string[] {
+  const prefix = RECORD_PREFIX[kind];
+  return prefix && !id.includes(":") ? [id, `${prefix}:${id}`] : [id];
+}
+
 export function idsOf(value: unknown, kind: string): string[] | undefined {
   const list = strList(value);
-  return list.length ? list.map((item) => idOf(item, kind)) : undefined;
+  return list.length ? [...new Set(list.flatMap((item) => idCandidates(idOf(item, kind), kind)))] : undefined;
 }
 
 export function requireRecords(turn: ToolTurn): { records: NonNullable<ToolTurn["records"]>; scope: { accountId: string; workspaceId: string } } {
@@ -472,7 +484,7 @@ async function busyEvents(turn: ToolTurn, from: string, to: string): Promise<{ s
 export async function readOne(turn: ToolTurn, kind: "contact" | "memo" | "todo" | "schedule", id: string): Promise<RecordView | null> {
   const { records, scope } = requireRecords(turn);
   const domain = { contact: CONTACT_DOMAIN, memo: MEMO_DOMAIN, schedule: SCHEDULE_DOMAIN, todo: TODO_DOMAIN }[kind];
-  const rows = await records.source.page(scope, { collection: COLLECTION[kind], denied: deniedOf(records), ids: [id], order: { direction: "asc", paths: [["updatedAt"]] } }, null, 1);
+  const rows = await records.source.page(scope, { collection: COLLECTION[kind], denied: deniedOf(records), ids: idCandidates(id, kind), order: { direction: "asc", paths: [["updatedAt"]] } }, null, 2);
   const row = rows.find((item) => item.userId === scope.accountId);
   return row ? viewOf(domain, row) : null;
 }

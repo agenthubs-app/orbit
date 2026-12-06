@@ -9,7 +9,8 @@
 import type { RecordView } from "../domains/types";
 import type { ContactFact } from "./contact-query";
 import type { Args } from "./records";
-import { allContacts, clean, clip, contactText, daysSince, fitting, holds, keep, keepPerson, noteFactsOf, OPP_CHARS, overdueDays, ownTags, personLine, plansOf, scheduleIn, shiftDay, snippet, termsOf, today, todoLine, todoPeople, todosIn, whenLine, type NoteFacts } from "./opp-shared";
+import { allContacts, SAME_NAME_LEGEND, withLegend, clean, clip, contactText, daysSince, excerpt, fitting, holds, keep, keepPerson, namesLeft, noteFactsOf, OPP_CHARS, overdueDays, ownTags, personLine, plansOf, sameNameIndex, scheduleIn, sentencesOf, shiftDay, snippet, STAKE, termsOf, today, todoLine, todoPeople, todosIn, whenLine, type NoteFacts } from "./opp-shared";
+import { DATED, ON_ME, ON_THEM } from "./open-matters";
 import { OPP_NOTES } from "./opp-text";
 import { oppFunction } from "./opp-shared";
 import { localWhen } from "./present";
@@ -32,7 +33,6 @@ interface Person {
   dueSoon?: RecordView[];
 }
 
-const STAKE = /\$\s?\d|\d\s?(?:万|億|亿|千|k\b|m\b|million)|円|元|投资|融资|出资|订单|合同|签约|报价|下单|invest|fund|\bLP\b|deal|contract|order|pilot|契約|発注|見積|出資|受注/iu;
 
 /** The run of the user's unanswered outgoing contacts, newest first. */
 function unansweredNotes(notes: readonly NoteFacts[]): NoteFacts[] {
@@ -93,10 +93,18 @@ async function relationshipReviewImpl(turn: ToolTurn, args: Args): Promise<Recor
       person.why.push(`${contactsCount} recorded contacts`);
     }
     score += Math.min(notes.length, 6) * 0.25;
-    // money, orders, contracts, investments in their notes: something is at stake with them
-    if (notes.some((note) => STAKE.test(note.text))) {
-      score += 1.5;
-      person.why.push("deals or money in their notes");
+    // money, orders, contracts, investments in their notes: something is at stake with them (more when it is recent)
+    const stakeNote = notes.find((note) => STAKE.test(note.text));
+    if (stakeNote) {
+      const fresh = daysSince(stakeNote.at, turn) <= 180;
+      score += fresh ? 2.5 : 1.5;
+      person.why.push(fresh ? "deals or money in recent notes" : "deals or money in their notes");
+    }
+    // they reached out themselves lately: the relationship is live on their side
+    const reached = notes.filter((note) => note.direction === "incoming" && daysSince(note.at, turn) <= 180).length;
+    if (reached) {
+      score += Math.min(reached, 3) * 0.5;
+      person.why.push(`${reached} contacts from them in 180 days`);
     }
     if (fact.openTodos) {
       score += Math.min(fact.openTodos, 3) * 1.5;
@@ -134,14 +142,18 @@ async function relationshipReviewImpl(turn: ToolTurn, args: Args): Promise<Recor
   for (const person of all) if (!person.overdue.length && person.silence >= 30) person.dueSoon = open.filter((todo) => todoPeople(todo).includes(person.fact.row.id) && dueWithin(todo, turn, 10));
   const owed = all.filter((person) => (!importantOnly || important(person)) && (person.overdue.length || person.dueSoon?.length)).sort((a, b) => Math.max(0, ...b.overdue.map((todo) => overdueDays(todo, turn))) - Math.max(0, ...a.overdue.map((todo) => overdueDays(todo, turn))) || rank(a, b));
 
+  const sameName = sameNameIndex(contacts);
   const line = (person: Person) => clean({
     company: person.fact.company ?? undefined,
     name: person.fact.name,
     ref: `contact:${person.fact.row.id}`,
     title: clip(person.fact.title, 28),
+    same_name: sameName(person.fact),
     importance: Math.round(person.score * 10) / 10,
-    why_important: person.why.slice(0, 2).join("; ") || undefined,
-    last_contact: person.last ? clean({ on: localWhen(person.last.day, turn.timeZone, false), direction: person.last.direction === "note" ? undefined : person.last.direction, ref: person.last.view.ref, gist: snippet(person.last.text, 80) }) : "none recorded",
+    why_important: person.why.slice(0, 3).join("; ") || undefined,
+    // D3: the last contact as whole sentences (where it stood), and a promise or a pending decision from an earlier note
+    last_contact: person.last ? clean({ on: localWhen(person.last.day, turn.timeZone, false), direction: person.last.direction === "note" ? undefined : person.last.direction, ref: person.last.view.ref, gist: excerpt(person.last.text, (sentence) => STAKE.test(sentence) || DATED.test(sentence), 200) }) : "none recorded",
+    pending: pendingOf(person, turn),
     unanswered: person.unanswered >= 2 ? unansweredNotes(person.notes).map((note) => clean({ on: localWhen(note.day, turn.timeZone, false), ref: note.view.ref })) : undefined,
     due_soon: person.dueSoon?.length ? person.dueSoon.slice(0, 2).map((todo) => todoLine(todo, turn)) : undefined,
     silent_days: Number.isFinite(person.silence) ? person.silence : undefined,
@@ -155,7 +167,7 @@ async function relationshipReviewImpl(turn: ToolTurn, args: Args): Promise<Recor
   if (focus === "all" || focus === "one_sided") groups.one_sided = oneSided;
   if (focus === "all" || focus === "owed") groups.owed = owed;
   const names = Object.keys(groups);
-  const budget = Math.floor((OPP_CHARS - 2_200) / Math.max(1, names.length));
+  const budget = Math.floor((OPP_CHARS - 2_800) / Math.max(1, names.length));
   const out: Record<string, unknown> = {};
   const totals: Record<string, number> = {};
   for (const name of names) {
@@ -163,16 +175,22 @@ async function relationshipReviewImpl(turn: ToolTurn, args: Args): Promise<Recor
     const { shown } = fitting(list.slice(0, limit).map(line), budget);
     for (const person of list.slice(0, shown.length)) {
       keepPerson(turn, person.fact);
-      keep(turn, [person.last?.view, ...person.overdue.slice(0, 3), person.next, ...(person.dueSoon ?? []).slice(0, 2), ...(person.unanswered >= 2 ? unansweredNotes(person.notes).map((note) => note.view) : [])]);
+      keep(turn, [person.last?.view, pendingNote(person)?.view, ...person.overdue.slice(0, 3), person.next, ...(person.dueSoon ?? []).slice(0, 2), ...(person.unanswered >= 2 ? unansweredNotes(person.notes).map((note) => note.view) : [])]);
     }
     out[name] = shown;
     totals[name] = list.length;
-    if (list.length > shown.length) out[`${name}_not_shown`] = list.length - shown.length;
+    // D3: the people the group leaves out by name (the person asked about may be one of them), never a bare count
+    if (list.length > shown.length) {
+      const left = namesLeft(list.slice(shown.length).map((person) => person.fact), Math.floor(1_500 / names.length), (fact) => ({ silent_days: Number.isFinite(people.get(fact.row.id)!.silence) ? people.get(fact.row.id)!.silence : undefined }));
+      out[`${name}_not_shown`] = left.names;
+      if (left.more) out[`${name}_not_shown_more`] = left.more;
+      for (const fact of list.slice(shown.length, shown.length + left.names.length).map((person) => person.fact)) keepPerson(turn, fact);
+    }
     turn.totals.push({ tool: `relationship_review.${name}`, total: list.length });
   }
   const recentShown = recent.sort(rank).slice(0, 16);
   for (const person of recentShown) keepPerson(turn, person.fact);
-  return clean({
+  return withLegend(clean({
     today: localWhen(day, turn.timeZone, false),
     since_days: sinceDays,
     people_in_account: contacts.length,
@@ -183,7 +201,23 @@ async function relationshipReviewImpl(turn: ToolTurn, args: Args): Promise<Recor
     topic: topic.length ? topic : undefined,
     notes_capped: notesRead.capped ? "only the newest notes were read" : undefined,
     note: `${OPP_NOTES.relationship_review} cooling = no contact for since_days or more after earlier contact; one_sided = unanswered_in_a_row outgoing contacts; owed = overdue to-dos about the person, or a to-do due within 10 days (due_soon) with someone silent 30 days or more; unanswered lists the unanswered contacts. importance is code's score (why_important says from what).`,
+  }), "", {
+    pending: "pending = a promise or an open decision from an earlier note than the last contact.",
+    _not_shown: "<group>_not_shown = the rest of that group by name.",
+    same_name: SAME_NAME_LEGEND,
   });
+}
+
+/** The newest earlier note (not the last contact) with a sentence that puts a step on either side — a promise or a decision still open. */
+function pendingNote(person: Person): NoteFacts | undefined {
+  return person.notes.find((note) => note !== person.last && sentencesOf(note.text).some((sentence) => DATED.test(sentence) && (ON_ME.test(sentence) || ON_THEM.test(sentence))));
+}
+
+function pendingOf(person: Person, turn: ToolTurn): Record<string, unknown> | undefined {
+  const note = pendingNote(person);
+  if (!note) return undefined;
+  const sentence = sentencesOf(note.text).find((item) => DATED.test(item) && (ON_ME.test(item) || ON_THEM.test(item)))!;
+  return clean({ on: localWhen(note.day, turn.timeZone, false), ref: note.view.ref, text: snippet(sentence, 180), who: ON_ME.test(sentence) ? "me" : "them" });
 }
 
 /** The function as the loop calls it (result capped; only returned records citable). */
