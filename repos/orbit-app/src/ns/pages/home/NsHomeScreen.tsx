@@ -56,6 +56,10 @@ import type { NsIllKind } from "../../components";
 import type { NsMiniStat, NsMiniStatSlot } from "../../home-components";
 import type { NsDecisionRowData, NsMoveButton } from "../../task-components";
 import { NsHomeView } from "./NsHomeView";
+import { afterCopy } from "../events-after/after-copy";
+import { afterAddCardShows, afterAddFromRecord } from "../events-after/after-add-model";
+import { recordResponseSchema } from "../events-venue-record/ns-events-venue-record-model";
+import { homeAfterCandidate } from "./ns-home-model";
 import { HOME_SCAN_HREF, eventWhen, eventsStat, homeCard, homeEvents, homeGuideHref, homeNudges, homeTodo, homeVenue, networkStat, zonedParts, type HomeT } from "./ns-home-model";
 import { nsAiMoves, nsDecisions, nsFallbackMoves, type NsMoveData, type TaskT } from "../task/ns-task-model";
 import { NsHomeEditView, NsWidgetLibraryView } from "../home-edit/NsHomeEditView";
@@ -70,7 +74,7 @@ const guideSchema = z.discriminatedUnion("kind", [
   z.object({ kind: z.literal("hidden"), reason: z.string() }), z.object({ kind: z.literal("unavailable") }),
   z.object({ kind: z.literal("progress"), steps: z.object({ contacts: z.boolean(), goal: z.boolean(), plan: z.boolean() }) }).passthrough(),
 ]);
-const guideStateSchema = z.object({ bannerCollapsed: z.boolean().catch(false) }).passthrough();
+const guideStateSchema = z.object({ bannerCollapsed: z.boolean().catch(false), dismissedAfterEvents: z.array(z.string()).catch([]).optional() }).passthrough();
 const UPCOMING_PATH = "/api/events/mine?range=upcoming";
 const PAST_PATH = "/api/events/mine?range=past&limit=50";
 const DISCOVER_PATH = "/api/events/discover?period=upcoming&sort=date";
@@ -163,6 +167,25 @@ export function NsHomeScreen() {
   const steps = guideProgress?.kind === "progress" ? guideProgress.steps : null;
   const guideDone = steps ? Number(steps.contacts) + Number(steps.plan) : 2;
   const showGuide = guideDone < 2 && !guideClosed && guideState?.bannerCollapsed !== true;
+
+  // 12-06 活动结束后横条（home-mobile #7，同 Web home-after）：候选 = 已结束 7 天内最近一场；× = 用户×活动 记到服务端
+  // （PATCH /api/guide/state {dismissAfterEvent}，读 dismissedAfterEvents）；人数 = 会場の記録 推荐里还不在人脈的人，加完就不画。
+  const afterHit = past ? homeAfterCandidate(past, nowMs) : null;
+  const [afterClosed, setAfterClosed] = useState<string | null>(null);
+  const afterId = afterHit && guideState && !(guideState.dismissedAfterEvents ?? []).includes(afterHit.eventId) && afterClosed !== afterHit.eventId ? afterHit.eventId : null;
+  const afterRead = useApiResource<unknown>(`/api/events/${encodeURIComponent(afterId ?? "")}/attendees/record?context=1&language=${encodeURIComponent(language)}`, () => false, { enabled: Boolean(afterId) });
+  const afterRecord = afterId ? parsed(afterRead, recordResponseSchema) : null;
+  const afterAdd = afterRecord ? afterAddFromRecord(afterRecord) : null;
+  const after = afterId && afterHit && afterAdd && afterAddCardShows(afterAdd) ? (() => {
+    const n = afterAdd.list.filter((p) => !p.known).length;
+    return { cover: coverUri(afterHit.cover, server.baseUrl), title: afterCopy(language, "addTitle"),
+      sub: afterAdd.list.length ? `${afterHit.title} · ${afterCopy(language, afterAdd.source === "recs" ? "recsN" : "sameN", { n })}` : afterHit.title };
+  })() : null;
+  const closeAfter = () => {
+    if (!afterId) return;
+    setAfterClosed(afterId);
+    void client.patch<unknown>("/api/guide/state", { body: { dismissAfterEvent: afterId } }).catch(() => undefined);
+  };
 
   const inboxCount = useRelationshipInboxBadgeCount(actorId);
 
@@ -303,6 +326,7 @@ export function NsHomeScreen() {
       greeting={shellGreeting(new Date(nowMs), timeZone, null, t)}
       sub={displayName ? t("home.ns.sub", { date, name: displayName }) : date}
       venue={venue ? { pre: venue.pre, cover: coverUri(venue.cover, server.baseUrl), sub: venue.sub } : null}
+      after={after} onAfter={() => afterId && go(`/events/${encodeURIComponent(afterId)}/after`)} onCloseAfter={closeAfter}
       guide={showGuide ? { done: guideDone } : null}
       kpis={kpis} kpiSlots={kpiSlots}
       // 首次读取保留三行同高骨架；读取失败仍沿用原来的隐藏处理。

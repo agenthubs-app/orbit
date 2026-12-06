@@ -585,6 +585,8 @@ export function VenueSearch(p: {
   onChange: (v: string) => void;
   compact?: boolean;
   controlSurface?: boolean;
+  /** 占位一行放不下时截断（12-06 #58：工具条加了 キャンセル 后检索框变窄）。不传 = 原样。 */
+  singleLine?: boolean;
 }) {
   const { s, c } = useEventDetailStyles();
   return (
@@ -611,7 +613,7 @@ export function VenueSearch(p: {
             top: p.compact ? 6 : 12,
           }}
         >
-          <VenueText style={{ color: c.ink2 }}>{p.label}</VenueText>
+          <VenueText style={{ color: c.ink2 }} {...(p.singleLine ? { lines: 1 } : {})}>{p.label}</VenueText>
         </View>
       ) : null}
       <TextInput

@@ -2,7 +2,7 @@ import { useState, type ReactNode } from "react";
 import { Image, ScrollView, StyleSheet, View } from "react-native";
 import Svg, { Defs, Rect, Stop, Path } from "../../../components/ui/svg";
 import { LinearGradient } from "../../../screens/plan/plan-svg";
-import { Icon, type IconSize } from "../../../components/ui/Icon";
+import { Icon, type IconName, type IconSize } from "../../../components/ui/Icon";
 import { UiPressable } from "../../../components/ui/Pressable";
 import { useOrbitLocale } from "../../../i18n/OrbitLocaleContext";
 import { NsCard, NsTag, NsStackLegend } from "../../components";
@@ -28,6 +28,87 @@ import {
   type EventPersonRow,
 } from "./ns-event-detail-model";
 import type { NsEvDetailVM, NsEvKpi, NsEvPerson } from "./ns-event-detail-data";
+
+/** 主催者の行き先（「あなたが主催」/「あなたの参加」各行 + 底部 運営ページを開く）。 */
+export type NsEvHostGo = "ops" | "report" | "people" | "checkin" | "profile" | "review" | "recap" | "record";
+type HostRowData = { key: string; icon: IconName; b: string; sub: string; btn: string; go: NsEvHostGo };
+/** 「あなたが主催」/「あなたの参加」两卡的行（同 Web hostRows）。 */
+function hostRows(vm: NsEvDetailVM, cp: EventCopy): { me: HostRowData[]; mine: HostRowData[] } | null {
+  const h = vm.hosting;
+  if (!h) return null;
+  const ended = vm.state === "ended";
+  const me: HostRowData[] = [];
+  if (ended) {
+    const sub =
+      [
+        h.report?.rate != null ? cp("d.hostRate", { n: h.report.rate }) : null,
+        h.report?.exchanges != null ? cp("d.hostExch", { n: h.report.exchanges }) : null,
+      ]
+        .filter(Boolean)
+        .join(" · ") || "—";
+    me.push({ key: "report", icon: "chart", b: cp("d.hostReport"), sub, btn: cp("d.hostOpen"), go: "report" });
+  } else if (h.todo?.kind === "checkin") {
+    me.push({
+      key: "checkin",
+      icon: "check",
+      b: cp("d.hostCheckin"),
+      sub: [cp("d.hostPplGoing", { n: h.applied }), h.checkedIn != null ? cp("d.hostPplChecked", { n: h.checkedIn }) : null]
+        .filter(Boolean)
+        .join(" · "),
+      btn: cp("d.hostOpen"),
+      go: "checkin",
+    });
+  } else if (h.todo) {
+    const profile = h.todo.kind === "profile_incomplete";
+    me.push({
+      key: "todo",
+      icon: "flag",
+      b: cp(profile ? "d.hostTodoProfile" : "d.hostTodoReview", { n: h.todo.n }),
+      sub: cp(profile ? "d.hostTodoProfileSub" : "d.hostTodoReviewSub"),
+      btn: cp("d.hostCheck"),
+      go: profile ? "profile" : "review",
+    });
+  }
+  const ppl = ended
+    ? [cp("d.hostPplEnded", { n: h.applied }), h.checkedIn ? cp("d.hostPplChecked", { n: h.checkedIn }) : null]
+    : [cp("d.hostPplGoing", { n: h.applied }), h.cap ? cp("d.hostPplCap", { n: h.cap }) : null];
+  me.push({ key: "people", icon: "users", b: cp("d.hostPeople"), sub: ppl.filter(Boolean).join(" · "), btn: cp("d.hostOpen"), go: "people" });
+  const mine: HostRowData[] = [];
+  if (ended && h.mine) {
+    const r = h.mine.recap;
+    const sub =
+      r.k === "recs"
+        ? cp("d.mineRecapRecs", { n: r.n })
+        : r.k === "same"
+          ? cp("d.mineRecapSame", { n: r.n })
+          : r.k === "pick"
+            ? cp("d.mineRecapPick")
+            : cp("d.mineRecapPlain");
+    mine.push({ key: "recap", icon: "users", b: cp("d.mineRecap"), sub, btn: cp("d.hostOpen"), go: "recap" });
+    if (h.mine.record) mine.push({ key: "record", icon: "pin", b: cp("d.venueRecord"), sub: h.mine.record, btn: cp("d.hostOpen"), go: "record" });
+  }
+  return { me, mine };
+}
+/** .mw-li.nr：32 圆主色图标 · 标题 14/20 + 一行 12/16 · 右 .btn3.xs（最小 48 高，上下 4）。 */
+function HostRow({ r, onGo }: { r: HostRowData; onGo: (go: NsEvHostGo) => void }) {
+  const { s, c, dark } = useEventDetailStyles();
+  return (
+    <View style={{ flexDirection: "row", alignItems: "center", gap: 12, minHeight: 48, paddingVertical: 4 }}>
+      <View style={{ width: 32, height: 32, borderRadius: 16, alignItems: "center", justifyContent: "center", backgroundColor: c.accSoft }}>
+        <Icon name={r.icon} size={15 as IconSize} color={dark ? c.acc : c.accInk} />
+      </View>
+      <View style={{ flex: 1, minWidth: 0, gap: 1 }}>
+        <NsText maxFontSizeMultiplier={1} numberOfLines={1} style={s.title}>
+          {r.b}
+        </NsText>
+        <NsText maxFontSizeMultiplier={1} numberOfLines={1} style={[s.small, { lineHeight: 16 }]}>
+          {r.sub}
+        </NsText>
+      </View>
+      <NsSmallButton testID={`ns-event-host-${r.key}`} label={r.btn} onPress={() => onGo(r.go)} />
+    </View>
+  );
+}
 
 const person = (p: NsEvPerson): EventPersonRow => ({
   id: p.id,
@@ -132,9 +213,14 @@ function Kpis({ items, cp }: { items: NsEvKpi[]; cp: EventCopy }) {
         label = cp("d.kGroups");
         value = k.date;
         unit = k.hm;
+        break;
+      case "hostCount":
+        label = cp(k.l === "attend" ? "d.kAttend" : k.l === "checkin" ? "d.kCheckin" : "d.kExch");
+        value = k.n === null ? "—" : String(k.n);
+        unit = k.n === null ? "" : cp(k.l === "exchanges" ? "d.uCase" : "d.uPeople");
     }
     return (
-      <View key={k.k} style={{ flex: 1, minWidth: 0, gap: 1 }}>
+      <View key={k.k === "hostCount" ? `${k.k}-${k.l}` : k.k} style={{ flex: 1, minWidth: 0, gap: 1 }}>
         <NsText maxFontSizeMultiplier={1} style={[s.small, { lineHeight: 16 }]}>
           {label}
         </NsText>
@@ -231,6 +317,7 @@ function Cover({ vm, cp }: { vm: NsEvDetailVM; cp: EventCopy }) {
     soon: "d.bSoon",
     cancelled: "d.bCancelled",
     rejected: "d.bRejected",
+    host: "d.bHost",
   } as const;
   return (
     <NsCard>
@@ -898,6 +985,8 @@ export function NsEventDetailView(p: {
   notice?: ReactNode;
   initialOffset?: number;
   jumpTo?: "people" | "agenda" | null;
+  /** 12-06 主催者：各行与底部「運営ページを開く」的跳转（不传 = 不可点）。 */
+  onHostGo?: (go: NsEvHostGo) => void;
 }) {
   const { language } = useOrbitLocale();
   const cp: EventCopy = (k, v) => eventDetailCopy(language, k, v);
@@ -905,6 +994,8 @@ export function NsEventDetailView(p: {
   const vm = p.vm;
   const [query, setQuery] = useState("");
   const people = vm.peopleM ?? vm.people;
+  const hr = hostRows(vm, cp);
+  const hostGo = (go: NsEvHostGo) => p.onHostGo?.(go);
   const host = vm.host.name ? (
     <EvCard
       title={cp("d.host")}
@@ -1242,7 +1333,8 @@ export function NsEventDetailView(p: {
             maxFontSizeMultiplier={1}
             style={[
               s.small20,
-              { color: c.ink, transform: [{ translateY: 1 / 3 }] },
+              // iOS 把文字宽向上取整到设备像素：右对齐时整段左移 1 个设备像素，补回 1/3。
+              { color: c.ink, transform: [{ translateX: 1 / 3 }, { translateY: 1 / 3 }] },
             ]}
           >
             {vm.agendaRange}
@@ -1341,7 +1433,34 @@ export function NsEventDetailView(p: {
     <>
       {p.notice}
       <Cover vm={vm} cp={cp} />
-      {vm.state === "open" ? (
+      {hr ? (
+        <>
+          <EvCard title={cp("d.hostMe")} testID="ns-event-host-me">
+            {hr.me.map((r) => (
+              <HostRow key={r.key} r={r} onGo={hostGo} />
+            ))}
+          </EvCard>
+          {vm.state === "ended" ? (
+            hr.mine.length ? (
+              <EvCard title={cp("d.mine")} testID="ns-event-host-mine">
+                {hr.mine.map((r) => (
+                  <HostRow key={r.key} r={r} onGo={hostGo} />
+                ))}
+              </EvCard>
+            ) : null
+          ) : vm.state !== "open" ? (
+            <>
+              <Mine vm={vm} cp={cp} />
+              <Picks vm={vm} cp={cp} onPerson={p.onPerson} />
+              {known}
+            </>
+          ) : null}
+          {intro}
+          <View onLayout={(e) => anchor("agenda", e.nativeEvent.layout.y)}>
+            {agenda}
+          </View>
+        </>
+      ) : vm.state === "open" ? (
         <>
           {vm.join ? (
             <EvCard title={cp("d.join")}>
@@ -1423,7 +1542,11 @@ export function NsEventDetailView(p: {
       )}
     </>
   );
-  const bar = p.overlay ? null : vm.join ? (
+  const bar = p.overlay ? null : hr ? (
+    <EvBar>
+      <NsButton label={cp("d.hostOps")} primary onPress={() => hostGo("ops")} />
+    </EvBar>
+  ) : vm.join ? (
     <EvBar>
       <NsButton
         label={cp(

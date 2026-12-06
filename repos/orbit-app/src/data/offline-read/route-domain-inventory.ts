@@ -176,6 +176,9 @@ const surfaceKeys: readonly SurfaceKey[] = [
   // B3: bounded summary/roster and lazy single-person record; import is the existing online-only action.
   ["src/ns/pages/events-venue-record/ns-events-venue-record-model.ts", "GET", "/api/events/:id/attendees/record"],
   ["src/ns/pages/events-venue-record/ns-events-venue-record-model.ts", "POST", "/api/contact-drafts/event-attendees/import"],
+  ["src/ns/pages/events-after/NsEventsAfterScreen.tsx", "GET", "/api/events/:id/attendees/record"],
+  ["src/ns/pages/home/NsHomeScreen.tsx", "GET", "/api/events/:id/attendees/record"],
+  ["src/ns/pages/home/NsHomeScreen.tsx", "PATCH", "/api/guide/state"],
   // B1: only new concrete consumers; journey/host transports keep their existing registrations.
   ["src/ns/pages/event-detail/NsEventPrepScreen.tsx","POST","/api/schedule-items"],
   ["src/ns/pages/event-detail/NsEventRegisterScreen.tsx","GET","/api/profile"],

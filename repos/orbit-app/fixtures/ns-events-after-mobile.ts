@@ -1,4 +1,5 @@
 // B2 design-only examples; no API or AI calls.
+import type { NsAddPerson, NsAddTag, NsAfterAdd } from "../src/ns/pages/events-after/after-add-model";
 import type { NsAfterVM } from "../src/ns/pages/events-after/events-after-types";
 const fixtures = {
   empty: {
@@ -40,7 +41,6 @@ const fixtures = {
       },
     ],
     tabs: null,
-    bulk: 48,
     voice: true,
     makeDraft: true,
     event: {
@@ -208,7 +208,6 @@ const fixtures = {
       },
     ],
     tabs: null,
-    bulk: 48,
     voice: true,
     makeDraft: true,
     event: {
@@ -400,7 +399,6 @@ const fixtures = {
       checked: 5,
       notDrafted: 19,
     },
-    bulk: null,
     voice: true,
     makeDraft: true,
     event: {
@@ -568,7 +566,6 @@ const fixtures = {
       },
     ],
     tabs: null,
-    bulk: 48,
     voice: true,
     makeDraft: true,
     event: {
@@ -606,4 +603,35 @@ const fixtures = {
 } as Record<string, NsAfterVM>;
 export function afterFixture(variant: string): NsAfterVM {
   return fixtures[variant] ?? fixtures.empty!;
+}
+
+// 12-06 · 会った人を人脈に追加（#51–#55，#23 入口卡）：设计稿同款示例（Web shared/mock/ns-design/events-after.ts 的手机字段）。
+const P = (id: string, a: string, name: string, subM: string, why: string, tags: NsAddTag[], industry: string, known = false): NsAddPerson =>
+  ({ id, a, seed: null, name, subM, why, tags, industry, known, contactId: null });
+const CHEN = P("p-chen", "陳", "陳 思遠", "越境 EC", "日本の物流パートナーを探しています", ["rec", "wanted", "same"], "EC・物流");
+const ZHANG = P("p-zhang", "張", "張 雨涵", "ハルモニア", "エンジニア採用の相談先を探しています", ["rec", "wanted", "same"], "SaaS");
+const LIU = P("p-liu", "劉", "劉 洋", "深圳ハードウェア", "日本法人を立ち上げたばかり", ["rec", "wanted"], "ハードウェア");
+const LIN = P("p-lin", "林", "林 美和", "不動産ファンド", "シード〜シリーズA を見ています", ["rec", "same"], "不動産・金融");
+const SHIMIZU = P("p-shimizu", "清", "清水 玲奈", "日新商事", "中国市場との協業先を探しています", ["rec"], "商社");
+const ITO = P("p-ito", "伊", "伊藤 直子", "東都ベンチャーズ", "SaaS・製造業 DX に投資", ["rec", "wanted", "same"], "VC", true);
+const TAKA = P("p-taka", "高", "高橋 誠", "M&A アドバイザー", "", ["same"], "M&A・コンサル");
+const WANG = P("p-wang", "王", "王 磊", "華信キャピタル", "", ["same"], "VC", true);
+const KOBA = P("p-koba", "小", "小林 誠", "クロスリンク", "", ["wanted"], "SaaS");
+const ZHOU = P("p-zhou", "周", "周 婷", "杭州デザイン", "", ["wanted"], "デザイン");
+const RECS = [CHEN, ZHANG, LIU, LIN, SHIMIZU, ITO];
+const ALL = [CHEN, ZHANG, LIU, LIN, SHIMIZU, ITO, TAKA, WANG, KOBA, ZHOU];
+const noRec = (p: NsAddPerson): NsAddPerson => ({ ...p, tags: p.tags.filter((k) => k !== "rec") });
+const INDUSTRIES = ([["SaaS", 9], ["EC・物流", 6], ["VC", 7], ["不動産・金融", 5], ["製造業", 5], ["ハードウェア", 4], ["未設定", 12]] as const).map(([label, n]) => ({ label, n }));
+/** board：23 = 入口卡；51 推荐；52 整页；53 絞り込み；54 没有推荐；55 完成。 */
+export function afterAddFixture(board: number): NsAfterAdd | null {
+  const base = { total: 48, counts: { rec: 6, same: 6, wanted: 6 }, industries: INDUSTRIES, pending: [ZHANG, LIU, SHIMIZU] };
+  if (board === 23) return { source: "recs", list: RECS, ...base };
+  if (board === 51) return { source: "recs", list: RECS, ...base, fixture: { pool: ALL } };
+  if (board === 52) return { source: "recs", list: RECS, ...base, fixture: { pool: ALL, open: "pick", selected: 7 } };
+  if (board === 53)
+    return { source: "recs", list: RECS, ...base, fixture: { pool: ALL, open: "filters", selected: 7, staged: { chips: ["same"], industries: ["SaaS", "EC・物流"], count: 2 } } };
+  if (board === 54)
+    return { source: "same", list: [CHEN, ZHANG, LIN, ITO, TAKA, WANG].map(noRec), ...base, counts: { rec: 0, same: 6, wanted: 6 }, pending: [], fixture: { pool: ALL.map(noRec) } };
+  if (board === 55) return { source: "recs", list: RECS, ...base, fixture: { pool: ALL, done: { n: 7, people: [CHEN, ZHANG, LIU, LIN, SHIMIZU, TAKA, KOBA] } } };
+  return null;
 }

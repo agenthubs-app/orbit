@@ -29,6 +29,8 @@ import {
 import { EventPrepTabBar } from "../event-detail/EventPrepTabBar";
 import { afterCopy } from "./after-copy";
 import { filterAfterSteps } from "./ns-events-after-model";
+import { afterAddCardShows, type NsAfterAdd } from "./after-add-model";
+import { NsAddCard, NsAddEntry, NsAddPick, useNsAddState, type NsAddIo } from "./NsAfterAdd";
 import type {
   NsAfterVM,
   NsAfterStep,
@@ -46,6 +48,9 @@ export function NsEventsAfterView(p: {
   busy?: boolean;
   fixture?: boolean;
   initialOffset?: number;
+  /** 12-06 会った人を人脈に追加：卡 / 入口卡 / 参加者から選ぶ 的名单（null = 不画）与读写（示例数据不传）。 */
+  add?: NsAfterAdd | null;
+  addIo?: NsAddIo | null;
 }) {
   const { language } = useOrbitLocale(),
     { s, c, dark } = useEventDetailStyles(),
@@ -56,6 +61,7 @@ export function NsEventsAfterView(p: {
   ) => afterCopy(language, k, v);
   const vm = p.vm;
   const insets = useSafeAreaInsets();
+  const addSt = useNsAddState(p.add ?? null, p.addIo ?? null);
   const [excluded, setExcluded] = useState(
       new Set(vm.steps.filter((s) => !s.checked).map((s) => s.id)),
     ),
@@ -469,6 +475,18 @@ export function NsEventsAfterView(p: {
         </View>
       </EvCard>
     ) : null;
+  if (addSt?.pick)
+    return (
+      <NsAddPick
+        st={addSt}
+        eventTitle={vm.event.title}
+        initialOffset={p.initialOffset ?? 0}
+      />
+    );
+  const addCard =
+    addSt && (addSt.done || (vm.layout === "empty" && afterAddCardShows(addSt.add))) ? (
+      <NsAddCard st={addSt} />
+    ) : null;
   if (draft) {
     const current = {
       ...draft,
@@ -644,8 +662,9 @@ export function NsEventsAfterView(p: {
         initialOffset={p.initialOffset ?? 0}
       >
         <EvTitle title={cp("title")} sub={vm.sub} />
+        {addCard}
         {vm.layout === "empty" ? (
-          <EvCard>
+          addCard ? null : <EvCard>
             <View
               style={{
                 alignItems: "center",
@@ -684,7 +703,7 @@ export function NsEventsAfterView(p: {
               <View style={{ marginTop: 10 }}>
                 <UiPressable
                   accessibilityRole="button"
-                  onPress={p.onPick}
+                  onPress={addSt ? addSt.openPick : p.onPick}
                   style={{
                     height: 36,
                     paddingHorizontal: 14,
@@ -918,39 +937,8 @@ export function NsEventsAfterView(p: {
             {vm.layout === "many" ? summaryCard : null}
           </>
         )}
-        {vm.layout === "empty" ? cardsCard : null}
-        {vm.bulk !== null ? (
-          <EvCard>
-            <View style={{ gap: 6 }}>
-              <View style={{ gap: 4 }}>
-                <VenueText
-                  small
-                  bold
-                  style={{ color: dark ? c.acc : c.accInk, lineHeight: 16 }}
-                >
-                  {cp("bulkK")}
-                </VenueText>
-                <VenueText style={{ lineHeight: 22 }}>
-                  {cp("bulkSay")}
-                </VenueText>
-              </View>
-              <View style={{ height: 0 }} />
-            </View>
-            <View
-              style={{
-                marginTop: 12,
-                flexDirection: "row",
-                justifyContent: "flex-end",
-              }}
-            >
-              <VenueSmallButton
-                label={cp("bulkBtn", { n: vm.bulk })}
-                outline
-                onPress={p.onPick}
-              />
-            </View>
-          </EvCard>
-        ) : null}
+        {vm.layout === "empty" && !addCard ? cardsCard : null}
+        {vm.layout === "few" && addSt ? <NsAddEntry st={addSt} /> : null}
         {vm.layout !== "empty" ? cardsCard : null}
         <EvCard
           title={cp("event")}

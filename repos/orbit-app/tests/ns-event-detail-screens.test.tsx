@@ -840,21 +840,23 @@ test("detail and roster gates distinguish review and waitlist from a person who 
   }
 });
 
-test("the existing host role keeps its operations footer instead of an attendee signup CTA", async (t) => {
+test("the host opening their own event gets the NS host card and console button instead of an attendee signup CTA", async (t) => {
+  // 12-06 #59 / #60：不再回退旧页；「あなたが主催」卡 + 底部「運営ページを開く」。
   const p = await harness.open(t, {
     screen: "detail",
     language: "ja",
     params: { id },
     responses: { [`${base}/overview`]: { ...overview, hosting: true } },
   });
-  const manage = p.getByTestId("events-detail-host-manage");
-  await manage.waitFor();
-  await p.getByTestId("events-detail-host-checkin").waitFor();
+  const ops = p.getByRole("button", { name: "運営ページを開く", exact: true });
+  await ops.waitFor();
+  await p.getByTestId("ns-event-host-people").waitFor();
+  assert.equal(await p.getByTestId("events-detail-host-manage").count(), 0);
   assert.equal(
     await p.getByRole("button", { name: "参加登録", exact: true }).count(),
     0,
   );
-  await manage.dispatchEvent("click");
+  await ops.dispatchEvent("click");
   assert.ok(
     (
       await p.evaluate(() => JSON.stringify((window as any).fixture.navigation))

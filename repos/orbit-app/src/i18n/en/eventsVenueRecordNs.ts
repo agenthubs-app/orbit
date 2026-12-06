@@ -76,7 +76,9 @@ export const eventsVenueRecordNs = {
   "eventsVenueRecordNs.notRegistered": "Venue records are available to registered attendees"
 ,
   "eventsVenueRecordNs.peopleSeparator": " · ",
-  "eventsVenueRecordNs.roundSeparator": "–"
+  "eventsVenueRecordNs.roundSeparator": "–",
+  "eventsVenueRecordNs.bannerN": "{n} recommended people to add",
+  "eventsVenueRecordNs.selectMode": "Select"
 } as const;
 
 export default eventsVenueRecordNs;

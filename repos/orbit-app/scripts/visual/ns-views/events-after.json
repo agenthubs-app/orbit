@@ -23,28 +23,28 @@
       ]
     },
     {
-      "id": "ea-22-y500",
+      "id": "ea-22-y300",
       "design": "events-detail-mobile.html",
       "board": "b22",
-      "path": "/showcase/ns/events-after?board=22&y=500",
+      "path": "/showcase/ns/events-after?board=22&y=300",
       "wait": 12000,
       "designSnap": true,
       "regions": [
         {
           "name": "page",
           "design": [
-            604,
-            418
+            404,
+            482
           ],
           "app": [
             107,
-            418
+            482
           ]
         },
         {
           "name": "tab",
           "design": [
-            1058,
+            922,
             62
           ],
           "app": [
@@ -108,17 +108,17 @@
           "name": "page",
           "design": [
             1174,
-            466
+            457
           ],
           "app": [
             107,
-            466
+            457
           ]
         },
         {
           "name": "tab",
           "design": [
-            1676,
+            1667,
             62
           ],
           "app": [
@@ -230,6 +230,229 @@
           "app": [
             107,
             227
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ea-51",
+      "design": "events-detail-mobile.html",
+      "board": "b51",
+      "path": "/showcase/ns/events-after?board=51",
+      "wait": 12000,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            44,
+            690
+          ],
+          "app": [
+            47,
+            690
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ea-51-y300",
+      "design": "events-detail-mobile.html",
+      "board": "b51",
+      "path": "/showcase/ns/events-after?board=51&y=300",
+      "wait": 12000,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            404,
+            384
+          ],
+          "app": [
+            107,
+            384
+          ]
+        },
+        {
+          "name": "tab",
+          "design": [
+            824,
+            62
+          ],
+          "app": [
+            740,
+            62
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ea-52",
+      "design": "events-detail-mobile.html",
+      "board": "b52",
+      "path": "/showcase/ns/events-after?board=52",
+      "wait": 12000,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            44,
+            676
+          ],
+          "app": [
+            47,
+            676
+          ]
+        },
+        {
+          "name": "bar",
+          "design": [
+            964,
+            102
+          ],
+          "app": [
+            726,
+            102
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ea-52-y500",
+      "design": "events-detail-mobile.html",
+      "board": "b52",
+      "path": "/showcase/ns/events-after?board=52&y=500",
+      "wait": 12000,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            604,
+            312
+          ],
+          "app": [
+            107,
+            312
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ea-53",
+      "design": "events-detail-mobile.html",
+      "board": "b53",
+      "path": "/showcase/ns/events-after?board=53",
+      "wait": 12000,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "under-sheet",
+          "design": [
+            44,
+            410
+          ],
+          "app": [
+            47,
+            410
+          ]
+        },
+        {
+          "name": "sheet",
+          "design": [
+            457,
+            387
+          ],
+          "app": [
+            457,
+            387
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ea-54",
+      "design": "events-detail-mobile.html",
+      "board": "b54",
+      "path": "/showcase/ns/events-after?board=54",
+      "wait": 12000,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            44,
+            690
+          ],
+          "app": [
+            47,
+            690
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ea-54-y300",
+      "design": "events-detail-mobile.html",
+      "board": "b54",
+      "path": "/showcase/ns/events-after?board=54&y=300",
+      "wait": 12000,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            404,
+            384
+          ],
+          "app": [
+            107,
+            384
+          ]
+        },
+        {
+          "name": "tab",
+          "design": [
+            824,
+            62
+          ],
+          "app": [
+            740,
+            62
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ea-55",
+      "design": "events-detail-mobile.html",
+      "board": "b55",
+      "path": "/showcase/ns/events-after?board=55",
+      "wait": 12000,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            44,
+            690
+          ],
+          "app": [
+            47,
+            690
+          ]
+        },
+        {
+          "name": "tab",
+          "design": [
+            768,
+            62
+          ],
+          "app": [
+            740,
+            62
           ]
         }
       ]

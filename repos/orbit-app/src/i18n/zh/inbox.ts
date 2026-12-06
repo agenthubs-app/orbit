@@ -160,6 +160,7 @@ export const inbox = {
   "inbox.ns.due": "截止 · {v}",
   "inbox.ns.close": "关闭",
   "inbox.ns.open": "打开",
+  "inbox.ns.chooseAfterAdd": "去选择",
   "inbox.ns.addTask": "加入任务",
   "inbox.ns.snooze": "1 小时后",
   "inbox.ns.markRead": "标为已读",

@@ -35,6 +35,8 @@ export interface NsHomeViewProps {
   sub: string;
   /** 活动当天：会場モード横条（pre = 受付前）。 */
   venue: { pre: boolean; cover: string | null; sub: string } | null;
+  /** 12-06 活动结束后横条（home-mobile #7）：会った人を人脈に追加 · 活动名 · おすすめ N人；null / 不传 = 不显示。 */
+  after?: { cover: string | null; title: string; sub: string } | null;
   /** はじめの 2 ステップ（done = 0 / 1）；null = 不显示。 */
   guide: { done: number } | null;
   kpis: readonly NsMiniStat[];
@@ -56,6 +58,8 @@ export interface NsHomeViewProps {
   moreNudges: boolean;
   card: { score: number; paper: NsPaperCardData; missing: string | null } | null;
   onVenue: () => void;
+  onAfter?: () => void;
+  onCloseAfter?: () => void;
   onGuide: () => void;
   onCloseGuide: () => void;
   onTodo: (key: string) => void;
@@ -143,6 +147,8 @@ export function NsHomeView(p: NsHomeViewProps) {
       {...(p.onRefresh ? { refreshControl: <RefreshControl refreshing={p.refreshing ?? false} onRefresh={p.onRefresh} tintColor={c.ink2} /> } : {})}>
       <NsPageSub text={p.sub} />
       {p.venue ? <NsLiveBar testID="ns-home-venue" lead={{ kind: "cover", uri: p.venue.cover }} title={t(p.venue.pre ? "home.ns.venuePre" : "home.ns.venue")} sub={p.venue.sub} onPress={p.onVenue} /> : null}
+      {p.after ? <NsLiveBar testID="ns-home-after" lead={{ kind: "cover", uri: p.after.cover }} title={p.after.title} sub={p.after.sub}
+        onPress={p.onAfter ?? (() => undefined)} onClose={p.onCloseAfter} closeLabel={t("home.ns.close")} /> : null}
       {p.guide ? <NsLiveBar testID="ns-home-guide" lead={{ kind: "icon", icon: "flag" }} title={t("home.ns.guideTitle")} sub={t("home.ns.guideSub", { n: p.guide.done })}
         onPress={p.onGuide} onClose={p.onCloseGuide} closeLabel={t("home.ns.close")} /> : null}
       {kpis.length ? <NsMiniStats items={kpis} charts={p.kpiCharts ?? true} /> : p.kpiLoadingLabels?.length ? <NsHomeKpiSkeleton labels={p.kpiLoadingLabels} /> : null}

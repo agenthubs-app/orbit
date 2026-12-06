@@ -48,6 +48,7 @@ export function nsHomeFixture(board: number): NsHomeFixture {
     meInitial: "佐",
     greeting: "おはようございます",
     sub: "11月29日（土）· 佐藤 健一さん",
+    after: board === 7 ? { cover: IMG.live, title: "会った人を人脈に追加", sub: "日中創業交流会 Vol.5 · おすすめ 5人" } : null,
     venue: live ? { pre: live === "pre", cover: IMG.live, sub: live === "pre" ? "日中創業交流会 Vol.5 · 18:30 開始 · 勝どき" : "日中創業交流会 Vol.5 · Round 1 · 残り 32分" } : null,
     guide: fresh ? { done: 0 } : noplan ? { done: 1 } : null,
     kpis: kpis(fresh),

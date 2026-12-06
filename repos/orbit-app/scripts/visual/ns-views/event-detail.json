@@ -12,13 +12,25 @@
       "regions": [
         {
           "name": "page",
-          "design": [44, 650],
-          "app": [47, 650]
+          "design": [
+            44,
+            650
+          ],
+          "app": [
+            47,
+            650
+          ]
         },
         {
           "name": "bar",
-          "design": [2085.7, 50.0],
-          "app": [752.0, 50.0]
+          "design": [
+            2085.7,
+            50
+          ],
+          "app": [
+            752,
+            50
+          ]
         }
       ]
     },
@@ -32,8 +44,14 @@
       "regions": [
         {
           "name": "page",
-          "design": [604, 620],
-          "app": [107, 620]
+          "design": [
+            604,
+            620
+          ],
+          "app": [
+            107,
+            620
+          ]
         }
       ]
     },
@@ -47,8 +65,14 @@
       "regions": [
         {
           "name": "page",
-          "design": [1174, 620],
-          "app": [107, 620]
+          "design": [
+            1174,
+            620
+          ],
+          "app": [
+            107,
+            620
+          ]
         }
       ]
     },
@@ -62,8 +86,14 @@
       "regions": [
         {
           "name": "page",
-          "design": [1744, 267.6999999999998],
-          "app": [107, 267.6999999999998]
+          "design": [
+            1744,
+            267.6999999999998
+          ],
+          "app": [
+            107,
+            267.6999999999998
+          ]
         }
       ]
     },
@@ -77,13 +107,25 @@
       "regions": [
         {
           "name": "page",
-          "design": [44, 650],
-          "app": [47, 650]
+          "design": [
+            44,
+            650
+          ],
+          "app": [
+            47,
+            650
+          ]
         },
         {
           "name": "bar",
-          "design": [1465.0, 50.0],
-          "app": [752.0, 50.0]
+          "design": [
+            1465,
+            50
+          ],
+          "app": [
+            752,
+            50
+          ]
         }
       ]
     },
@@ -97,8 +139,14 @@
       "regions": [
         {
           "name": "page",
-          "design": [604, 620],
-          "app": [107, 620]
+          "design": [
+            604,
+            620
+          ],
+          "app": [
+            107,
+            620
+          ]
         }
       ]
     },
@@ -112,8 +160,14 @@
       "regions": [
         {
           "name": "page",
-          "design": [1174, 217.0],
-          "app": [107, 217.0]
+          "design": [
+            1174,
+            217
+          ],
+          "app": [
+            107,
+            217
+          ]
         }
       ]
     },
@@ -127,13 +181,25 @@
       "regions": [
         {
           "name": "page",
-          "design": [44, 650],
-          "app": [47, 650]
+          "design": [
+            44,
+            650
+          ],
+          "app": [
+            47,
+            650
+          ]
         },
         {
           "name": "bar",
-          "design": [2348.0, 50.0],
-          "app": [752.0, 50.0]
+          "design": [
+            2348,
+            50
+          ],
+          "app": [
+            752,
+            50
+          ]
         }
       ]
     },
@@ -147,8 +213,14 @@
       "regions": [
         {
           "name": "page",
-          "design": [604, 620],
-          "app": [107, 620]
+          "design": [
+            604,
+            620
+          ],
+          "app": [
+            107,
+            620
+          ]
         }
       ]
     },
@@ -162,8 +234,14 @@
       "regions": [
         {
           "name": "page",
-          "design": [1174, 620],
-          "app": [107, 620]
+          "design": [
+            1174,
+            620
+          ],
+          "app": [
+            107,
+            620
+          ]
         }
       ]
     },
@@ -177,8 +255,14 @@
       "regions": [
         {
           "name": "page",
-          "design": [1744, 530.0],
-          "app": [107, 530.0]
+          "design": [
+            1744,
+            530
+          ],
+          "app": [
+            107,
+            530
+          ]
         }
       ]
     },
@@ -192,13 +276,25 @@
       "regions": [
         {
           "name": "page",
-          "design": [44, 456.0],
-          "app": [47, 456.0]
+          "design": [
+            44,
+            456
+          ],
+          "app": [
+            47,
+            456
+          ]
         },
         {
           "name": "sheet",
-          "design": [503.0, 341.0],
-          "app": [503.0, 341.0]
+          "design": [
+            503,
+            341
+          ],
+          "app": [
+            503,
+            341
+          ]
         }
       ]
     },
@@ -212,8 +308,14 @@
       "regions": [
         {
           "name": "page",
-          "design": [44, 690],
-          "app": [47, 690]
+          "design": [
+            44,
+            690
+          ],
+          "app": [
+            47,
+            690
+          ]
         }
       ]
     },
@@ -227,13 +329,25 @@
       "regions": [
         {
           "name": "page",
-          "design": [44, 650],
-          "app": [47, 650]
+          "design": [
+            44,
+            650
+          ],
+          "app": [
+            47,
+            650
+          ]
         },
         {
           "name": "bar",
-          "design": [1135.0, 102.0],
-          "app": [700.0, 102.0]
+          "design": [
+            1135,
+            102
+          ],
+          "app": [
+            700,
+            102
+          ]
         }
       ]
     },
@@ -247,8 +361,14 @@
       "regions": [
         {
           "name": "page",
-          "design": [604, 509.0],
-          "app": [107, 509.0]
+          "design": [
+            604,
+            509
+          ],
+          "app": [
+            107,
+            509
+          ]
         }
       ]
     },
@@ -262,13 +382,25 @@
       "regions": [
         {
           "name": "page",
-          "design": [44, 650],
-          "app": [47, 650]
+          "design": [
+            44,
+            650
+          ],
+          "app": [
+            47,
+            650
+          ]
         },
         {
           "name": "bar",
-          "design": [1058.0, 76.0],
-          "app": [726.0, 76.0]
+          "design": [
+            1058,
+            76
+          ],
+          "app": [
+            726,
+            76
+          ]
         }
       ]
     },
@@ -282,8 +414,14 @@
       "regions": [
         {
           "name": "page",
-          "design": [604, 406.0],
-          "app": [107, 406.0]
+          "design": [
+            604,
+            406
+          ],
+          "app": [
+            107,
+            406
+          ]
         }
       ]
     },
@@ -297,13 +435,25 @@
       "regions": [
         {
           "name": "page",
-          "design": [44, 650],
-          "app": [47, 650]
+          "design": [
+            44,
+            650
+          ],
+          "app": [
+            47,
+            650
+          ]
         },
         {
           "name": "bar",
-          "design": [874.0, 50.0],
-          "app": [752.0, 50.0]
+          "design": [
+            874,
+            50
+          ],
+          "app": [
+            752,
+            50
+          ]
         }
       ]
     },
@@ -317,8 +467,14 @@
       "regions": [
         {
           "name": "page",
-          "design": [604, 196.0],
-          "app": [107, 196.0]
+          "design": [
+            604,
+            196
+          ],
+          "app": [
+            107,
+            196
+          ]
         }
       ]
     },
@@ -332,8 +488,14 @@
       "regions": [
         {
           "name": "page",
-          "design": [44, 690],
-          "app": [47, 690]
+          "design": [
+            44,
+            690
+          ],
+          "app": [
+            47,
+            690
+          ]
         }
       ]
     },
@@ -347,13 +509,25 @@
       "regions": [
         {
           "name": "page",
-          "design": [604, 569.0],
-          "app": [107, 569.0]
+          "design": [
+            604,
+            569
+          ],
+          "app": [
+            107,
+            569
+          ]
         },
         {
           "name": "tab",
-          "design": [1209, 62],
-          "app": [740, 62]
+          "design": [
+            1209,
+            62
+          ],
+          "app": [
+            740,
+            62
+          ]
         }
       ]
     },
@@ -367,13 +541,25 @@
       "regions": [
         {
           "name": "page",
-          "design": [44, 650],
-          "app": [47, 650]
+          "design": [
+            44,
+            650
+          ],
+          "app": [
+            47,
+            650
+          ]
         },
         {
           "name": "bar",
-          "design": [1915.0, 50.0],
-          "app": [752.0, 50.0]
+          "design": [
+            1915,
+            50
+          ],
+          "app": [
+            752,
+            50
+          ]
         }
       ]
     },
@@ -387,8 +573,14 @@
       "regions": [
         {
           "name": "page",
-          "design": [604, 620],
-          "app": [107, 620]
+          "design": [
+            604,
+            620
+          ],
+          "app": [
+            107,
+            620
+          ]
         }
       ]
     },
@@ -402,8 +594,14 @@
       "regions": [
         {
           "name": "page",
-          "design": [1174, 620],
-          "app": [107, 620]
+          "design": [
+            1174,
+            620
+          ],
+          "app": [
+            107,
+            620
+          ]
         }
       ]
     },
@@ -417,8 +615,14 @@
       "regions": [
         {
           "name": "page",
-          "design": [1744, 97.0],
-          "app": [107, 97.0]
+          "design": [
+            1744,
+            97
+          ],
+          "app": [
+            107,
+            97
+          ]
         }
       ]
     },
@@ -432,13 +636,25 @@
       "regions": [
         {
           "name": "page",
-          "design": [44, 650],
-          "app": [47, 650]
+          "design": [
+            44,
+            650
+          ],
+          "app": [
+            47,
+            650
+          ]
         },
         {
           "name": "bar",
-          "design": [1575.0, 50.0],
-          "app": [752.0, 50.0]
+          "design": [
+            1575,
+            50
+          ],
+          "app": [
+            752,
+            50
+          ]
         }
       ]
     },
@@ -452,8 +668,14 @@
       "regions": [
         {
           "name": "page",
-          "design": [604, 620],
-          "app": [107, 620]
+          "design": [
+            604,
+            620
+          ],
+          "app": [
+            107,
+            620
+          ]
         }
       ]
     },
@@ -467,8 +689,14 @@
       "regions": [
         {
           "name": "page",
-          "design": [1174, 327.0],
-          "app": [107, 327.0]
+          "design": [
+            1174,
+            327
+          ],
+          "app": [
+            107,
+            327
+          ]
         }
       ]
     },
@@ -482,13 +710,25 @@
       "regions": [
         {
           "name": "page",
-          "design": [44, 650],
-          "app": [47, 650]
+          "design": [
+            44,
+            650
+          ],
+          "app": [
+            47,
+            650
+          ]
         },
         {
           "name": "bar",
-          "design": [768.0, 50.0],
-          "app": [752.0, 50.0]
+          "design": [
+            768,
+            50
+          ],
+          "app": [
+            752,
+            50
+          ]
         }
       ]
     },
@@ -502,8 +742,14 @@
       "regions": [
         {
           "name": "page",
-          "design": [44, 690],
-          "app": [47, 690]
+          "design": [
+            44,
+            690
+          ],
+          "app": [
+            47,
+            690
+          ]
         }
       ]
     },
@@ -518,16 +764,30 @@
       "regions": [
         {
           "name": "page",
-          "design": [44, 544.0],
-          "app": [47, 544.0]
+          "design": [
+            44,
+            544
+          ],
+          "app": [
+            47,
+            544
+          ]
         },
         {
           "name": "menu",
-          "design": [591.0, 253.0],
-          "app": [591.0, 253.0]
+          "design": [
+            591,
+            253
+          ],
+          "app": [
+            591,
+            253
+          ]
         }
       ],
-      "themes": ["light"],
+      "themes": [
+        "light"
+      ],
       "designCss": "#b3 .mw-pair:nth-child(3) .m3.mw {border-radius:0!important;box-shadow:none!important;}"
     },
     {
@@ -541,16 +801,30 @@
       "regions": [
         {
           "name": "page",
-          "design": [44, 544.0],
-          "app": [47, 544.0]
+          "design": [
+            44,
+            544
+          ],
+          "app": [
+            47,
+            544
+          ]
         },
         {
           "name": "menu",
-          "design": [591.0, 253.0],
-          "app": [591.0, 253.0]
+          "design": [
+            591,
+            253
+          ],
+          "app": [
+            591,
+            253
+          ]
         }
       ],
-      "themes": ["dark"],
+      "themes": [
+        "dark"
+      ],
       "designCss": "#b3 .mw-pair:nth-child(3) .m3.mw {border-radius:0!important;box-shadow:none!important;}"
     },
     {
@@ -564,16 +838,30 @@
       "regions": [
         {
           "name": "page",
-          "design": [44, 492.0],
-          "app": [47, 492.0]
+          "design": [
+            44,
+            492
+          ],
+          "app": [
+            47,
+            492
+          ]
         },
         {
           "name": "sheet",
-          "design": [539.0, 305.0],
-          "app": [539.0, 305.0]
+          "design": [
+            539,
+            305
+          ],
+          "app": [
+            539,
+            305
+          ]
         }
       ],
-      "themes": ["light"],
+      "themes": [
+        "light"
+      ],
       "designCss": "#b11 .mw-pair:nth-child(3) .m3.mw {border-radius:0!important;box-shadow:none!important;}"
     },
     {
@@ -587,17 +875,137 @@
       "regions": [
         {
           "name": "page",
-          "design": [44, 492.0],
-          "app": [47, 492.0]
+          "design": [
+            44,
+            492
+          ],
+          "app": [
+            47,
+            492
+          ]
         },
         {
           "name": "sheet",
-          "design": [539.0, 305.0],
-          "app": [539.0, 305.0]
+          "design": [
+            539,
+            305
+          ],
+          "app": [
+            539,
+            305
+          ]
         }
       ],
-      "themes": ["dark"],
+      "themes": [
+        "dark"
+      ],
       "designCss": "#b11 .mw-pair:nth-child(3) .m3.mw {border-radius:0!important;box-shadow:none!important;}"
+    },
+    {
+      "id": "event-59",
+      "design": "events-detail-mobile.html",
+      "board": "b59",
+      "path": "/showcase/ns/event-detail?board=59",
+      "wait": 12000,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            44,
+            650
+          ],
+          "app": [
+            47,
+            650
+          ]
+        },
+        {
+          "name": "bar",
+          "design": [
+            1269,
+            50
+          ],
+          "app": [
+            752,
+            50
+          ]
+        }
+      ]
+    },
+    {
+      "id": "event-59-y500",
+      "design": "events-detail-mobile.html",
+      "board": "b59",
+      "path": "/showcase/ns/event-detail?board=59&y=500",
+      "wait": 12000,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            604,
+            620
+          ],
+          "app": [
+            107,
+            620
+          ]
+        }
+      ]
+    },
+    {
+      "id": "event-60",
+      "design": "events-detail-mobile.html",
+      "board": "b60",
+      "path": "/showcase/ns/event-detail?board=60",
+      "wait": 12000,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            44,
+            650
+          ],
+          "app": [
+            47,
+            650
+          ]
+        },
+        {
+          "name": "bar",
+          "design": [
+            1243,
+            50
+          ],
+          "app": [
+            752,
+            50
+          ]
+        }
+      ]
+    },
+    {
+      "id": "event-60-y470",
+      "design": "events-detail-mobile.html",
+      "board": "b60",
+      "path": "/showcase/ns/event-detail?board=60&y=470",
+      "wait": 12000,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            574,
+            620
+          ],
+          "app": [
+            107,
+            620
+          ]
+        }
+      ]
     }
   ]
 }

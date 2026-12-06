@@ -156,5 +156,84 @@
   },
   "evr-48-dark-sheet": {
     "14": "[raster] 带 14 y=420–450pt，3x 实测两行备注正文墨迹框最大 0 设备像素，换行相同。Inter 数字与 Noto 笔画的栅格填充差，原裁区近 50% 前景对比度；/Volumes/ORICO/Dev/orbit-ns-colleague/gate/9c-r2/proofs/evr-48-dark-sheet-memo-3x.jsonl"
+  },
+  "evr-56-light-page": {
+    "6": "[raster] 带 6，区域 y=540–630 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 10281/10267。逐项结果见 events-venue-record-raster-3x-aeapp.json。",
+    "12": "[raster] 带 12，区域 y=1080–1170 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 6666/6629。逐项结果见 events-venue-record-raster-3x-aeapp.json。",
+    "16": "[raster] 带 16，区域 y=1440–1530 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 5688/5505。逐项结果见 events-venue-record-raster-3x-aeapp.json。",
+    "17": "[raster] 带 17，区域 y=1530–1620 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 6414/6430。逐项结果见 events-venue-record-raster-3x-aeapp.json。",
+    "19": "[raster] 带 19，区域 y=1710–1800 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 8599/8622。逐项结果见 events-venue-record-raster-3x-aeapp.json。",
+    "21": "[raster] 带 21，区域 y=1890–1950 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 5582/5570。逐项结果见 events-venue-record-raster-3x-aeapp.json。"
+  },
+  "evr-56-dark-page": {
+    "6": "[raster] 带 6，区域 y=540–630 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 3274/3267。逐项结果见 events-venue-record-raster-3x-aeapp.json。",
+    "12": "[raster] 带 12，区域 y=1080–1170 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 6571/6555。逐项结果见 events-venue-record-raster-3x-aeapp.json。",
+    "16": "[raster] 带 16，区域 y=1440–1530 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 5765/5583。逐项结果见 events-venue-record-raster-3x-aeapp.json。",
+    "17": "[raster] 带 17，区域 y=1530–1620 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 6627/6595。逐项结果见 events-venue-record-raster-3x-aeapp.json。",
+    "19": "[raster] 带 19，区域 y=1710–1800 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 10823/10762。逐项结果见 events-venue-record-raster-3x-aeapp.json。",
+    "21": "[raster] 带 21，区域 y=1890–1950 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 8853/8831。逐项结果见 events-venue-record-raster-3x-aeapp.json。"
+  },
+  "evr-56-y155-light-page": {
+    "5": "[raster] 带 5，区域 y=450–540 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 5841/5812。逐项结果见 events-venue-record-raster-3x-aeapp.json。",
+    "8": "[raster] 带 8，区域 y=720–810 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 3164/3313。逐项结果见 events-venue-record-raster-3x-aeapp.json。",
+    "9": "[raster] 带 9，区域 y=810–900 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 3850/3685。逐项结果见 events-venue-record-raster-3x-aeapp.json。",
+    "10": "[raster] 带 10，区域 y=900–990 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 7231/7251。逐项结果见 events-venue-record-raster-3x-aeapp.json。",
+    "12": "[raster] 带 12，区域 y=1080–1170 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 7150/7074。逐项结果见 events-venue-record-raster-3x-aeapp.json。",
+    "14": "[raster] 带 14，区域 y=1260–1350 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 6770/6712。逐项结果见 events-venue-record-raster-3x-aeapp.json。",
+    "16": "[raster] 带 16，区域 y=1440–1530 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 6219/6208。逐项结果见 events-venue-record-raster-3x-aeapp.json。",
+    "18": "[raster] 带 18，区域 y=1620–1710 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 6828/6826。逐项结果见 events-venue-record-raster-3x-aeapp.json。",
+    "19": "[raster] 带 19，区域 y=1710–1800 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 0 设备像素（≤1），两侧墨迹量 0/0。逐项结果见 events-venue-record-raster-3x-aeapp.json。"
+  },
+  "evr-56-y155-dark-page": {
+    "5": "[raster] 带 5，区域 y=450–540 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 5770/5746。逐项结果见 events-venue-record-raster-3x-aeapp.json。",
+    "8": "[raster] 带 8，区域 y=720–810 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 3102/3272。逐项结果见 events-venue-record-raster-3x-aeapp.json。",
+    "9": "[raster] 带 9，区域 y=810–900 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 3989/3796。逐项结果见 events-venue-record-raster-3x-aeapp.json。",
+    "10": "[raster] 带 10，区域 y=900–990 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 7459/7426。逐项结果见 events-venue-record-raster-3x-aeapp.json。",
+    "12": "[raster] 带 12，区域 y=1080–1170 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 8889/8810。逐项结果见 events-venue-record-raster-3x-aeapp.json。",
+    "14": "[raster] 带 14，区域 y=1260–1350 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 8477/8426。逐项结果见 events-venue-record-raster-3x-aeapp.json。",
+    "16": "[raster] 带 16，区域 y=1440–1530 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 9447/9417。逐项结果见 events-venue-record-raster-3x-aeapp.json。",
+    "17": "[raster] 带 17，区域 y=1530–1620 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 4623/4726。逐项结果见 events-venue-record-raster-3x-aeapp.json。",
+    "18": "[raster] 带 18，区域 y=1620–1710 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 10027/9930。逐项结果见 events-venue-record-raster-3x-aeapp.json。"
+  },
+  "evr-58-light-page": {
+    "6": "[raster] 带 6，区域 y=540–630 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 10281/10267。逐项结果见 events-venue-record-raster-3x-aeapp.json。",
+    "15": "[raster] 带 15，区域 y=1350–1440 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 5092/5251。逐项结果见 events-venue-record-raster-3x-aeapp.json。",
+    "16": "[raster] 带 16，区域 y=1440–1530 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 4193/4124。逐项结果见 events-venue-record-raster-3x-aeapp.json。",
+    "18": "[raster] 带 18，区域 y=1620–1710 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 4594/4546。逐项结果见 events-venue-record-raster-3x-aeapp.json。",
+    "20": "[raster] 带 20，区域 y=1800–1890 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 5102/5037。逐项结果见 events-venue-record-raster-3x-aeapp.json。"
+  },
+  "evr-58-light-bar": {
+    "1": "[raster] 带 1，区域 y=90–180 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 30556/30551。逐项结果见 events-venue-record-raster-3x-aeapp.json。"
+  },
+  "evr-58-dark-page": {
+    "6": "[raster] 带 6，区域 y=540–630 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 3274/3267。逐项结果见 events-venue-record-raster-3x-aeapp.json。",
+    "15": "[raster] 带 15，区域 y=1350–1440 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 6730/6949。逐项结果见 events-venue-record-raster-3x-aeapp.json。",
+    "16": "[raster] 带 16，区域 y=1440–1530 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 6838/6701。逐项结果见 events-venue-record-raster-3x-aeapp.json。",
+    "17": "[raster] 带 17，区域 y=1530–1620 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 7688/7873。逐项结果见 events-venue-record-raster-3x-aeapp.json。",
+    "18": "[raster] 带 18，区域 y=1620–1710 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 6246/6063。逐项结果见 events-venue-record-raster-3x-aeapp.json。",
+    "20": "[raster] 带 20，区域 y=1800–1890 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 6826/6736。逐项结果见 events-venue-record-raster-3x-aeapp.json。"
+  },
+  "evr-58-dark-bar": {
+    "1": "[raster] 带 1，区域 y=90–180 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 30393/30353。逐项结果见 events-venue-record-raster-3x-aeapp.json。"
+  },
+  "evr-58-y412-light-page": {
+    "0": "[raster] 带 0，区域 y=0–90 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 6630/6614。逐项结果见 events-venue-record-raster-3x-aeapp.json。",
+    "2": "[raster] 带 2，区域 y=180–270 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 6628/6664。逐项结果见 events-venue-record-raster-3x-aeapp.json。",
+    "4": "[raster] 带 4，区域 y=360–450 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 7647/7673。逐项结果见 events-venue-record-raster-3x-aeapp.json。",
+    "6": "[raster] 带 6，区域 y=540–630 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 6775/6777。逐项结果见 events-venue-record-raster-3x-aeapp.json。",
+    "8": "[raster] 带 8，区域 y=720–810 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 7532/7570。逐项结果见 events-venue-record-raster-3x-aeapp.json。",
+    "12": "[raster] 带 12，区域 y=1080–1170 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 7073/7123。逐项结果见 events-venue-record-raster-3x-aeapp.json。",
+    "14": "[raster] 带 14，区域 y=1260–1350 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 6879/6937。逐项结果见 events-venue-record-raster-3x-aeapp.json。",
+    "16": "[raster] 带 16，区域 y=1440–1530 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 6846/6887。逐项结果见 events-venue-record-raster-3x-aeapp.json。"
+  },
+  "evr-58-y412-dark-page": {
+    "0": "[raster] 带 0，区域 y=0–90 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 9826/9808。逐项结果见 events-venue-record-raster-3x-aeapp.json。",
+    "2": "[raster] 带 2，区域 y=180–270 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 9583/9503。逐项结果见 events-venue-record-raster-3x-aeapp.json。",
+    "4": "[raster] 带 4，区域 y=360–450 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 9892/9861。逐项结果见 events-venue-record-raster-3x-aeapp.json。",
+    "6": "[raster] 带 6，区域 y=540–630 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 11290/11250。逐项结果见 events-venue-record-raster-3x-aeapp.json。",
+    "8": "[raster] 带 8，区域 y=720–810 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 10664/10618。逐项结果见 events-venue-record-raster-3x-aeapp.json。",
+    "12": "[raster] 带 12，区域 y=1080–1170 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 10572/10577。逐项结果见 events-venue-record-raster-3x-aeapp.json。",
+    "14": "[raster] 带 14，区域 y=1260–1350 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 11109/11175。逐项结果见 events-venue-record-raster-3x-aeapp.json。",
+    "16": "[raster] 带 16，区域 y=1440–1530 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 11605/11572。逐项结果见 events-venue-record-raster-3x-aeapp.json。"
   }
 }

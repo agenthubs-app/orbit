@@ -76,7 +76,9 @@ export const eventsVenueRecordNs = {
   "eventsVenueRecordNs.notRegistered": "会場の記録は参加登録した人だけが見られます。"
 ,
   "eventsVenueRecordNs.peopleSeparator": "・",
-  "eventsVenueRecordNs.roundSeparator": "・"
+  "eventsVenueRecordNs.roundSeparator": "・",
+  "eventsVenueRecordNs.bannerN": "おすすめの {n}人がまだ人脈にいません",
+  "eventsVenueRecordNs.selectMode": "選択"
 } as const;
 
 export default eventsVenueRecordNs;

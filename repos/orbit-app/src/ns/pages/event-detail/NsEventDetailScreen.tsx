@@ -1,5 +1,5 @@
 import { useLocalSearchParams, useRouter, type Href } from "expo-router";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Share } from "react-native";
 import { useOrbitApiBaseUrl } from "../../../api/ApiBaseUrlProvider";
 import { useOrbitAuthSession } from "../../../api/AuthSessionProvider";
@@ -27,10 +27,15 @@ import {
   showHostContact,
 } from "../../../screens/events/v2/HostContact";
 import { useToast } from "../../../components/ui";
-import { EventDetailPage } from "../../../screens/events/v2/EventDetailPage";
+import type { HostOverviewResponse } from "../../../api/contract/host-console";
+import { useOrbitApiClient } from "../../../hooks/useOrbitApiClient";
+import { read } from "../../../screens/events/v2/events-api";
+import { createRecordApi } from "../events-venue-record/ns-events-venue-record-model";
+import { afterAddFromRecord } from "../events-after/after-add-model";
+import type { NsEvHosting } from "./ns-event-detail-data";
 import { eventRouteParam } from "./ns-event-detail-model";
-import { eventDetailVM } from "./ns-event-detail-live-model";
-import { NsEventDetailView } from "./NsEventDetailView";
+import { eventDetailVM, hostMine, hostRecordLine, withHosting } from "./ns-event-detail-live-model";
+import { NsEventDetailView, type NsEvHostGo } from "./NsEventDetailView";
 import { NsEventStateView } from "./NsEventStateView";
 function EventDetailContent() {
   const params = useLocalSearchParams<{
@@ -42,6 +47,7 @@ function EventDetailContent() {
   const router = useRouter(),
     api = useJourneyApi(),
     hostApi = useHostApi(),
+    client = useOrbitApiClient(),
     toast = useToast(),
     rt = useRelevanceT(),
     { t } = useJourneyT(),
@@ -54,7 +60,9 @@ function EventDetailContent() {
     [overlay, setOverlay] = useState<"menu" | "cancel" | null>(null),
     [busy, setBusy] = useState(false),
     [host, setHost] = useState<boolean | null>(null),
-    [now, setNow] = useState(Date.now());
+    [now, setNow] = useState(Date.now()),
+    [overview, setOverview] = useState<HostOverviewResponse | null>(null),
+    [mine, setMine] = useState<NsEvHosting["mine"]>(null);
   const writing = useRef(false);
   const copy = useKeyedPageCopy<EventOverviewResponse>(
     "event-overview",
@@ -135,6 +143,33 @@ function EventDetailContent() {
     data?.hosting,
     host,
   ]);
+  // 12-06 主催者本人が開いた（#59 / #60）：数字は 運営 overview（運営 › レポート と同じ集計，同 Web）。
+  const hosting = data ? (data.hosting ?? host) === true : false;
+  const endedNow = data ? now >= Date.parse(data.endsAt ?? data.startsAt) : false;
+  const joined = data?.registration.status === "registered" || data?.registration.status === "attended";
+  useEffect(() => {
+    if (!hosting) return;
+    let live = true;
+    void hostApi.overview(id).then((res) => {
+      if (live && res.ok) setOverview(res.data);
+    });
+    return () => {
+      live = false;
+    };
+  }, [hosting, hostApi, id, attempt]);
+  // 終了 + 本人も参加：「あなたの参加」= 会場の記録 と同じ接口（ふりかえり と同じ口径）。
+  const record = useMemo(() => createRecordApi(client, read), [client]);
+  useEffect(() => {
+    if (!hosting || !endedNow || !joined) return;
+    let live = true;
+    void record.summary(id, language).then((res) => {
+      if (!live) return;
+      setMine(res.ok ? hostMine(afterAddFromRecord(res.data), hostRecordLine(res.data.rounds, language)) : hostMine(null, null));
+    });
+    return () => {
+      live = false;
+    };
+  }, [hosting, endedNow, joined, record, id, language, attempt]);
   const cover = useCoverUri(data?.coverUrl);
   const vm = data
     ? eventDetailVM(
@@ -146,6 +181,10 @@ function EventDetailContent() {
       )
     : null;
   if (vm) vm.cover = cover ?? null;
+  const shown =
+    vm && hosting
+      ? withHosting(vm, overview, endedNow && joined ? (mine ?? { recap: { k: "plain" }, record: null }) : null)
+      : vm;
   useEffect(() => {
     if (tab === "people" && (vm?.state === "today" || vm?.state === "ended"))
       router.replace(`/events/${encodeURIComponent(id)}/people` as Href);
@@ -155,7 +194,7 @@ function EventDetailContent() {
     router.canGoBack()
       ? router.back()
       : router.replace("/events?tab=discover" as Href);
-  if (!data || !vm || missing)
+  if (!data || !vm || !shown || missing)
     return (
       <NsEventStateView
         state={
@@ -172,9 +211,6 @@ function EventDetailContent() {
         onRetry={() => setAttempt((n) => n + 1)}
       />
     );
-  // B1 supplies attendee boards only. Keep the established organizer UI and
-  // exclusive host footer until that role has an approved NS design.
-  if ((data.hosting ?? host) === true) return <EventDetailPage />;
   const cancel = async () => {
     if (writing.current) return;
     writing.current = true;
@@ -236,7 +272,17 @@ function EventDetailContent() {
   const push = (suffix: string) => router.push(`${base}/${suffix}` as Href);
   return (
     <NsEventDetailView
-      vm={vm}
+      vm={shown}
+      onHostGo={(go: NsEvHostGo) => {
+        const ops = `${base}/operations`;
+        // App 運営页用 ?seg=（Web 是 ?tab=）；プロフィール未完了 的お知らせ在 運営 › 概要 的 いま対応すること 里。
+        if (go === "ops" || go === "profile") router.push(ops as Href);
+        else if (go === "report") router.push(`${ops}?seg=report` as Href);
+        else if (go === "people" || go === "review") router.push(`${ops}?seg=people` as Href);
+        else if (go === "checkin") router.push(`${ops}/check-in` as Href);
+        else if (go === "recap") push("after");
+        else push("live?view=record");
+      }}
       onBack={back}
       onShare={() =>
         void Share.share({ message: data.title }).catch(() => undefined)

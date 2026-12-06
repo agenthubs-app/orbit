@@ -25,7 +25,15 @@ const NOTIFS: NsInboxNotif[] = [
   N("n7", "clock", "山本 彩さんに資料を再送する期限です", "約束 · DD 資料", "リマインダー", "todo", "11/25", false),
 ];
 
+/** events-detail-mobile.html 画板 #57：受信箱 通知「会った人を人脈に追加」（12-06 会后加人脈）。 */
+const AFTER_ADD_NOTIFS: NsInboxNotif[] = [
+  N("a1", "users", "会った人を人脈に追加", "日中創業交流会 Vol.5 · おすすめの 5人がまだ", "リマインダー", "todo", "09:00", true),
+  N("a2", "refresh", "名刺の取り込みが終わりました", "3 枚 · 新しい人 2", "更新", "plain", "08:40", true),
+  N("a3", "ticket", "CFO Night の申込は 12/12 まで", "早割あと 2 日", "リマインダー", "todo", "昨日", true),
+];
+
 export function nsInboxFixture(board: number): NsInboxData {
+  if (board === 57) return { unread: 3, week: 9, counts: { msg: 0, notif: 3 }, fresh: false, threads: [], threadsMore: false, notifs: AFTER_ADD_NOTIFS, notifsMore: false, decisions: [] };
   const fresh = board === 6;
   return {
     unread: fresh ? 0 : 5, week: fresh ? null : 12, counts: { msg: fresh ? 0 : 2, notif: fresh ? 0 : 3 }, fresh,

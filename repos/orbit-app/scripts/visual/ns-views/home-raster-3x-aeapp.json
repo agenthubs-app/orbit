@@ -1,0 +1,55 @@
+{
+ "batch": "AE-APP",
+ "method": "Original 3x design (Chrome DPR 3) vs simulator 3x screenshot at the suite region offsets, no alignment correction; 4 device-px context rows; band bg = modal colour; core ink = max channel diff >128, halo ink = >24; symmetric Chebyshev distance from each side's core ink to the other side's halo ink, capped at 4 (\">3\"). [raster] only when <=1 device px.",
+ "approved": [
+  {
+   "key": "home-after-light-page",
+   "band": 18,
+   "regionYPoints": "540-570",
+   "regionYDevicePixels": [
+    1620,
+    1710
+   ],
+   "rawBand": 0.0395,
+   "maxContourDevicePx": 1,
+   "inkCorePx": "6878/6899"
+  },
+  {
+   "key": "home-after-light-page",
+   "band": 19,
+   "regionYPoints": "570-600",
+   "regionYDevicePixels": [
+    1710,
+    1800
+   ],
+   "rawBand": 0.0362,
+   "maxContourDevicePx": 1,
+   "inkCorePx": "5955/5933"
+  },
+  {
+   "key": "home-after-dark-page",
+   "band": 18,
+   "regionYPoints": "540-570",
+   "regionYDevicePixels": [
+    1620,
+    1710
+   ],
+   "rawBand": 0.0385,
+   "maxContourDevicePx": 1,
+   "inkCorePx": "6675/6733"
+  },
+  {
+   "key": "home-after-dark-page",
+   "band": 19,
+   "regionYPoints": "570-600",
+   "regionYDevicePixels": [
+    1710,
+    1800
+   ],
+   "rawBand": 0.0341,
+   "maxContourDevicePx": 1,
+   "inkCorePx": "5582/5542"
+  }
+ ],
+ "rejected": []
+}

@@ -20,9 +20,9 @@ test("after layout thresholds are zero, up to eight, and more than eight", () =>
     assert.equal(v.layout, n === 0 ? "empty" : n <= 8 ? "few" : "many");
   }
 });
-test("after does not invent table groupings, bulk import, recipients, evidence or a plan score", () => {
+test("after does not invent table groupings, recipients, evidence or a plan score", () => {
   const v = afterVM(journeyAfter("many"), "ja");
-  assert.equal(v.bulk, null);
+  assert.ok(!("bulk" in v));
   assert.equal(v.makeDraft, false);
   assert.equal(v.voice, false);
   assert.ok(v.met.every((g) => !g.title && !g.no));

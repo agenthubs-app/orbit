@@ -1,6 +1,6 @@
 import * as Clipboard from "expo-clipboard";
 import { useLocalSearchParams, useRouter, type Href } from "expo-router";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Linking } from "react-native";
 import { useOrbitApiBaseUrl } from "../../../api/ApiBaseUrlProvider";
 import { useOrbitAuthSession } from "../../../api/AuthSessionProvider";
@@ -12,7 +12,17 @@ import {
   useJourneyApi,
   confirmAfterWithKey,
 } from "../../../screens/events/v2/journey-api";
-import { newIdempotencyKey } from "../../../screens/events/v2/events-api";
+import { newIdempotencyKey, read } from "../../../screens/events/v2/events-api";
+import {
+  createRecordApi,
+  recordRosterSchema,
+} from "../events-venue-record/ns-events-venue-record-model";
+import {
+  afterAddFromRecord,
+  rosterAddPerson,
+  type NsAfterAdd,
+} from "./after-add-model";
+import type { NsAddIo } from "./NsAfterAdd";
 import { NsEventStateView } from "../event-detail/NsEventStateView";
 import { eventRouteParam } from "../event-detail/ns-event-detail-model";
 import { NsEventsAfterView } from "./NsEventsAfterView";
@@ -35,6 +45,62 @@ function AfterContent() {
     [busy, setBusy] = useState(false);
   const confirm = useRef({ busy: false, keys: new Map<string, string>() }),
     live = useRef(true);
+  // 12-06 会った人を人脈に追加：卡里的名单 = 会場の記録接口（活动结束 + 本人报名才有；404 等 = 不画卡，同 Web）。
+  const record = useMemo(() => createRecordApi(client, read), [client]);
+  const [add, setAdd] = useState<NsAfterAdd | null>(null);
+  useEffect(() => {
+    let on = true;
+    void record.summary(eventId, language).then((res) => {
+      if (on && res.ok) setAdd(afterAddFromRecord(res.data));
+    });
+    return () => {
+      on = false;
+    };
+  }, [record, eventId, language, attempt]);
+  const addIo = useMemo<NsAddIo>(
+    () => ({
+      add: async (people) => {
+        const ok: typeof people = [],
+          failed: typeof people = [];
+        for (const p of people) {
+          const res = await record.add(eventId, p.id).catch(() => null);
+          if (res?.ok && res.data.attendeeId === p.id)
+            ok.push({ ...p, known: true, contactId: res.data.contactId });
+          else failed.push(p);
+        }
+        return { ok, failed };
+      },
+      page: async (query) => {
+        const res = await read(
+          client.get<unknown>(
+            `/api/events/${encodeURIComponent(eventId)}/attendees/record?${query}`,
+          ),
+          recordRosterSchema,
+        );
+        return res.ok
+          ? {
+              people: res.data.people.map(rosterAddPerson),
+              total: res.data.total,
+              nextCursor: res.data.nextCursor,
+            }
+          : null;
+      },
+      log: (p) => {
+        if (p.contactId)
+          router.push(
+            `/contacts/log?contactId=${encodeURIComponent(p.contactId)}` as Href,
+          );
+      },
+      reach: (p) => {
+        if (p.contactId)
+          router.push(
+            `/contacts/reach/${encodeURIComponent(p.contactId)}` as Href,
+          );
+      },
+      network: () => router.push("/contacts" as Href),
+    }),
+    [record, client, eventId, router],
+  );
   useEffect(() => {
     live.current = true;
     setFailure(null);
@@ -61,6 +127,8 @@ function AfterContent() {
   return (
     <NsEventsAfterView
       vm={vm}
+      add={add}
+      addIo={addIo}
       busy={busy}
       onBack={() => router.replace(base as Href)}
       onPick={() => router.push(`${base}/live?tab=people` as Href)}

@@ -160,6 +160,7 @@ export const inbox = {
   "inbox.ns.due": "Due · {v}",
   "inbox.ns.close": "Close",
   "inbox.ns.open": "Open",
+  "inbox.ns.chooseAfterAdd": "Choose",
   "inbox.ns.addTask": "Add to tasks",
   "inbox.ns.snooze": "In 1 hour",
   "inbox.ns.markRead": "Mark read",

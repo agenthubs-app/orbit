@@ -160,6 +160,7 @@ export const inbox = {
   "inbox.ns.due": "期限 · {v}",
   "inbox.ns.close": "閉じる",
   "inbox.ns.open": "開く",
+  "inbox.ns.chooseAfterAdd": "選ぶ",
   "inbox.ns.addTask": "タスクに追加",
   "inbox.ns.snooze": "1時間後",
   "inbox.ns.markRead": "既読にする",

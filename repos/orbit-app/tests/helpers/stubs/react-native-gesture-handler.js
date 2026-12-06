@@ -8,7 +8,7 @@ const { View } = require("react-native-web");
 function chain() {
   const config = {};
   const gesture = { __config: config };
-  for (const name of ["activeOffsetX", "activeOffsetY", "failOffsetX", "failOffsetY", "onBegin", "onStart", "onUpdate", "onChange", "onEnd", "onFinalize", "enabled", "minDistance", "activateAfterLongPress"]) {
+  for (const name of ["activeOffsetX", "activeOffsetY", "failOffsetX", "failOffsetY", "onBegin", "onStart", "onUpdate", "onChange", "onEnd", "onFinalize", "enabled", "minDistance", "activateAfterLongPress", "minDuration", "runOnJS"]) {
     gesture[name] = (value) => { config[name] = value; return gesture; };
   }
   return gesture;
@@ -46,7 +46,7 @@ function GestureDetector({ gesture, children }) {
 
 module.exports = {
   __esModule: true,
-  Gesture: { Pan: chain, Tap: chain },
+  Gesture: { Pan: chain, Tap: chain, LongPress: chain },
   GestureDetector,
   GestureHandlerRootView: (props) => React.createElement(View, props),
 };

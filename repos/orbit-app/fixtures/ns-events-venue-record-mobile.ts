@@ -1856,3 +1856,5 @@ export function recordMemoFixtureDetail(): RecordDetail {
   const detail = recordFixture().fixture!.details["陳 思遠"]!;
   return { answers: detail.answers.slice(0, 2), contacts: detail.contacts.slice(0, 1) };
 }
+/** #58 多选模式里预先勾上的人（会場の記録 参加者 页签）。 */
+export const recordSelectFixture = ['張 雨涵', '劉 洋', '小林 誠'];

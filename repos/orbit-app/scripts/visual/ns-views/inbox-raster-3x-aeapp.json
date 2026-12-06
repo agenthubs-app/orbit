@@ -1,0 +1,104 @@
+{
+ "batch": "AE-APP",
+ "method": "Original 3x design (Chrome DPR 3) vs simulator 3x screenshot at the suite region offsets, no alignment correction; 4 device-px context rows; band bg = modal colour; core ink = max channel diff >128, halo ink = >24; symmetric Chebyshev distance from each side's core ink to the other side's halo ink, capped at 4 (\">3\"). [raster] only when <=1 device px.",
+ "approved": [
+  {
+   "key": "ibx-57-light-page",
+   "band": 12,
+   "regionYPoints": "360-390",
+   "regionYDevicePixels": [
+    1080,
+    1170
+   ],
+   "rawBand": 0.0378,
+   "maxContourDevicePx": 1,
+   "inkCorePx": "7329/7410"
+  },
+  {
+   "key": "ibx-57-light-tab",
+   "band": 1,
+   "regionYPoints": "30-60",
+   "regionYDevicePixels": [
+    90,
+    180
+   ],
+   "rawBand": 0.021,
+   "maxContourDevicePx": 1,
+   "inkCorePx": "2378/2509"
+  },
+  {
+   "key": "ibx-57-dark-page",
+   "band": 12,
+   "regionYPoints": "360-390",
+   "regionYDevicePixels": [
+    1080,
+    1170
+   ],
+   "rawBand": 0.0374,
+   "maxContourDevicePx": 1,
+   "inkCorePx": "7257/7331"
+  },
+  {
+   "key": "ibx-57-dark-tab",
+   "band": 1,
+   "regionYPoints": "30-60",
+   "regionYDevicePixels": [
+    90,
+    180
+   ],
+   "rawBand": 0.0221,
+   "maxContourDevicePx": 1,
+   "inkCorePx": "2469/2579"
+  }
+ ],
+ "rejected": [
+  {
+   "key": "ibx-57-light-page",
+   "band": 6,
+   "regionYPoints": "180-210",
+   "regionYDevicePixels": [
+    540,
+    630
+   ],
+   "rawBand": 0.0302,
+   "maxContourDevicePx": 2,
+   "inkCorePx": "5734/5741"
+  },
+  {
+   "key": "ibx-57-light-tab",
+   "band": 0,
+   "regionYPoints": "0-30",
+   "regionYDevicePixels": [
+    0,
+    90
+   ],
+   "rawBand": 0.0201,
+   "maxContourDevicePx": 2,
+   "inkCorePx": "3002/2906"
+  },
+  {
+   "key": "ibx-57-dark-page",
+   "band": 6,
+   "regionYPoints": "180-210",
+   "regionYDevicePixels": [
+    540,
+    630
+   ],
+   "rawBand": 0.0248,
+   "maxContourDevicePx": 2,
+   "inkCorePx": "5575/5562"
+  },
+  {
+   "key": "ibx-57-dark-tab",
+   "band": 0,
+   "regionYPoints": "0-30",
+   "regionYDevicePixels": [
+    0,
+    90
+   ],
+   "rawBand": 0.0208,
+   "maxContourDevicePx": 2,
+   "inkCorePx": "3019/2937"
+  }
+ ]
+}

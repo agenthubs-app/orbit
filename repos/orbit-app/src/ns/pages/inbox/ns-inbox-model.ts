@@ -76,6 +76,8 @@ export const nsDayKey = (iso: string) => dayKey(new Date(iso));
 export function nsNotifIcon(n: Pick<InboxNotificationDTO, "sources" | "kind">): IconName {
   const s = n.sources[0]?.sourceKind as string | undefined;
   if (s === "event_deadline" || s === "event_pick" || s === "event_prep" || s === "event_host_notice") return "ticket";
+  // 12-06 会后加人脈（#57）：活动结束次日「会った人を人脈に追加」——同 Web inbox-live。
+  if (s === "event_after_add") return "users";
   const agent = agentEntryKind(n);
   if (agent === "card" || agent === "proposal" || secretaryKind(n as InboxNotificationDTO) || n.kind === "suggestion") return "sparkle";
   if (n.kind === "reminder") return "clock";
@@ -129,7 +131,7 @@ export function nsNotifDetail(n: InboxNotificationDTO, href: string | null, t: T
   const open = n.disposition === "open" && n.target.status === "available";
   const can = (a: "accept" | "snooze" | "read") => open && n.actions.includes(a);
   const buttons: NsNotifDetailView["buttons"] = [];
-  if (n.disposition === "open" && href) buttons.push({ key: "open", label: t("inbox.ns.open"), primary: true });
+  if (n.disposition === "open" && href) buttons.push({ key: "open", label: t((n.sources[0]?.sourceKind as string | undefined) === "event_after_add" ? "inbox.ns.chooseAfterAdd" : "inbox.ns.open"), primary: true });
   if (can("accept")) buttons.push({ key: "accept", label: t("inbox.ns.addTask"), primary: !href });
   if (can("snooze")) buttons.push({ key: "snooze", label: t("inbox.ns.snooze"), primary: false });
   if (can("read") && !n.readAt) buttons.push({ key: "read", label: t("inbox.ns.markRead"), primary: false });

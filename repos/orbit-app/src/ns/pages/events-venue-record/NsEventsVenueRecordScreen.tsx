@@ -18,6 +18,7 @@ import { NsEventsVenueRecordView } from './NsEventsVenueRecordView';
 import { NsRecordPersonSheet } from './NsRecordPersonSheet';
 import { NsRecordVenueMemo } from './NsRecordVenueMemo';
 import { recordCopy } from './record-copy';
+import { afterCopy } from '../events-after/after-copy';
 import { createRecordApi, emptyRecordFilters, mergeRecordPage, recordResponseSchema, recordRosterPersonVM, recordTab, recordVM, type RecordProfile, type RecordResponse } from './ns-events-venue-record-model';
 import type { RecordPerson, RecordTab } from './record-types';
 export function NsEventsVenueRecordScreen({ initialData }: {
@@ -192,6 +193,49 @@ function RecordContent({ initialData }: {
                 setBusyId(null);
         }
     };
+    // 12-06 #58 多选批量加：逐个调同一个导入接口（同 Web addPicked）；失败的人留在勾选里再试。
+    const addMany = async (ids: string[]): Promise<{ ok: string[]; failed: number }> => {
+        if (importBusy.current || offlineAt)
+            return { ok: [], failed: 0 };
+        importBusy.current = true;
+        const ok: string[] = [], got: Record<string, string> = {};
+        let failed = 0;
+        try {
+            for (const attendeeId of ids) {
+                try {
+                    const res = await api.add(id, attendeeId);
+                    if (res.ok && res.data.attendeeId === attendeeId) {
+                        ok.push(attendeeId);
+                        got[attendeeId] = res.data.contactId;
+                    }
+                    else
+                        failed++;
+                }
+                catch {
+                    failed++;
+                }
+            }
+        }
+        finally {
+            importBusy.current = false;
+        }
+        if (!active.current)
+            return { ok, failed };
+        if (ok.length) {
+            setPatches(old => ({ ...old, ...got }));
+            ++summarySeq.current;
+            ++pageSeq.current;
+            ++profileSeq.current;
+            pageBusy.current = false;
+            setRevision(v => v + 1);
+            void load();
+        }
+        if (failed)
+            toast.error(afterCopy(language, 'partial', { n: failed }));
+        else
+            toast.success(afterCopy(language, 'doneN', { n: ok.length }), { action: { label: afterCopy(language, 'seeNetwork'), onPress: () => router.push('/contacts' as Href) } });
+        return { ok, failed };
+    };
     const close = () => {
         setSelectedId(null);
         if (params.person)
@@ -214,7 +258,7 @@ function RecordContent({ initialData }: {
         }} onRecap={() => router.push(`${base}/after` as Href)} filters={filters} onFilters={setFilters} people={people.map(patch)} loadingPeople={pageLoading} peopleFailed={pageFailed} onRetryPeople={() => void loadPage(nextCursor ?? '0', people.length === 0)} onNext={() => {
             if (tab === 'people' && cursorRef.current && !pageFailed)
                 void loadPage(cursorRef.current);
-        }} busyId={busyId} actionsDisabled={!!offlineAt} offline={offlineAt ? <EventsOfflineNotice lastSyncedAt={offlineAt}/> : null}>
+        }} busyId={busyId} actionsDisabled={!!offlineAt} offline={offlineAt ? <EventsOfflineNotice lastSyncedAt={offlineAt}/> : null} banner={(() => { const n = patchedVM.recs.filter(r => !r.known).length; return n ? { n, onChoose: () => router.push(`${base}/after` as Href) } : null; })()} onAddMany={addMany}>
  {selectedPerson ? <NsRecordPersonSheet vm={patchedVM} person={selectedPerson} profile={profile} memo={<NsRecordVenueMemo key={selectedPerson.id} eventId={id} attendeeId={selectedPerson.id} offline={Boolean(offlineAt || authOffline)}/>} loading={profileLoading} failed={profileFailed} busy={busyId !== null || !!offlineAt} onRetry={() => setProfileAttempt(v => v + 1)} onClose={close} onAdd={() => void add(selectedPerson.id)} onProfile={() => contact(selectedPerson, false)} onReach={() => contact(selectedPerson, true)} onCopy={value => void Clipboard.setStringAsync(value).then(() => toast.success(cp('copied')), () => toast.error(cp('failedRead')))}/> : null}
  </NsEventsVenueRecordView>;
 }

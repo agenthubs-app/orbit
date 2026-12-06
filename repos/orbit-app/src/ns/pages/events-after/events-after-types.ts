@@ -80,8 +80,6 @@ export interface NsAfterVM {
     checked: number;
     notDrafted: number;
   } | null;
-  /** まとめて人脈に追加（E4 后端待授权：只在示例数据里画）。 */
-  bulk: number | null;
   /** 名刺・メモから追加：录音（没有语音笔记功能 → 真实数据不画）。 */
   voice: boolean;
   /** 「下書きを作成」（要调 AI 写草稿 → 真实数据不画）。 */

@@ -76,7 +76,9 @@ export const eventsVenueRecordNs = {
   "eventsVenueRecordNs.notRegistered": "仅报名者可查看会场记录"
 ,
   "eventsVenueRecordNs.peopleSeparator": "、",
-  "eventsVenueRecordNs.roundSeparator": "、"
+  "eventsVenueRecordNs.roundSeparator": "、",
+  "eventsVenueRecordNs.bannerN": "推荐的 {n} 人还不在人脉里",
+  "eventsVenueRecordNs.selectMode": "选择"
 } as const;
 
 export default eventsVenueRecordNs;

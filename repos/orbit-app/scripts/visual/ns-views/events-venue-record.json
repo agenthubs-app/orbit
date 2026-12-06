@@ -432,6 +432,112 @@
           ]
         }
       ]
+    },
+    {
+      "id": "evr-56",
+      "design": "events-detail-mobile.html",
+      "board": "b56",
+      "path": "/showcase/ns/events-venue-record?board=56&y=0",
+      "wait": 12000,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            44,
+            650
+          ],
+          "app": [
+            47,
+            650
+          ]
+        },
+        {
+          "name": "bar",
+          "design": [
+            923,
+            76
+          ],
+          "app": [
+            752,
+            76
+          ]
+        }
+      ]
+    },
+    {
+      "id": "evr-56-y155",
+      "design": "events-detail-mobile.html",
+      "board": "b56",
+      "path": "/showcase/ns/events-venue-record?board=56&y=155",
+      "wait": 12000,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            259,
+            590
+          ],
+          "app": [
+            107,
+            590
+          ]
+        }
+      ]
+    },
+    {
+      "id": "evr-58",
+      "design": "events-detail-mobile.html",
+      "board": "b58",
+      "path": "/showcase/ns/events-venue-record?board=58&y=0",
+      "wait": 12000,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            44,
+            650
+          ],
+          "app": [
+            47,
+            650
+          ]
+        },
+        {
+          "name": "bar",
+          "design": [
+            1154,
+            102
+          ],
+          "app": [
+            726,
+            102
+          ]
+        }
+      ]
+    },
+    {
+      "id": "evr-58-y412",
+      "design": "events-detail-mobile.html",
+      "board": "b58",
+      "path": "/showcase/ns/events-venue-record?board=58&y=412",
+      "wait": 12000,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            516,
+            619
+          ],
+          "app": [
+            107,
+            619
+          ]
+        }
+      ]
     }
   ]
 }

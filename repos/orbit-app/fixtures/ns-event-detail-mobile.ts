@@ -437,7 +437,57 @@ const ENDED: NsEvDetailVM = {
   },
 };
 
+/** 12-06 主催者が開いた：#59 終了（本人も参加）/ #60 開催前（数字 = 運営 overview 的示例值）。 */
+const HOST_ENDED: NsEvDetailVM = {
+  ...ENDED,
+  menu: false,
+  kpis: [
+    { k: "hostCount", l: "attend", n: 41 },
+    { k: "hostCount", l: "checkin", n: 38 },
+    { k: "hostCount", l: "exchanges", n: 52 },
+  ],
+  kpisM: [
+    { k: "hostCount", l: "attend", n: 41 },
+    { k: "hostCount", l: "checkin", n: 38 },
+    { k: "hostCount", l: "exchanges", n: 52 },
+  ],
+  ended: null,
+  known: [],
+  hosting: {
+    report: { rate: 93, exchanges: 52 },
+    applied: 41,
+    checkedIn: 38,
+    cap: null,
+    todo: null,
+    mine: { recap: { k: "recs", n: 5 }, record: "Round 1 · 2 テーブル C" },
+  },
+};
+const HOST_OPEN: NsEvDetailVM = {
+  ...OPEN,
+  badge: "host",
+  kpis: [
+    { k: "until", days: 7 },
+    { k: "going", n: 48, cap: 60 },
+  ],
+  kpisM: [
+    { k: "until", days: 7 },
+    { k: "going", n: 48, cap: 60 },
+  ],
+  join: null,
+  rel: [],
+  hosting: {
+    report: null,
+    applied: 48,
+    checkedIn: 0,
+    cap: 60,
+    todo: { kind: "profile_incomplete", n: 7 },
+    mine: null,
+  },
+};
+
 export function nsEventDetailFixture(board: number): NsEvDetailVM {
+  if (board === 59) return HOST_ENDED;
+  if (board === 60) return HOST_OPEN;
   return board === 2
     ? FEW
     : board === 3 || board === 4

@@ -11,7 +11,9 @@ import {
 } from "../../../screens/events/v2/journey-model";
 import type { RelevanceRow } from "../../../screens/events/v2/Relevance";
 import { eventDetailCopy, eventPersonRow } from "./ns-event-detail-model";
-import type { NsEvDetailVM, NsEvKpi, NsEvPerson } from "./ns-event-detail-data";
+import type { HostOverviewResponse } from "../../../api/contract/host-console";
+import type { NsAfterAdd } from "../events-after/after-add-model";
+import type { NsEvDetailVM, NsEvHosting, NsEvKpi, NsEvPerson } from "./ns-event-detail-data";
 export function eventDetailVM(
   d: EventOverviewResponse,
   prep: EventPrepResponse | null,
@@ -342,5 +344,70 @@ export function eventDetailVM(
         .filter(Boolean)
         .join(" · "),
     },
+  };
+}
+
+/** 主催者本人の 会場の記録 一行（同 Web hostRecordLine）：同じテーブル = 「Round 1 · 2 テーブル C」。 */
+export function hostRecordLine(
+  rounds: readonly { round: number; table: string }[] | null | undefined,
+  language: "ja" | "zh" | "en",
+): string | null {
+  const list = [...(rounds ?? [])].filter((r) => r.table).sort((a, b) => a.round - b.round);
+  if (!list.length) return null;
+  const tables = [...new Set(list.map((r) => r.table))];
+  const nums = list.map((r) => r.round).join(" · ");
+  const cp = (key: "d.recordSame" | "d.recordEach", p: Record<string, string | number>) => eventDetailCopy(language, key, p);
+  if (tables.length === 1) return cp("d.recordSame", { r: nums, t: tables[0] ?? "" });
+  return list.map((r) => cp("d.recordEach", { r: r.round, t: r.table })).join(" · ");
+}
+
+/** 「あなたの参加」：ふりかえり 一句（同 Web HostMineReader）。读不到 会場の記録 = pick。 */
+export function hostMine(add: NsAfterAdd | null, record: string | null): NonNullable<NsEvHosting["mine"]> {
+  if (!add || !add.list.length) return { recap: { k: "pick" }, record };
+  if (add.source === "recs") return { recap: add.pending.length ? { k: "recs", n: add.pending.length } : { k: "plain" }, record };
+  const n = add.list.filter((p) => !p.known).length;
+  return { recap: n ? { k: "same", n } : { k: "plain" }, record };
+}
+
+/** 主催者が開いた：数字格换成 運営 overview 的数字，去掉 申込 / 関連 / 終了の参加 卡（同 Web withHosting）。 */
+export function withHosting(vm: NsEvDetailVM, overview: HostOverviewResponse | null, mine: NsEvHosting["mine"]): NsEvDetailVM {
+  const ended = vm.state === "ended";
+  const applied =
+    overview?.applied ??
+    (vm.capacity?.kind === "attended"
+      ? vm.capacity.n
+      : (vm.kpis.find((k): k is Extract<NsEvKpi, { k: "going" }> => k.k === "going")?.n ?? 0));
+  const checkedIn = overview ? overview.checkedIn : null;
+  const cap = overview?.capacity ?? (vm.capacity?.kind === "cap" ? vm.capacity.n : null);
+  const summary = overview?.reportSummary ?? null;
+  const first = overview?.todos.find((t) => t.count > 0) ?? null;
+  const hosting: NsEvHosting = {
+    report: ended ? { rate: summary?.checkInRate ?? null, exchanges: summary?.exchanges ?? null } : null,
+    applied,
+    checkedIn,
+    cap,
+    todo: ended ? null : vm.state === "today" ? { kind: "checkin" } : first ? { kind: first.kind, n: first.count } : null,
+    mine: ended ? mine : null,
+  };
+  const startKpi = vm.kpis.find((k) => k.k === "until" || k.k === "starts") ?? null;
+  const going: NsEvKpi | null = cap ? { k: "going", n: applied, cap } : null;
+  const kpis: NsEvKpi[] = ended
+    ? [
+        { k: "hostCount", l: "attend", n: applied },
+        { k: "hostCount", l: "checkin", n: checkedIn && checkedIn > 0 ? checkedIn : null },
+        { k: "hostCount", l: "exchanges", n: summary?.exchanges ?? null },
+      ]
+    : ([startKpi, going] as (NsEvKpi | null)[]).filter((k): k is NsEvKpi => k !== null);
+  return {
+    ...vm,
+    badge: ended ? vm.badge : "host",
+    menu: false,
+    kpis,
+    kpisM: kpis,
+    join: null,
+    rel: [],
+    ended: null,
+    known: ended ? [] : vm.known,
+    hosting,
   };
 }

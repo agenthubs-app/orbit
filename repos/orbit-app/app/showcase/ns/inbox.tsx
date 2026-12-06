@@ -40,7 +40,7 @@ export default function NsInboxShowcaseRoute() {
           sendLabel: t("inbox.ns.send"), onSend: noop, sendDisabled: false }} />
     );
   }
-  const notif = tab ? tab === "notif" : n >= 3 && n <= 5;
+  const notif = tab ? tab === "notif" : (n >= 3 && n <= 5) || n === 57;
   return (
     <NsInboxView
       shell={{ searchLabel: t("network.ns.shellSearch"), onSearch: noop, inboxLabel: t("network.ns.shellInbox"), inboxUnread: false, onInbox: noop, meLabel: t("network.ns.shellMe"), meInitial: nsInboxMeInitial, onMe: noop }}

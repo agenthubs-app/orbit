@@ -103,7 +103,6 @@ export function afterVM(
             notDrafted: steps.length - drafts.length,
           }
         : null,
-    bulk: null,
     voice: false,
     makeDraft: false,
     event: {

@@ -13,7 +13,9 @@ export type NsEvBadge =
   | "closed"
   | "soon"
   | "cancelled"
-  | "rejected";
+  | "rejected"
+  /** 12-06 主催者本人が開いた開催前（#60）。 */
+  | "host";
 export type NsEvPerson = {
   id: string;
   a: string;
@@ -35,7 +37,9 @@ export type NsEvKpi =
   | { k: "wanted"; n: number; avs: NsEvPerson[] }
   | { k: "met"; n: number; avs: NsEvPerson[] }
   | { k: "meetings"; n: number }
-  | { k: "next"; done: number; total: number };
+  | { k: "next"; done: number; total: number }
+  /** 12-06 主催者・終了（#59）：参加 / 受付 / 名刺交換（null = 集計なし → —）。 */
+  | { k: "hostCount"; l: "attend" | "checkin" | "exchanges"; n: number | null };
 export type NsEvTimelineItem = {
   at: string;
   label: string;
@@ -145,4 +149,21 @@ export interface NsEvDetailVM {
   /** 手机名单（设计稿手机 申込前 也画名单；真实数据 = people）。 */
   peopleM?: NsEvDetailVM["people"] | undefined;
   cancel: { fee: number | null; wanted: number; sub: string };
+  /**
+   * 12-06 主催者が自分のイベントを開いたとき（手机 #59 / #60，同 Web withHosting）：「あなたが主催」卡 + 終了后「あなたの参加」卡。
+   * 数字来自 運営 overview（applied / checkedIn / reportSummary），没有的不编。
+   */
+  hosting?: NsEvHosting | null;
+}
+
+export interface NsEvHosting {
+  /** 終了：レポート 一行（受付率 % / 名刺交換 件；null = 没有聚合，不写那一段）。 */
+  report: { rate: number | null; exchanges: number | null } | null;
+  applied: number;
+  checkedIn: number | null;
+  cap: number | null;
+  /** 開催前：いま対応すること 第一条（同 運営 › 概要）；当日 = 受付。 */
+  todo: { kind: "profile_incomplete" | "review_pending"; n: number } | { kind: "checkin" } | null;
+  /** 終了且本人也参加了：ふりかえり 一句 + 会場の記録（本人被排了桌才有）。 */
+  mine: null | { recap: { k: "recs" | "same"; n: number } | { k: "pick" } | { k: "plain" }; record: string | null };
 }

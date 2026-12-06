@@ -169,3 +169,13 @@ export function homeCard(profile: {
     missingHref: missing.some((k) => k === "offering" || k === "seeking") ? "/profile/tags" : "/profile/edit",
   };
 }
+
+/** 12-06 会后加人脈（home-mobile #7）：本人参加确定、已结束 7 天内最近的一场 → ふりかえり 横条候选（人数另读会場の記録）。同 Web home-live homeAfter。 */
+export function homeAfterCandidate(past: MyEventsResponse, nowMs: number): { eventId: string; title: string; cover: string | null } | null {
+  const hit = past.items
+    .filter((e) => (e.status === "registered" || e.status === "attended" || Boolean(e.selfAttendance)) && !e.privateEvent && !e.eventId.startsWith("assessment:"))
+    .map((e) => ({ e, end: Date.parse(e.endsAt ?? e.startsAt) + (e.endsAt ? 0 : 3 * 3_600_000) }))
+    .filter((x) => Number.isFinite(x.end) && x.end <= nowMs && nowMs - x.end < 7 * 86_400_000)
+    .sort((a, b) => b.end - a.end)[0]?.e;
+  return hit ? { eventId: hit.eventId, title: hit.title, cover: hit.coverUrl ?? null } : null;
+}
