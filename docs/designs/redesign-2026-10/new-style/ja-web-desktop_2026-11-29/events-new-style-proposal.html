@@ -67,7 +67,7 @@
   <div class="lab">D1-E-3 · ① 1 · 长名截断 · これから 1 张（同一行留白，列尾）+ 最近終わった 3 张；3 = 恰好一行（同原稿 #1）；フォロー中 1 行（长名单行截断）</div>
   <div class="m3 norail refined f1" id="il-e3" data-theme="light"></div>
   <div style="height:18px"></div>
-  <div class="lab">D1-E-4 · ① 4+ · これから 5 张 = 两行（网格是主列列尾，向下长，无分页：discover 一次返回）；フォロー中 4+ = 3 行 + 卡头「すべて 5 ›」</div>
+  <div class="lab">D1-E-4 · ① 4+ · これから 5 张 = 两行（网格是主列列尾，向下长，无分页：discover 一次返回）；フォロー中 4+ = 3 行 + D1b 卡头「さらに 2 件 ⌄」（没有「全部」页 → 点了在卡内原地多出最多 10 条，用户触发；位置 = 原「すべて」位，骨架照旧预留；1–3 行不出链接）</div>
   <div class="m3 norail refined f1" id="il-e4" data-theme="light"></div>
   <div style="height:18px"></div>
   <div class="lab">D1-E-5 · 出错 + 超时 · 目录（关键，无旧内容）= 一行卡高槽内一句 + 再試行；参加予定（有旧内容）卡头「更新できませんでした · 再試行」；フォロー中（可选）1.5s 超时 = 槽内一句 + 再試行，槽高 = ③</div>
@@ -237,7 +237,7 @@ const FOL = [['日', 'mc1', '日中创新创业协会', '次回 12/6 · 申込�
 const hostf = ([a, mc, n, sub], sk = false) => `<div class="hostf${sk ? ' il-tx' : ''}"><span class="avM ${mc}">${a}</span><div class="m" style="min-width:0"><b class="il-1l" title="${n}">${n}</b><span>${sub}</span></div></div>`;
 /* フォロー中の主催（列尾 C）：rows = 行数（'sk' = 2 行骨架；0 = 一句 + 淡色示例；'to' = 超时）；total > 3 → 卡头「すべて N ›」，只出 3 行 */
 const follow = (rows, total = rows) => `<div class="card">
-  <div class="ch"><b>フォロー中の主催</b><span class="sp"></span>${rows === 'sk' ? '<span class="il-more-bone"></span>' : total > 3 ? `<a>すべて ${total}${I('right')}</a>` : rows > 0 ? `<a>すべて見る${I('right')}</a>` : ''}</div>
+  <div class="ch"><b>フォロー中の主催</b><span class="sp"></span>${rows === 'sk' ? '<span class="il-more-bone"></span>' : total > 3 ? `<a class="il-expand">さらに ${total - 3} 件${I('down')}</a>` : ''}</div>
   ${rows === 'sk' ? FOL.slice(0, 2).map((r) => hostf(r, true)).join('')
     : rows === 'to' ? `<div class="il-slot" style="height:105px">${st('読み込みに時間がかかっています')}</div>`
     : rows === 0 ? `<p class="em0-note">主催をフォローすると、次回の告知がここに出ます</p><div class="em0-smp">${[['主催の名前', '次回 · 申込受付中'], ['主催の名前', '次回は未定']].map(([n, sub]) => `<div class="hostf"><span class="avM"></span><div class="m"><b>${n}</b><span>${sub}</span></div></div>`).join('')}</div>`

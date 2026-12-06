@@ -142,8 +142,9 @@ BOARDS.push(
     const t = d1mTodo(d); d1mFix(t); d1mHead(t, null, null); d1mRows(t).forEach((r) => r.remove());
     t.insertAdjacentHTML('beforeend', `<div class="il-st" style="flex:1">今日やることはありません<span class="btn3 xs">タスクを見る</span></div>`);
   })],
-  ['D1-H-3 · ① 1 条 + 长名单行截断', '1 行顶对齐，卡高 189 不变（下方留白 = 2 行）；英文长名末尾省略，完整文字在 title / aria-label', d1m(home(false), (d) => {
+  ['D1-H-3 · ① 1 条 + 长名单行截断', '1 行顶对齐，卡高 189 不变（下方留白 = 2 行）；英文长名末尾省略，完整文字在 title / aria-label。D1b：接下来的活动只有 1 场 → 横滑里只放这 1 张（不用已结束补满），区标题仍「これからのイベント」，「1件」、不出「すべて」', d1m(home(false), (d) => {
     const t = d1mTodo(d); d1mFix(t); d1mHead(t, 1, null); d1mRows(t).forEach((r) => r.remove());
+    { const sec = d.querySelectorAll('.mw-sec')[0]; sec.querySelector('span:not(.sp)').textContent = '1件'; sec.querySelector('a')?.remove(); d.querySelectorAll('.mw-hs .mw-ev').forEach((e, i) => { if (i) e.remove(); }); }
     t.insertAdjacentHTML('beforeend', d1mRow('Alexandria Montgomery-Fitzgerald さんに提案書を送る', 'お礼', 'plain', '今日'));
   })],
   ['D1-H-4 · ① 恰好 3 条', '3 行填满；卡头只有计数 3，不出「すべて」（total = 3）', d1m(home(false), (d) => { const t = d1mTodo(d); d1mHead(t, 3, null); })],
@@ -161,7 +162,7 @@ BOARDS.push(
     const t = d1mTodo(d); t.querySelector('.ch > a').outerHTML = `<span class="il-stale">更新できませんでした<span class="btn3 xs">${I('refresh')}再試行</span></span>`;
     const n = d.querySelector('.mw-nudge'); n.style.height = '184px'; n.style.boxSizing = 'border-box'; n.style.display = 'flex'; n.style.flexDirection = 'column'; n.innerHTML = d1mSt('読み込めませんでした');
   })],
-  ['D1-H-8 · V4 方案 A（推荐）· 新用户 · 清单替代 KPI', '待用户拍板。框架快照「新用户」决定第一帧用这版。KPI 2×2（全 0）与引导横条并成一张「はじめの 2 ステップ」清单（每步一行：结果 + 一个动作）；空的今日やること 不放；接下来能参加的活动 + iOrbit 提案（按注册时的目標 · 供需 · 業界）；紹介カード 注册时刚写完，不放首页（在設定）；人脈を増やす 的扫名片并进第 1 步（一个功能一个入口），只留 交流を記録 / 交換用 QR。两步做完或 × → 下次进入换常规首页。对标：Notion「Getting Started」清单、Linear 新工作区「Get familiar」清单、Slack 侧栏「Get started」', d1m(home(true), (d) => {
+  ['D1-H-8 · V4 方案 A（採用）· 新用户 · 清单替代 KPI', '用户 2026-12-07 已定採用。框架快照「新用户」决定第一帧用这版。KPI 2×2（全 0）与引导横条并成一张「はじめの 2 ステップ」清单（每步一行：结果 + 一个动作）；空的今日やること 不放；接下来能参加的活动 + iOrbit 提案（按注册时的目標 · 供需 · 業界）；紹介カード 注册时刚写完，不放首页（在設定）；人脈を増やす 的扫名片并进第 1 步（一个功能一个入口），只留 交流を記録 / 交換用 QR。两步做完或 × → 下次进入换常规首页。对标：Notion「Getting Started」清单、Linear 新工作区「Get familiar」清单、Slack 侧栏「Get started」', d1m(home(true), (d) => {
     d.querySelector('.mw-mini')?.remove();
     const g = d.querySelector('.card.mw-list.mw-live'); g.outerHTML = `<div class="card mw-list"><div class="ch"><b>はじめの 2 ステップ</b><span class="sp"></span><span style="font-size:12px;color:var(--ink-2)">0 / 2 完了</span><span class="ib3 xs" title="閉じる">${I('x')}</span></div>
       <div class="mw-row"><span class="mw-ic acc">${I('scan')}</span><div class="m"><b>人脈に 1 人目を追加</b><div class="s"><span>名刺 · 交流の記録 · QR</span></div></div><span class="r"><span class="btn3 xs">名刺をスキャン</span></span></div>
@@ -171,7 +172,7 @@ BOARDS.push(
     d.querySelectorAll('.mw-sec.x, .mw-paper, .mw-papernote').forEach((x) => x.remove());
     const add = d.querySelector('.mw-add'); add.classList.remove('c'); add.style.gridTemplateColumns = '1fr 1fr'; add.querySelector('div')?.remove();
   })],
-  ['D1-H-9 · V4 方案 B · 新用户 · 单一主动作', '待用户拍板。KPI 与引导横条换成一张主卡「最初の名刺をスキャン」（插图 + 大按钮 + 手入力 / 交換用 QR）；下面 接下来能参加的活动 → 紹介カード。プラン 入口等有了第 1 个人脈才以横条出现。对标：Slack 空频道的单一「邀请同事」主动作', d1m(home(true), (d) => {
+  ['D1-H-9 · V4 方案 B（不採用）· 新用户 · 单一主动作', '用户 2026-12-07 定：不採用，保留作记录。KPI 与引导横条换成一张主卡「最初の名刺をスキャン」（插图 + 大按钮 + 手入力 / 交換用 QR）；下面 接下来能参加的活动 → 紹介カード。プラン 入口等有了第 1 个人脈才以横条出现。对标：Slack 空频道的单一「邀请同事」主动作', d1m(home(true), (d) => {
     d.querySelector('.mw-mini')?.remove(); d.querySelector('.card.mw-list.mw-live')?.remove();
     d1mTodo(d).outerHTML = `<div class="card"><div class="mw-empty"><span class="ill meishi"><i></i></span><b>最初の名刺をスキャン</b><span>撮るだけで連絡先に。複数枚まとめても OK</span><span class="btnP">${I('scan')}名刺をスキャン</span><div style="display:flex;gap:8px;margin-top:6px"><span class="btn3 xs">${I('pen')}手入力</span><span class="btn3 xs">交換用 QR</span></div></div></div>`;
     d.querySelector('.mw-nudge')?.remove();

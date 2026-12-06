@@ -69,6 +69,19 @@
   <div class="lab">D1-P-8 · 403 / 404 · 主区「表示できません」，不给再試行，立即撤掉旧数据；返回链接照常</div>
   <div class="m3 norail refined f1" id="d1p8" data-theme="light"></div>
   <div style="height:18px"></div>
+  <div class="section-title"><h2>D1b · 出会ったイベント（2026-12-07 补画）</h2><span>右列列尾（つながり方 之后），产品 NsContactScreen data-ns-contact-met；数据随 detail 一次揭开，骨架不给它留槽（列尾追加 = 0 位移）</span></div>
+  <div class="lab">D1b-P-9 · 0 场 · 不是在活动认识的人 = 整张卡不出（不画空卡、不写「まだありません」）</div>
+  <div class="m3 norail refined f1" id="d1bp9" data-theme="light"></div>
+  <div style="height:18px"></div>
+  <div class="lab">D1b-P-10 · 1 场 · 只有同席 1 行 · 没有的行不出（おすすめの理由 / 自己紹介 / 申込回答 / メモ 都缺）· 卡高随内容</div>
+  <div class="m3 norail refined f1" id="d1bp10" data-theme="light"></div>
+  <div style="height:18px"></div>
+  <div class="lab">D1b-P-11 · 多行 · おすすめの理由（附依据 small）/ 同席 每轮一行 / 自己紹介 / 申込回答（题目=标签）/ 自分だけのメモ · 卡高随内容；同一人见过多场时只显示最近一场（同产品）</div>
+  <div class="m3 norail refined f1" id="d1bp11" data-theme="light"></div>
+  <div style="height:18px"></div>
+  <div class="lab">D1b-P-12 · 出错 · 只有这张卡的会場記録读不到（活动已删 / 权限变化）= 卡头照常 + 槽内一句「読み込めませんでした · 再試行」；detail 整体失败时按 D1-P-6，此卡不出</div>
+  <div class="m3 norail refined f1" id="d1bp12" data-theme="light"></div>
+  <div style="height:18px"></div>
 </div>
 <script>
 {
@@ -180,8 +193,11 @@ const M4 = [['mail', 'm.takahashi@aoba-vc.jp', 1], ['phone', '090-xxxx-2841'], [
 const meth = (m) => `<div class="card" style="height:241px;display:flex;flex-direction:column">${ch('連絡先')}${m === 'bone' ? [0, 1, 2, 3].map(() => `<div class="ct"><span class="bone c" style="width:26px;height:26px"></span>${B('58%')}</div>`).join('') : m === 'err' ? '' : !m.length ? slot(0, st('まだありません', false), 'flex:1') : m.map(([i, v, mail]) => `<div class="ct"><span class="cm">${I(i)}</span><span class="v il-1l" style="flex:1">${v}</span>${mail ? '<span class="btn3 xs">メール</span>' : ''}<span class="btn3 xs">コピー</span></div>`).join('')}</div>`;
 /* つながり方（可选 F，右列列尾） */
 const via = (v) => v === null ? '' : `<div class="card via"${typeof v === 'string' ? ' style="height:136px;display:flex;flex-direction:column"' : ''}>${ch('つながり方')}${v === 'blank' ? '' : v === 'bone' ? `<div style="display:grid;gap:10px">${B('62%')}<div style="display:flex;gap:8px;align-items:center"><span class="bone c" style="width:24px;height:24px"></span>${B('54%')}</div></div>` : v === 'timeout' ? slot(0, st('読み込みに時間がかかっています'), 'flex:1') : v === 'err' ? slot(0, st('読み込めませんでした'), 'flex:1') : `<div>${v.text}</div>${v.mut ? `<div class="mut"><span class="avs2"><span class="avM mc2">松</span><span class="avM mc4">伊</span></span><span>共通の知人 · 松井 遥、伊藤 直子</span></div>` : ''}`}</div>`;
+/* 出会ったイベント（D1b 补画，右列列尾 = つながり方 之后；数据随 detail 一次揭开）：m = 'err' | { title, date, rows: [label, value, small?] } */
+const metC = (m) => m === 'err' ? `<div class="card" style="display:flex;flex-direction:column">${ch('出会ったイベント')}${slot(44, st('読み込めませんでした'))}</div>`
+  : `<div class="card">${ch('出会ったイベント')}<div class="kv2"><div class="l"><span>出会ったイベント</span></div><div class="v"><a style="color:var(--acc,var(--ink));text-decoration:underline;text-underline-offset:3px">${m.title}</a> · ${m.date}</div></div>${m.rows.map(([l, v, sm]) => `<div class="kv2"><div class="l"><span>${l}</span></div><div class="v">${v}${sm ? `<small style="display:block;color:var(--ink-3)">${sm}</small>` : ''}</div></div>`).join('')}</div>`;
 const pg = (o) => side + `<section class="main3"><a class="back">${I('left')}人脈</a>${o.deny ? `<div class="card pf" style="height:130px">${slot(90, st('表示できません', false), 'flex:1')}</div>` : `${head(o.head)}
-  <div class="grid p2"><div class="col">${why(o.why, o.whyT)}${tl(o.tl, o.stale)}${prof(o.prof)}</div><div class="col">${next(o.next)}${meth(o.meth)}${via(o.via)}</div></div>`}</section>`;
+  <div class="grid p2"><div class="col">${why(o.why, o.whyT)}${tl(o.tl, o.stale)}${prof(o.prof)}</div><div class="col">${next(o.next)}${meth(o.meth)}${via(o.via)}${o.met ? metC(o.met) : ''}</div></div>`}</section>`;
 const TAK = { a: '高', mc: 'mc1', name: '高橋 美咲', co: '青葉ベンチャーズ · パートナー（VC）', dots: 2, tags: [['building', '投資・金融'], ['ticket', '第4回 中日创业交流会で'], ['check', '本人が入力 · 自動で更新', 1]], mail: 1, phone: 1 };
 const WHY = { tags: [['goal', 'プラン Step 3'], ['offer', 'SaaS 投資'], ['ask', '紹介 2']], text: 'シリーズA の投資先を探していて、あなたのプラン「シリーズA で 3 億円を調達」の Step 3「投資家リスト」に合います。第4回の交流会で同じテーブルでした。', basis: `<span>${I('card')}名刺</span>·<span>${I('flag')}プラン「シリーズA 資金調達」</span>·<span>${I('note')}メモ「6/21 交流会」</span>` };
 const PT = [['力になれること', '本人', 'シード〜シリーズA の資金調達、SaaS の事業計画レビュー'], ['求めていること', '本人', '製造業 × SaaS のスタートアップ'], ['会社 · 役職', '名刺', '青葉ベンチャーズ · パートナー']];
@@ -197,6 +213,15 @@ const D1P = {
   d1p7: pg({ head: TAK, why: 'timeout', whyT: 'なぜ高橋さんか', tl: TE, stale: true, prof: PT, next: NX, meth: M4.slice(0, 2), via: 'timeout' }),
   d1p8: pg({ deny: true }),
 };
+/* D1b · 出会ったイベント（只追加） */
+const MET1 = { title: '第4回 中日创业交流会', date: '2026/6/21', rows: [['同席', 'Round 1 · テーブル 3']] };
+const METN = { title: '第4回 中日创业交流会', date: '2026/6/21', rows: [['おすすめの理由', 'SaaS への投資テーマが、あなたの「シリーズA 資金調達」と合います', '申込回答「探している人：製造業 × SaaS」から'], ['同席', 'Round 1 · テーブル 3'], ['同席', 'Round 2 · テーブル 7'], ['自己紹介', '青葉ベンチャーズでシード〜シリーズA の SaaS 投資を担当しています。'], ['今回いちばん話したいこと', '製造業 DX の資金調達'], ['自分だけのメモ', 'DD は 10/20 まで。KPI シートを先に送る。']] };
+Object.assign(D1P, {
+  d1bp9: pg({ head: { a: '鈴', mc: 'mc5', name: '鈴木 大輔', co: '北辰製作所', dots: 1, tags: [['card', '名刺']], mail: 1, phone: 1 }, why: 'none', whyT: 'なぜ鈴木さんか', tl: [], prof: [['求めていること', '', '未入力'], ['会社 · 役職', '名刺', '北辰製作所']], next: 'none', meth: [['mail', 'd.suzuki@hokushin-mfg.co.jp', 1], ['phone', '03-xxxx-5120']], via: { text: '名刺 · 2026/9/12' } }),
+  d1bp10: pg({ head: { a: '小', mc: 'mc3', name: '小林 誠', co: 'K2 パートナーズ', dots: 1, tags: [['ticket', '第4回 中日创业交流会で']], mail: 1, phone: 0 }, why: { fit: 'VC・投資家', basis: 'プラン「シリーズA 資金調達」· 会社と役職から' }, tl: [TE[2]].map(([i, b, , d]) => [i, b, '投資先の探し方について少し話した。', d]), prof: [['求めていること', '', '未入力'], ['会社 · 役職', '名刺', 'K2 パートナーズ']], next: NX, meth: [['mail', 'm.kobayashi@k2-partners.jp', 1]], via: { text: 'イベント · 2026/6/21' }, met: MET1 }),
+  d1bp11: pg({ head: TAK, why: WHY, whyT: 'なぜ高橋さんか', tl: TE, prof: PT, next: NX, meth: M4, via: VIA, met: METN }),
+  d1bp12: pg({ head: TAK, why: WHY, whyT: 'なぜ高橋さんか', tl: TE, prof: PT, next: NX, meth: M4, via: VIA, met: 'err' }),
+});
 Object.entries(D1P).forEach(([id, h]) => { const el = document.getElementById(id); if (el) el.innerHTML = h; });
 }
 }

@@ -13,6 +13,7 @@
 <link rel="stylesheet" href="../../kit/ns.css?v=106">
 <!-- 本区域新增组件只写在自己的扩展文件里（收口时并入 ns.css）：-->
 <link rel="stylesheet" href="../../kit/ns-ext-settings.css?v=st4d">
+<link rel="stylesheet" href="../../kit/ns-ext-il.css?v=1">
 <style>
   .doc { min-width: 1520px; }
   .toc { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; margin: 0 0 18px; }
@@ -52,6 +53,25 @@
   <div class="lab n">主题 <span class="ctl" data-ctl="theme2"><button data-v="light" class="on">浅色</button><button data-v="dark">深色</button></span></div>
   <div class="toc" id="toc"></div>
   <div id="boards"></div>
+  <div class="section-title"><h2>D1 · 秒开状态（2026-12-07 补画）</h2><span>設定 · プロフィール（/app/settings 电脑）· 加载 / 空 / 少 / 满 / 出错 / 超时；规则 = STATE-MATRIX §0，本页表 = parts/settings.md</span></div>
+  <div class="lab">D1-S-1 · ③ 骨架 · プロフィール · D1b：資料卡揭开不变高——标签只占一行（放不下的收进「+N」）、自己紹介固定 3 行（多出「続きを読む」），骨架与真内容逐行同高（卡 767），展开只由用户点开触发 · 框架快照：有「更新の提案」、是主催 → 横幅位 + 主催卡位第一帧就在；参加 / 主催 = 2 行固定槽（178）；左导航 プラン 档位 = 可选（骨架 28×12）</div>
+  <div class="m3 norail refined f1" id="il-s1" data-theme="light" style="min-height:760px"></div>
+  <div style="height:18px"></div>
+  <div class="lab">D1-S-2 · ① 参加 0 · 非主催 · 无提案 · 参加卡 178 不变、一句居中（不先画「なし」再换行）；主催卡 / 横幅 不出（快照说没有，第一帧就没有）</div>
+  <div class="m3 norail refined f1" id="il-s2" data-theme="light" style="min-height:760px"></div>
+  <div style="height:18px"></div>
+  <div class="lab">D1-S-3 · ① 参加 1 · 主催 3（すべて 3 ›）· 长名截断 · 1 行顶对齐、下方留白；total > 2 → 卡头「すべて N ›」</div>
+  <div class="m3 norail refined f1" id="il-s3" data-theme="light" style="min-height:760px"></div>
+  <div style="height:18px"></div>
+  <div class="lab">D1-S-4 · ① 参加 2+（total 5，接口新增 total 字段）· 資料卡「求めていること」放不下的 1 个收进「+1」· 2 行恰好填满；total > 2 才出「すべて N ›」，total = 2 不出</div>
+  <div class="m3 norail refined f1" id="il-s4" data-theme="light" style="min-height:760px"></div>
+  <div style="height:18px"></div>
+  <div class="lab">D1-S-5 · 出错（无旧内容）+ 可选块超时 / 失败 · 关键 3 卡槽内一句 + 再試行，槽高同 ③；参加 超时、主催 失败（178 不变）；プラン 档位读不到 = 不写</div>
+  <div class="m3 norail refined f1" id="il-s5" data-theme="light" style="min-height:760px"></div>
+  <div style="height:18px"></div>
+  <div class="lab">D1-S-6 · 有旧内容刷新失败 · 旧内容原位；名刺卡头、参加卡头 .il-stale（不加行）</div>
+  <div class="m3 norail refined f1" id="il-s6" data-theme="light" style="min-height:760px"></div>
+  <div style="height:18px"></div>
 </div>
 <script>
 {
@@ -377,6 +397,68 @@ const syncPick = () => { const r = document.documentElement, a = r.dataset.accen
   document.querySelectorAll('[data-acc]').forEach((e) => e.classList.toggle('on', e.dataset.acc === a));
   document.querySelectorAll('[data-bgk]').forEach((e) => e.classList.toggle('on', e.dataset.bgk === b)); };
 syncPick(); new MutationObserver(syncPick).observe(document.documentElement, { attributes: true, attributeFilter: ['data-accent', 'data-bg'] });
+
+/* ===== D1 · 秒开状态（2026-12-07 补画，只追加）：/app/settings 电脑 = プロフィール。复用上面的 page / card / hero / profileFields / pvCard / inviteCard / row / lic / xs / sec / fr / chips =====
+   规则见 docs/handoff/instant-load-2026-12/STATE-MATRIX.md §0；本页表 = parts/settings.md。
+   关键 = /api/profile（名刺卡 · プロフィール · 公開プレビュー 一次揭开）；可选 = 参加するイベント（events mine）· 主催したイベント（host/center）· 左导航 プラン 档位（usage）。
+   顶部「更新の提案」横幅、主催したイベント 卡的有无 = 框架快照（不后插）；参加 / 主催 = 摘要卡，固定 2 行高（产品各取 2 件）。 */
+{
+const bn = (w, h = 12, r) => `<span class="bone" style="display:inline-block;vertical-align:middle;width:${typeof w === 'number' ? w + 'px' : w};height:${h}px${r ? `;border-radius:${r}` : ''}"></span>`;
+const retry = xs('再試行');
+const stOne = (t = '読み込めませんでした', rt = true) => `<div class="il-st">${t}${rt ? retry : ''}</div>`;
+const stale = `<span class="il-stale">更新できませんでした${retry}</span>`;
+const LONG = '株式会社グローバルイノベーションパートナーズ 事業開発本部 シニアマネージャー';
+const EV_H = 178;  /* 参加 / 主催 摘要卡 = 卡头 + 2 行（56 + 58）*/
+/* 左导航：プラン 档位 = 可选（usage）；'bone' = 骨架 28×12，'' = 读不到就不写（右对齐的字，不推动任何东西） */
+const navU = (tier) => nav('profile').replace('プラン<em>Free</em>', `プラン<em>${tier === 'bone' ? bn(28) : tier}</em>`);
+const pageU = (tier, body) => page('profile', 'プロフィール', 'Orbit 名刺と公開プロフィールを管理し、ほかの人からの見え方を確認できます。', body).replace(nav('profile'), navU(tier));
+const bnrBone = `<div class="bnr">${I('refresh')}<span>${bn('26em')}</span><span class="sp"></span><span class="btn3 xs">${bn(40)}</span></div>`;
+const heroBone = card('Orbit 名刺', xs('プロフィールを編集', '', 'pen'), `<div class="st3-hero">
+  <div class="st3-stage"><div class="st3-nc"><div class="nh"><span class="avM l self" style="background:var(--well);box-shadow:none"></span><div class="m" style="display:grid;gap:8px">${bn('8em', 18)}${bn('14em')}</div></div>
+    <div class="nb"><div class="ng"><span class="l">力になれること</span><div class="st2-tags">${bn(88, 24, '6px')}${bn(72, 24, '6px')}</div></div><div class="ng"><span class="l">求めていること</span><div class="st2-tags">${bn(96, 24, '6px')}</div></div></div></div></div>
+  <div class="st3-cmp">${ring(0).replace('<b>0%</b>', `<b>${bn(32)}</b>`)}<div class="t"><span class="k">プロフィール完成度</span><p>${bn('12em')}</p>
+    <ul class="st3-ck">${['会社・役職', '力になれること', '求めていること', '自己紹介'].map((l) => `<li><i></i>${l}</li>`).join('')}</ul><div>${xs(bn(96))}</div></div></div></div>`, 'il-fix" style="height:310px');
+const v = (w = '12em') => bn(w);
+const fieldsBone = card('プロフィール', '', sec('名前・会社・役職', '会社・役職が公開されます。',
+    fr('名前', v(), '') + `<div class="st3-r"><span class="l">プロフィール画像</span><div class="v"><span class="avM m self" style="background:var(--well);box-shadow:none"></span></div><span class="st3-src">${xs('変更', '', 'pen')}</span></div>` + fr('会社', v(), '') + fr('役職', v(), ''))
+  + sec('提供・求めていること', 'ここが埋まると、iOrbit が「あなたが力になれる相手」も見つけます', fr('力になれること', `<div class="st2-tags">${bn(88, 24, '6px')}${bn(72, 24, '6px')}</div>`, '') + fr('求めていること', `<div class="st2-tags">${bn(96, 24, '6px')}${bn(120, 24, '6px')}</div>`, ''))
+  + sec('自己紹介', '', fr('本文', `<div class="il-bio-sk">${bn('100%')}${bn('100%')}${bn('70%')}</div>`, '', 'top'))
+  + sec('連絡先', '人脈の相手と、申し込んだイベントの主催者だけに表示されます。', fr('LINE', v(), '') + fr('WeChat', v(), '') + fr('メール', v(), '') + fr('電話', v(), '')), 'il-fix');
+const pvBone = card('公開プレビュー', '<span>相手からの見え方</span>', `<div class="st3-stage s"><div class="cap"><span>イベントの参加者一覧 · 人物ページ</span></div><div class="st3-pvc"><div class="hd"><span class="avM" style="background:var(--well);box-shadow:none"></span><div class="m" style="display:grid;gap:6px">${bn('6em')}${bn('12em', 10)}</div></div><div class="st2-tags">${bn(88, 24, '6px')}${bn(72, 24, '6px')}</div><div class="hid">${I('lock')}自己紹介（表示されません）</div></div></div>
+  <div class="st3-vis"><div class="st3-sh"><b>公開する項目</b></div>${['名前', '会社・役職', '提供・求めていること', '自己紹介', '連絡先'].map((l) => `<div class="r"><span>${l}</span>${bn(48)}</div>`).join('')}</div>`, 'il-fix" style="height:463px');
+/* 摘要卡（参加 / 主催）：固定 2 行高；rows = 行 html，right = 卡头右侧 */
+const evRowBone = `<div class="st2-row"><span class="lic2" style="background:var(--well);box-shadow:none"></span><div class="t" style="display:grid;gap:6px">${bn('16em', 14)}${bn('10em', 10)}</div>${bn(48)}</div>`;
+const evCard = (title, right, inner, slot) => card(title, right, inner, `il-fix${slot ? ' il-slot' : ''}" style="height:${EV_H}px`);
+const ATT = [['CFO Night Tokyo vol.19', '12月11日（木）19:00 · 渋谷'], ['第5回 中日创业交流会', '12月20日（土）14:00 · 東京']];
+const evRow = (t, s, stt, cls, icon) => `<div class="st2-row"><span class="lic2">${I(icon)}</span><div class="t"><span class="il-1l" title="${t}">${t}</span><em class="il-1l" title="${s}">${s}</em></div><span class="st2-st ${cls}">${stt}</span></div>`;
+const attRows = (n) => ATT.slice(0, n).map(([t, s]) => evRow(t, s, '参加予定', 'ok', 'ticket')).join('');
+const all = (n) => `<a>すべて ${n} ${I('right')}</a>`;
+const cols2 = (left, right) => cols(left, right);
+/* D1b：資料卡 = il-clamp（标签一行 +「+N」、自己紹介 3 行），骨架与揭开逐行同高；展开只由用户点 +N /「続きを読む」触发 */
+const clampP = (h) => `<div class="il-clamp">${h.replace(`<span class="st3-sug">${I('plus')}投資家</span>`, '<span class="chipS il-more">+1</span>').replace(`>${BIO}<`, `><div class="il-bio">${BIO}</div><`)}</div>`;
+const PF = () => clampP(profileFields(false));
+const D1 = {
+  /* ③ 骨架：框架快照 = 有「更新の提案」+ 是主催 → 横幅位、主催卡位 第一帧就在 */
+  'il-s1': pageU('bone', bnrBone + heroBone + cols2(clampP(fieldsBone) + evCard('参加するイベント', '', evRowBone + evRowBone) + evCard('主催したイベント', '', evRowBone + evRowBone), pvBone + inviteCard)),
+  /* ① 参加 0 · 非主催（快照）· 无提案（快照）：参加卡 178 不变，一句在槽内居中；主催卡不出（快照说没有）；横幅不出 */
+  'il-s2': pageU('Free', hero(false) + cols2(PF() + evCard('参加するイベント', '', `<div class="il-st">${I('calendar')}参加予定のイベントはありません。</div>`, 1), pvCard(false) + inviteCard)),
+  /* ① 参加 1 · 主催 2+（3 件 → すべて 3 ›）· 长名单行截断 */
+  'il-s3': pageU('Free', banner + hero(false) + cols2(PF() + evCard('参加するイベント', '', evRow('株式会社グローバルイノベーションパートナーズ 主催 製造業 DX カンファレンス 2026 冬', '12月11日（木）19:00 · ' + LONG, '参加予定', 'ok', 'ticket'))
+    + evCard('主催したイベント', '<span>運営中 1件</span>' + all(3), evRow('ミナトリンク 製造業 DX 勉強会', '12月18日（木）19:00 · 申込 24人', '運営中', 'acc', 'brief') + evRow('第2回 ミナトリンク 工場見学会', '11月20日（木）14:00 · 申込 12人', '終了', '', 'brief')), pvCard(false) + inviteCard)),
+  /* ① 参加 2（total 2 → 不出すべて）· 参加 4+ 见上面 s3 的主催写法（total > 2 → 卡头「すべて N ›」） */
+  'il-s4': pageU('Free', hero(false) + cols2(PF() + evCard('参加するイベント', all(5), attRows(2)), pvCard(false) + inviteCard)),
+  /* 出错（无旧内容，快照：无提案 → 无横幅）+ 可选块超时 / 失败：关键 3 卡 = 槽内一句 + 再試行（名刺卡 310、公開プレビュー 463 槽高不变）；資料卡 = 标签照常、值「—」；
+     参加 = 1.5s 超时（槽内一句 + 再試行，178 不变）；主催 = 失败；プラン 档位读不到 = 不写 */
+  'il-s5': pageU('', ''
+    + card('Orbit 名刺', xs('プロフィールを編集', '', 'pen'), stOne(), 'il-slot" style="height:310px;box-sizing:border-box')
+    + cols2(card('プロフィール', '', sec('名前・会社・役職', '', fr('名前', '—', '') + fr('会社', '—', '') + fr('役職', '—', '')) + sec('提供・求めていること', '', fr('力になれること', '—', '') + fr('求めていること', '—', '')) + sec('自己紹介', '', fr('本文', '—', '')) + sec('連絡先', '', fr('LINE', '—', '') + fr('WeChat', '—', '') + fr('メール', '—', '') + fr('電話', '—', '')), 'il-fix" style="min-height:772px')
+      + evCard('参加するイベント', '', stOne('読み込みに時間がかかっています'), 1) + evCard('主催したイベント', '', stOne(), 1),
+      card('公開プレビュー', '<span>相手からの見え方</span>', stOne(), 'il-slot" style="height:463px;box-sizing:border-box') + inviteCard)),
+  /* 有旧内容（策略②）刷新失败：旧内容原位，名刺卡头右侧 .il-stale；参加卡 可选块失败（旧的 2 行保留，卡头 .il-stale） */
+  'il-s6': pageU('Free', banner + hero(false).replace('<span class="sp"></span>', '<span class="sp"></span>' + stale) + cols2(PF() + evCard('参加するイベント', stale, attRows(2)), pvCard(false) + inviteCard)),
+};
+Object.entries(D1).forEach(([id, h]) => { const el = document.getElementById(id); if (el) el.innerHTML = h; });
+}
 }
 </script>
 </body>

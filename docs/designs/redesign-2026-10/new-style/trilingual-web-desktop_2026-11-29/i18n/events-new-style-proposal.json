@@ -320,5 +320,145 @@
   "zh": "佐藤 健",
   "en": "佐藤 健",
   "src": "product-1202"
+ },
+ "タスク": {
+  "zh": "待办",
+  "en": "To-dos",
+  "src": "product"
+ },
+ "該当するイベントはありません": {
+  "zh": "没有符合的活动",
+  "en": "No matching events",
+  "src": "product"
+ },
+ "条件を広げると、もっと見つかります": {
+  "zh": "放宽条件能找到更多",
+  "en": "Widen the filters to find more",
+  "src": "product"
+ },
+ "期間を「来月まで」に": {
+  "zh": "时间改为「来月まで」",
+  "en": "Make it 来月まで",
+  "src": "product-tmpl"
+ },
+ "変更": {
+  "zh": "改",
+  "en": "Edit",
+  "src": "product"
+ },
+ "場所に「東京」を追加": {
+  "zh": "地点加上「東京」",
+  "en": "Add 東京 to places",
+  "src": "product-tmpl"
+ },
+ "追加": {
+  "zh": "添加",
+  "en": "Added",
+  "src": "product"
+ },
+ "外す": {
+  "zh": "移除",
+  "en": "Remove",
+  "src": "product"
+ },
+ "読み込めませんでした": {
+  "zh": "加载失败",
+  "en": "Could not load this",
+  "src": "product"
+ },
+ "再試行": {
+  "zh": "重试",
+  "en": "Retry",
+  "src": "product"
+ },
+ "更新できませんでした": {
+  "zh": "没能更新",
+  "en": "Couldn't update",
+  "src": "product"
+ },
+ "+9件": {
+  "zh": "+9 条",
+  "en": "+9",
+  "src": "d1b"
+ },
+ "+2件": {
+  "zh": "+2 条",
+  "en": "+2",
+  "src": "d1b"
+ },
+ "テーマ「IPO 準備」を外す": {
+  "zh": "移除主题「IPO 准备」",
+  "en": "Remove topic \"IPO prep\"",
+  "src": "d1b"
+ },
+ "+6件": {
+  "zh": "+6 条",
+  "en": "+6",
+  "src": "d1b"
+ },
+ "株式会社グローバルイノベーションパートナーズ主催 日中クロスボーダー投資・事業開発カンファレンス 2027": {
+  "zh": "Global Innovation Partners 主办 中日跨境投资与业务开发大会 2027",
+  "en": "Global Innovation Partners presents: Japan-China Cross-border Investment & BD Conference 2027",
+  "src": "d1b"
+ },
+ "株式会社グローバルイノベーションパートナーズ 事業開発本部": {
+  "zh": "Global Innovation Partners 株式会社 事业开发本部",
+  "en": "Global Innovation Partners Inc., Business Development Division",
+  "src": "d1b"
+ },
+ "次回 1/20 · 申込受付中": {
+  "zh": "下次 1/20 · 报名中",
+  "en": "Next 1/20 · Open for signup",
+  "src": "d1b"
+ },
+ "日中創業交流会 Vol.6 · 新年会": {
+  "zh": "中日创业交流会 Vol.6 · 新年会",
+  "en": "Japan-China Startup Meetup Vol.6 · New Year Party",
+  "src": "d1b"
+ },
+ "1/24（土）14:00 · 新橋": {
+  "zh": "1/24（六）14:00 · 新桥",
+  "en": "Sat 1/24 14:00 · Shimbashi",
+  "src": "d1b"
+ },
+ "参加 0 名": {
+  "zh": "参加 0 人",
+  "en": "0 attending",
+  "src": "d1b"
+ },
+ "2月": {
+  "zh": "2月",
+  "en": "Feb",
+  "src": "d1b"
+ },
+ "クロスボーダー M&A 勉強会": {
+  "zh": "跨境并购学习会",
+  "en": "Cross-border M&A Study Session",
+  "src": "d1b"
+ },
+ "2/7（土）10:00 · オンライン": {
+  "zh": "2/7（六）10:00 · 线上",
+  "en": "Sat 2/7 10:00 · Online",
+  "src": "d1b"
+ },
+ "参加 24 名": {
+  "zh": "参加 24 人",
+  "en": "24 attending",
+  "src": "d1b"
+ },
+ "さらに 2 件": {
+  "zh": "再显示 2 条",
+  "en": "Show 2 more",
+  "src": "d1b"
+ },
+ "読み込みに時間がかかっています": {
+  "zh": "加载较慢",
+  "en": "Taking longer than usual",
+  "src": "d1b"
+ },
+ "参加予定のイベントはありません": {
+  "zh": "没有预计参加的活动",
+  "en": "No upcoming events you're attending",
+  "src": "d1b"
  }
 }

@@ -811,5 +811,225 @@
  "通知はまだありません": {
   "zh": "还没有通知",
   "en": "No notifications yet"
+ },
+ "タスク": {
+  "zh": "待办",
+  "en": "To-dos",
+  "src": "product"
+ },
+ "たたむ": {
+  "zh": "收起",
+  "en": "Collapse",
+  "src": "product"
+ },
+ "これから 2 件": {
+  "zh": "接下来 2 件",
+  "en": "Upcoming 2 件",
+  "src": "product-tmpl"
+ },
+ "ピン留め": {
+  "zh": "置顶",
+  "en": "Pinned",
+  "src": "product"
+ },
+ "今週": {
+  "zh": "本周",
+  "en": "This week",
+  "src": "product"
+ },
+ "それ以前": {
+  "zh": "更早的",
+  "en": "Earlier",
+  "src": "product"
+ },
+ "件": {
+  "zh": "场",
+  "en": "events",
+  "src": "product"
+ },
+ "読み込めませんでした": {
+  "zh": "加载失败",
+  "en": "Could not load this",
+  "src": "product"
+ },
+ "再試行": {
+  "zh": "重试",
+  "en": "Retry",
+  "src": "product"
+ },
+ "更新できませんでした": {
+  "zh": "没能更新",
+  "en": "Couldn't update",
+  "src": "product"
+ },
+ "今月 18 回 · あと 82 回": {
+  "zh": "本月 18 次 · 还剩 82 次",
+  "en": "18 this month · 82 left",
+  "src": "d1b"
+ },
+ "要フォロー 3 人": {
+  "zh": "待跟进 3 人",
+  "en": "3 to follow up",
+  "src": "d1b"
+ },
+ "未完了のタスク 5 件": {
+  "zh": "未完成任务 5 件",
+  "en": "5 open tasks",
+  "src": "d1b"
+ },
+ "本月 18 次 · 还剩 82 次": {
+  "zh": "本月 18 次 · 还剩 82 次",
+  "en": "18 this month · 82 left",
+  "src": "d1b"
+ },
+ "新对话": {
+  "zh": "新对话",
+  "en": "New chat",
+  "src": "d1b"
+ },
+ "佐藤，需要我帮你做什么？": {
+  "zh": "佐藤，需要我帮你做什么？",
+  "en": "Sato, what can I help with?",
+  "src": "d1b"
+ },
+ "收起": {
+  "zh": "收起",
+  "en": "Collapse",
+  "src": "d1b"
+ },
+ "现在该联系谁？": {
+  "zh": "现在该联系谁？",
+  "en": "Who should I contact now?",
+  "src": "d1b"
+ },
+ "待跟进 3 人": {
+  "zh": "待跟进 3 人",
+  "en": "3 to follow up",
+  "src": "d1b"
+ },
+ "帮我理清各段关系的下一步": {
+  "zh": "帮我理清各段关系的下一步",
+  "en": "Sort out my next steps with people",
+  "src": "d1b"
+ },
+ "未完成任务 5 件": {
+  "zh": "未完成任务 5 件",
+  "en": "5 open tasks",
+  "src": "d1b"
+ },
+ "哪些活动值得参加？": {
+  "zh": "哪些活动值得参加？",
+  "en": "Which events are worth attending?",
+  "src": "d1b"
+ },
+ "即将举行 2 场": {
+  "zh": "即将举行 2 场",
+  "en": "2 coming up",
+  "src": "d1b"
+ },
+ "想做一个新计划": {
+  "zh": "想做一个新计划",
+  "en": "I want to make a new plan",
+  "src": "d1b"
+ },
+ "输入问题或请求": {
+  "zh": "输入问题或请求",
+  "en": "Type a question or request",
+  "src": "d1b"
+ },
+ "首页": {
+  "zh": "首页",
+  "en": "Home",
+  "src": "d1b"
+ },
+ "人脉": {
+  "zh": "人脉",
+  "en": "Network",
+  "src": "d1b"
+ },
+ "活动": {
+  "zh": "活动",
+  "en": "Events",
+  "src": "d1b"
+ },
+ "任务": {
+  "zh": "任务",
+  "en": "Tasks",
+  "src": "d1b"
+ },
+ "今、誰に連絡すべきか、理由と次の一歩を教えて": {
+  "zh": "告诉我现在该联系谁、为什么、下一步做什么",
+  "en": "Tell me who to contact now, why, and the next step",
+  "src": "d1b"
+ },
+ "期限 今日 · 下書きあり": {
+  "zh": "今天到期 · 有草稿",
+  "en": "Due today · draft ready",
+  "src": "d1b"
+ },
+ "件 · 今週": {
+  "zh": "件 · 本周",
+  "en": " · this week",
+  "src": "d1b"
+ },
+ "件 · 今週 1 件": {
+  "zh": "件 · 本周 1 件",
+  "en": " · 1 this week",
+  "src": "d1b"
+ },
+ "株式会社グローバルイノベーションパートナーズ 事業開発本部 シニアマネージャーとしてご挨拶させていただきます": {
+  "zh": "我以 Global Innovation Partners 株式会社 事业开发本部 高级经理的身份向您问好",
+  "en": "Greetings from the Senior Manager of Business Development at Global Innovation Partners Inc.",
+  "src": "d1b"
+ },
+ "件 · 今週 5 件": {
+  "zh": "件 · 本周 5 件",
+  "en": " · 5 this week",
+  "src": "d1b"
+ },
+ "件 · 今週 14 件": {
+  "zh": "件 · 本周 14 件",
+  "en": " · 14 this week",
+  "src": "d1b"
+ },
+ "新着 2 件": {
+  "zh": "2 条新内容",
+  "en": "2 new",
+  "src": "d1b"
+ },
+ "件 · 今週 3 件": {
+  "zh": "件 · 本周 3 件",
+  "en": " · 3 this week",
+  "src": "d1b"
+ },
+ "0 件": {
+  "zh": "0 条",
+  "en": "0",
+  "src": "d1b"
+ },
+ "確認待ちはありません": {
+  "zh": "没有待确认事项",
+  "en": "Nothing to confirm",
+  "src": "d1b"
+ },
+ "新着 1 件": {
+  "zh": "1 条新内容",
+  "en": "1 new",
+  "src": "d1b"
+ },
+ "Alexandria Montgomery-Fitzgerald さんに高橋 美咲さんを紹介できそうです": {
+  "zh": "可以把高桥 美咲介绍给 Alexandria Montgomery-Fitzgerald",
+  "en": "You could introduce Misaki Takahashi to Alexandria Montgomery-Fitzgerald",
+  "src": "d1b"
+ },
+ "株式会社グローバルイノベーションパートナーズ 事業開発本部 シニアマネージャー · 共通の関心：製造業の販路": {
+  "zh": "Global Innovation Partners 株式会社 事业开发本部 高级经理 · 共同关注：制造业销售渠道",
+  "en": "Global Innovation Partners Inc., BD Senior Manager · Shared interest: manufacturing sales channels",
+  "src": "d1b"
+ },
+ "続きを読み込めませんでした": {
+  "zh": "后续内容加载失败",
+  "en": "Couldn't load more",
+  "src": "d1b"
  }
 }

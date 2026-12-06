@@ -461,5 +461,120 @@
   "zh": "选择人・计划・活动",
   "en": "Choose people, plans, events",
   "src": "claude"
+ },
+ "サンプル": {
+  "zh": "示例",
+  "en": "Demo",
+  "src": "product"
+ },
+ "SaaS Summit の参加登録": {
+  "zh": "报名 SaaS Summit",
+  "en": "Register for SaaS Summit",
+  "src": "product"
+ },
+ "渡辺さんと定期フォロー": {
+  "zh": "定期跟进渡边",
+  "en": "Follow up with Watanabe",
+  "src": "product"
+ },
+ "すべて 7": {
+  "zh": "全部7",
+  "en": "All 7",
+  "src": "product-tmpl"
+ },
+ "再試行": {
+  "zh": "重试",
+  "en": "Retry",
+  "src": "product"
+ },
+ "読み込めませんでした": {
+  "zh": "加载失败",
+  "en": "Could not load this",
+  "src": "product"
+ },
+ "更新できませんでした": {
+  "zh": "没能更新",
+  "en": "Couldn't update",
+  "src": "product"
+ },
+ "今日 0 件 · 今週の完了 0": {
+  "zh": "今天 0 件 · 本周完成 0",
+  "en": "0 today · 0 done this week",
+  "src": "d1b"
+ },
+ "高橋さんにお礼メールを送る": {
+  "zh": "给高桥发感谢邮件",
+  "en": "Send a thank-you email to Takahashi",
+  "src": "d1b"
+ },
+ "名刺を登録したあとに": {
+  "zh": "登记名片之后",
+  "en": "After you add a card",
+  "src": "d1b"
+ },
+ "イベントを評価したあとに": {
+  "zh": "评估活动之后",
+  "en": "After you rate an event",
+  "src": "d1b"
+ },
+ "面談メモから": {
+  "zh": "来自面谈备注",
+  "en": "From meeting notes",
+  "src": "d1b"
+ },
+ "名刺の登録・面談メモ・イベントから「次にやること」が届きます。追加するかどうかは、毎回あなたが決めます。": {
+  "zh": "登记名片、面谈备注和活动会带来「下一步」。是否添加，每次都由你决定。",
+  "en": "Next steps come from cards, meeting notes and events. You decide each time whether to add them.",
+  "src": "d1b"
+ },
+ "件 · 今週の完了 0": {
+  "zh": "件 · 本周完成 0",
+  "en": " · 0 done this week",
+  "src": "d1b"
+ },
+ "1 件": {
+  "zh": "1 条",
+  "en": "1",
+  "src": "d1b"
+ },
+ "件 · 今週の完了 5": {
+  "zh": "件 · 本周完成 5",
+  "en": " · 5 done this week",
+  "src": "d1b"
+ },
+ "新着 2 件": {
+  "zh": "2 条新内容",
+  "en": "2 new",
+  "src": "d1b"
+ },
+ "株式会社グローバルイノベーションパートナーズ 事業開発本部 シニアマネージャー 田中 一郎さんにお礼を送る": {
+  "zh": "给 Global Innovation Partners 株式会社 事业开发本部 高级经理 田中 一郎 发感谢",
+  "en": "Send thanks to Ichiro Tanaka, BD Senior Manager at Global Innovation Partners Inc.",
+  "src": "d1b"
+ },
+ "11/28 の交流会で名刺交換": {
+  "zh": "在 11/28 的交流会交换名片",
+  "en": "Exchanged cards at the 11/28 meetup",
+  "src": "d1b"
+ },
+ "今日 — 件 · 今週の完了 —": {
+  "zh": "今天 — 件 · 本周完成 —",
+  "en": "— today · — done this week",
+  "src": "d1b"
+ },
+ "読み込みに時間がかかっています": {
+  "zh": "加载较慢",
+  "en": "Taking longer than usual",
+  "src": "d1b"
+ },
+ "2 件": {
+  "zh": "2 条",
+  "en": "2",
+  "src": "d1b"
+ },
+ "続きを読み込めませんでした": {
+  "zh": "后续内容加载失败",
+  "en": "Couldn't load more",
+  "src": "d1b"
  }
 }

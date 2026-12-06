@@ -426,5 +426,55 @@
  "まだ誰もいません": {
   "zh": "还没有人",
   "en": "No one yet"
+ },
+ "タスク": {
+  "zh": "待办",
+  "en": "To-dos",
+  "src": "product"
+ },
+ "再試行": {
+  "zh": "重试",
+  "en": "Retry",
+  "src": "product"
+ },
+ "読み込めませんでした": {
+  "zh": "加载失败",
+  "en": "Could not load this",
+  "src": "product"
+ },
+ "更新できませんでした": {
+  "zh": "没能更新",
+  "en": "Couldn't update",
+  "src": "product"
+ },
+ "あと 9 人で人脈分析が始まります": {
+  "zh": "再加 9 人就开始人脉分析",
+  "en": "9 more to start network analysis",
+  "src": "d1b"
+ },
+ "あと 7 人で人脈分析が始まります": {
+  "zh": "再加 7 人就开始人脉分析",
+  "en": "7 more to start network analysis",
+  "src": "d1b"
+ },
+ "株式会社グローバルイノベーションパートナーズ 事業開発本部 シニアマネージャー": {
+  "zh": "Global Innovation Partners 株式会社 事业开发本部 高级经理",
+  "en": "Global Innovation Partners Inc., Business Development Division, Senior Manager",
+  "src": "d1b"
+ },
+ "新着 3 件": {
+  "zh": "3 条新内容",
+  "en": "3 new",
+  "src": "d1b"
+ },
+ "読み込みに時間がかかっています": {
+  "zh": "加载较慢",
+  "en": "Taking longer than usual",
+  "src": "d1b"
+ },
+ "続きを読み込めませんでした": {
+  "zh": "后续内容加载失败",
+  "en": "Couldn't load more",
+  "src": "d1b"
  }
 }

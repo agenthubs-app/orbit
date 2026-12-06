@@ -3823,5 +3823,80 @@
   "zh": "第 1 · 2 轮 C 桌",
   "en": "Round 1 · 2 Table C",
   "src": "12-06"
+ },
+ "すべて 5": {
+  "zh": "全部5",
+  "en": "All 5",
+  "src": "product-tmpl"
+ },
+ "更新できませんでした": {
+  "zh": "没能更新",
+  "en": "Couldn't update",
+  "src": "product"
+ },
+ "再試行": {
+  "zh": "重试",
+  "en": "Retry",
+  "src": "product"
+ },
+ "読み込めませんでした": {
+  "zh": "加载失败",
+  "en": "Could not load this",
+  "src": "product"
+ },
+ "次：「求めていること」を書く": {
+  "zh": "下一步：填写「想要的帮助」",
+  "en": "Next: fill in \"What I'm looking for\"",
+  "src": "d1b"
+ },
+ "0名": {
+  "zh": "0人",
+  "en": "0",
+  "src": "d1b"
+ },
+ "1名": {
+  "zh": "1人",
+  "en": "1",
+  "src": "d1b"
+ },
+ "3名": {
+  "zh": "3人",
+  "en": "3",
+  "src": "d1b"
+ },
+ "10名": {
+  "zh": "10人",
+  "en": "10",
+  "src": "d1b"
+ },
+ "二次会（任意）": {
+  "zh": "二次会（自由参加）",
+  "en": "After-party (optional)",
+  "src": "d1b"
+ },
+ "会場近くの店": {
+  "zh": "会场附近的店",
+  "en": "A place near the venue",
+  "src": "d1b"
+ },
+ "同じテーブルの記録はありません": {
+  "zh": "没有同桌记录",
+  "en": "No table records",
+  "src": "d1b"
+ },
+ "株式会社グローバルイノベーションパートナーズ 事業開発本部 シニアマネージャー": {
+  "zh": "Global Innovation Partners 株式会社 事业开发本部 高级经理",
+  "en": "Global Innovation Partners Inc., Business Development Division, Senior Manager",
+  "src": "d1b"
+ },
+ "深圳ハードウェア · テーブル 5": {
+  "zh": "深圳硬件 · 5 号桌",
+  "en": "Shenzhen Hardware · Table 5",
+  "src": "d1b"
+ },
+ "読み込みに時間がかかっています": {
+  "zh": "加载较慢",
+  "en": "Taking longer than usual",
+  "src": "d1b"
  }
 }

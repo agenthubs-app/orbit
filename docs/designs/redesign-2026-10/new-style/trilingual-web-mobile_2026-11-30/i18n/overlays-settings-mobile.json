@@ -4710,5 +4710,45 @@
  "「半導体 商社」に一致する結果はありません": {
   "zh": "没有与「半导体 贸易公司」匹配的结果",
   "en": "No results for “semiconductor trading”"
+ },
+ "運営中 1件": {
+  "zh": "进行中1场",
+  "en": "1 active",
+  "src": "product-tmpl"
+ },
+ "すべて 3": {
+  "zh": "全部3",
+  "en": "All 3",
+  "src": "product-tmpl"
+ },
+ "読み込めませんでした": {
+  "zh": "加载失败",
+  "en": "Could not load this",
+  "src": "product"
+ },
+ "更新できませんでした": {
+  "zh": "没能更新",
+  "en": "Couldn't update",
+  "src": "product"
+ },
+ "株式会社グローバルイノベーションパートナーズ 主催 製造業 DX カンファレンス 2026 冬": {
+  "zh": "Global Innovation Partners 主办 制造业数字化转型大会 2026 冬",
+  "en": "Global Innovation Partners presents: Manufacturing DX Conference Winter 2026",
+  "src": "d1b"
+ },
+ "12月11日（木）19:00 · 株式会社グローバルイノベーションパートナーズ 事業開発本部 シニアマネージャー": {
+  "zh": "12月11日（四）19:00 · Global Innovation Partners 株式会社 事业开发本部 高级经理",
+  "en": "Thu Dec 11 19:00 · Global Innovation Partners Inc., BD Senior Manager",
+  "src": "d1b"
+ },
+ "第2回 ミナトリンク 工場見学会": {
+  "zh": "第2届 Minato Link 工厂参观会",
+  "en": "Minato Link Factory Tour #2",
+  "src": "d1b"
+ },
+ "11月20日（木）14:00 · 申込 12人": {
+  "zh": "11月20日（四）14:00 · 报名 12 人",
+  "en": "Thu Nov 20 14:00 · 12 signed up",
+  "src": "d1b"
  }
 }

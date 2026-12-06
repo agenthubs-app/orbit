@@ -528,5 +528,105 @@
   "zh": "日中創業交流会 Vol.5 · 推荐 5 人",
   "en": "日中創業交流会 Vol.5 · 5 recommended",
   "src": "12-06"
+ },
+ "タスクを見る": {
+  "zh": "查看待办",
+  "en": "View task",
+  "src": "product"
+ },
+ "すべて 7": {
+  "zh": "全部7",
+  "en": "All 7",
+  "src": "product-tmpl"
+ },
+ "明日": {
+  "zh": "明天",
+  "en": "tomorrow",
+  "src": "product"
+ },
+ "読み込めませんでした": {
+  "zh": "加载失败",
+  "en": "Could not load this",
+  "src": "product"
+ },
+ "再試行": {
+  "zh": "重试",
+  "en": "Retry",
+  "src": "product"
+ },
+ "更新できませんでした": {
+  "zh": "没能更新",
+  "en": "Couldn't update",
+  "src": "product"
+ },
+ "プランを作る": {
+  "zh": "做计划",
+  "en": "Make a plan",
+  "src": "product"
+ },
+ "手入力": {
+  "zh": "手工",
+  "en": "Manual",
+  "src": "product"
+ },
+ "今日やることはありません": {
+  "zh": "今天没有要做的",
+  "en": "Nothing for today",
+  "src": "d1b"
+ },
+ "Alexandria Montgomery-Fitzgerald さんに提案書を送る": {
+  "zh": "给 Alexandria Montgomery-Fitzgerald 发提案书",
+  "en": "Send the proposal to Alexandria Montgomery-Fitzgerald",
+  "src": "d1b"
+ },
+ "1件": {
+  "zh": "1 条",
+  "en": "1",
+  "src": "d1b"
+ },
+ "深圳市前海国际创新创业孵化服务有限公司 · 王 建国さんに日程を送る": {
+  "zh": "给深圳市前海国际创新创业孵化服务有限公司 · 王 建国 发日程",
+  "en": "Send dates to Wang Jianguo · Shenzhen Qianhai International Innovation & Entrepreneurship Incubation Services",
+  "src": "d1b"
+ },
+ "読み込みに時間がかかっています": {
+  "zh": "加载较慢",
+  "en": "Taking longer than usual",
+  "src": "d1b"
+ },
+ "0 / 2 完了": {
+  "zh": "已完成 0 / 2",
+  "en": "0 / 2 done",
+  "src": "d1b"
+ },
+ "人脈に 1 人目を追加": {
+  "zh": "添加第 1 位人脉",
+  "en": "Add your first contact",
+  "src": "d1b"
+ },
+ "名刺 · 交流の記録 · QR": {
+  "zh": "名片 · 交流记录 · 二维码",
+  "en": "Card · Log · QR",
+  "src": "d1b"
+ },
+ "目標 · 会う人 · 順番": {
+  "zh": "目标 · 要见的人 · 顺序",
+  "en": "Goal · who to meet · order",
+  "src": "d1b"
+ },
+ "9件": {
+  "zh": "9 条",
+  "en": "9",
+  "src": "d1b"
+ },
+ "最初の名刺をスキャン": {
+  "zh": "扫描第一张名片",
+  "en": "Scan your first card",
+  "src": "d1b"
+ },
+ "撮るだけで連絡先に。複数枚まとめても OK": {
+  "zh": "拍一下就成联系人，多张一起也行",
+  "en": "Snap to save as a contact. Multiple cards at once is fine",
+  "src": "d1b"
  }
 }

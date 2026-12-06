@@ -12,6 +12,7 @@
 <script src="../../kit/ns-check.js?v=36"></script>
 <link rel="stylesheet" href="../../kit/ns.css?v=106">
 <link rel="stylesheet" href="../../kit/ns-ext-empty0.css?v=1">
+<link rel="stylesheet" href="../../kit/ns-ext-il.css?v=1">
 </head>
 <body>
 <div class="doc">
@@ -55,6 +56,26 @@
   <div style="height:18px"></div>
   <div class="lab n">イベント · 新用户（参加 0）· 深色（B+）</div>
   <div class="m3 norail refined dkB dkB2 f1" id="eD0" data-theme="dark"></div>
+
+  <div class="section-title"><h2>D1 · 秒开状态（2026-12-07 补画）</h2><span>イベント · 加载 / 空 / 少 / 满 / 出错 / 超时；规则 = STATE-MATRIX §0，本页表 = parts/events.md</span></div>
+  <div class="lab">D1-E-1 · ③ 骨架 · 框架快照 = 有参加予定 · 页头/页签/工具条/区标题真；活动目录 = 首屏一行 3 张卡骨架（封面固定高、文字位骨架条）；右栏 参加予定 槽 304（E）/ URL で評価 真 / フォロー中の主催 2 行骨架（列尾 C）</div>
+  <div class="m3 norail refined f1" id="il-e1" data-theme="light"></div>
+  <div style="height:18px"></div>
+  <div class="lab">D1-E-2 · ① 0 · 新用户（快照：参加予定 0 → 不预留 参加予定 卡、页头无「次」）+ 条件 0 件 · 不再整页换 em0：网格照常，空态卡 = 一行卡高 321；フォロー中 0 = 一句 + 两行淡色示例</div>
+  <div class="m3 norail refined f1" id="il-e2" data-theme="light"></div>
+  <div style="height:18px"></div>
+  <div class="lab">D1-E-3 · ① 1 · 长名截断 · これから 1 张（同一行留白，列尾）+ 最近終わった 3 张；3 = 恰好一行（同原稿 #1）；フォロー中 1 行（长名单行截断）</div>
+  <div class="m3 norail refined f1" id="il-e3" data-theme="light"></div>
+  <div style="height:18px"></div>
+  <div class="lab">D1-E-4 · ① 4+ · これから 5 张 = 两行（网格是主列列尾，向下长，无分页：discover 一次返回）；フォロー中 4+ = 3 行 + D1b 卡头「さらに 2 件 ⌄」（没有「全部」页 → 点了在卡内原地多出最多 10 条，用户触发；位置 = 原「すべて」位，骨架照旧预留；1–3 行不出链接）</div>
+  <div class="m3 norail refined f1" id="il-e4" data-theme="light"></div>
+  <div style="height:18px"></div>
+  <div class="lab">D1-E-5 · 出错 + 超时 · 目录（关键，无旧内容）= 一行卡高槽内一句 + 再試行；参加予定（有旧内容）卡头「更新できませんでした · 再試行」；フォロー中（可选）1.5s 超时 = 槽内一句 + 再試行，槽高 = ③</div>
+  <div class="m3 norail refined f1" id="il-e5" data-theme="light"></div>
+  <div style="height:18px"></div>
+  <div class="lab">D1-E-6 · 特有 · 快照说有参加予定、读回 0（刚取消）· 参加予定 卡保留到下次导航，槽高 304 不变，槽内一句；页头「次」同理写「—」不收行</div>
+  <div class="m3 norail refined f1" id="il-e6" data-theme="light"></div>
+  <div style="height:18px"></div>
 </div>
 <script>
 {
@@ -154,6 +175,87 @@ const fresh = () => side + `
 </section>`;
 document.getElementById('eL0').innerHTML = fresh();
 document.getElementById('eD0').innerHTML = fresh();
+}
+</script>
+<script>
+/* ===== D1 · 秒开状态（2026-12-07 补画，只追加）=====
+   规则 = docs/handoff/instant-load-2026-12/STATE-MATRIX.md §0；本页表 = parts/events.md。
+   骨架写法：真页面 + .il-tx（数据位保留真实盒子、文字画成骨架条）/ .il-img（封面去图留盒）—— 骨架与揭开后同位同高。
+   固定：活动目录 = 主列列尾（向下长，无分页）；空 / 出错槽 = 一行卡高 321；参加予定 卡 304（E，有无由框架快照定）；フォロー中の主催 = 右列列尾（C）。 */
+{
+const I = (n) => ic(n);
+const side = `<aside class="side3"><div class="lg">O</div><a class="ns-sch" title="検索（⌘K）">${ic('search')}検索</a>${[['home', 'ホーム'], ['users', '人脈'], ['sparkle', 'iOrbit'], ['calendar', 'イベント', 1], ['task', 'タスク'], ['inbox', '受信箱']].map(([i, l, on]) => `<a class="${on ? 'on' : ''}">${ic(i)}${l}</a>`).join('')}<span class="sp"></span><a>${ic('brief')}主催</a><a>${ic('settings')}設定</a></aside>`;
+const PX = (id) => `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=800`;
+const retry = '<span class="btn3 xs">再試行</span>';
+const st = (t) => `<div class="il-st">${t}${retry}</div>`;
+const stale = `<span class="il-stale">更新できませんでした${retry}</span>`;
+const LONG_EV = '株式会社グローバルイノベーションパートナーズ主催 日中クロスボーダー投資・事業開発カンファレンス 2027';
+const LONG_HOST = '株式会社グローバルイノベーションパートナーズ 事業開発本部';
+const ROW_H = 321, PREP_H = 304;
+const EV = [
+  [PX(29241211), '12', '6', '日中創業交流会 Vol.5 · 東京', '12/6（土）18:30 · 勝どき', 'going', '参加予定', [['users', 'あなたの業界の人', 12], ['target', '投資家', 4], ['hand', '前回会った人', 2]], 48, '日中创新创业协会', ''],
+  [PX(19020778), '12', '11', 'CFO Night Tokyo vol.19', '12/11（木）19:00 · 丸の内', '', '', [['target', '投資家', 9], ['users', 'あなたの業界の人', 6]], 62, 'CFO Night 実行委員会', ''],
+  [PX(31409472), '1', '15', 'SaaS Summit 2027', '1/15（木）終日 · 品川', 'warn', '早割あと 2 日', [['users', 'あなたの業界の人', 38], ['target', '投資家', 21]], 410, 'SaaS Summit', ''],
+  [PX(31558042), '1', '24', '日中創業交流会 Vol.6 · 新年会', '1/24（土）14:00 · 新橋', '', '', [['users', 'あなたの業界の人', 3]], 0, '日中创新创业协会', ''],
+  [PX(29241211), '2', '7', 'クロスボーダー M&A 勉強会', '2/7（土）10:00 · オンライン', '', '', [['target', '投資家', 5], ['users', 'あなたの業界の人', 2]], 24, 'M&A Lab', ''],
+];
+const PAST = [
+  [PX(19020778), '6', '21', '第4回 中日创业交流会', '6/21（土）18:30 · 勝どき', '', '終了', [['check', '参加しました', ''], ['hand', '会った人', 3]], 41, '日中创新创业协会', 'past'],
+  [PX(31409472), '5', '24', '第3回 中日创业交流会', '5/24（日）14:00 · 銀座', '', '終了', [['check', '参加しました', ''], ['hand', '会った人', 2]], 36, '日中创新创业协会', 'past'],
+  [PX(29241211), '4', '25', '第2回 中日创业交流会', '4/25（土）18:30 · 勝どき', '', '終了', [['users', 'あなたの業界の人', 5], ['hand', '会った人', 0]], 33, '日中创新创业协会', 'past'],
+];
+/* 活动卡：sk = 骨架（封面留盒、状态牌不画、文字位骨架条） */
+const card = ([img, m, d, t, w, sc, stt, fx, n, host, past], sk = false) => `<div class="card hov ec ${past}"><div class="cv${sk ? ' il-img' : ''}" style="background-image:url('${img}')"><span class="dtc"><small>${m}月</small><b>${d}</b></span>${stt && !sk ? `<span class="st ${sc}">${stt}</span>` : ''}</div>
+  <div class="bd${sk ? ' il-tx' : ''}"><b class="il-1l" title="${t}">${t}</b><span class="w">${ic('clock')}${w}</span>
+    <div class="fx">${fx.map(([i, l, v]) => `<span>${ic(i)}${l}${v !== '' ? ` <b>${v}</b> 人` : ''}</span>`).join('')}</div>
+    <div class="ft"><span style="flex:none">参加 ${n} 名</span><span class="il-1l" style="min-width:0" title="${host}">${host}</span></div></div></div>`;
+const gdiv = `<div class="gdiv"><span>最近終わったイベント</span><a>開催済みをすべて見る${I('right')}</a></div>`;
+/* 页头：o.num = 主数字（null = 骨架）；o.next = 「次」上下文（false = 快照说没有 → 不画；null = 骨架） */
+const head = (o) => `<div class="phd">
+    <div class="r1"><h2>イベント</h2><span class="sp"></span></div>
+    <div class="r2"><div class="hm"><b class="num${o.num === null ? ' il-tx' : ''}">${o.num === null ? '12,345' : o.num}</b><span class="u">件 参加予定</span>${o.att === false ? '' : `<span class="pill flat${o.att === null ? ' il-tx' : ''}">参加 ${o.att ?? 2} 回</span>`}</div>
+      ${o.next === false ? '' : `<div class="ctx"><span class="lb">次</span><span class="il-1l${o.next === null ? ' il-tx' : ''}">${o.next ?? '<b class="num" style="color:var(--ink)">12/6（土）</b> 日中創業交流会 Vol.5 · あと 7 日'}</span></div>`}</div>
+  </div>`;
+const tabs = (cnt) => `<div class="ptabs"><span class="seg3"><span class="on">探す</span><span>参加イベント${cnt === 0 ? '' : ` <i${cnt === null ? ' class="il-tx"' : ''}>${cnt === null ? '99+' : cnt}</i>`}</span><span>評価</span></span><span class="sp"></span><div class="tb"><span class="lsrch">${I('search')}イベント名・主催・場所で検索<kbd>/</kbd></span><span class="srcs"><span class="on">これから</span><span>開催済み</span><span>すべて</span><span>${I('pin')}場所</span></span><span class="fbtn">${I('sliders')}テーマ</span></div></div>`;
+/* 参加予定（E）：mode = 'ok' | 'sk' | 'stale' | 'none'（快照说有、读回 0） */
+const prep = (mode = 'ok') => `<div class="card hov prep il-fixh${mode === 'none' ? ' il-col' : ''}" style="height:${PREP_H}px">
+  <div class="ch"><b>参加予定</b><span class="sp"></span>${mode === 'sk' ? '<span class="il-more-bone"></span>' : mode === 'stale' ? stale : mode === 'none' ? '' : `<a>すべて 1${I('right')}</a>`}</div>
+  ${mode === 'none' ? '<div class="il-st">参加予定のイベントはありません</div>' : `<div class="evm${mode === 'sk' ? ' il-tx' : ''}"><div class="dt"><small>12月</small><b>6</b></div><div><b class="t">日中創業交流会 Vol.5</b><span>12/6（土）18:30 · 勝どき · あと 7 日</span></div></div>
+  <div class="chk${mode === 'sk' ? ' il-tx' : ''}">
+    <div class="d"><i class="mk">${I('check')}</i><span>申し込み</span></div>
+    <div class="d"><i class="mk">${I('check')}</i><span>自己紹介</span></div>
+    <div><i class="mk"></i><span>「求めていること」を書く</span>${mode === 'sk' ? '' : `<span class="btn3 xs">${I('pen')}編集</span>`}</div>
+    <div class="wait"><i class="mk"></i><span>当日の席（前日に決まります）</span></div>
+  </div>`}
+</div>`;
+const assess = `<div class="card assess">
+  <div class="ch"><b>URL で評価</b><span class="sp"></span></div>
+  <div class="in2">${I('link')}<span>Peatix・connpass の URL を貼る</span><span class="sp"></span><span class="btn3 p">評価</span></div>
+  <p>このイベントに行く価値があるか、あなたの目標と参加者の情報から確かめます。</p>
+</div>`;
+const FOL = [['日', 'mc1', '日中创新创业协会', '次回 12/6 · 申込受付中'], ['C', 'mc3', 'CFO Night 実行委員会', '次回 12/11 · 申込受付中'], ['G', 'mc2', LONG_HOST, '次回 1/20 · 申込受付中'], ['S', 'mc4', 'SaaS Summit', '次回は未定']];
+const hostf = ([a, mc, n, sub], sk = false) => `<div class="hostf${sk ? ' il-tx' : ''}"><span class="avM ${mc}">${a}</span><div class="m" style="min-width:0"><b class="il-1l" title="${n}">${n}</b><span>${sub}</span></div></div>`;
+/* フォロー中の主催（列尾 C）：rows = 行数（'sk' = 2 行骨架；0 = 一句 + 淡色示例；'to' = 超时）；total > 3 → 卡头「すべて N ›」，只出 3 行 */
+const follow = (rows, total = rows) => `<div class="card">
+  <div class="ch"><b>フォロー中の主催</b><span class="sp"></span>${rows === 'sk' ? '<span class="il-more-bone"></span>' : total > 3 ? `<a class="il-expand">さらに ${total - 3} 件${I('down')}</a>` : ''}</div>
+  ${rows === 'sk' ? FOL.slice(0, 2).map((r) => hostf(r, true)).join('')
+    : rows === 'to' ? `<div class="il-slot" style="height:105px">${st('読み込みに時間がかかっています')}</div>`
+    : rows === 0 ? `<p class="em0-note">主催をフォローすると、次回の告知がここに出ます</p><div class="em0-smp">${[['主催の名前', '次回 · 申込受付中'], ['主催の名前', '次回は未定']].map(([n, sub]) => `<div class="hostf"><span class="avM"></span><div class="m"><b>${n}</b><span>${sub}</span></div></div>`).join('')}</div>`
+    : (rows === 1 ? [FOL[2]] : FOL.slice(0, Math.min(rows, 3))).map((r) => hostf(r)).join('')}
+</div>`;
+const page = (h, main, rcol) => side + `<section class="main3" style="--rcol:340px">${h}<div class="grid"><div class="col">${main}</div><div class="col">${rcol}</div></div></section>`;
+const empty = `<div class="card il-fixh il-col" style="height:${ROW_H}px;justify-content:center;align-items:center"><div class="none2" style="max-width:520px">${I('search')}<b>該当するイベントはありません</b><span>条件を広げると、もっと見つかります</span>
+  <div class="il-widen"><div>${I('calendar')}期間を「来月まで」に<em>+9件</em><span class="btn3 xs">変更</span></div><div>${I('pin')}場所に「東京」を追加<em>+2件</em><span class="btn3 xs">追加</span></div><div>${I('sliders')}テーマ「IPO 準備」を外す<em>+6件</em><span class="btn3 xs">外す</span></div></div></div></div>`;
+const grid = (cards, past = PAST) => `<div class="evgrid">${cards.map((c) => card(c)).join('')}${past.length ? gdiv + past.map((c) => card(c)).join('') : ''}</div>`;
+const D1 = {
+  'il-e1': page(head({ num: null, att: null, next: null }) + tabs(null), `<div class="evgrid">${EV.slice(0, 3).map((c) => card(c, true)).join('')}</div>`, prep('sk') + assess + follow('sk')),
+  'il-e2': page(head({ num: 0, att: false, next: false }) + tabs(0), empty, assess + follow(0)),
+  'il-e3': page(head({ num: 1 }) + tabs(3), grid([[EV[1][0], '12', '11', LONG_EV, '12/11（木）19:00 · 丸の内', '', '', [['target', '投資家', 9], ['users', 'あなたの業界の人', 6]], 62, LONG_HOST, '']]), prep() + assess + follow(1)),
+  'il-e4': page(head({ num: 1 }) + tabs(3), grid(EV), prep() + assess + follow(3, 5)),
+  'il-e5': page(head({ num: 1 }) + tabs(3), `<div class="card il-fixh il-col" style="height:${ROW_H}px">${st('読み込めませんでした')}</div>`, prep('stale') + assess + follow('to')),
+  'il-e6': page(head({ num: 0, next: '—' }) + tabs(2), grid(EV.slice(1, 4)), prep('none') + assess + follow(2)),
+};
+Object.entries(D1).forEach(([id, h]) => { const el = document.getElementById(id); if (el) el.innerHTML = h; });
 }
 </script>
 </body>

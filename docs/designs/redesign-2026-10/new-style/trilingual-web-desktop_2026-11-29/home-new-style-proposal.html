@@ -11,6 +11,7 @@
 <script src="../../kit/ns.js?v=21"></script>
 <script src="../../kit/ns-check.js?v=36"></script>
 <link rel="stylesheet" href="../../kit/ns.css?v=106">
+<link rel="stylesheet" href="../../kit/ns-ext-il.css?v=1">
 </head>
 <body>
 <div class="doc">
@@ -110,6 +111,27 @@
       <li><b>首页放活动卡、「あなたの紹介カード」和「iOrbit に聞く」？</b>活动卡按顺序取：①有接下来的活动 → 「これからのイベント」；②没有 → 「過去のイベント」：在 Orbit 办过的已结束活动，参加过的排前面；没参加过的也可以出现。每张都标「終了」（封面降饱和 + 右上标记），卡底写「参加済み」或「未参加」。封面用活动页的真实封面图。下面画的是②（中日创业交流会第 2–4 回，数据和封面取自生产环境；第 2 回改成「未参加」演示没参加的样子）。（取代原先的交流图表和人脉构成：多数人联系人只有个位数，那两张卡几乎都是空的）这两张卡每个人都有内容。推荐：<b>放</b>。都读现有数据，不需要 AI 花费。</li>
     </ol>
   </div>
+
+  <div class="section-title"><h2>D1 · 秒开状态（2026-12-07 补画）</h2><span>规格表：docs/handoff/instant-load-2026-12/STATE-MATRIX.md §1。框架（问候 / 卡头 / 人脈を増やす / iOrbit 输入框）第一帧就是真的，只有数据槽画骨架。卡高全部固定：活动卡 261、今日やること 与 人脈を増やす 同排 263、紹介カード 262、iOrbit 262；条数变只换卡内内容</span></div>
+  <div class="lab">D1-H-1 · ③ 骨架（无快照 · 无旧内容）· KPI 4 格数字 / 柱 / 说明画骨架；活动 3 张封面 + 文字骨架；今日やること 3 行骨架 + 卡头「すべて」位 56×12；紹介カード 资料骨架；iOrbit 提案块骨架（可选块）</div>
+  <div class="m3 norail refined f1" id="d1hK" data-theme="light"></div>
+  <div class="lab">D1-H-2 · ① 0 条（老用户，今天没有要做的；没有接下来的活动 → 過去のイベント）· 今日やること 卡高不变（同排 人脈を増やす 撑开），一句话 + XS「タスクを見る」，卡头不出计数与「すべて」</div>
+  <div class="m3 norail refined f1" id="d1h0" data-theme="light"></div>
+  <div class="lab">D1-H-3 · ① 1 条 + 长名单行截断 · 今日やること 1 行顶对齐；D1b：活动只显示实有的接下来 1 场（2 场同理显示 2 张），不用已结束补满，卡头仍是「これからのイベント」，右侧留白（对标 Google / Apple 日历「次の予定」只列实有项）</div>
+  <div class="m3 norail refined f1" id="d1h1" data-theme="light"></div>
+  <div class="lab">D1-H-4 · ① 恰好 3 条 · 3 行填满，卡头只有计数 3、不出「すべて」（total = 3）</div>
+  <div class="m3 norail refined f1" id="d1h3" data-theme="light"></div>
+  <div class="lab">D1-H-5 · ① 4+ 条 · 3 行 + 卡头「すべて 7 ›」；计数 7；活动「すべて 12 ›」；中文长名截断</div>
+  <div class="m3 norail refined f1" id="d1h4" data-theme="light"></div>
+  <div class="lab">D1-H-6 · 出错（无旧内容）+ 可选块超时 · KPI「交流の記録」读不出 → 数字位「—」+ 说明行换「読み込めませんでした · 再試行」，格子不删；今日やること 槽内居中一句 + 再試行（卡高不变）；iOrbit 提案 1.5s 未到 → 槽内「読み込みに時間がかかっています」+ 再試行</div>
+  <div class="m3 norail refined f1" id="d1hE" data-theme="light"></div>
+  <div class="lab">D1-H-7 · 有旧内容时刷新失败 + 可选块失败 · 今日やること 保留上次 3 行，卡头右侧「更新できませんでした · 再試行」（不加行）；iOrbit 提案读不出 → 槽内一句 + 再試行</div>
+  <div class="m3 norail refined f1" id="d1hS" data-theme="light"></div>
+  <div class="section-title"><h2>D1 · V4 新用户首页的另一种排法（用户 2026-12-07 已定：采用方案 A）</h2><span>现行（上方 B1）= KPI 四格全 0 + 引导横条 + 今日やること 空 + 人脈を増やす + 紹介カード + iOrbit：一排空卡片。两案都由框架快照的「是否新用户」决定第一帧，不先画旧版再换</span></div>
+  <div class="lab">D1-H-8 · V4 方案 A（採用 · 用户 12-07 定）· 清单替代 KPI：KPI 位置 = 「はじめの 2 ステップ」两格（每格一个结果 + 动作），下一排 = 能参加的活动 + iOrbit 提案（按注册时的目標 · 供需 · 業界）。不放 0 的 KPI、空的今日やること、紹介カード（注册时刚写完，在設定）。两步做完或 × → 下次进入换常规首页</div>
+  <div class="m3 norail refined f1" id="d1hVA" data-theme="light"></div>
+  <div class="lab">D1-H-9 · V4 方案 B（不採用）· 单一主动作：一张主卡「最初の名刺をスキャン」（大按钮 + 手入力 / 交換用 QR）+ 右侧 紹介カード；下一排 = 能参加的活动（整宽）。プラン 入口等有了第 1 个人脈再以横条出现</div>
+  <div class="m3 norail refined f1" id="d1hVB" data-theme="light"></div>
 </div>
 
 <script>
@@ -208,6 +230,94 @@ document.querySelectorAll('[data-ctl="acc"] button').forEach(b => b.onclick = ()
   document.querySelectorAll('.m3').forEach(m => b.dataset.v ? m.dataset.acc = b.dataset.v : delete m.dataset.acc);
   b.parentElement.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
 });
+/* ===== D1 · 秒开状态（2026-12-07）：先用现行 homeHtml 画出真框架，再把数据槽换成骨架 / 状态（几何不变） ===== */
+const d1 = (id, o, fx) => { const el = document.getElementById(id); el.innerHTML = homeHtml(o); if (fx) fx(el); };
+const d1card = (el, t) => [...el.querySelectorAll('.card')].find((c) => c.querySelector('.ch b')?.textContent.trim() === t);
+const d1st = (msg, icon = '', btn = '再試行', cls = '') => `<div class="il-st ${cls}"><span>${msg}</span><span class="btn3 xs">${I('refresh')}${btn}</span></div>`;
+const d1more = (card, n) => { const a = card.querySelector('.ch > a'); if (!a) return; if (n === null) a.remove(); else a.innerHTML = `すべて ${n}${I('right')}`; };
+const d1cnt = (card, n) => { const c = card.querySelector('.ch .cnt3'); if (c) { if (n === null) c.remove(); else c.textContent = n; } };
+const d1fix = (card) => { card.style.height = '263px'; card.style.boxSizing = 'border-box'; }; /* 今日やること 与 人脈を増やす 同排固定 263（= 3 行时的高度） */
+const D1TODO = (t, tag, tk, memo, av, who, due, bad) => `<div class="crow cmp"><div class="nm"><span class="ckslot"><i class="ck"></i></span><div style="min-width:0"><b class="il-1l" title="${t}">${t}</b><div class="sub2"><span class="ptag ${tk}">${tag}</span><span class="mm">${memo}</span></div></div></div>${NS.meta(NS.av(av, ''), who, due, bad ? 'warn' : '')}</div>`;
+const LONG_JA = ['Alexandria Montgomery-Fitzgerald さんに提案書を送る', 'お礼', 'offer', 'Head of Strategic Partnerships · Global Innovation Partners', 'A', 'Alexandria Montgomery-Fitzgerald', '今日', 0];
+const LONG_ZH = ['深圳市前海国际创新创业孵化服务有限公司 · 王 建国さんに日程を送る', '約束', 'todo', '深圳市前海国际创新创业孵化服务有限公司 · 副总经理', '王', '王 建国', '明日', 0];
+const UPC = ['https://images.pexels.com/photos/31558042/pexels-photo-31558042.jpeg?auto=compress&cs=tinysrgb&w=800', '12', '6', '日中創業交流会 Vol.5', '12/6（土）18:30 · 勝どき'];
+const d1upcoming = (evc, [img, m, d, t, w], st = '参加予定') => { evc.classList.remove('past'); evc.querySelector('.cov').style.backgroundImage = `url('${img}')`; evc.querySelector('.dtc').innerHTML = `<small>${m}月</small><b>${d}</b>`; evc.querySelector('.endc')?.remove(); evc.querySelector('.eb > b').textContent = t; evc.querySelector('.eb > span').textContent = w; evc.querySelector('.ef').innerHTML = `<span>日中创新创业协会</span><span class="ok3">${st}</span>`; };
+const d1evTitle = (card, t) => { card.querySelector('.ch b').textContent = t; const note = card.querySelector('.ch > span[style]'); if (note) note.remove(); };
+
+/* D1-H-1 ③ 骨架 */
+d1('d1hK', {}, (el) => {
+  el.querySelectorAll('.kpi').forEach((k) => { k.querySelectorAll('.v, .dl, .note').forEach((x) => x.classList.add('il-tx')); k.querySelector('.spark')?.classList.add('il-img'); });
+  const ev = d1card(el, '過去のイベント'); ev.querySelector('.ch > span[style]')?.classList.add('il-tx'); ev.querySelector('.ch > a').outerHTML = '<span class="il-more-bone"></span>';
+  ev.querySelectorAll('.cov').forEach((c) => c.classList.add('il-img')); ev.querySelectorAll('.eb').forEach((c) => c.classList.add('il-tx'));
+  const td = d1card(el, '今日やること'); td.querySelector('.cnt3').outerHTML = '<span class="bone" style="display:inline-block;width:18px;height:18px;border-radius:5px"></span>'; td.querySelector('.ch > a').outerHTML = '<span class="il-more-bone"></span>'; td.querySelector('.lbody').classList.add('il-tx');
+  const me = d1card(el, 'あなたの紹介カード'); me.querySelectorAll('.me, .mekv').forEach((x) => x.classList.add('il-tx'));
+  const io = el.querySelector('.io-card'); io.querySelector('.nudge').classList.add('il-tx'); io.querySelector('.nudge .th')?.classList.add('il-img');
+});
+/* D1-H-2 ① 0 条 */
+d1('d1h0', {}, (el) => {
+  const td = d1card(el, '今日やること'); d1fix(td); d1cnt(td, null); d1more(td, null);
+  td.querySelector('.lbody').outerHTML = `<div class="few">${I('task')}<span>今日やることはありません</span><span class="sp"></span><span class="btn3 xs" style="flex:none">タスクを見る</span></div>`;
+});
+/* D1-H-3 ① 1 条 + 长名 */
+d1('d1h1', {}, (el) => {
+  const td = d1card(el, '今日やること'); d1fix(td); d1cnt(td, 1); d1more(td, null); td.querySelector('.lbody').innerHTML = D1TODO(...LONG_JA);
+  /* D1b：只显示实有的接下来 1 场，不用已结束补满；卡头不改（これからのイベント），total = 1 不出すべて；卡高 = 封面卡高（画前已知） */
+  const ev = d1card(el, '過去のイベント'); d1evTitle(ev, 'これからのイベント'); d1more(ev, null); const evs = ev.querySelectorAll('.evc'); d1upcoming(evs[0], UPC); evs[1].remove(); evs[2].remove();
+});
+/* D1-H-4 ① 恰好 3 条 */
+d1('d1h3', {}, (el) => {
+  const td = d1card(el, '今日やること'); d1cnt(td, 3); d1more(td, null);
+  const ev = d1card(el, '過去のイベント'); d1evTitle(ev, 'これからのイベント'); d1more(ev, null);
+  const evs = ev.querySelectorAll('.evc');
+  d1upcoming(evs[0], UPC); d1upcoming(evs[1], ['https://images.pexels.com/photos/19020778/pexels-photo-19020778.jpeg?auto=compress&cs=tinysrgb&w=800', '12', '11', 'CFO Night Tokyo vol.19', '12/11（木）19:00 · 丸の内'], '申込前');
+  d1upcoming(evs[2], ['https://images.pexels.com/photos/29241211/pexels-photo-29241211.jpeg?auto=compress&cs=tinysrgb&w=800', '12', '20', '第6回 中日创业交流会', '12/20（土）18:30 · 勝どき'], '申込前');
+});
+/* D1-H-5 ① 4+ 条 */
+d1('d1h4', {}, (el) => {
+  const td = d1card(el, '今日やること'); d1cnt(td, 7); d1more(td, 7);
+  const rows = td.querySelectorAll('.crow'); rows[2].outerHTML = D1TODO(...LONG_ZH);
+  const ev = d1card(el, '過去のイベント'); d1more(ev, 12);
+});
+/* D1-H-6 出错（无旧内容）+ 可选块超时 */
+d1('d1hE', {}, (el) => {
+  const k = el.querySelectorAll('.kpi')[3]; k.querySelector('.v').innerHTML = '<b>—</b>'; k.querySelector('.dl').style.visibility = 'hidden'; k.querySelector('.note').style.visibility = 'hidden';
+  /* 柱图位（8 + 22）换成「一句 + XS 再試行」（6 + 24），格高 170 不变 */
+  k.querySelector('.spark').outerHTML = `<div class="il-st l" style="margin-top:6px;height:24px;min-height:0">読み込めませんでした<span class="btn3 xs">${I('refresh')}再試行</span></div>`;
+  const td = d1card(el, '今日やること'); d1fix(td); d1cnt(td, null); d1more(td, null); td.classList.add('il-slot'); td.querySelector('.lbody').outerHTML = d1st('読み込めませんでした');
+  const io = el.querySelector('.io-card'); io.classList.add('il-slot'); io.querySelector('.nudge').outerHTML = d1st('読み込みに時間がかかっています', 'clock');
+});
+/* D1-H-7 有旧内容刷新失败 + 可选块失败 */
+d1('d1hS', {}, (el) => {
+  const td = d1card(el, '今日やること'); td.querySelector('.ch > a').outerHTML = `<span class="il-stale">更新できませんでした<span class="btn3 xs">${I('refresh')}再試行</span></span>`;
+  const io = el.querySelector('.io-card'); io.classList.add('il-slot'); io.querySelector('.nudge').outerHTML = d1st('読み込めませんでした');
+});
+/* D1-H-8 V4 方案 A（推荐）：清单替代 KPI */
+d1('d1hVA', { fresh: 1 }, (el) => {
+  el.querySelector('.kpis').outerHTML = `<div class="card">
+    <div class="ch"><b>はじめの 2 ステップ</b><span style="font-size:12px;color:var(--ink-2)">0 / 2 完了</span><span class="sp"></span><span class="ib3 xs" title="閉じる">${I('x')}</span></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+      <div class="ad" style="box-shadow:0 0 0 1px var(--line);padding:14px 12px"><span class="ill meishi"><i></i></span><div class="m"><b>① 人脈に 1 人目を追加</b><span>名刺 · 交流の記録 · QR</span></div><span class="btn3 xs" style="flex:none">交換用 QR</span><span class="btn3 xs p" style="flex:none">${I('scan')}名刺をスキャン</span></div>
+      <div class="ad" style="box-shadow:0 0 0 1px var(--line);padding:14px 12px"><span class="ai">${I('flag')}</span><div class="m"><b>② プランを作る</b><span>目標 · 会う人 · 順番</span></div><span class="btn3 xs p" style="flex:none">プランを作る</span></div>
+    </div></div>`;
+  el.querySelector('.card.hov[style*="margin-top:14px"]')?.remove(); // 引导横条并进清单
+  const grid = el.querySelector('.grid'); const ev = d1card(el, '過去のイベント'); const io = el.querySelector('.io-card');
+  d1evTitle(ev, 'これからのイベント'); d1more(ev, 9); const evs = ev.querySelectorAll('.evc');
+  d1upcoming(evs[0], UPC, '申込前'); d1upcoming(evs[1], ['https://images.pexels.com/photos/19020778/pexels-photo-19020778.jpeg?auto=compress&cs=tinysrgb&w=800', '12', '11', 'CFO Night Tokyo vol.19', '12/11（木）19:00 · 丸の内'], '申込前'); d1upcoming(evs[2], ['https://images.pexels.com/photos/29241211/pexels-photo-29241211.jpeg?auto=compress&cs=tinysrgb&w=800', '12', '20', '第6回 中日创业交流会', '12/20（土）18:30 · 勝どき'], '申込前');
+  grid.innerHTML = `<div class="col">${ev.outerHTML}</div><div class="col">${io.outerHTML}</div>`;
+});
+/* D1-H-9 V4 方案 B：单一主动作 */
+d1('d1hVB', { fresh: 1 }, (el) => {
+  el.querySelector('.card.hov[style*="margin-top:14px"]')?.remove();
+  const me = d1card(el, 'あなたの紹介カード'); const ev = d1card(el, '過去のイベント');
+  d1evTitle(ev, 'これからのイベント'); d1more(ev, 9); const evs = ev.querySelectorAll('.evc'); d1upcoming(evs[0], UPC, '申込前'); d1upcoming(evs[1], ['https://images.pexels.com/photos/19020778/pexels-photo-19020778.jpeg?auto=compress&cs=tinysrgb&w=800', '12', '11', 'CFO Night Tokyo vol.19', '12/11（木）19:00 · 丸の内'], '申込前'); d1upcoming(evs[2], ['https://images.pexels.com/photos/29241211/pexels-photo-29241211.jpeg?auto=compress&cs=tinysrgb&w=800', '12', '20', '第6回 中日创业交流会', '12/20（土）18:30 · 勝どき'], '申込前');
+  el.querySelector('.kpis').outerHTML = `<div class="grid" style="margin-top:0"><div class="col"><div class="card" style="height:262px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:14px;padding:28px 32px">
+      <span class="ill meishi"><i></i></span>
+      <div class="ad" style="padding:0;margin:0"><div class="m"><b>最初の名刺をスキャン</b><span>撮るだけで連絡先に。複数枚まとめても OK</span></div></div>
+      <div style="display:flex;gap:10px"><span class="btn3 p">${I('scan')}名刺をスキャン</span><span class="btn3">${I('pen')}手入力</span><span class="btn3">交換用 QR</span></div></div></div>
+    <div class="col">${me.outerHTML}</div></div>`;
+  el.querySelector('section.main3 > .grid:last-child').innerHTML = `<div class="col" style="grid-column:1 / -1">${ev.outerHTML}</div>`;
+});
+
 }
 </script>
 </body>

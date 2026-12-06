@@ -127,7 +127,7 @@ const BARS1 = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 100], BARS3 = [0, 0, 0, 0, 0, 0,
 const EMPTY = `<div class="il-slot" style="height:305px;justify-content:center"><div class="mw-empty"><span class="mw-ic">${I('users')}</span><b>まだ誰もいません</b></div></div>`;
 BOARDS.push(
   ['D1-N-1 · ③ 骨架（框架快照：≥10 人）', '框架·真 = 壳层、页名、主卡标签「全員」与轴、加人 4 个入口、搜索 + 絞り込み；数据槽 = 主数字 / 涨跌 / 12 柱 / 関係の強さ 段（F，65 高槽）/ 名单。名单是列尾：骨架行 61 高铺到首屏底（844 − 名单 y 531 ≈ 5 行），不多画。<10 人版见 D1-N-8', pageM({ h: 'bone', many: true, stk: 'bone', list: listM(SKR.repeat(5)) })],
-  ['D1-N-2 · ① 0 人（不再换 em0 版面）', '改 12-01 画板 5：0 人时主卡、搜索 + 絞り込み、解锁进度卡位置都不变（主卡写 0 人、12 根空柱）；只在名单卡里出「まだ誰もいません」。第一个人加进来后行出现在同一位置', pageM({ h: { n: 0, up: 0, bars: Array(12).fill(0) }, many: false, unl: 0, list: listM(EMPTY.replace('height:305px', 'height:183px')) })],
+  ['D1-N-2 · ① 0 人（快照已知 0 · 沿用画板 5）', 'D1b 协调者裁定：不推翻 12-01 画板 5。有快照时画之前就知道是 0，第一帧直接画画板 5 的版面（主卡、搜索 + 絞り込み 不画，名单卡一句「まだ誰もいません」），不会跳；只有「真正未知」骨架（D1-N-1 / D1-N-8）之后读到 0 才换到这个版面，属少见路径，接受', net0()],
   ['D1-N-3 · ① 1 人', '框架快照 <10 人：主卡无関係の強さ段 + 解锁进度卡（あと 9 人）；名单 1 行（列尾，自身变矮，下方无元素）', pageM({ h: { n: 1, up: 1, bars: BARS1 }, many: false, unl: 1, list: listM(row(P[0])) })],
   ['D1-N-4 · ① 3 人（长名单行截断）', '名字 + 会社 · 役职同一行，超出末尾「…」；第二行要点一句同样截断（完整文字进 aria-label）', pageM({ h: { n: 3, up: 3, bars: BARS3 }, many: false, unl: 3, list: listM(row(P[0]) + rowL(LONGM) + row(P[2])) })],
   ['D1-N-5 · ① 4+（286 人 · 新着 · 滑到底加载）', '名单顶「新着 3 件」浮条 = 覆盖层（不占行，点了才插入并滚到顶）；滑到底自动加载下一批 = 2 行骨架（旧行全保留）；不放页码', pageM({ h: { n: 286, up: 24, bars: BARSM }, many: true, stk: 'ok', list: listM(rowL(LONGM) + P.slice(1).map(row).join('') + SK + SK, 3) })],

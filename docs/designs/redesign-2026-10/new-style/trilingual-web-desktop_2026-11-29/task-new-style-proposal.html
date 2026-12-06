@@ -11,6 +11,8 @@
 <script src="../../kit/ns.js?v=21"></script>
 <script src="../../kit/ns-check.js?v=36"></script>
 <link rel="stylesheet" href="../../kit/ns.css?v=106">
+<link rel="stylesheet" href="../../kit/ns-ext-task.css?v=tk4e">
+<link rel="stylesheet" href="../../kit/ns-ext-il.css?v=1">
 </head>
 <body>
 <div class="doc">
@@ -40,6 +42,30 @@
   <div style="height:18px"></div>
   <div class="lab n">タスク · To-do · 深色（B+）</div>
   <div class="m3 norail refined dkB dkB2 f1" id="tD" data-theme="dark"></div>
+
+  <div style="height:28px"></div>
+  <div class="section-title"><h2>D1 · 秒开状态（2026-12-07 补画）</h2><span>タスク · To-do · 电脑 1440 · 状态×几何表见 STATE-MATRIX「タスク」</span></div>
+  <div class="lab">D1-T-1 · 骨架（③ 真正未知，唯一用固定高的情形）· 框架真；列表卡固定 619 高、骨架行铺满；次の一手 固定 289；判断待ち 按框架快照「&gt;0」预留 3 条 438</div>
+  <div class="m3 norail refined f1" id="d1t1" data-theme="light"></div>
+  <div style="height:18px"></div>
+  <div class="lab">D1-T-2 · ① 0 件 · D1b：已知数据 → 列表卡高随内容（QuickAdd + 3 行サンプル + 一句），无分页条；次の一手 退回「最初の名刺をスキャン」（槽高 289 不变，顶对齐）；判断待ち 快照=0 → 一行</div>
+  <div class="m3 norail refined f1" id="d1t2" data-theme="light"></div>
+  <div style="height:18px"></div>
+  <div class="lab">D1-T-3 · ① 1 件 · D1b：列表卡高随内容 + 现行卡底一句（fewfoot），只有 1 页不画分页条；判断待ち 1 条（槽高 438 不变，下方留白）</div>
+  <div class="m3 norail refined f1" id="d1t3" data-theme="light"></div>
+  <div style="height:18px"></div>
+  <div class="lab">D1-T-4 · ① 3 件（少量）· D1b：列表卡高随内容 + 卡底一句，无分页条；判断待ち 恰好 3 条，不出「すべて」</div>
+  <div class="m3 norail refined f1" id="d1t4" data-theme="light"></div>
+  <div style="height:18px"></div>
+  <div class="lab">D1-T-5 · ① 4+ · 列表 10 行（第 1 行长名单行截断）+ 分页 1–10 / 128；页签计数 99+；实时新增 = 卡顶浮条「新着 2 件」（覆盖层，点了才插入）；判断待ち 3 条 + すべて 7</div>
+  <div class="m3 norail refined f1" id="d1t5" data-theme="light"></div>
+  <div style="height:18px"></div>
+  <div class="lab">D1-T-6 · 出错 + 超时（无旧内容）· 页头数字「—」+ 再試行（同高）；列表槽内一句 + 再試行（卡高 619 不变）；次の一手 1.5s 超时一句；判断待ち 读不出一句（槽高 438）</div>
+  <div class="m3 norail refined f1" id="d1t6" data-theme="light"></div>
+  <div style="height:18px"></div>
+  <div class="lab">D1-T-7 · 有旧内容刷新失败 + 快照说有、数据说没有 · 列表旧行保留，分页条右侧「更新できませんでした · 再試行」；次の一手 卡头同写法；判断待ち 快照 &gt;0 但读回 0 → 卡保留到下次导航，槽内「判断待ちはありません」</div>
+  <div class="m3 norail refined f1" id="d1t7" data-theme="light"></div>
+  <div style="height:18px"></div>
 </div>
 <script>
 {
@@ -103,6 +129,69 @@ const build = (fresh) => side + `
 const render = (fresh) => { document.getElementById('tL').innerHTML = build(fresh); document.getElementById('tD').innerHTML = build(fresh); };
 render(false);
 document.querySelectorAll('[data-ctl="fresh"] button').forEach(b => b.onclick = () => { render(!!b.dataset.v); b.parentElement.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); });
+/* ===== D1 · 秒开状态（2026-12-07 补画）：タスク To-do · 电脑 ===== */
+{
+const BN = (w, h = 12, r = '') => `<span class="bone il-in" style="width:${w};height:${h}px${r ? `;border-radius:${r}` : ''}"></span>`;
+const ST = (t, btn = 1) => `<div class="il-st"><span>${t}</span>${btn ? '<span class="btn3 xs">再試行</span>' : ''}</div>`;
+const STALE = `<span class="il-stale">${I('refresh')}更新できませんでした<span class="btn3 xs">再試行</span></span>`;
+const HDR = (h = {}) => `<div class="phd"><div class="r1"><h2>タスク</h2><span class="sp"></span></div><div class="r2"><div class="hm"><b class="num">${h.n ?? 3}</b><span class="u">件 今日</span>${String(h.p).includes('bone') ? h.p : `<span class="pill ${h.pf ? 'flat' : 'up'}">${h.p ?? '<em class="ar">↑</em> 5 完了 今週'}</span>`}</div>
+  <div class="ctx"><span class="lb">期限</span><span>${h.c ?? '<em>1 件 期限超過</em> · 今日中 1 件'}</span>${h.cx ?? ''}</div></div></div>`;
+const H_SK = { n: BN('16px', 14), p: BN('84px', 20, '10px'), pf: 1, c: BN('160px') };
+const H_ERR = { n: '—', p: '完了 — 今週', pf: 1, c: '読み込めませんでした', cx: '<span class="btn3 xs">再試行</span>' };
+const TABS = (cnt) => `<div class="ptabs"><span class="seg3"><span>カレンダー</span><span class="on">To-do ${String(cnt).includes('bone') ? cnt : `<i>${cnt}</i>`}</span><span>プラン</span><span>メモ</span></span><span class="sp"></span><div class="tb"><span class="lsrch">${I('search')}タスクを検索<kbd>/</kbd></span><span class="sp"></span><span class="srcs"><span>種類：すべて${I('down')}</span></span><span class="fbtn">${I('down')}期限順</span><span class="fbtn">${I('sliders')}絞り込み</span></div></div>`;
+const QADD = `<div class="qadd"><span class="ckslot"><i class="ck">${I('plus')}</i></span><span class="ph">タスクを追加</span><kbd>N</kbd></div>`;
+/* 主列表卡（B）：卡高固定 619 = 表头 32 + 行区 520 + 分页条 57；分页条常驻 */
+const PG = (cnt, pages, extra = '') => `<div class="pager"><span class="pcnt">${cnt}</span><span class="ppg">表示 <span class="sel">10 件 ${I('down')}</span></span><span class="sp"></span>${extra}${pages}</div>`;
+const PGS = (list, on = 1) => `<span class="pg"><span class="nav">${I('left')}</span>${list.map((p) => p === '…' ? '<span>…</span>' : `<span class="${p === on ? 'on' : ''}">${p}</span>`).join('')}<span class="nav">${I('right')}</span></span>`;
+/* D1b：已知数据（快照 / 旧内容）→ 卡高随内容（现行写法）；只有 1 页时不画分页条，少量时卡底用现行 fewfoot 一句 */
+const FEW = `<div class="fewfoot">${I('card')}<span>名刺を交換したり、イベントで会ったりすると、お礼やフォローがここに自動で並びます。</span><span class="sp"></span><span class="btn3 p">名刺をスキャン</span></div>`;
+const LISTK = (body, foot = '') => `<div class="card listcard"><div class="thead"><span>タスク</span><span>ポイント</span><span>関連 · 期限</span><span></span></div><div class="lbody">${body}</div>${foot}</div>`;
+const LIST = (body, pager, over = '') => `<div class="card listcard il-fixh il-anchor" style="height:619px">${over}<div class="thead"><span>タスク</span><span>ポイント</span><span>関連 · 期限</span><span></span></div><div class="lbody scroll">${body}</div>${pager}</div>`;
+const SKROW = (w) => `<div class="crow trow2"><div class="nm"><span class="ckslot">${BN('18px', 18, '50%')}</span><div style="min-width:0;display:grid;gap:8px">${BN(w, 14)}${BN('72px')}</div></div><div class="pt">${BN('40px', 20, '10px')}${BN('120px')}</div><span>${BN('96px')}</span><span class="act"></span></div>`;
+const LONG = ['株式会社グローバルイノベーションパートナーズ 事業開発本部 シニアマネージャー 田中 一郎さんにお礼を送る', '人脈のフォロー', 'お礼', 'offer', '11/28 の交流会で名刺交換', [NS.av('田', 'mc2'), '田中 一郎'], '12/2', 0];
+const ROW = (r) => trow2([`<span class="il-1l" title="${r[0]}">${r[0]}</span>`, ...r.slice(1)]);
+/* 次の一手（F · 永不空）：卡高固定 289 = 有草稿时的高度；退回的下一步（无草稿）顶对齐 */
+const NM = (mode) => {
+  const head = (r = '') => `<div class="ch"><b>次の一手</b><span class="sp"></span>${r}</div>`;
+  const pg = `<span class="pg2">1 / 3<span class="ib3">${I('right')}</span></span>`;
+  const body = mode === 'sk' ? head(BN('40px')) + `<div style="display:grid;gap:12px">${BN('70%', 18)}${BN('85%')}${BN('100%', 89, '10px')}<div class="acts">${BN('124px', 36, '10px')}${BN('64px', 36, '10px')}${BN('64px', 36, '10px')}</div></div>`
+    : mode === 'fresh' ? head() + `<div class="tt">最初の名刺をスキャンする</div><div class="rsn">${I('card')}まだ人脈が 0 人です。撮るだけで連絡先になります</div><div class="acts"><span class="btnP">${I('scan')}名刺をスキャン</span><span class="btnS">あとで</span></div>`
+    : mode === 'slow' ? head() + ST('読み込みに時間がかかっています')
+    : mode === 'err' ? head() + ST('読み込めませんでした')
+    : head(mode === 'stale' ? STALE : pg) + `<div class="tt">伊藤 直子さんにお礼を送る</div><div class="rsn">${I('msg')}3 日前の面談で「製造業の販路を探している」と話していた</div><div class="draft"><b>件名：先日はありがとうございました</b>伊藤さん、先日は面談のお時間をいただきありがとうございました。お話にあった製造業の販路について…</div><div class="acts"><span class="btnP">${I('pen')}下書きを開く</span><span class="btnS">あとで</span><span class="btnS">${I('check')}完了</span></div>`;
+  return `<div class="card nm2 il-fixh${mode === 'slow' || mode === 'err' ? ' il-col' : ''}" style="height:289px">${body}</div>`;
+};
+/* 判断待ち（E + A）：框架快照「判断待ち >0」→ 卡高固定 438（= 3 条）；=0 → 一行卡 */
+const DECS = [
+  ['sparkle', 'iOrbit の提案', '松井さんに伊藤さんを紹介する', '共通の関心：製造業の販路', 'タスクにする', '見送る'],
+  ['flag', 'プランの確認', '高橋さんを「VC・投資家」に入れる', 'Step 3 の候補', '入れる', '違う'],
+  ['msg', '1日1問', '鈴木さんの役職は？', '名刺に役職がありません', '答える', 'あとで'],
+];
+const decRow = ([i, src, b, p, y, n]) => `<div class="dec"><span class="src">${I(i)}${src}</span><b>${b}</b><p>${p}</p><div class="acts"><span class="btn3 p">${y}</span><span class="btn3">${n}</span></div></div>`;
+const decSk = `<div class="dec" style="display:grid;gap:8px">${BN('96px')}${BN('80%', 14)}${BN('50%')}<div class="acts">${BN('80px', 24, '6px')}${BN('56px', 24, '6px')}</div></div>`;
+const DEC = (mode, n = 3, total = n) => {
+  if (mode === 'line') return `<div class="card"><div class="ch"><b>あなたの判断待ち</b></div><div class="none">${I('check')}判断待ちはありません</div></div>`;
+  const cnt = mode === 'sk' ? BN('22px', 16, '8px') : (mode === 'rows' || mode === 'stale') ? `<span class="cnt3">${total > 99 ? '99+' : total}</span>` : '';
+  const right = mode === 'sk' ? '<span class="il-more-bone"></span>' : mode === 'stale' ? STALE : (mode === 'rows' && total > 3) ? `<a>すべて ${total > 999 ? '999+' : total}${I('right')}</a>` : '';
+  const body = mode === 'sk' ? decSk.repeat(3) : mode === 'none' ? ST(`${I('check')}判断待ちはありません`, 0) : mode === 'err' ? ST('読み込めませんでした') : DECS.slice(0, Math.min(n, 3)).map(decRow).join('');
+  return `<div class="card il-fixh${['none', 'err'].includes(mode) ? ' il-col' : ''}" style="height:438px"><div class="ch"><b>あなたの判断待ち</b>${cnt}<span class="sp"></span>${right}</div>${body}</div>`;
+};
+const NEW = `<span class="il-new">新着 2 件</span>`;
+const D1PAGE = (o) => side + `<section class="main3" style="--rcol:380px">${HDR(o.h)}${TABS(o.cnt)}<div class="grid wide-r"><div class="col">${o.list}</div><div class="col">${o.right}</div></div></section>`;
+const GHOST = [['高橋さんにお礼メールを送る', '名刺を登録したあとに', 'お礼', 'plain'], ['SaaS Summit の参加登録', 'イベントを評価したあとに', '申込', 'plain'], ['渡辺さんと定期フォロー', '面談メモから', 'プラン', 'goal']];
+const D1 = {
+  d1t1: D1PAGE({ h: H_SK, cnt: BN('22px', 16, '8px'), list: LIST(QADD + ['62%', '48%', '56%', '40%', '66%', '52%', '44%', '58%'].map(SKROW).join(''), PG(BN('64px'), PGS([1]))), right: NM('sk') + DEC('sk') }),
+  d1t2: D1PAGE({ h: { n: 0, p: '完了 0 今週', pf: 1, c: '期限切れはありません' }, cnt: 0,
+    list: LISTK(QADD + GHOST.map(([t, f, g, k]) => `<div class="tk2-gh"><span class="ck"></span><div class="m"><b>${t}</b><span>${f}</span></div><span class="ptag ${k}">${g}</span><span class="sm">サンプル</span></div>`).join('') + `<p class="tk2-ghn">名刺の登録・面談メモ・イベントから「次にやること」が届きます。追加するかどうかは、毎回あなたが決めます。</p>`),
+    right: NM('fresh') + DEC('line') }),
+  d1t3: D1PAGE({ h: { n: 1, p: '完了 0 今週', pf: 1, c: '期限切れはありません' }, cnt: 1, list: LISTK(QADD + ROW(TASKS[1]), FEW), right: NM('draft') + DEC('rows', 1) }),
+  d1t4: D1PAGE({ h: { n: 2, c: '今日中 2 件' }, cnt: 3, list: LISTK(QADD + TASKS.slice(1, 4).map(ROW).join(''), FEW), right: NM('draft') + DEC('rows', 3) }),
+  d1t5: D1PAGE({ h: { n: 12 }, cnt: '99+', list: LIST(QADD + [LONG, ...TASKS.slice(0, 9)].map(ROW).join(''), PG('<b class="num">1–10</b> / 128 件', PGS([1, 2, 3, '…', 13])), NEW), right: NM('draft') + DEC('rows', 3, 7) }),
+  d1t6: D1PAGE({ h: H_ERR, cnt: '—', list: LIST(QADD + ST('読み込めませんでした'), PG('<b class="num">—</b> 件', PGS([1]))), right: NM('slow') + DEC('err') }),
+  d1t7: D1PAGE({ h: {}, cnt: 5, list: LIST(QADD + TASKS.map(ROW).join(''), PG('<b class="num">1–10</b> / 12 件', PGS([1, 2]), `<span class="il-stale">${I('refresh')}更新できませんでした<span class="btn3 xs">再試行</span></span>`)), right: NM('stale') + DEC('none') }),
+};
+Object.entries(D1).forEach(([id, h]) => { const el = document.getElementById(id); if (el) el.innerHTML = h; });
+}
 }
 </script>
 </body>

@@ -13,6 +13,7 @@
 <link rel="stylesheet" href="../../kit/ns.css?v=106">
 <link rel="stylesheet" href="../../kit/ns-mobile.css?v=92">
 <link rel="stylesheet" href="../../kit/ns-mobile-ext-mwi.css?v=3">
+<link rel="stylesheet" href="../../kit/ns-ext-il.css?v=1">
 <style>
   .doc { min-width: 980px; }
   .toc { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; margin: 0 0 18px; }
@@ -256,6 +257,257 @@ const render = () => {
   document.getElementById('toc').innerHTML = BOARDS.map(([t], i) => `<a href="#b${i + 1}">${i + 1} ${t}</a>`).join('');
 };
 render();
+}
+</script>
+<!-- ===== 12-05 补画 · iOrbit 新しい会話（欢迎态）：建议叠放收起 / 点开展开（画板 13–18，只追加在末尾）===== -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;600&amp;display=block">
+<link rel="stylesheet" href="../../kit/ns-ext-iost.css?v=1">
+<style>
+  /* 手机欢迎态：问候 + 叠放贴在输入条上方（拇指区），与会話中输入条同一位置，发问后版面不跳 */
+  html .m3.mw .mw-v.iom { min-height: 800px; box-sizing: border-box; grid-template-rows: auto auto auto auto 1fr; }
+  html .m3.mw .iom .iom-b { align-self: end; display: grid; gap: 12px; }
+  html .m3.mw .iom .iom-h { padding: 0 14px; font-size: 18px; line-height: 24px; font-weight: 600; color: var(--ink); }
+  .brd[data-lang="zh"] .m3, .brd[data-lang="zh"] .m3 * { font-family: Inter, "Noto Sans SC", sans-serif; }
+</style>
+<script src="../../kit/ns-iost.js?v=1"></script>
+<script>
+/* 12-05 补画 · 画板 13–18：接在原 BOARDS（1–12）后面追加，不改前面的序号 */
+{
+const I = (n) => ic(n);
+const TX = {
+  ja: { tab: ['ホーム', '人脈', 'iOrbit', 'イベント', 'タスク'], sub: '今月 18 回 · あと 82 回', nc: '新しい会話', hello: '佐藤さん、何をお手伝いしましょう？', ph: '質問・依頼を入力', ask: '質問する', fold: 'たたむ',
+    sug: [['users', '今、誰に連絡すべき？', '要フォロー 3 人'], ['task', '関係の次の行動を整理して', '未完了のタスク 5 件'], ['ticket', '参加する価値があるイベントは？', 'これから 2 件'], ['flag', '新しいプランを考えたい', '']] },
+  zh: { tab: ['首页', '人脉', 'iOrbit', '活动', '任务'], sub: '本月 18 次 · 还剩 82 次', nc: '新对话', hello: '佐藤，需要我帮你做什么？', ph: '输入问题或请求', ask: '提问', fold: '收起',
+    sug: [['users', '现在该联系谁？', '待跟进 3 人'], ['task', '帮我理清各段关系的下一步', '未完成任务 5 件'], ['ticket', '哪些活动值得参加？', '即将举行 2 场'], ['flag', '想做一个新计划', '']] },
+  en: { tab: ['Home', 'Network', 'iOrbit', 'Events', 'Tasks'], sub: '18 this month · 82 left', nc: 'New chat', hello: 'Sato, what can I help with?', ph: 'Type a question or request', ask: 'Ask', fold: 'Collapse',
+    sug: [['users', 'Who should I contact now?', '3 to follow up'], ['task', 'Sort out my next steps with people', '5 open tasks'], ['ticket', 'Which events are worth attending?', '2 upcoming'], ['flag', 'Help me make a new plan', '']] },
+};
+const SB = `<div class="mw-sb"><span>9:41</span><i></i></div>`;
+const SHELL = `<div class="mw-shell"><span class="lg">O</span><span class="sp"></span><span class="ib3">${I('search')}</span><span class="ib3">${I('inbox')}<span class="dot"></span></span><span class="avM xs self">佐</span></div>`;
+const TAB = (x) => `<nav class="mw-tab">${['home', 'users', 'sparkle', 'calendar', 'task'].map((i, k) => `<a class="${i === 'sparkle' ? 'on' : ''}">${I(i)}${x.tab[k]}</a>`).join('')}</nav>`;
+const stack = (x, n, open) => {
+  const s = x.sug.slice(0, n);
+  if (!s.length) return '';
+  const card = ([i, t, d], k) => `<div class="sc${d ? '' : ' s0'}${k === 0 ? ' t0' : ' k' + Math.min(k, 3)}" role="button" tabindex="0"><span class="ic">${I(i)}</span><span class="tx"><b>${t}</b>${d ? `<span>${d}</span>` : ''}</span><span class="r">${k === 0 && n > 1 && !open ? `+${n - 1}${I('down')}` : I('right')}</span></div>`;
+  const cls = n === 1 ? 'iost one' : open ? 'iost exp' : `iost col n${Math.min(n, 3)}`;
+  return `<div class="${cls} pg" data-n="${n}">${n > 1 ? `<div class="hd"><span class="btn3 xs" data-fold>${x.fold}${I('down')}</span></div>` : ''}${s.map(card).join('')}</div>`;
+};
+const welcome = (lang, n, open) => { const x = TX[lang]; return SB + `<div class="mw-v iom">
+  ${SHELL}
+  <div class="mw-top"><h2>iOrbit</h2></div>
+  <div class="mw-sub">${x.sub}</div>
+  <div class="mw-nav"><div class="t"><b>${x.nc}</b></div><span class="ib3">${I('list')}</span></div>
+  <div class="iom-b"><div class="iom-h">${x.hello}</div>${stack(x, n, open)}</div>
+</div>
+<div class="mw-dock"><div class="mw-cmp"><span class="ib3">${I('plus')}</span><span class="ta">${x.ph}</span><span class="ib3">${I('mic')}</span><span class="btn3 p snd" aria-label="${x.ask}">${I('send')}</span></div></div>` + TAB(x); };
+
+const NEW = [
+  ['iOrbit · 新しい会話 · 收起（12-05 改）· 可点', '入口：底部「iOrbit」，或会話中上下文行的 ＋。取代画板 8「新しい会話」。首屏只剩：页名 + 一行用量摘要 + 上下文行（新しい会話 + 「会話」列表图标）+ 问候 + 建议叠放 + 底部输入条。删掉 / 收起：用量大卡 → 页名下一行摘要（同 6.x-30、画板 11）；上下文行副标题删；问候下介绍句删；输入框从问候卡里移到底部悬浮输入条（与会話中同一位置，发问后不跳；对标 ChatGPT / Claude 手机版）；4 行建议 → 叠放（露 1 张 + 2 条边，右侧 +3 ⌄）；「iOrbit ができること」四格删；「会話」卡（ピン留め / 今日）删，历史从上下文行「会話」图标进整页（画板 9）。问候 + 叠放贴在输入条上方（拇指区）。点叠放展开，点「たたむ」/ 叠放外收起（本画板可点）', 'ja', 4, false, 1],
+  ['iOrbit · 新しい会話 · 展开', '点叠放任意处后：列表上方右侧「たたむ」XS；4 张整卡可点（右侧 ›），点了直接发问进会話中。容器贴底往上长，问候跟着上移，输入条和底栏不动。动效（12-05 定，先上简单版）：展开 = 容器高度 200ms 长开 + 第 2 张起淡入（opacity 0→1，200ms，cubic-bezier(.2,0,0,1)）；收起 = 反向。分步滑出版（电脑稿画板 5–12 说明）留到发布后动效讨论再定', 'ja', 4, true, 0],
+  ['iOrbit · 新しい会話 · 只有 1 张', '只有一张满足条件时（例如只有「要フォロー」）：不叠、不展开，就是一张可点的卡，右侧 ›', 'ja', 1, false, 0],
+  ['iOrbit · 新しい会話 · 没有建议', '四种建议都不满足条件（没有要フォロー、没有未完了タスク、没有今后的活动、已有プラン），或计数读不到：叠放整块不画，只剩问候 + 输入条', 'ja', 0, false, 0],
+  ['iOrbit · 新しい会話 · 收起 · 中文（zh）', '同画板 13，中文。文案取产品现有 IO_SUGGESTIONS / IO_TX 的 zh；说明一行为新增计数文案', 'zh', 4, false, 0],
+  ['iOrbit · 新しい会話 · 收起 · English（en）', '同画板 13，英文。最长一张「Sort out my next steps with people」在 390 宽下一行放得下', 'en', 4, false, 0],
+];
+const boards = document.getElementById('boards'), toc = document.getElementById('toc');
+const base = boards.querySelectorAll('.brd').length;
+NEW.forEach(([t, n, lang, cnt, open, demo], j) => {
+  const i = base + j + 1, h = welcome(lang, cnt, open);
+  boards.insertAdjacentHTML('beforeend', `<div class="brd${demo ? ' mwdemo' : ''}" id="b${i}" data-lang="${lang}"><div class="bh"><b>${i} · ${t}</b><span>${n}</span></div><div class="mw-pair"><div class="m3 norail refined f1 mw" data-theme="light">${h}</div><div class="m3 norail refined f1 mw dkB dkB2" data-theme="dark">${h}</div></div></div>`);
+  toc.insertAdjacentHTML('beforeend', `<a href="#b${i}">${i} ${t}</a>`);
+});
+}
+</script>
+<!-- ===== 12-05 晚 补画 · iOrbit 全屏临时界面（画板 19–26，只追加在末尾）===== -->
+<style>
+  /* iof = iOrbit 全屏临时界面：没有底栏、没有壳层（logo / 検索 / 受信箱 / 头像）行；顶栏 = 历史 · 会话名 · 额度圈 · × */
+  html .m3.mw .iof-hd { position: relative; display: flex; align-items: center; gap: 8px; height: 52px; padding: 0 16px; }
+  html .m3.mw .iof-hd .ib3 { width: 36px; height: 36px; flex: none; }
+  html .m3.mw .iof-hd .ib3 svg.i { width: 18px; height: 18px; }
+  html .m3.mw .iof-hd .sp { flex: 1; }
+  html .m3.mw .iof-hd .ttl { position: absolute; left: 104px; right: 104px; text-align: center; font-size: 14px; line-height: 20px; font-weight: 600; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  html .m3.mw .iof-ring { position: relative; display: grid; place-items: center; }
+  html .m3.mw .iof-ring svg.rg { position: absolute; inset: 4px; width: 28px; height: 28px; transform: rotate(-90deg); }
+  html .m3.mw .iof-ring svg.rg circle { fill: none; stroke-width: 2.5; }
+  html .m3.mw .iof-ring svg.rg .tr { stroke: var(--line-2, var(--ink-4)); }
+  html .m3.mw .iof-ring svg.rg .ar { stroke: var(--acc); stroke-linecap: round; }
+  html .m3.mw .iof-ring.low svg.rg .ar { stroke: var(--warn); }
+  html .m3.mw .iof-ring b { position: relative; font: 600 12px/1 var(--num); color: var(--ink); }
+  html .m3.mw .mw-v.iof { min-height: 800px; box-sizing: border-box; padding-top: 0; padding-bottom: 96px; grid-template-rows: auto 1fr; }
+  /* 12-05 晚 用户：发送只留图标，去掉「質問する」字；输入条是胶囊（圆角 22、内边距 4），发送 = 36 正圆（22−4=18 同心），主色实心 */
+  html .m3.mw .mw-cmp .btn3.p.snd { width: 36px; height: 36px; min-height: 0; padding: 0; border-radius: 50%; justify-content: center; gap: 0; flex: none; }
+  html .m3.mw .iof .iom-b { align-self: start; margin-top: 180px; display: grid; gap: 16px; }
+  html .m3.mw .iof .iom-h { text-align: center; }
+  html .m3.mw .iof .iom-h { padding: 0 14px; font-size: 18px; line-height: 24px; font-weight: 600; color: var(--ink); }
+  html .m3.mw .iof .thr2 { display: grid; gap: 14px; }
+  /* 历史抽屉：从左边推出，宽 320，右侧露出半透明遮罩 */
+  html .m3.mw .iof-dr { position: absolute; left: 0; top: 0; bottom: 0; width: 320px; z-index: 31; background: var(--pg); display: grid; grid-template-rows: auto auto auto 1fr; gap: 12px; padding: 0 16px 24px; box-sizing: border-box; box-shadow: 0 0 0 1px var(--line), 12px 0 30px -18px rgba(30, 20, 50, .35); }
+  /* 12-05 深夜 用户：抽屉标题行与全屏层顶栏同一行——抽屉 padding-top = 0（与顶栏同一起点），标题行高 52 = 顶栏高，中线对齐顶栏中线。状态栏/安全区交给实现层：Web 0，App 安全区顶。稿里画了假状态栏 .mw-sb 时才让出它的 44 */
+  html .m3.mw .mw-sb ~ .iof-dr { padding-top: 44px; }
+  html .m3.mw[data-theme="dark"] .iof-dr { background: var(--d0, var(--pg)); }
+  html .m3.mw .iof-dr .dh { display: flex; align-items: center; gap: 8px; height: 52px; }
+  html .m3.mw .iof-dr .dh b { font-size: 18px; line-height: 24px; font-weight: 600; }
+  html .m3.mw .iof-dr .dh .sp { flex: 1; }
+  html .m3.mw .iof-dr .nw { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 14px; border-radius: 12px; background: var(--card); box-shadow: var(--sh-card); font-size: 14px; font-weight: 600; color: var(--ink); }
+  html .m3.mw[data-theme="dark"] .iof-dr .nw { background: var(--d1, var(--card)); box-shadow: none; }
+  html .m3.mw .iof-dr .nw .ic { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--acc-soft); color: var(--acc-ink); }
+  html .m3.mw[data-theme="dark"] .iof-dr .nw .ic { color: var(--acc); }
+  html .m3.mw .iof-dr .nw .ic svg.i { width: 14px; height: 14px; }
+  html .m3.mw .iof-dr .gl { display: grid; align-content: start; overflow: hidden; }
+  html .m3.mw .iof-dr .gt { font-size: 12px; line-height: 16px; color: var(--ink-3); padding: 12px 14px 4px; }
+  html .m3.mw .iof-dr .rw { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border-radius: 10px; font-size: 14px; color: var(--ink); }
+  html .m3.mw .iof-dr .rw span { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  html .m3.mw .iof-dr .rw em { font-style: normal; font-size: 12px; color: var(--ink-3); }
+  html .m3.mw .iof-dr .rw.cur { background: var(--card); box-shadow: var(--sh-card); font-weight: 600; }
+  html .m3.mw[data-theme="dark"] .iof-dr .rw.cur { background: var(--d1, var(--card)); box-shadow: none; }
+  html .m3.mw .iof-dr .lsrch { width: 100%; box-sizing: border-box; }
+  html .m3.mw .iof-ovl { position: absolute; inset: 0; z-index: 30; background: rgba(20, 16, 28, .38); }
+</style>
+<script>
+/* 12-05 晚 补画 · 画板 19–26：iOrbit 全屏临时界面（接在 1–18 后面追加） */
+{
+const I = (n) => ic(n);
+const TX = {
+  ja: { nc: '新しい会話', hello: '佐藤さん、何をお手伝いしましょう？', ph: '質問・依頼を入力', more: '続けて質問・依頼を入力', ask: '質問する', fold: 'たたむ', hist: '会話', srch: '会話を検索',
+    sug: [['users', '今、誰に連絡すべき？', '要フォロー 3 人'], ['task', '関係の次の行動を整理して', '未完了のタスク 5 件'], ['ticket', '参加する価値があるイベントは？', 'これから 2 件'], ['flag', '新しいプランを考えたい', '']] },
+  zh: { nc: '新对话', hello: '佐藤，需要我帮你做什么？', ph: '输入问题或请求', more: '继续提问或提出请求', ask: '提问', fold: '收起', hist: '对话', srch: '搜索对话',
+    sug: [['users', '现在该联系谁？', '待跟进 3 人'], ['task', '帮我理清各段关系的下一步', '未完成任务 5 件'], ['ticket', '哪些活动值得参加？', '即将举行 2 场'], ['flag', '想做一个新计划', '']] },
+  en: { nc: 'New chat', hello: 'Sato, what can I help with?', ph: 'Type a question or request', more: 'Ask a follow-up', ask: 'Ask', fold: 'Collapse', hist: 'Chats', srch: 'Search chats',
+    sug: [['users', 'Who should I contact now?', '3 to follow up'], ['task', 'Sort out my next steps with people', '5 open tasks'], ['ticket', 'Which events are worth attending?', '2 upcoming'], ['flag', 'Help me make a new plan', '']] },
+};
+const SB = `<div class="mw-sb"><span>9:41</span><i></i></div>`;
+/* 额度圈：数字 = 本月剩余次数；弧 = 剩余比例（剩 ≤ 10 次 → 警示色） */
+const RING = (left, total = 100) => { const r = 12.5, c = 2 * Math.PI * r, p = left / total; return `<span class="ib3 iof-ring${left <= 10 ? ' low' : ''}" title="今月あと ${left} 回"><svg class="rg" viewBox="0 0 28 28"><circle class="tr" cx="14" cy="14" r="${r}"/><circle class="ar" cx="14" cy="14" r="${r}" stroke-dasharray="${(c * p).toFixed(1)} ${c.toFixed(1)}"/></svg><b>${left}</b></span>`; };
+const HD = (title, left = 82) => `<div class="iof-hd"><span class="ib3" title="会話の履歴">${I('list')}</span><span class="ttl">${title}</span><span class="sp"></span>${RING(left)}<span class="ib3" title="閉じる">${I('x')}</span></div>`;
+const stack = (x, n, open) => {
+  const s = x.sug.slice(0, n);
+  if (!s.length) return '';
+  const card = ([i, t, d], k) => `<div class="sc${d ? '' : ' s0'}${k === 0 ? ' t0' : ' k' + Math.min(k, 3)}" role="button" tabindex="0"><span class="ic">${I(i)}</span><span class="tx"><b>${t}</b>${d ? `<span>${d}</span>` : ''}</span><span class="r">${k === 0 && n > 1 && !open ? `+${n - 1}${I('down')}` : I('right')}</span></div>`;
+  const cls = n === 1 ? 'iost one' : open ? 'iost exp' : `iost col n${Math.min(n, 3)}`;
+  return `<div class="${cls} pg" data-n="${n}">${n > 1 ? `<div class="hd"><span class="btn3 xs" data-fold>${x.fold}${I('down')}</span></div>` : ''}${s.map(card).join('')}</div>`;
+};
+const DOCK = (x, ph) => `<div class="mw-dock lo"><div class="mw-cmp"><span class="ib3">${I('plus')}</span><span class="ta">${ph}</span><span class="ib3">${I('mic')}</span><span class="btn3 p snd" aria-label="${x.ask}">${I('send')}</span></div></div>`;
+const fresh = (lang, n, open, left) => { const x = TX[lang]; return SB + `<div class="mw-v iof">${HD(x.nc, left)}<div class="iom-b"><div class="iom-h">${x.hello}</div>${stack(x, n, open)}</div></div>` + DOCK(x, x.ph); };
+const item = (av, title, meta) => `<div class="ati"><span class="avM xs">${av}</span><div class="tx"><b>${title}</b><span>${meta}</span></div><span class="btn3 xs">追加</span><span class="ib3 xs">${I('x')}</span></div>`;
+const chat = () => { const x = TX.ja; return SB + `<div class="mw-v iof" style="grid-template-rows:auto auto">${HD('今、誰に連絡すべきか、理由と次の一歩を教えて')}
+  <div class="card io"><div class="thr2">
+    <div class="q"><div class="bt">今、誰に連絡すべきか、理由と次の一歩を教えて。</div></div>
+    <div class="ans">
+      <div class="concl">今週連絡したいのは <b>3 人</b>です。いちばん先は山本 彩さん——約束した資料の再送が 24 日止まっています。伊藤さんにはお礼の下書きを用意しました。</div>
+      <div class="att">
+        <div class="ah">${I('task')}<b>タスクに追加</b><span class="n">3 件</span><span class="sp"></span><span class="ptag plain">確認待ち</span></div>
+        <div class="ab">${item('山', '山本 彩さんに DD 資料を再送', '期限 今日 · 11/20 の約束から 24 日')}${item('伊', '伊藤 直子さんにお礼を送る', '期限 今日 · 下書きあり')}${item('高', '高橋 美咲さんに DD 資料を送る', '期限 10/20 · プラン Step 3')}</div>
+        <div class="af"><span class="nt"></span><span class="sp"></span><span class="btn3 xs">変更しない</span><span class="btn3 xs p">以上 3 件を確定</span></div>
+      </div>
+    </div>
+  </div></div>
+</div>` + DOCK(x, x.more); };
+const CONV = [['今日', [['今、誰に連絡すべき？', '10:12', 1], ['CFO Night に行く価値は？', '09:30']]], ['今週', [['高橋さんへの返信を考える', '水'], ['製造業の販路を探している人', '火'], ['第4回 交流会の振り返り', '月']]], ['それ以前', [['投資家リストの見直し', '11/20'], ['名刺 3 枚の整理', '11/18'], ['プランの最初の一歩', '11/15']]]];
+const PIN = [['毎週の振り返り', '月'], ['シリーズA の進め方', '11/12']];
+const drawer = () => { const x = TX.ja; return chat() + `<div class="iof-ovl"></div><div class="iof-dr">
+  <div class="dh"><b>${x.hist}</b><span class="sp"></span><span class="ib3">${I('x')}</span></div>
+  <span class="lsrch">${I('search')}<span>${x.srch}</span></span>
+  <div class="nw"><span class="ic">${I('plus')}</span>${x.nc}</div>
+  <div class="gl"><div class="gt">ピン留め</div>${PIN.map(([t, d]) => `<div class="rw"><span>${t}</span><em>${d}</em></div>`).join('')}${CONV.map(([g, rows]) => `<div class="gt">${g}</div>${rows.map(([t, d, on]) => `<div class="rw${on ? ' cur' : ''}"><span>${t}</span><em>${d}</em></div>`).join('')}`).join('')}</div>
+</div>`; };
+
+const NEW = [
+  ['iOrbit 全屏 · 新しい会話 · 收起（12-05 晚 改）· 可点', '取代画板 13。iOrbit 改成「临时全屏界面」（对标 Instagram / Threads 底部中间的 ＋：点了从下往上推出一层全屏，关掉回原处）。底栏和顶部壳层行（logo / 検索 / 受信箱 / 头像）都不在这一层；底栏「iOrbit」只是打开按钮，永远不高亮。顶栏 52 高：左 = 会話の履歴（打开左侧抽屉，画板 24）；中 = 会话名，新会话显示「新しい会話」，放不下省略号；右 = 额度圈（数字 = 本月剩余次数，弧 = 剩余比例，剩 ≤ 10 次变警示色；点开 = 现有「今月の利用」面板）+ ×（关闭，回到打开前那一页、同一滚动位置；下滑顶栏 / 系统返回手势同样关闭）。每次打开 = 新会话（对标 ChatGPT / Claude / Gemini App）；例外：上次的回答还在生成、或输入框里有未发送的文字 → 回到那个会话。页名「iOrbit」、用量摘要行、「新しい会話」上下文行都删掉（顶栏已经说了）。问候 + 建议叠放放在屏幕中间略靠上（对标 ChatGPT / Claude / Gemini：提示和建议都在中间，不贴底）：内容块顶端固定在顶栏下 180，展开只往下长、问候不动；问候居中；输入条贴底（没有底栏，bottom 24）', 'fresh', ['ja', 4, false, 82], 1],
+  ['iOrbit 全屏 · 新しい会話 · 展开', '点叠放后：列表上方「たたむ」；整卡可点，点了直接发问，顶栏中间换成会话名。动效先用简单版：展开 = 容器高度 200ms 长开 + 第 2 张起淡入（cubic-bezier(.2,0,0,1)），收起 = 反向', 'fresh', ['ja', 4, true, 82], 0],
+  ['iOrbit 全屏 · 只有 1 张', '只有一张满足条件：不叠、不展开，整卡可点', 'fresh', ['ja', 1, false, 82], 0],
+  ['iOrbit 全屏 · 没有建议 · 额度快用完', '四种建议都不满足条件：只剩问候 + 输入条。同时示例「本月只剩 6 次」：额度圈弧变短、变警示色（用完 = 0，点圈看现有用量面板；输入条上方的现有「上限」横幅照旧）', 'fresh', ['ja', 0, false, 6], 0],
+  ['iOrbit 全屏 · 会話中（会话名放不下）', '发问后：顶栏中间 = 会话名（AI 起的标题，一行，放不下省略号）；回答卡沿用画板 7 的会話中样式；输入条贴底', 'chat', [], 0],
+  ['iOrbit 全屏 · 会話の履歴（左侧抽屉）', '入口：顶栏左按钮。抽屉从左边滑出（320 宽，220ms，cubic-bezier(.2,0,0,1)），右侧遮罩同时淡入；关闭（点 × / 点遮罩 / 左滑）反过来：抽屉滑回左边、遮罩同时淡出，同样 220ms。从上到下：标题「会話」+ ×（和全屏层顶栏同一行：抽屉 padding-top = 0，和顶栏同一起点；标题行高 52 = 顶栏高，竖直中线对齐顶栏中线；状态栏/安全区由实现层加：Web 0，App 安全区顶；标题 18/24，× 36 圆钮） · 搜索 · 「＋ 新しい会話」（新会话唯一的手动入口，对标 ChatGPT 侧栏）· ピン留め / 今日 / 今週 / それ以前（当前会话主色浅底）；滑到底自动加载下一批。取代原「会話一覧（整页）」画板 9 的入口方式，行的内容不变', 'drawer', [], 0],
+  ['iOrbit 全屏 · 新しい会話 · 收起 · 中文（zh）', '同画板 19，中文', 'fresh', ['zh', 4, false, 82], 0],
+  ['iOrbit 全屏 · 新しい会話 · 收起 · English（en）', '同画板 19，英文', 'fresh', ['en', 4, false, 82], 0],
+];
+const boards = document.getElementById('boards'), toc = document.getElementById('toc');
+const base = boards.querySelectorAll('.brd').length;
+NEW.forEach(([t, n, kind, a, demo], j) => {
+  const i = base + j + 1, h = kind === 'fresh' ? fresh(...a) : kind === 'chat' ? chat() : drawer();
+  const lang = kind === 'fresh' ? a[0] : 'ja';
+  boards.insertAdjacentHTML('beforeend', `<div class="brd${demo ? ' mwdemo' : ''}" id="b${i}" data-lang="${lang}"><div class="bh"><b>${i} · ${t}</b><span>${n}</span></div><div class="mw-pair"><div class="m3 norail refined f1 mw" data-theme="light">${h}</div><div class="m3 norail refined f1 mw dkB dkB2" data-theme="dark">${h}</div></div></div>`);
+  toc.insertAdjacentHTML('beforeend', `<a href="#b${i}">${i} ${t}</a>`);
+});
+}
+</script>
+<!-- ===== D1 · 秒开状态（2026-12-07 补画，受信箱 画板 27–35，只追加在末尾；规则 = STATE-MATRIX §0，本页表 = parts/inbox.md）===== -->
+<script>
+{
+const I = (n) => ic(n);
+const SB = `<div class="mw-sb"><span>9:41</span><i></i></div>`;
+const TAB = `<nav class="mw-tab">${[['home', 'ホーム'], ['users', '人脈'], ['sparkle', 'iOrbit'], ['calendar', 'イベント'], ['task', 'タスク']].map(([i, l]) => `<a>${I(i)}${l}</a>`).join('')}</nav>`;
+const SHELL = `<div class="mw-shell"><span class="lg">O</span><span class="sp"></span><span class="ib3">${I('search')}</span><span class="ib3 on">${I('inbox')}</span><span class="avM xs self">佐</span></div>`;
+const bn = (w, h = 12) => `<span class="bone" style="display:inline-block;vertical-align:middle;width:${typeof w === 'number' ? w + 'px' : w};height:${h}px"></span>`;
+const retry = `<span class="btn3 xs">再試行</span>`;
+const LONG = '株式会社グローバルイノベーションパートナーズ 事業開発本部 シニアマネージャー';
+/* 名单卡（列尾）骨架行：铺到首屏底（844 − 名单 y），行高 = 真行 60 */
+const sk = (n) => Array.from({ length: n }, () => `<div class="mw-sk" style="min-height:60px"><span class="bone c"></span><div><span class="bone"></span><span class="bone"></span></div><span class="bone"></span></div>`).join('');
+const thread = ([a, n, last, t, unread]) => `<div class="mw-row"><span class="avM m">${a}</span><div class="m"><b title="${n}">${n}</b><div class="s"><span title="${last}">${last}</span></div></div><span class="r">${unread ? `<b>${t}</b><span class="ub">${unread}</span>` : `<span>${t}</span>`}</span></div>`;
+const N = (ico, title, sub, kind, kc, t, unread) => `<div class="mw-row"><span class="mw-ic">${I(ico)}</span><div class="m"><b title="${title}">${title}</b><div class="s"><span class="ptag ${kc}">${kind}</span><span title="${sub}">${sub}</span></div></div><span class="r"><span>${t}</span>${unread ? '<i class="ud"></i>' : ''}</span></div>`;
+const THREADS = [
+  ['高', '高橋 美咲', 'DD 資料は 10/20 までにいただけると助かります', '10:42', 2],
+  ['伊', '伊藤 直子', 'ありがとうございました！販路の件、資料を送ります', '昨日', 0],
+  ['松', '松井 遥', '伊藤さんのご紹介、ぜひお願いします', '11/26', 0],
+  ['王', '王 浩然', '日程の候補を送りました', '11/24', 0],
+  ['鈴', '鈴木 大輔', '名刺交換ありがとうございました', '11/20', 0],
+  ['山', '山本 彩', 'DD 資料の件、改めてご連絡します', '11/05', 0],
+  ['中', '中村 健', '第4回 交流会でお話しした件です', '10/28', 0],
+];
+const LONGT = ['A', 'Alexandria Montgomery-Fitzgerald', LONG + 'としてご挨拶させていただきます', '10:51', 1];
+const NOTIFS = [
+  ['clock', '高橋 美咲さんとの面談まで 30 分', 'オンライン · 14:00 から', 'リマインダー', 'todo', '13:30', 1],
+  ['sparkle', '伊藤 直子さんにお礼を送りませんか', '3 日前の面談 · 下書きあり', '提案', 'goal', '09:12', 1],
+  ['refresh', '名刺の取り込みが終わりました', '3 枚 · 新しい人 2', '更新', 'plain', '08:40', 1],
+  ['ticket', 'CFO Night の申込は 12/5 まで', '早割あと 2 日', 'リマインダー', 'todo', '18:00', 0],
+  ['refresh', '第4回 交流会の参加者リストが公開されました', '48 名 · 合う人 6', '更新', 'plain', '12:05', 0],
+  ['sparkle', '松井 遥さんに伊藤さんを紹介できそうです', '共通の関心：製造業の販路', '提案', 'goal', '11/26', 0],
+  ['clock', '山本 彩さんに資料を再送する期限です', '約束 · DD 資料', 'リマインダー', 'todo', '11/25', 0],
+];
+const NLONG = ['sparkle', 'Alexandria Montgomery-Fitzgerald さんに高橋 美咲さんを紹介できそうです', LONG + ' · 共通の関心：製造業の販路', '提案', 'goal', '09:40', 1];
+/* 页头摘要：u = 未読（null = 骨架；'—' = 读不出）；week = 今週（false = 不写） */
+const sub = (u, week) => `<div class="mw-sub">${u === 0 ? '未読はありません' : `未読 <b>${u === null ? bn(16, 14) : u}</b> 件${week === false ? '' : ` · 今週 ${week === null ? bn(16, 12) : week} 件`}`}</div>`;
+const tabs = (notif, mc, nc) => `<div class="mw-tabs"><span class="seg3"><span class="${notif ? '' : 'on'}">メッセージ <i>${mc === null ? bn(8, 10) : mc}</i></span><span class="${notif ? 'on' : ''}">通知 <i>${nc === null ? bn(8, 10) : nc}</i></span></span></div>`;
+const tool = (notif, extra = '') => notif
+  ? `<div class="mw-tool"><span class="btn3">種類：すべて${I('down')}</span><span class="sp"></span>${extra}<span class="btn3">${I('check')}すべて既読</span></div>`
+  : `<div class="mw-tool"><span class="lsrch">${I('search')}<span>スレッドを検索</span></span>${extra}</div>`;
+const decSec = (n, extra = '') => `<div class="mw-sec"><b>確認待ち</b><span>${n === null ? bn(24, 12) : n + ' 件'}</span>${extra}</div>`;
+const decBone = `<div class="card mw-nudge" style="height:144px;box-sizing:border-box"><h4>${bn('80%', 18)}</h4><p class="mw-p s">${bn('60%')}</p><div class="ft"><span class="sp"></span><span class="btn3 xs">${bn(40)}</span><span class="btn3 xs p">${bn(56)}</span></div></div>`;
+const decReal = `<div class="card mw-nudge"><h4>「VC・投資家」リストに高橋 美咲さんを追加</h4><p class="mw-p s">iOrbit の変更案 · 11/26 のやり取りから · あと 20 時間</p><div class="ft"><span class="sp"></span><span class="btn3 xs">見送る</span><span class="btn3 xs p">確認する</span></div></div>`;
+/* 快照说有、读回 0：卡保留（同高 144）到下次导航，卡内一句 */
+const decNone = `<div class="card mw-nudge il-slot" style="height:144px;box-sizing:border-box"><div class="il-st">確認待ちはありません</div></div>`;
+const newBar = (n) => `<span class="il-new">新着 ${n} 件</span>`;
+const page = (body) => SB + `<div class="mw-v">${SHELL}<div class="mw-top"><h2>受信箱</h2></div>${body}</div>` + TAB;
+const mMore = `<div class="mw-sk"><span class="bone c"></span><div><span class="bone"></span><span class="bone"></span></div><span class="bone"></span></div>`;
+const loadFail = `<div class="il-st">続きを読み込めませんでした${retry}</div>`;
+
+const NEW = [
+  ['D1-I-m1 · ③ 骨架 · メッセージ', '入口：顶部壳层「受信箱」图标（无 ?tab = 固定默认 メッセージ；不读 localStorage，读到身份后不切页签）。框架真：页名 / 页签 / 搜索行；数字 = 骨架；名单卡 = 列尾，骨架行铺到首屏底（(844 − 266) / 60 → 10 行），揭开后按实际条数长短（下方无元素，底部 Tab 是覆盖层）',
+    page(sub(null, null) + tabs(false, null, null) + tool(false) + `<div class="card mw-list">${sk(10)}</div>`)],
+  ['D1-I-m2 · ③ 骨架 · 通知（?tab=notifications · 確認待ち 快照 > 0）', '入口：通知推送 / 邮件链接带 ?tab=notifications。工具行真；確認待ち 区头 + 提醒卡 144 高骨架（有无 = 框架快照；快照 0 → 不画，名单直接从工具行下开始）；名单卡列尾骨架铺到首屏底',
+    page(sub(null, null) + tabs(true, null, null) + tool(true) + decSec(null) + decBone + `<div class="card mw-list">${sk(7)}</div>`)],
+  ['D1-I-m3 · ① メッセージ 1 件 · 长名截断', '名单卡按实际条数定高（列尾，下方无元素）；名字 / 最后一句单行截断，完整文字进 title。0 件 = 画板 6（サンプル 3 行 + 一句 + 按钮，列尾）',
+    page(sub(1, 1) + tabs(false, 1, 0) + tool(false) + `<div class="card mw-list">${thread(LONGT)}</div>`)],
+  ['D1-I-m4 · ① メッセージ 3 件', '3 行 = 名单卡 3 行高；不出「滑到底」骨架行（没有下一批）',
+    page(sub(2, 5) + tabs(false, 1, 3) + tool(false) + `<div class="card mw-list">${THREADS.slice(0, 3).map(thread).join('')}</div>`)],
+  ['D1-I-m5 · ① メッセージ 4+ · 新着浮条', '多 = 一直滑到底，末尾 1 行骨架自动读下一批；实时新增 → 名单卡顶「新着 2 件」浮条（覆盖层，不占流，点了才插入并滚到顶）',
+    page(sub(7, 14) + tabs(false, 3, 3) + tool(false) + `<div class="card mw-list il-anchor">${newBar(2)}${[LONGT, ...THREADS].map(thread).join('')}${mMore}</div>`)],
+  ['D1-I-m6 · ① 通知 3 件 · 確認待ち 快照 > 0 但读回 0', '確認待ち 区头 + 卡保留到下次导航（卡高 144 不变），卡内「確認待ちはありません」；名单 3 行（列尾）。通知 0 件 = 画板 12',
+    page(sub(1, 3) + tabs(true, 2, 1) + tool(true) + decSec(0) + decNone + `<div class="card mw-list">${NOTIFS.slice(0, 3).map((r) => N(...r)).join('')}</div>`)],
+  ['D1-I-m7 · ① 通知 4+ · 確認待ち 1 · 长名截断 · 新着浮条', '确认待ち 1 件 = 提醒卡；名单滑到底自动读下一批（末尾骨架行）；新着浮条盖在名单卡顶',
+    page(sub(5, 12) + tabs(true, 2, 4) + tool(true) + decSec(1) + decReal + `<div class="card mw-list il-anchor">${newBar(1)}${[NLONG, ...NOTIFS].map((r) => N(...r)).join('')}${mMore}</div>`)],
+  ['D1-I-m8 · 出错 · メッセージ（无旧内容）', '名单槽 = ③ 骨架同高（铺到首屏底），槽内居中「読み込めませんでした」+ 再試行；摘要数字「—」、页签计数「—」；搜索行（框架）照常',
+    page(sub('—', false) + tabs(false, '—', '—') + tool(false) + `<div class="card mw-list il-slot" style="height:572px;box-sizing:border-box"><div class="il-st">読み込めませんでした${retry}</div></div>`)],
+  ['D1-I-m9 · 出错 · 通知（有旧内容刷新失败 + 页尾续读失败）', '策略②：旧内容原位不动；確認待ち 区头右侧「更新できませんでした · 再試行」（不加行）；滑到底读下一批失败 = 页尾一行「続きを読み込めませんでした」+ 再試行，旧行全保留',
+    page(sub(5, 12) + tabs(true, 2, 3) + tool(true) + decSec(1, `<span class="il-stale">更新できませんでした${retry}</span>`) + decReal + `<div class="card mw-list">${NOTIFS.map((r) => N(...r)).join('')}${loadFail}</div>`)],
+];
+const boards = document.getElementById('boards'), toc = document.getElementById('toc');
+const base = boards.querySelectorAll('.brd').length;
+NEW.forEach(([t, n, h], j) => {
+  const i = base + j + 1;
+  boards.insertAdjacentHTML('beforeend', `<div class="brd" id="b${i}"><div class="bh"><b>${i} · ${t}</b><span>${n}</span></div><div class="mw-pair"><div class="m3 norail refined f1 mw" data-theme="light">${h}</div><div class="m3 norail refined f1 mw dkB dkB2" data-theme="dark">${h}</div></div></div>`);
+  toc.insertAdjacentHTML('beforeend', `<a href="#b${i}">${i} ${t}</a>`);
+});
 }
 </script>
 </body>

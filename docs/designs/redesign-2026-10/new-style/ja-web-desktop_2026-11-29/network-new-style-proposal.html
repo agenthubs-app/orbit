@@ -72,16 +72,16 @@
   <div class="lab n">人脈 · 0 人（新用户）· 深色（B+）</div>
   <div class="m3 norail refined dkB dkB2 f1" id="nD0" data-theme="dark"></div>
   <div class="section-title"><h2>D1 · 秒开状态（2026-12-07 补画）</h2><span>加载 / 空 / 少 / 满 / 出错 / 超时；规格见 docs/handoff/instant-load-2026-12/STATE-MATRIX.md</span></div>
-  <div class="lab">D1-N-1 · ③ 骨架 · 页名/页签/工具条/表头/分页条/加人一排 = 框架·真；名单卡固定 619（8 行骨架铺满卡内 520）；机会卡 134；人脈分析 = 右列列尾，骨架 859</div>
+  <div class="lab">D1-N-1 · ③ 骨架（真正未知，唯一用固定高的情形）· 页名/页签/工具条/表头/加人一排 = 框架·真；名单卡固定 619（8 行骨架铺满卡内 520）；机会卡 134；人脈分析 = 右列列尾，骨架 859</div>
   <div class="m3 norail refined f1" id="d1n1" data-theme="light"></div>
   <div style="height:18px"></div>
-  <div class="lab">D1-N-2 · ① 0 人 · 不再换 em0 版面：页签、工具条、机会卡、分页条位置不变，只在名单卡内出空态</div>
+  <div class="lab">D1-N-2 · ① 0 人（快照已知 0）· D1b：沿用 12-01「人脈 · 0 人」版面（= 上方 nL0），第一帧直接画；只有「真正未知」骨架之后读到 0 才换到此版面（少见路径，接受）</div>
   <div class="m3 norail refined f1" id="d1n2" data-theme="light"></div>
   <div style="height:18px"></div>
-  <div class="lab">D1-N-3 · ① 1 人 · 名单卡高不变（行顶对齐、卡内留白），分页条「1–1 / 1 人」；机会卡 1 格</div>
+  <div class="lab">D1-N-3 · ① 1 人 · D1b：已知数据 → 名单卡高随内容；卡底保留「まだ 1 人です…」行；只有 1 页 → 不画分页条；机会卡 1 格</div>
   <div class="m3 norail refined f1" id="d1n3" data-theme="light"></div>
   <div style="height:18px"></div>
-  <div class="lab">D1-N-4 · ① 3 人 · 长名 / 长公司 · 职位单行截断（完整文字进 title）；机会卡恰好 3 格、不出「すべて」</div>
+  <div class="lab">D1-N-4 · ① 3 人（少量）· D1b：名单卡高随内容 +「まだ 3 人です…」行；长名 / 长公司 · 职位单行截断（完整文字进 title）；机会卡恰好 3 格、不出「すべて」</div>
   <div class="m3 norail refined f1" id="d1n4" data-theme="light"></div>
   <div style="height:18px"></div>
   <div class="lab">D1-N-5 · ① 4+（286 人）· 卡内滚动 + 分页条；页签计数 ≥100 写 99+；机会卡「すべて 12 ›」；「新着 3 件」浮条（覆盖层，点了才插入）</div>
@@ -206,6 +206,8 @@ const pgFew = (n) => PG(`<span class="pcnt"><b class="num">${n ? `1–${n}` : '0
 const list = ({ body, pager, nw = 0, stale = false }) => `<div class="card listcard il-anchor" style="height:619px">
   <div class="thead"><span>人</span><span>つながりのポイント</span><span>最終接点</span><span></span></div>
   <div class="lbody scroll" style="height:520px">${body}</div>${stale ? pager.replace('<span class="sp"></span>', `<span class="sp"></span><span class="il-stale">更新できませんでした${RETRY}</span>`) : pager}${nw ? `<span class="il-new">${I('plus')}新着 ${nw} 件</span>` : ''}</div>`;
+/* D1b：已知数据（快照 / 旧内容）→ 卡高随内容，少时卡底「まだ N 人です…」（现行 fewfoot），分页条只在有下一页时出现 */
+const listK = (rows) => `<div class="card listcard"><div class="thead"><span>人</span><span>つながりのポイント</span><span>最終接点</span><span></span></div><div class="lbody">${rows}</div><div class="fewfoot">${I('scan')}<span>まだ ${rows.split('class="crow"').length - 1} 人です。名刺をスキャンすると、ここに増えていきます。</span><span class="sp"></span><span class="btn3 p">名刺をスキャン</span></div></div>`;
 const lsEmpty = `<div class="il-slot" style="height:520px;justify-content:center"><div class="em0-none">${I('users')}<b>まだ誰もいません</b></div></div>`;
 const lsErr = `<div class="il-slot" style="height:520px">${st('読み込めませんでした')}</div>`;
 /* 机会卡（いま連絡すると良い人）：固定 134；すべて N 只在 >3 时出现 */
@@ -245,9 +247,8 @@ const ctxOf = (names, more) => { const t = names.map((x) => x[2]).join('、') + 
 const P1 = [people[0]], P3 = [people[0], LONG, people[2]];
 const D1N = {
   d1n1: page({ head: 'bone', tabs: ['bone', 'bone', 'bone'], list: list({ body: Array(8).fill(skRow).join(''), pager: PG(`<span class="pcnt">${IB('96px')}</span>`, '') }), opp: opp('bone'), code: 'bone', anl: anlSk }),
-  d1n2: page({ head: { n: '0' }, tabs: [0, 0, 0], list: list({ body: lsEmpty, pager: pgFew(0) }), opp: opp('empty'), code: 'K7Q-29M', anl: anlZero }),
-  d1n3: page({ head: { n: '1', up: 1, ctx: ctxOf([['伊', 'mc4', '伊藤 直子']]) }, tabs: [1, 0, 0], list: list({ body: P1.map(crow).join(''), pager: pgFew(1) }), opp: opp('rows', [OPP[0]], 1), code: 'K7Q-29M', anl: anlFew(1) }),
-  d1n4: page({ head: { n: '3', up: 3, ctx: ctxOf([['伊', 'mc4', '伊藤 直子'], ['A', 'mc2', 'Alexandria Montgomery-Fitzgerald']]) }, tabs: [3, 1, 1], list: list({ body: P3.map(crow).join(''), pager: pgFew(3) }), opp: opp('rows', OPP, 3), code: 'K7Q-29M', anl: anlFew(3) }),
+  d1n3: page({ head: { n: '1', up: 1, ctx: ctxOf([['伊', 'mc4', '伊藤 直子']]) }, tabs: [1, 0, 0], list: listK(P1.map(crow).join('')), opp: opp('rows', [OPP[0]], 1), code: 'K7Q-29M', anl: anlFew(1) }),
+  d1n4: page({ head: { n: '3', up: 3, ctx: ctxOf([['伊', 'mc4', '伊藤 直子'], ['A', 'mc2', 'Alexandria Montgomery-Fitzgerald']]) }, tabs: [3, 1, 1], list: listK(P3.map(crow).join('')), opp: opp('rows', OPP, 3), code: 'K7Q-29M', anl: anlFew(3) }),
   d1n5: page({ head: { n: '286', up: 24, ctx: ctxOf([['伊', 'mc4', '伊藤 直子'], ['松', 'mc2', '松井 遥'], ['高', 'mc1', '高橋 美咲']], 21) }, tabs: [286, 41, 12], list: list({ body: [LONG, ...MANY.slice(0, 19)].map(crow).join(''), pager: PG('<span class="pcnt"><b class="num">1–20</b> / 286 人</span>', '<span class="on">1</span><span>2</span><span>3</span><span class="gap">…</span><span>15</span>'), nw: 3 }), opp: opp('rows', OPP, 12), code: 'K7Q-29M', anl: anlOf(true) }),
   d1n6: page({ head: 'err', tabs: ['bone', 'bone', 'bone'].map(() => '—'), list: list({ body: lsErr, pager: PG('<span class="pcnt"><b class="num">—</b> 人</span>', '') }), opp: opp('err'), code: '—', anl: anlSlot(`<div class="il-slot" style="flex:1">${st('読み込みに時間がかかっています')}</div>`, '') }),
   d1n7: page({ head: { n: '286', up: 24, ctx: ctxOf([['伊', 'mc4', '伊藤 直子'], ['松', 'mc2', '松井 遥'], ['高', 'mc1', '高橋 美咲']], 21) }, tabs: [286, 41, 12], list: list({ body: MANY.map(crow).join(''), pager: PG('<span class="pcnt"><b class="num">1–20</b> / 286 人</span>', '<span class="on">1</span><span>2</span><span>3</span><span class="gap">…</span><span>15</span>'), stale: true }), opp: opp('rows', OPP, 12, true), code: 'K7Q-29M', anl: anlSlot(`<div class="il-slot" style="flex:1">${st('読み込めませんでした')}</div>`, '') }),
@@ -294,6 +295,8 @@ const zero = () => side + `
 </section>`;
 document.getElementById('nL0').innerHTML = zero();
 document.getElementById('nD0').innerHTML = zero();
+/* D1b：D1-N-2（快照已知 0 人）= 12-01 版面 */
+{ const d = document.getElementById('d1n2'); if (d) d.innerHTML = zero(); }
 }
 </script>
 </body>

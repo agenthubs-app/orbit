@@ -45,16 +45,16 @@
 
   <div style="height:28px"></div>
   <div class="section-title"><h2>D1 · 秒开状态（2026-12-07 补画）</h2><span>タスク · To-do · 电脑 1440 · 状态×几何表见 STATE-MATRIX「タスク」</span></div>
-  <div class="lab">D1-T-1 · 骨架（③ 真正未知）· 框架真；列表卡固定 619 高、骨架行铺满；次の一手 固定 289；判断待ち 按框架快照「&gt;0」预留 3 条 438</div>
+  <div class="lab">D1-T-1 · 骨架（③ 真正未知，唯一用固定高的情形）· 框架真；列表卡固定 619 高、骨架行铺满；次の一手 固定 289；判断待ち 按框架快照「&gt;0」预留 3 条 438</div>
   <div class="m3 norail refined f1" id="d1t1" data-theme="light"></div>
   <div style="height:18px"></div>
-  <div class="lab">D1-T-2 · ① 0 件 · 列表卡同高，QuickAdd + 3 行サンプル + 一句；次の一手 退回「最初の名刺をスキャン」（槽高 289 不变，顶对齐）；判断待ち 快照=0 → 一行</div>
+  <div class="lab">D1-T-2 · ① 0 件 · D1b：已知数据 → 列表卡高随内容（QuickAdd + 3 行サンプル + 一句），无分页条；次の一手 退回「最初の名刺をスキャン」（槽高 289 不变，顶对齐）；判断待ち 快照=0 → 一行</div>
   <div class="m3 norail refined f1" id="d1t2" data-theme="light"></div>
   <div style="height:18px"></div>
-  <div class="lab">D1-T-3 · ① 1 件 · 列表 1 行顶对齐、分页条常驻「1–1 / 1 件」；判断待ち 1 条（槽高 438 不变，下方留白）</div>
+  <div class="lab">D1-T-3 · ① 1 件 · D1b：列表卡高随内容 + 现行卡底一句（fewfoot），只有 1 页不画分页条；判断待ち 1 条（槽高 438 不变，下方留白）</div>
   <div class="m3 norail refined f1" id="d1t3" data-theme="light"></div>
   <div style="height:18px"></div>
-  <div class="lab">D1-T-4 · ① 3 件 · 列表 3 行；判断待ち 恰好 3 条，不出「すべて」</div>
+  <div class="lab">D1-T-4 · ① 3 件（少量）· D1b：列表卡高随内容 + 卡底一句，无分页条；判断待ち 恰好 3 条，不出「すべて」</div>
   <div class="m3 norail refined f1" id="d1t4" data-theme="light"></div>
   <div style="height:18px"></div>
   <div class="lab">D1-T-5 · ① 4+ · 列表 10 行（第 1 行长名单行截断）+ 分页 1–10 / 128；页签计数 99+；实时新增 = 卡顶浮条「新着 2 件」（覆盖层，点了才插入）；判断待ち 3 条 + すべて 7</div>
@@ -143,6 +143,9 @@ const QADD = `<div class="qadd"><span class="ckslot"><i class="ck">${I('plus')}<
 /* 主列表卡（B）：卡高固定 619 = 表头 32 + 行区 520 + 分页条 57；分页条常驻 */
 const PG = (cnt, pages, extra = '') => `<div class="pager"><span class="pcnt">${cnt}</span><span class="ppg">表示 <span class="sel">10 件 ${I('down')}</span></span><span class="sp"></span>${extra}${pages}</div>`;
 const PGS = (list, on = 1) => `<span class="pg"><span class="nav">${I('left')}</span>${list.map((p) => p === '…' ? '<span>…</span>' : `<span class="${p === on ? 'on' : ''}">${p}</span>`).join('')}<span class="nav">${I('right')}</span></span>`;
+/* D1b：已知数据（快照 / 旧内容）→ 卡高随内容（现行写法）；只有 1 页时不画分页条，少量时卡底用现行 fewfoot 一句 */
+const FEW = `<div class="fewfoot">${I('card')}<span>名刺を交換したり、イベントで会ったりすると、お礼やフォローがここに自動で並びます。</span><span class="sp"></span><span class="btn3 p">名刺をスキャン</span></div>`;
+const LISTK = (body, foot = '') => `<div class="card listcard"><div class="thead"><span>タスク</span><span>ポイント</span><span>関連 · 期限</span><span></span></div><div class="lbody">${body}</div>${foot}</div>`;
 const LIST = (body, pager, over = '') => `<div class="card listcard il-fixh il-anchor" style="height:619px">${over}<div class="thead"><span>タスク</span><span>ポイント</span><span>関連 · 期限</span><span></span></div><div class="lbody scroll">${body}</div>${pager}</div>`;
 const SKROW = (w) => `<div class="crow trow2"><div class="nm"><span class="ckslot">${BN('18px', 18, '50%')}</span><div style="min-width:0;display:grid;gap:8px">${BN(w, 14)}${BN('72px')}</div></div><div class="pt">${BN('40px', 20, '10px')}${BN('120px')}</div><span>${BN('96px')}</span><span class="act"></span></div>`;
 const LONG = ['株式会社グローバルイノベーションパートナーズ 事業開発本部 シニアマネージャー 田中 一郎さんにお礼を送る', '人脈のフォロー', 'お礼', 'offer', '11/28 の交流会で名刺交換', [NS.av('田', 'mc2'), '田中 一郎'], '12/2', 0];
@@ -179,10 +182,10 @@ const GHOST = [['高橋さんにお礼メールを送る', '名刺を登録し�
 const D1 = {
   d1t1: D1PAGE({ h: H_SK, cnt: BN('22px', 16, '8px'), list: LIST(QADD + ['62%', '48%', '56%', '40%', '66%', '52%', '44%', '58%'].map(SKROW).join(''), PG(BN('64px'), PGS([1]))), right: NM('sk') + DEC('sk') }),
   d1t2: D1PAGE({ h: { n: 0, p: '完了 0 今週', pf: 1, c: '期限切れはありません' }, cnt: 0,
-    list: LIST(QADD + GHOST.map(([t, f, g, k]) => `<div class="tk2-gh"><span class="ck"></span><div class="m"><b>${t}</b><span>${f}</span></div><span class="ptag ${k}">${g}</span><span class="sm">サンプル</span></div>`).join('') + `<p class="tk2-ghn">名刺の登録・面談メモ・イベントから「次にやること」が届きます。追加するかどうかは、毎回あなたが決めます。</p>`, PG('<b class="num">0</b> 件', PGS([1]))),
+    list: LISTK(QADD + GHOST.map(([t, f, g, k]) => `<div class="tk2-gh"><span class="ck"></span><div class="m"><b>${t}</b><span>${f}</span></div><span class="ptag ${k}">${g}</span><span class="sm">サンプル</span></div>`).join('') + `<p class="tk2-ghn">名刺の登録・面談メモ・イベントから「次にやること」が届きます。追加するかどうかは、毎回あなたが決めます。</p>`),
     right: NM('fresh') + DEC('line') }),
-  d1t3: D1PAGE({ h: { n: 1, p: '完了 0 今週', pf: 1, c: '期限切れはありません' }, cnt: 1, list: LIST(QADD + ROW(TASKS[1]), PG('<b class="num">1–1</b> / 1 件', PGS([1]))), right: NM('draft') + DEC('rows', 1) }),
-  d1t4: D1PAGE({ h: { n: 2, c: '今日中 2 件' }, cnt: 3, list: LIST(QADD + TASKS.slice(1, 4).map(ROW).join(''), PG('<b class="num">1–3</b> / 3 件', PGS([1]))), right: NM('draft') + DEC('rows', 3) }),
+  d1t3: D1PAGE({ h: { n: 1, p: '完了 0 今週', pf: 1, c: '期限切れはありません' }, cnt: 1, list: LISTK(QADD + ROW(TASKS[1]), FEW), right: NM('draft') + DEC('rows', 1) }),
+  d1t4: D1PAGE({ h: { n: 2, c: '今日中 2 件' }, cnt: 3, list: LISTK(QADD + TASKS.slice(1, 4).map(ROW).join(''), FEW), right: NM('draft') + DEC('rows', 3) }),
   d1t5: D1PAGE({ h: { n: 12 }, cnt: '99+', list: LIST(QADD + [LONG, ...TASKS.slice(0, 9)].map(ROW).join(''), PG('<b class="num">1–10</b> / 128 件', PGS([1, 2, 3, '…', 13])), NEW), right: NM('draft') + DEC('rows', 3, 7) }),
   d1t6: D1PAGE({ h: H_ERR, cnt: '—', list: LIST(QADD + ST('読み込めませんでした'), PG('<b class="num">—</b> 件', PGS([1]))), right: NM('slow') + DEC('err') }),
   d1t7: D1PAGE({ h: {}, cnt: 5, list: LIST(QADD + TASKS.map(ROW).join(''), PG('<b class="num">1–10</b> / 12 件', PGS([1, 2]), `<span class="il-stale">${I('refresh')}更新できませんでした<span class="btn3 xs">再試行</span></span>`)), right: NM('stale') + DEC('none') }),

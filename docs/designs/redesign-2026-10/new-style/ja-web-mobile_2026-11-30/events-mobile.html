@@ -123,7 +123,7 @@ const ASSESS = `<div class="card"><div class="ch"><b>URL で評価</b><span clas
 const FOL = [['日', '日中创新创业协会', '次回 12/6 · 申込受付中'], ['C', 'CFO Night 実行委員会', '次回 12/11 · 申込受付中'], ['G', LONG_HOST, '次回 1/20 · 申込受付中'], ['S', 'SaaS Summit', '次回は未定']];
 const frow = ([a, n, sub], sk = false) => `<div class="mw-row${sk ? ' il-tx' : ''}"><span class="avM m">${a}</span><div class="m"><b class="il-1l" title="${n}">${n}</b><div class="s"><span>${sub}</span></div></div><span class="r">${I('right')}</span></div>`;
 /* フォロー中の主催（列尾）：rows = 'sk' | 'to' | 0 | n；total > 3 → 卡头「すべて N ›」只出 3 行 */
-const FOLLOW = (rows, total = rows) => `<div class="card mw-list"><div class="ch"><b>フォロー中の主催</b><span class="sp"></span>${rows === 'sk' ? '<span class="il-more-bone"></span>' : total > 3 ? `<a>すべて ${total}${I('right')}</a>` : rows > 0 ? `<a>すべて見る${I('right')}</a>` : ''}</div>
+const FOLLOW = (rows, total = rows) => `<div class="card mw-list"><div class="ch"><b>フォロー中の主催</b><span class="sp"></span>${rows === 'sk' ? '<span class="il-more-bone"></span>' : total > 3 ? `<a class="il-expand">さらに ${total - 3} 件${I('down')}</a>` : ''}</div>
   ${rows === 'sk' ? FOL.slice(0, 2).map((r) => frow(r, true)).join('')
     : rows === 'to' ? `<div class="il-slot" style="height:120px">${st('読み込みに時間がかかっています')}</div>`
     : rows === 0 ? `<div class="mw-note"><span>主催をフォローすると、次回の告知がここに出ます</span></div><div class="mw-smp">${[['日', '主催の名前', '次回 · 申込受付中'], ['C', '主催の名前', '次回は未定']].map(([a, n, s2]) => `<div class="mw-row"><span class="avM m">${a}</span><div class="m"><b>${n}</b><div class="s"><span>${s2}</span></div></div><span class="r">${I('right')}</span></div>`).join('')}</div>`
@@ -146,7 +146,7 @@ BOARDS.push(
   ['D1-E-1 · ③ 骨架（框架快照 = 有参加予定）', '秒开 D1。框架真：壳层 / 页名 / 区标题「参加予定」/ 搜索 + 絞り込み / 时期页签 / URL で評価。数据槽：参加予定 区 = 区标题 + 一张活动卡（E，快照说有才预留）；活动列表 = 一张卡骨架（首屏到这里为止，下面不多画行）；フォロー中 = 2 行骨架（列尾）', pageD1('sk', mcard(UP[1], true), 'sk')],
   ['D1-E-2 · ① 0（新用户 · 条件 0 件）', '快照说没有参加予定 → 不预留，页面从搜索开始（同原稿 #3，不另换布局）；0 件空态在列表槽 274 里（一句 + 两条放宽，卡高 = 一张活动卡）；フォロー中 0 = 一句 + 淡色示例', pageD1(false, EMPTY, 0)],
   ['D1-E-3 · ① 1 · 长名单行截断', '参加予定 1 场 + 列表 1 张（向下长，只推首屏外的块）；活动名 / 主催名单行截断（完整名进 title）；3 张 = 原稿 #1；フォロー中 1 行', pageD1('ok', mcard(longCard), 1)],
-  ['D1-E-4 · ① 4+ · 滑到底', '列表 4 张（discover 一次返回，无分页，滑到底）；フォロー中 4+ = 3 行 + 卡头「すべて 5 ›」', pageD1('ok', [UP[1], UP[2], ...MORE_UP].map((c) => mcard(c)).join(''), [3, 5])],
+  ['D1-E-4 · ① 4+ · 滑到底', '列表 4 张（discover 一次返回，无分页，滑到底）；フォロー中 4+ = 3 行 + D1b 卡头「さらに 2 件 ⌄」（没有「全部」页 → 点了在卡内原地多出最多 10 条，用户触发；位置 = 原「すべて」位，骨架照旧预留；1–3 行不出链接）', pageD1('ok', [UP[1], UP[2], ...MORE_UP].map((c) => mcard(c)).join(''), [3, 5])],
   ['D1-E-5 · 出错 + 超时', '参加予定 有旧内容 → 区标题右侧「更新できませんでした · 再試行」，卡不动；活动列表（关键，无旧内容）= 槽 274 内一句 + 再試行；フォロー中（可选）1.5s 超时 = 槽内一句 + 再試行，槽高 = ③ 两行', pageD1('stale', LIST_ERR, 'to')],
   ['D1-E-6 · 特有 · 快照说有参加予定、读回 0', '参加予定 区（E）保留到下次导航：区标题「0件」+ 卡槽 274 内一句，不收起、不把下面推上来', pageD1('none', UP.slice(1).map((c) => mcard(c)).join(''), 2)],
 );

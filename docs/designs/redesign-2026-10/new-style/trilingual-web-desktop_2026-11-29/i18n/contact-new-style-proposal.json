@@ -251,5 +251,260 @@
   "zh": "佐藤 健",
   "en": "佐藤 健",
   "src": "product-1202"
+ },
+ "タスク": {
+  "zh": "待办",
+  "en": "To-dos",
+  "src": "product"
+ },
+ "なぜ鈴木さんか": {
+  "zh": "为什么是鈴木",
+  "en": "Why 鈴木",
+  "src": "product-tmpl"
+ },
+ "まだありません": {
+  "zh": "暂无",
+  "en": "Not provided",
+  "src": "product"
+ },
+ "まだやりとりの記録はありません": {
+  "zh": "还没有往来记录",
+  "en": "No interactions yet",
+  "src": "product"
+ },
+ "未入力": {
+  "zh": "未填写",
+  "en": "Not set",
+  "src": "product"
+ },
+ "メモ": {
+  "zh": "纪要",
+  "en": "Notes",
+  "src": "product"
+ },
+ "名刺をスキャン": {
+  "zh": "扫描名片",
+  "en": "Scan a card",
+  "src": "product"
+ },
+ "読み込めませんでした": {
+  "zh": "加载失败",
+  "en": "Could not load this",
+  "src": "product"
+ },
+ "再試行": {
+  "zh": "重试",
+  "en": "Retry",
+  "src": "product"
+ },
+ "更新できませんでした": {
+  "zh": "没能更新",
+  "en": "Couldn't update",
+  "src": "product"
+ },
+ "Round 1 · テーブル 3": {
+  "zh": "Round 1 · 桌号3",
+  "en": "Round 1 · table 3",
+  "src": "product-tmpl"
+ },
+ "おすすめの理由": {
+  "zh": "推荐理由",
+  "en": "Why meet",
+  "src": "product"
+ },
+ "Round 2 · テーブル 7": {
+  "zh": "Round 2 · 桌号7",
+  "en": "Round 2 · table 7",
+  "src": "product-tmpl"
+ },
+ "自己紹介": {
+  "zh": "自我介绍",
+  "en": "Introduction",
+  "src": "product"
+ },
+ "鈴木 大輔": {
+  "zh": "铃木 大辅",
+  "en": "Daisuke Suzuki",
+  "src": "d1b"
+ },
+ "北辰製作所": {
+  "zh": "北辰制作所",
+  "en": "Hokushin Manufacturing",
+  "src": "d1b"
+ },
+ "名刺 · 2026/9/12": {
+  "zh": "名片 · 2026/9/12",
+  "en": "Business card · 2026/9/12",
+  "src": "d1b"
+ },
+ "小林 誠": {
+  "zh": "小林 诚",
+  "en": "Makoto Kobayashi",
+  "src": "d1b"
+ },
+ "K2 パートナーズ": {
+  "zh": "K2 Partners",
+  "en": "K2 Partners",
+  "src": "d1b"
+ },
+ "プラン「シリーズA 資金調達」· 会社と役職から": {
+  "zh": "计划「A 轮融资」· 根据公司和职位",
+  "en": "Plan \"Series A fundraising\" · from company and title",
+  "src": "d1b"
+ },
+ "投資先の探し方について少し話した。": {
+  "zh": "简单聊了怎么找投资标的。",
+  "en": "Talked briefly about how they source deals.",
+  "src": "d1b"
+ },
+ "名刺 · 2026/6/21": {
+  "zh": "名片 · 2026/6/21",
+  "en": "Business card · 2026/6/21",
+  "src": "d1b"
+ },
+ "株式会社グローバルイノベーションパートナーズ 事業開発本部 シニアマネージャー": {
+  "zh": "Global Innovation Partners 株式会社 事业开发本部 高级经理",
+  "en": "Global Innovation Partners Inc., Business Development Division, Senior Manager",
+  "src": "d1b"
+ },
+ "なぜ Alexandria さんか": {
+  "zh": "为什么是 Alexandria",
+  "en": "Why Alexandria",
+  "src": "d1b"
+ },
+ "電話 · 10 分": {
+  "zh": "电话 · 10 分钟",
+  "en": "Call · 10 min",
+  "src": "d1b"
+ },
+ "面談の日程を調整。": {
+  "zh": "协调了面谈时间。",
+  "en": "Scheduled the meeting.",
+  "src": "d1b"
+ },
+ "メール：面談の日程": {
+  "zh": "邮件：面谈时间",
+  "en": "Email: meeting time",
+  "src": "d1b"
+ },
+ "12/10 14:00 で確定。": {
+  "zh": "确定为 12/10 14:00。",
+  "en": "Confirmed for 12/10 14:00.",
+  "src": "d1b"
+ },
+ "面談 · 45 分": {
+  "zh": "面谈 · 45 分钟",
+  "en": "Meeting · 45 min",
+  "src": "d1b"
+ },
+ "製造業 PoC の数字を共有。次は DD 資料。": {
+  "zh": "分享了制造业 PoC 的数据。下一步是 DD 资料。",
+  "en": "Shared the manufacturing PoC numbers. Next: DD materials.",
+  "src": "d1b"
+ },
+ "投資委員会は月末。": {
+  "zh": "投资委员会在月底。",
+  "en": "Investment committee is at month end.",
+  "src": "d1b"
+ },
+ "メール：追加資料": {
+  "zh": "邮件：补充资料",
+  "en": "Email: additional materials",
+  "src": "d1b"
+ },
+ "KPI シートを送付。": {
+  "zh": "发送了 KPI 表。",
+  "en": "Sent the KPI sheet.",
+  "src": "d1b"
+ },
+ "第5回 交流会で再会": {
+  "zh": "在第 5 届交流会再次见面",
+  "en": "Met again at the 5th meetup",
+  "src": "d1b"
+ },
+ "同じセッションに参加。": {
+  "zh": "参加了同一场分会。",
+  "en": "Attended the same session.",
+  "src": "d1b"
+ },
+ "電話 · 5 分": {
+  "zh": "电话 · 5 分钟",
+  "en": "Call · 5 min",
+  "src": "d1b"
+ },
+ "資料受領の連絡。": {
+  "zh": "告知已收到资料。",
+  "en": "Confirmed receipt of the materials.",
+  "src": "d1b"
+ },
+ "紹介は松井さん経由。": {
+  "zh": "经松井介绍。",
+  "en": "Introduced via Matsui.",
+  "src": "d1b"
+ },
+ "読み込みに時間がかかっています": {
+  "zh": "加载较慢",
+  "en": "Taking longer than usual",
+  "src": "d1b"
+ },
+ "表示できません": {
+  "zh": "无法显示",
+  "en": "Not available",
+  "src": "d1b"
+ },
+ "イベント · 2026/6/21": {
+  "zh": "活动 · 2026/6/21",
+  "en": "Event · 2026/6/21",
+  "src": "d1b"
+ },
+ "出会ったイベント": {
+  "zh": "相识的活动",
+  "en": "Where you met",
+  "src": "d1b"
+ },
+ "第4回 中日创业交流会": {
+  "zh": "第4回 中日创业交流会",
+  "en": "4th China-Japan Startup Meetup",
+  "src": "d1b"
+ },
+ "同席": {
+  "zh": "同桌",
+  "en": "Same table",
+  "src": "d1b"
+ },
+ "SaaS への投資テーマが、あなたの「シリーズA 資金調達」と合います": {
+  "zh": "对方的 SaaS 投资方向与你的「A 轮融资」相符",
+  "en": "Their SaaS investment focus fits your \"Series A fundraising\"",
+  "src": "d1b"
+ },
+ "申込回答「探している人：製造業 × SaaS」から": {
+  "zh": "来自报名回答「想找的人：制造业 × SaaS」",
+  "en": "From their signup answer \"Looking for: manufacturing × SaaS\"",
+  "src": "d1b"
+ },
+ "青葉ベンチャーズでシード〜シリーズA の SaaS 投資を担当しています。": {
+  "zh": "在青叶创投负责种子轮到 A 轮的 SaaS 投资。",
+  "en": "I lead seed to Series A SaaS investments at Aoba Ventures.",
+  "src": "d1b"
+ },
+ "今回いちばん話したいこと": {
+  "zh": "这次最想聊的话题",
+  "en": "What I most want to talk about",
+  "src": "d1b"
+ },
+ "製造業 DX の資金調達": {
+  "zh": "制造业数字化转型的融资",
+  "en": "Fundraising for manufacturing DX",
+  "src": "d1b"
+ },
+ "自分だけのメモ": {
+  "zh": "仅自己可见的备注",
+  "en": "Private note",
+  "src": "d1b"
+ },
+ "DD は 10/20 まで。KPI シートを先に送る。": {
+  "zh": "DD 截止 10/20。先发 KPI 表。",
+  "en": "DD due 10/20. Send the KPI sheet first.",
+  "src": "d1b"
  }
 }

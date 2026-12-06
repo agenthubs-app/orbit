@@ -117,7 +117,7 @@
   <div class="m3 norail refined f1" id="d1hK" data-theme="light"></div>
   <div class="lab">D1-H-2 · ① 0 条（老用户，今天没有要做的；没有接下来的活动 → 過去のイベント）· 今日やること 卡高不变（同排 人脈を増やす 撑开），一句话 + XS「タスクを見る」，卡头不出计数与「すべて」</div>
   <div class="m3 norail refined f1" id="d1h0" data-theme="light"></div>
-  <div class="lab">D1-H-3 · ① 1 条 + 长名单行截断 · 今日やること 1 行顶对齐；活动 1 场接下来的 + 2 场已结束补位（⚑ 卡头改「イベント」）</div>
+  <div class="lab">D1-H-3 · ① 1 条 + 长名单行截断 · 今日やること 1 行顶对齐；D1b：活动只显示实有的接下来 1 场（2 场同理显示 2 张），不用已结束补满，卡头仍是「これからのイベント」，右侧留白（对标 Google / Apple 日历「次の予定」只列实有项）</div>
   <div class="m3 norail refined f1" id="d1h1" data-theme="light"></div>
   <div class="lab">D1-H-4 · ① 恰好 3 条 · 3 行填满，卡头只有计数 3、不出「すべて」（total = 3）</div>
   <div class="m3 norail refined f1" id="d1h3" data-theme="light"></div>
@@ -127,10 +127,10 @@
   <div class="m3 norail refined f1" id="d1hE" data-theme="light"></div>
   <div class="lab">D1-H-7 · 有旧内容时刷新失败 + 可选块失败 · 今日やること 保留上次 3 行，卡头右侧「更新できませんでした · 再試行」（不加行）；iOrbit 提案读不出 → 槽内一句 + 再試行</div>
   <div class="m3 norail refined f1" id="d1hS" data-theme="light"></div>
-  <div class="section-title"><h2>D1 · V4 新用户首页的另一种排法（待用户拍板）</h2><span>现行（上方 B1）= KPI 四格全 0 + 引导横条 + 今日やること 空 + 人脈を増やす + 紹介カード + iOrbit：一排空卡片。两案都由框架快照的「是否新用户」决定第一帧，不先画旧版再换</span></div>
-  <div class="lab">D1-H-8 · V4 方案 A（推荐）· 清单替代 KPI：KPI 位置 = 「はじめの 2 ステップ」两格（每格一个结果 + 动作），下一排 = 能参加的活动 + iOrbit 提案（按注册时的目標 · 供需 · 業界）。不放 0 的 KPI、空的今日やること、紹介カード（注册时刚写完，在設定）。两步做完或 × → 下次进入换常规首页</div>
+  <div class="section-title"><h2>D1 · V4 新用户首页的另一种排法（用户 2026-12-07 已定：采用方案 A）</h2><span>现行（上方 B1）= KPI 四格全 0 + 引导横条 + 今日やること 空 + 人脈を増やす + 紹介カード + iOrbit：一排空卡片。两案都由框架快照的「是否新用户」决定第一帧，不先画旧版再换</span></div>
+  <div class="lab">D1-H-8 · V4 方案 A（採用 · 用户 12-07 定）· 清单替代 KPI：KPI 位置 = 「はじめの 2 ステップ」两格（每格一个结果 + 动作），下一排 = 能参加的活动 + iOrbit 提案（按注册时的目標 · 供需 · 業界）。不放 0 的 KPI、空的今日やること、紹介カード（注册时刚写完，在設定）。两步做完或 × → 下次进入换常规首页</div>
   <div class="m3 norail refined f1" id="d1hVA" data-theme="light"></div>
-  <div class="lab">D1-H-9 · V4 方案 B · 单一主动作：一张主卡「最初の名刺をスキャン」（大按钮 + 手入力 / 交換用 QR）+ 右侧 紹介カード；下一排 = 能参加的活动（整宽）。プラン 入口等有了第 1 个人脈再以横条出现</div>
+  <div class="lab">D1-H-9 · V4 方案 B（不採用）· 单一主动作：一张主卡「最初の名刺をスキャン」（大按钮 + 手入力 / 交換用 QR）+ 右侧 紹介カード；下一排 = 能参加的活动（整宽）。プラン 入口等有了第 1 个人脈再以横条出现</div>
   <div class="m3 norail refined f1" id="d1hVB" data-theme="light"></div>
 </div>
 
@@ -261,7 +261,8 @@ d1('d1h0', {}, (el) => {
 /* D1-H-3 ① 1 条 + 长名 */
 d1('d1h1', {}, (el) => {
   const td = d1card(el, '今日やること'); d1fix(td); d1cnt(td, 1); d1more(td, null); td.querySelector('.lbody').innerHTML = D1TODO(...LONG_JA);
-  const ev = d1card(el, '過去のイベント'); d1evTitle(ev, 'イベント'); d1more(ev, 5); d1upcoming(ev.querySelectorAll('.evc')[0], UPC);
+  /* D1b：只显示实有的接下来 1 场，不用已结束补满；卡头不改（これからのイベント），total = 1 不出すべて；卡高 = 封面卡高（画前已知） */
+  const ev = d1card(el, '過去のイベント'); d1evTitle(ev, 'これからのイベント'); d1more(ev, null); const evs = ev.querySelectorAll('.evc'); d1upcoming(evs[0], UPC); evs[1].remove(); evs[2].remove();
 });
 /* D1-H-4 ① 恰好 3 条 */
 d1('d1h3', {}, (el) => {

@@ -12,6 +12,7 @@
 <script src="../../kit/ns-check.js?v=36"></script>
 <link rel="stylesheet" href="../../kit/ns.css?v=106">
 <link rel="stylesheet" href="../../kit/ns-mobile.css?v=92">
+<link rel="stylesheet" href="../../kit/ns-ext-il.css?v=1">
 <style>
   .doc { min-width: 980px; }
   .toc { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; margin: 0 0 18px; }
@@ -119,6 +120,67 @@ const BOARDS = [
   ['ホーム · プランなし（引導 1 / 2）', '入口：做了 人脈、没做 プラン（可以一直不做）。横条显示「1 / 2 完了」；推荐依据换成 注册时的 目標 + 供需（对方的「提供できること」对上你的「求めていること」，或反过来）+ 業界：今日やること 里原来带「プラン」Tag 的一条换成「求めている」Tag 的一条（松井 遥さんに紹介を頼む），iOrbit 提醒卡写「あなたが求めている投資家に、2 人会えます」。有 プラン 时理由优先写 プラン', home(false, null, { noplan: 1, guide: 1 })],
   ['ホーム · 活動終了後（ふりかえり入口）', '12-06 补画。入口：参加したイベントが終わった後（当天结束起）。同会場モード横条的位置（第二位）换成「会った人を人脈に追加」：左 = 活动封面，中 = 標題 + 活动名 · おすすめ N人（还不在人脈的），右 = × + ›。点 = イベントの ふりかえり（第一张卡「会った人を人脈に追加」，events-detail-mobile #51）。消失：推荐的人都进了人脈 / × 关掉 / 结束后 7 天。没有推荐 = 第二行写「活动名 · 同じテーブル 6人」；都没有 = 只写活动名。对标 Luma 活动后首页「Event recap」、Meetup「How was the event?」卡。字段：活动 = 本人参加確定且 endsAt 已过 7 天内最近的一场；人数 = recommendations[] 中不在人脈的人数；× = 用户×活动「横条已关」（新字段）', home(false, null, { after: 1 })],
 ];
+/* ===== D1 · 秒开状态（2026-12-07 补画）：用现行 home() 画真框架，再把数据槽换成骨架 / 状态；卡高固定（今日やること 189 = 3 行） ===== */
+const d1m = (html, fx) => { const d = document.createElement('div'); d.innerHTML = html; fx(d); return d.innerHTML; };
+const d1mTodo = (d) => [...d.querySelectorAll('.card.mw-list')].find((c) => c.querySelector('.ch b')?.textContent.trim() === '今日やること');
+const d1mFix = (c) => { c.style.height = '189px'; c.style.boxSizing = 'border-box'; c.style.display = 'flex'; c.style.flexDirection = 'column'; };
+const d1mSt = (msg) => `<div class="il-st" style="flex:1">${msg}<span class="btn3 xs">${I('refresh')}再試行</span></div>`;
+const d1mRow = (t, tag, k, due) => `<div class="mw-row t l1"><span class="ck"></span><div class="m"><span class="ptag ${k}">${tag}</span><b class="il-1l" title="${t}">${t}</b></div><span class="r one"><span>${due}</span></span></div>`;
+const d1mHead = (c, n, more) => { const cnt = c.querySelector('.cnt3'); if (cnt) { if (n === null) cnt.remove(); else cnt.textContent = n; } const a = c.querySelector('.ch > a'); if (a) { if (more === null) a.remove(); else a.innerHTML = `すべて ${more}${I('right')}`; } };
+const d1mRows = (c) => c.querySelectorAll('.mw-row');
+BOARDS.push(
+  ['D1-H-1 · ③ 骨架（无快照 · 无旧内容）', '秒开 D1（STATE-MATRIX §1）。框架（问候、区标题、人脈を増やす 三格、底部 Tab）第一帧就是真的。数据槽：KPI 四格数字 / 柱 / 说明骨架（格 243 高不变）；今日やること 3 行骨架（卡 189）+ 卡头计数与「すべて」位骨架；活动横滑 2 张封面 + 文字骨架（184）；iOrbit 提案（可选块）骨架 184；紹介カード 名片骨架 225。姓名在框架快照里（actor），不画骨架', d1m(home(false), (d) => {
+    d.querySelectorAll('.mw-mini > div').forEach((x) => { x.querySelector('b')?.classList.add('il-tx'); x.querySelector('.s')?.classList.add('il-tx'); x.querySelector('.mw-bars')?.classList.add('il-img'); });
+    const t = d1mTodo(d); t.querySelector('.cnt3').outerHTML = '<span class="bone" style="display:inline-block;width:18px;height:18px;border-radius:5px"></span>'; t.querySelector('.ch > a').outerHTML = '<span class="il-more-bone"></span>'; d1mRows(t).forEach((r) => r.classList.add('il-tx'));
+    const sec = d.querySelectorAll('.mw-sec')[0]; sec.querySelector('span:not(.sp)')?.classList.add('il-tx');
+    d.querySelectorAll('.mw-ev .cv').forEach((c) => { c.classList.add('il-img'); c.querySelector('.st')?.remove(); });
+    d.querySelector('.mw-sec.x .pg')?.classList.add('il-tx'); d.querySelector('.mw-papernote .btn3')?.classList.add('il-hold'); d.querySelectorAll('.mw-ev .b').forEach((c) => c.classList.add('il-tx'));
+    const n = d.querySelector('.mw-nudge'); [...n.children].forEach((c) => { if (!c.classList.contains('ft')) c.classList.add('il-tx'); }); n.querySelector('.ctx .th')?.classList.add('il-img');
+    d.querySelector('.mw-paper .pc').classList.add('il-tx'); d.querySelector('.mw-papernote > span')?.classList.add('il-tx');
+  })],
+  ['D1-H-2 · ① 0 条（老用户，今天没有要做的）', '今日やること 卡高 189 不变，一句 + XS「タスクを見る」居中；卡头不出计数与「すべて」。活动没有接下来的 → 過去のイベント（现行规则）', d1m(home(false), (d) => {
+    const t = d1mTodo(d); d1mFix(t); d1mHead(t, null, null); d1mRows(t).forEach((r) => r.remove());
+    t.insertAdjacentHTML('beforeend', `<div class="il-st" style="flex:1">今日やることはありません<span class="btn3 xs">タスクを見る</span></div>`);
+  })],
+  ['D1-H-3 · ① 1 条 + 长名单行截断', '1 行顶对齐，卡高 189 不变（下方留白 = 2 行）；英文长名末尾省略，完整文字在 title / aria-label。D1b：接下来的活动只有 1 场 → 横滑里只放这 1 张（不用已结束补满），区标题仍「これからのイベント」，「1件」、不出「すべて」', d1m(home(false), (d) => {
+    const t = d1mTodo(d); d1mFix(t); d1mHead(t, 1, null); d1mRows(t).forEach((r) => r.remove());
+    { const sec = d.querySelectorAll('.mw-sec')[0]; sec.querySelector('span:not(.sp)').textContent = '1件'; sec.querySelector('a')?.remove(); d.querySelectorAll('.mw-hs .mw-ev').forEach((e, i) => { if (i) e.remove(); }); }
+    t.insertAdjacentHTML('beforeend', d1mRow('Alexandria Montgomery-Fitzgerald さんに提案書を送る', 'お礼', 'plain', '今日'));
+  })],
+  ['D1-H-4 · ① 恰好 3 条', '3 行填满；卡头只有计数 3，不出「すべて」（total = 3）', d1m(home(false), (d) => { const t = d1mTodo(d); d1mHead(t, 3, null); })],
+  ['D1-H-5 · ① 4+ 条', '3 行 + 卡头「すべて 7 ›」，计数 7；第 3 行中文长名截断；活动「すべて」照旧', d1m(home(false), (d) => {
+    const t = d1mTodo(d); d1mHead(t, 7, 7); d1mRows(t)[2].outerHTML = d1mRow('深圳市前海国际创新创业孵化服务有限公司 · 王 建国さんに日程を送る', '約束', 'todo', '明日');
+  })],
+  ['D1-H-6 · 出错（无旧内容）+ 可选块超时', 'KPI「交流の記録」读不出 → 数字「—」+ 柱位换「読み込めませんでした」+ XS 再試行（格高不变，格子不删）；今日やること 槽内居中一句 + 再試行（189）；iOrbit 提案 1.5s 未到 → 槽内「読み込みに時間がかかっています」+ 再試行（184）', d1m(home(false), (d) => {
+    const k = d.querySelectorAll('.mw-mini > div')[3]; k.querySelector('b').innerHTML = '—'; k.querySelector('.s').remove();
+    /* 柱位 + 说明行（2 + 18 + 21 = 41）换成「一句 + XS 再試行」一行（2 + 39），格高 118 不变 */
+    k.querySelector('.mw-bars').outerHTML = `<div class="il-st l" style="margin-top:2px;height:39px;min-height:0;gap:0;flex-direction:column;align-items:flex-start;line-height:15px">読み込めませんでした<span class="btn3 xs">${I('refresh')}再試行</span></div>`;
+    const t = d1mTodo(d); d1mFix(t); d1mHead(t, null, null); d1mRows(t).forEach((r) => r.remove()); t.insertAdjacentHTML('beforeend', d1mSt('読み込めませんでした'));
+    const n = d.querySelector('.mw-nudge'); n.style.height = '184px'; n.style.boxSizing = 'border-box'; n.style.display = 'flex'; n.style.flexDirection = 'column'; n.innerHTML = d1mSt('読み込みに時間がかかっています');
+  })],
+  ['D1-H-7 · 有旧内容时刷新失败 + 可选块失败', '今日やること 保留上次 3 行，卡头「すべて」位换「更新できませんでした」+ XS 再試行（不加行）；iOrbit 提案读不出 → 槽内一句 + 再試行（184）', d1m(home(false), (d) => {
+    const t = d1mTodo(d); t.querySelector('.ch > a').outerHTML = `<span class="il-stale">更新できませんでした<span class="btn3 xs">${I('refresh')}再試行</span></span>`;
+    const n = d.querySelector('.mw-nudge'); n.style.height = '184px'; n.style.boxSizing = 'border-box'; n.style.display = 'flex'; n.style.flexDirection = 'column'; n.innerHTML = d1mSt('読み込めませんでした');
+  })],
+  ['D1-H-8 · V4 方案 A（採用）· 新用户 · 清单替代 KPI', '用户 2026-12-07 已定採用。框架快照「新用户」决定第一帧用这版。KPI 2×2（全 0）与引导横条并成一张「はじめの 2 ステップ」清单（每步一行：结果 + 一个动作）；空的今日やること 不放；接下来能参加的活动 + iOrbit 提案（按注册时的目標 · 供需 · 業界）；紹介カード 注册时刚写完，不放首页（在設定）；人脈を増やす 的扫名片并进第 1 步（一个功能一个入口），只留 交流を記録 / 交換用 QR。两步做完或 × → 下次进入换常规首页。对标：Notion「Getting Started」清单、Linear 新工作区「Get familiar」清单、Slack 侧栏「Get started」', d1m(home(true), (d) => {
+    d.querySelector('.mw-mini')?.remove();
+    const g = d.querySelector('.card.mw-list.mw-live'); g.outerHTML = `<div class="card mw-list"><div class="ch"><b>はじめの 2 ステップ</b><span class="sp"></span><span style="font-size:12px;color:var(--ink-2)">0 / 2 完了</span><span class="ib3 xs" title="閉じる">${I('x')}</span></div>
+      <div class="mw-row"><span class="mw-ic acc">${I('scan')}</span><div class="m"><b>人脈に 1 人目を追加</b><div class="s"><span>名刺 · 交流の記録 · QR</span></div></div><span class="r"><span class="btn3 xs">名刺をスキャン</span></span></div>
+      <div class="mw-row"><span class="mw-ic acc">${I('flag')}</span><div class="m"><b>プランを作る</b><div class="s"><span>目標 · 会う人 · 順番</span></div></div><span class="r"><span class="btn3 xs">プランを作る</span></span></div></div>`;
+    d1mTodo(d)?.remove();
+    const sec = d.querySelectorAll('.mw-sec')[0]; sec.querySelector('b').textContent = 'これからのイベント'; sec.querySelector('span:not(.sp)').textContent = '9件'; d.querySelectorAll('.mw-ev .st').forEach((x) => x.remove()); d.querySelectorAll('.mw-ev em').forEach((x) => { x.textContent = '投資家 9 人が参加予定'; });
+    d.querySelectorAll('.mw-sec.x, .mw-paper, .mw-papernote').forEach((x) => x.remove());
+    const add = d.querySelector('.mw-add'); add.classList.remove('c'); add.style.gridTemplateColumns = '1fr 1fr'; add.querySelector('div')?.remove();
+  })],
+  ['D1-H-9 · V4 方案 B（不採用）· 新用户 · 单一主动作', '用户 2026-12-07 定：不採用，保留作记录。KPI 与引导横条换成一张主卡「最初の名刺をスキャン」（插图 + 大按钮 + 手入力 / 交換用 QR）；下面 接下来能参加的活动 → 紹介カード。プラン 入口等有了第 1 个人脈才以横条出现。对标：Slack 空频道的单一「邀请同事」主动作', d1m(home(true), (d) => {
+    d.querySelector('.mw-mini')?.remove(); d.querySelector('.card.mw-list.mw-live')?.remove();
+    d1mTodo(d).outerHTML = `<div class="card"><div class="mw-empty"><span class="ill meishi"><i></i></span><b>最初の名刺をスキャン</b><span>撮るだけで連絡先に。複数枚まとめても OK</span><span class="btnP">${I('scan')}名刺をスキャン</span><div style="display:flex;gap:8px;margin-top:6px"><span class="btn3 xs">${I('pen')}手入力</span><span class="btn3 xs">交換用 QR</span></div></div></div>`;
+    d.querySelector('.mw-nudge')?.remove();
+    const sec = d.querySelectorAll('.mw-sec')[0]; sec.querySelector('b').textContent = 'これからのイベント'; sec.querySelector('span:not(.sp)').textContent = '9件'; d.querySelectorAll('.mw-ev .st').forEach((x) => x.remove()); d.querySelectorAll('.mw-ev em').forEach((x) => { x.textContent = '投資家 9 人が参加予定'; });
+    const secs = d.querySelectorAll('.mw-sec'); secs[secs.length - 1].remove(); d.querySelector('.mw-add')?.remove();
+  })],
+);
+
 const render = () => {
   document.getElementById('boards').innerHTML = BOARDS.map(([t, n, h], i) => `<div class="brd" id="b${i + 1}"><div class="bh"><b>${i + 1} · ${t}</b><span>${n}</span></div><div class="mw-pair"><div class="m3 norail refined f1 mw" data-theme="light">${h}</div><div class="m3 norail refined f1 mw dkB dkB2" data-theme="dark">${h}</div></div></div>`).join('');
   document.getElementById('toc').innerHTML = BOARDS.map(([t], i) => `<a href="#b${i + 1}">${i + 1} ${t}</a>`).join('');

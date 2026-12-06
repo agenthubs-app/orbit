@@ -486,5 +486,125 @@
   "zh": "佐藤 健",
   "en": "佐藤 健",
   "src": "product-1202"
+ },
+ "タスク": {
+  "zh": "待办",
+  "en": "To-dos",
+  "src": "product"
+ },
+ "読み込めませんでした": {
+  "zh": "加载失败",
+  "en": "Could not load this",
+  "src": "product"
+ },
+ "再試行": {
+  "zh": "重试",
+  "en": "Retry",
+  "src": "product"
+ },
+ "更新できませんでした": {
+  "zh": "没能更新",
+  "en": "Couldn't update",
+  "src": "product"
+ },
+ "今週 1 件": {
+  "zh": "本周 1 条",
+  "en": "1 this week",
+  "src": "d1b"
+ },
+ "伊藤 直子：「ありがとうございました！」 · 昨日": {
+  "zh": "伊藤 直子：「谢谢！」 · 昨天",
+  "en": "Naoko Ito: \"Thank you!\" · Yesterday",
+  "src": "d1b"
+ },
+ "株式会社ミナト製作所 · 営業部長": {
+  "zh": "Minato 制作所 · 营业部长",
+  "en": "Minato Manufacturing · Head of Sales",
+  "src": "d1b"
+ },
+ "伊藤 直子さんに返信": {
+  "zh": "回复伊藤 直子",
+  "en": "Reply to Naoko Ito",
+  "src": "d1b"
+ },
+ "今週 14 件": {
+  "zh": "本周 14 条",
+  "en": "14 this week",
+  "src": "d1b"
+ },
+ "新着 2 件": {
+  "zh": "2 条新内容",
+  "en": "2 new",
+  "src": "d1b"
+ },
+ "株式会社グローバルイノベーションパートナーズ 事業開発本部 シニアマネージャーとしてご挨拶させていただきます": {
+  "zh": "我以 Global Innovation Partners 株式会社 事业开发本部 高级经理的身份向您问好",
+  "en": "Greetings from the Senior Manager of Business Development at Global Innovation Partners Inc.",
+  "src": "d1b"
+ },
+ "/ 128 スレッド": {
+  "zh": "/ 128 个会话",
+  "en": "/ 128 threads",
+  "src": "d1b"
+ },
+ "Alexandria Montgomery-Fitzgeraldさんに返信": {
+  "zh": "回复 Alexandria Montgomery-Fitzgerald",
+  "en": "Reply to Alexandria Montgomery-Fitzgerald",
+  "src": "d1b"
+ },
+ "高橋 美咲さんとの面談まで 30 分 · 13:30": {
+  "zh": "距离与高桥 美咲的面谈还有 30 分钟 · 13:30",
+  "en": "30 min until your meeting with Misaki Takahashi · 13:30",
+  "src": "d1b"
+ },
+ "確認待ちはありません": {
+  "zh": "没有待确认事项",
+  "en": "Nothing to confirm",
+  "src": "d1b"
+ },
+ "見逃すと困ることだけ、ここに届きます。名刺やイベントが増えると、提案も届きます。": {
+  "zh": "只有不能错过的事才会送到这里。名片和活动多了，也会收到建议。",
+  "en": "Only things you shouldn't miss arrive here. As your cards and events grow, suggestions will too.",
+  "src": "d1b"
+ },
+ "新着 1 件": {
+  "zh": "1 条新内容",
+  "en": "1 new",
+  "src": "d1b"
+ },
+ "Alexandria Montgomery-Fitzgerald さんに高橋 美咲さんを紹介できそうです": {
+  "zh": "可以把高桥 美咲介绍给 Alexandria Montgomery-Fitzgerald",
+  "en": "You could introduce Misaki Takahashi to Alexandria Montgomery-Fitzgerald",
+  "src": "d1b"
+ },
+ "株式会社グローバルイノベーションパートナーズ 事業開発本部 シニアマネージャー · 共通の関心：製造業の販路": {
+  "zh": "Global Innovation Partners 株式会社 事业开发本部 高级经理 · 共同关注：制造业销售渠道",
+  "en": "Global Innovation Partners Inc., BD Senior Manager · Shared interest: manufacturing sales channels",
+  "src": "d1b"
+ },
+ "5 枚 · 新しい人 4": {
+  "zh": "5 张 · 新人脉 4",
+  "en": "5 cards · 4 new people",
+  "src": "d1b"
+ },
+ "第5回 中日创业交流会の申込が始まりました": {
+  "zh": "第5回 中日创业交流会开始报名了",
+  "en": "Signups for the 5th China-Japan Startup Meetup are open",
+  "src": "d1b"
+ },
+ "12/20 · 東京": {
+  "zh": "12/20 · 东京",
+  "en": "12/20 · Tokyo",
+  "src": "d1b"
+ },
+ "/ 1,240 件": {
+  "zh": "/ 1,240 条",
+  "en": "/ 1,240",
+  "src": "d1b"
+ },
+ "読み込みに時間がかかっています": {
+  "zh": "加载较慢",
+  "en": "Taking longer than usual",
+  "src": "d1b"
  }
 }

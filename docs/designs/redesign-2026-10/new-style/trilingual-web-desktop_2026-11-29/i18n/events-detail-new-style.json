@@ -3629,5 +3629,85 @@
   "zh": "第 1 · 2 轮 C 桌",
   "en": "Round 1 · 2 Table C",
   "src": "12-06"
+ },
+ "すべて 5": {
+  "zh": "全部5",
+  "en": "All 5",
+  "src": "product-tmpl"
+ },
+ "更新できませんでした": {
+  "zh": "没能更新",
+  "en": "Couldn't update",
+  "src": "product"
+ },
+ "再試行": {
+  "zh": "重试",
+  "en": "Retry",
+  "src": "product"
+ },
+ "読み込めませんでした": {
+  "zh": "加载失败",
+  "en": "Could not load this",
+  "src": "product"
+ },
+ "プロフィール未完了 7名": {
+  "zh": "资料未完成7人",
+  "en": "7 profiles incomplete",
+  "src": "product-tmpl"
+ },
+ "確認": {
+  "zh": "复核",
+  "en": "Review",
+  "src": "product"
+ },
+ "二次会（任意）": {
+  "zh": "二次会（自由参加）",
+  "en": "After-party (optional)",
+  "src": "d1b"
+ },
+ "会場近くの店": {
+  "zh": "会场附近的店",
+  "en": "A place near the venue",
+  "src": "d1b"
+ },
+ "人脈の人はまだ申し込んでいません": {
+  "zh": "人脉中还没有人报名",
+  "en": "No one from your network has signed up yet",
+  "src": "d1b"
+ },
+ "株式会社グローバルイノベーションパートナーズ 事業開発本部 シニアマネージャー": {
+  "zh": "Global Innovation Partners 株式会社 事业开发本部 高级经理",
+  "en": "Global Innovation Partners Inc., Business Development Division, Senior Manager",
+  "src": "d1b"
+ },
+ "10/2 の勉強会で名刺交換": {
+  "zh": "在 10/2 的学习会交换名片",
+  "en": "Exchanged cards at the 10/2 study session",
+  "src": "d1b"
+ },
+ "さらに 2 人": {
+  "zh": "再显示 2 人",
+  "en": "Show 2 more",
+  "src": "d1b"
+ },
+ "同じテーブルの記録はありません": {
+  "zh": "没有同桌记录",
+  "en": "No table records",
+  "src": "d1b"
+ },
+ "読み込みに時間がかかっています": {
+  "zh": "加载较慢",
+  "en": "Taking longer than usual",
+  "src": "d1b"
+ },
+ "お知らせを送ると、開始前に埋めてもらえます": {
+  "zh": "发通知后，参加者可在开始前补填",
+  "en": "Send a notice so they can fill it in before the start",
+  "src": "d1b"
+ },
+ "参加予定 48名 · 定員 60名": {
+  "zh": "预计参加 48 人 · 定员 60 人",
+  "en": "48 attending · capacity 60",
+  "src": "d1b"
  }
 }

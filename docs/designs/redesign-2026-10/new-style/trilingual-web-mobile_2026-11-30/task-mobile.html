@@ -13,6 +13,7 @@
 <link rel="stylesheet" href="../../kit/ns.css?v=106">
 <link rel="stylesheet" href="../../kit/ns-mobile.css?v=92">
 <link rel="stylesheet" href="../../kit/ns-mobile-ext-mwt.css?v=3">
+<link rel="stylesheet" href="../../kit/ns-ext-il.css?v=1">
 <style>
   .doc { min-width: 980px; }
   .toc { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; margin: 0 0 18px; }
@@ -120,6 +121,58 @@ const render = () => {
   document.getElementById('toc').innerHTML = BOARDS.map(([t], i) => `<a href="#b${i + 1}">${i + 1} ${t}</a>`).join('');
 };
 render();
+/* ===== D1 · 秒开状态（2026-12-07 补画）：タスク To-do · 手机 ===== */
+{
+const BN = (w, h = 12, r = '') => `<span class="bone il-in" style="width:${w};height:${h}px${r ? `;border-radius:${r}` : ''}"></span>`;
+const ST = (t, btn = 1) => `<div class="il-st"><span>${t}</span>${btn ? '<span class="btn3 xs">再試行</span>' : ''}</div>`;
+const STALE = `<span class="il-stale">${I('refresh')}更新できませんでした<span class="btn3 xs">再試行</span></span>`;
+const SUB = (t) => `<div class="mw-sub">${t}</div>`;
+/* 次の一手（F · 永不空）：卡高固定 273 = 有草稿时；退回的下一步顶对齐 */
+const NMM = (mode) => {
+  const fix = (h, col) => h.replace('class="card mw-nudge"', `class="card mw-nudge il-fixh${col ? ' il-col' : ''}" style="height:273px"`);
+  if (mode === 'sk') return `<div class="card mw-nudge il-fixh" style="height:273px"><div class="ch"><b>次の一手</b><span class="sp"></span>${BN('28px', 6, '3px')}</div><div class="mw-bones">${BN('70%', 18)}${BN('90%')}<span class="bone b" style="height:76px"></span><div style="display:flex;justify-content:flex-end;gap:6px">${BN('56px', 24, '6px')}${BN('48px', 24, '6px')}${BN('96px', 24, '6px')}</div></div></div>`;
+  if (mode === 'slow' || mode === 'err') return `<div class="card mw-nudge il-fixh il-col" style="height:273px"><div class="ch"><b>次の一手</b></div>${ST(mode === 'slow' ? '読み込みに時間がかかっています' : '読み込めませんでした')}</div>`;
+  const h = fix(nextMove(mode === 'fresh'));
+  return mode === 'stale' ? h.replace(/<span class="mw-dots">.*?<\/span>/, STALE) : h;
+};
+/* 判断待ち（E + A）：框架快照 >0 → 区标题 + 卡高固定 204（= 3 行）；=0 → 一行卡 */
+const DROWS = DEC.map(([th, src, sub, t, no, yes]) => `<div class="mw-row"><span class="mw-ic acc">${I(th)}</span><div class="m"><b>${t}</b><div class="s"><span>${src} · ${sub}</span></div></div><span class="r"><span class="btn3 xs">${yes}</span></span></div>`);
+const DSK = `<div class="mw-sk"><span class="bone c"></span><div><span class="bone"></span><span class="bone"></span></div><span class="bone"></span></div>`;
+const DECM = (mode, n = 3, total = n) => {
+  if (mode === 'line') return `<div class="card mw-line il-fixh" style="height:48px"><b>あなたの判断待ち</b><span class="sp"></span><span class="none">${I('check')}ありません</span></div>`;
+  if (mode === 'line+') return `<div class="card mw-line il-fixh" style="height:48px"><b>あなたの判断待ち</b><span class="sp"></span><a>${total} 件${I('right')}</a></div>`;
+  const right = mode === 'sk' ? '<span>&#8203;</span>' : mode === 'stale' ? STALE : mode === 'rows' ? (total > 3 ? `<a>すべて ${total > 999 ? '999+' : total}${I('right')}</a>` : `<span>${total} 件</span>`) : '<span>&#8203;</span>';
+  const body = mode === 'sk' ? DSK.repeat(3) : mode === 'none' ? ST(`${I('check')}判断待ちはありません`, 0) : mode === 'err' ? ST('読み込めませんでした') : DROWS.slice(0, Math.min(n, 3)).join('');
+  return `<div class="mw-sec"><b>あなたの判断待ち</b><span class="sp"></span>${right}</div><div class="card mw-list mw-dec il-fixh${['none', 'err'].includes(mode) ? ' il-col' : ''}" style="height:204px">${body}</div>`;
+};
+const TOOL = `<div class="mw-tool"><span class="lsrch">${I('search')}<span>タスクを検索</span></span><span class="ib3">${I('sliders')}</span></div>`;
+const ADDROW = `<div class="mw-row add"><span class="ck">${I('plus')}</span><div class="m"><span>タスクを追加</span></div></div>`;
+const SK = `<div class="mw-sk"><span class="bone c"></span><div><span class="bone"></span><span class="bone"></span></div><span class="bone"></span></div>`;
+const LONG = ['株式会社グローバルイノベーションパートナーズ 事業開発本部 シニアマネージャー 田中 一郎さんにお礼を送る', 'お礼', 'plain', '11/28 の交流会で名刺交換', '12/2', 0];
+const ROWM = (r) => row([`<span class="il-1l" title="${r[0]}">${r[0]}</span>`, ...r.slice(1)]);
+/* 主列表（B 手机）：页面最后一块，长短只改自身；页尾 = 下一批骨架 / 失败一行 */
+const LISTM = (body, over = '') => TOOL + `<div class="card mw-list${over ? ' il-anchor' : ''}">${over}${ADDROW}${body}</div>`;
+const GHOSTM = `<div class="mw-smph"><span class="ptag">サンプル</span></div><div class="mw-smp">${[['高橋さんにお礼メールを送る', '名刺を登録したあとに', 'お礼', 'plain'], ['SaaS Summit の参加登録', 'イベントを評価したあとに', '申込', 'plain'], ['渡辺さんと定期フォロー', '面談メモから', 'プラン', 'goal']].map(([t, f, g, k]) => `<div class="mw-row t"><span class="ck"></span><div class="m"><b>${t}</b><div class="s"><span class="ptag ${k}">${g}</span><span>${f}</span></div></div><span></span></div>`).join('')}</div><div class="mw-ul s"><span>${I('card')}<span>名刺の登録・面談メモ・イベントから「次にやること」が届きます。追加するかどうかは、毎回あなたが決めます。</span></span></div>`;
+const PAGE = (sub, nm, dec, list) => SB + `<div class="mw-v">${SHELL}<div class="mw-top"><h2>タスク</h2></div>${sub}${tabs()}${nm}${dec}${list}</div>` + TAB('task');
+const N = [
+  ['D1-T-1 · 骨架（③ 真正未知）', '框架真（壳层 / 页名 / 三个入口块 / 区标题 / 搜索）。摘要行 = 一条骨架；次の一手 固定 273（= 有草稿时）；判断待ち 按框架快照「>0」预留区标题 + 3 行卡 204；列表是页面最后一块，骨架行只画到首屏底（列表 y≈842，首屏内 0–1 行），不多画。',
+    PAGE(`<div class="mw-sub" style="height:20px;display:flex;align-items:center">${BN('220px')}</div>`, NMM('sk'), DECM('sk'), LISTM(SK + SK))],
+  ['D1-T-2 · ① 0 件', '次の一手 退回人人都有的下一步（槽高 273 不变，顶对齐）；判断待ち 快照 = 0 → 一行卡；列表 = 追加行 + 3 行サンプル + 一句（列尾，自身变矮）。',
+    PAGE(SUB('今日 0 件 · 今週の完了 0'), NMM('fresh'), DECM('line'), LISTM(GHOSTM))],
+  ['D1-T-3 · ① 1 件', '判断待ち 1 条（卡高 204 不变，下方留白）；列表 1 行，没有下一批，页尾不画骨架。',
+    PAGE(SUB('今日 <b>1</b> 件 · 今週の完了 0'), NMM('draft'), DECM('rows', 1), LISTM(ROWM(TASKS[1])))],
+  ['D1-T-4 · ① 3 件', '判断待ち 恰好 3 条，区标题右侧「3 件」，不出「すべて」；列表 3 行。',
+    PAGE(SUB('今日 <b>2</b> 件 · 今週の完了 5'), NMM('draft'), DECM('rows', 3), LISTM(TASKS.slice(1, 4).map(ROWM).join('')))],
+  ['D1-T-5 · ① 4+', '判断待ち 3 条 + 区标题「すべて 7 ›」；列表 10 行（第 1 行长名单行截断），滑到底 = 2 行下一批骨架；实时新增 = 卡顶浮条「新着 2 件」（覆盖层，点了才插入）。',
+    PAGE(SUB('今日 <b>3</b> 件 · <b>期限超過 1 件</b> · 今週の完了 5'), NMM('draft'), DECM('rows', 3, 7), LISTM([LONG, ...TASKS.slice(0, 9)].map(ROWM).join('') + SK + SK, `<span class="il-new">新着 2 件</span>`))],
+  ['D1-T-6 · 出错 + 超时（无旧内容）', '摘要行数字读不出 =「—」；次の一手 1.5s 超时 = 槽内一句 + 再試行（273 不变）；判断待ち 读不出 = 槽内一句（204 不变）；列表读不出 = 追加行下一句 + 再試行。',
+    PAGE(SUB('今日 — 件 · 今週の完了 —'), NMM('slow'), DECM('err'), LISTM(`<div style="height:160px;display:flex">${ST('読み込めませんでした')}</div>`))],
+  ['D1-T-7 · 有旧内容刷新失败 + 快照与数据不一致', '次の一手 旧内容 + 卡头「更新できませんでした · 再試行」；判断待ち 快照 = 0 但读回 2 条 → 不插卡，一行卡右侧变「2 件 ›」（下次导航才按卡画）；列表旧行保留，页尾加载下一批失败 = 一行 + 再試行。',
+    PAGE(SUB('今日 <b>3</b> 件 · <b>期限超過 1 件</b> · 今週の完了 5'), NMM('stale'), DECM('line+', 2, 2), LISTM(TASKS.map(ROWM).join('') + `<div class="il-st">続きを読み込めませんでした<span class="btn3 xs">再試行</span></div>`))],
+];
+N.forEach((b) => BOARDS.push(b));
+render();
+}
 }
 </script>
 </body>

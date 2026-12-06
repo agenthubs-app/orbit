@@ -742,5 +742,95 @@
   "zh": "佐藤 健",
   "en": "佐藤 健",
   "src": "product-1202"
+ },
+ "タスク": {
+  "zh": "待办",
+  "en": "To-dos",
+  "src": "product"
+ },
+ "すべて 12": {
+  "zh": "全部12",
+  "en": "All 12",
+  "src": "product-tmpl"
+ },
+ "読み込めませんでした": {
+  "zh": "加载失败",
+  "en": "Could not load this",
+  "src": "product"
+ },
+ "再試行": {
+  "zh": "重试",
+  "en": "Retry",
+  "src": "product"
+ },
+ "更新できませんでした": {
+  "zh": "没能更新",
+  "en": "Couldn't update",
+  "src": "product"
+ },
+ "99 今月": {
+  "zh": "本月 99",
+  "en": "99 this month",
+  "src": "d1b"
+ },
+ "プランとのギャップ": {
+  "zh": "与计划的差距",
+  "en": "Gap to plan",
+  "src": "d1b"
+ },
+ "1 今月": {
+  "zh": "本月 1",
+  "en": "1 this month",
+  "src": "d1b"
+ },
+ "まだ 1 人です。名刺をスキャンすると、ここに増えていきます。": {
+  "zh": "目前只有 1 人。扫描名片后会在这里增加。",
+  "en": "Just 1 so far. Scan cards and they'll show up here.",
+  "src": "d1b"
+ },
+ "10 人で解放 · あと 9 人": {
+  "zh": "10 人解锁 · 还差 9 人",
+  "en": "Unlocks at 10 · 9 to go",
+  "src": "d1b"
+ },
+ "3 今月": {
+  "zh": "本月 3",
+  "en": "3 this month",
+  "src": "d1b"
+ },
+ "伊藤 直子、Alexandria Montgomery-Fitzgerald": {
+  "zh": "伊藤 直子、Alexandria Montgomery-Fitzgerald",
+  "en": "Naoko Ito, Alexandria Montgomery-Fitzgerald",
+  "src": "d1b"
+ },
+ "株式会社グローバルイノベーションパートナーズ 事業開発本部 シニアマネージャー": {
+  "zh": "Global Innovation Partners 株式会社 事业开发本部 高级经理",
+  "en": "Global Innovation Partners Inc., Business Development Division, Senior Manager",
+  "src": "d1b"
+ },
+ "まだ 3 人です。名刺をスキャンすると、ここに増えていきます。": {
+  "zh": "目前只有 3 人。扫描名片后会在这里增加。",
+  "en": "Just 3 so far. Scan cards and they'll show up here.",
+  "src": "d1b"
+ },
+ "10 人で解放 · あと 7 人": {
+  "zh": "10 人解锁 · 还差 7 人",
+  "en": "Unlocks at 10 · 7 to go",
+  "src": "d1b"
+ },
+ "伊藤 直子、松井 遥、高橋 美咲 ほか 21 人": {
+  "zh": "伊藤 直子、松井 遥、高桥 美咲 等 21 人",
+  "en": "Naoko Ito, Haruka Matsui, Misaki Takahashi and 21 others",
+  "src": "d1b"
+ },
+ "新着 3 件": {
+  "zh": "3 条新内容",
+  "en": "3 new",
+  "src": "d1b"
+ },
+ "読み込みに時間がかかっています": {
+  "zh": "加载较慢",
+  "en": "Taking longer than usual",
+  "src": "d1b"
  }
 }

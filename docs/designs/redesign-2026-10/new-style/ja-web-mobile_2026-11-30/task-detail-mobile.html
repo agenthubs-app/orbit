@@ -712,7 +712,7 @@ const MLONG = ['card', '名刺 · 12/02 に登録', '田中 一郎さんを「VC
 const MDQ = ([i, src, t, sub, no, yes]) => `<div class="mw-row"><span class="mw-ic acc">${I(i)}</span><div class="m"><b class="il-1l" title="${t}">${t}</b><div class="s"><span class="il-1l" title="${src} · ${sub}">${src} · ${sub}</span></div></div><span class="r"><span class="btn3 xs">${yes}</span></span></div>`;
 /* 判断待ち（A）：卡高固定 239 = 3 条；4+ = 3 条 + 卡头「すべて N ›」 */
 const MPDEC = (mode, rows = MQ, total = rows.length) => {
-  const right = mode === 'stale' ? STALE : mode === 'rows' && total > 3 ? `<a>すべて ${total > 999 ? '999+' : total}${I('right')}</a>` : '';
+  const right = mode === 'stale' ? STALE : mode === 'rows' && total > 3 ? `<a class="il-expand">さらに ${total - 3} 件${I('down')}</a>` : '';
   const cnt = (mode === 'rows' || mode === 'stale') ? `<span class="cnt3">${total > 99 ? '99+' : total}</span>` : '';
   const body = mode === 'none' ? ST(`${I('check')}判断待ちはありません · 面談メモを書くと、ここで加点を確認します`, 0) : mode === 'err' ? ST('読み込めませんでした', 0) : rows.slice(0, 3).map(MDQ).join('');
   return `<div class="card il-fixh${['none', 'err'].includes(mode) ? ' il-col' : ''}" style="height:239px"><div class="ch"><b>あなたの判断待ち</b>${cnt}<span class="sp"></span>${right}</div>${body}</div>`;
@@ -737,12 +737,15 @@ const FRESH_DEC = FIXC(239, PDEC(1));
     PP('', FIXC(266, SC(1)) + TODO3N(1) + FRESH_DEC + SEATS_N(1) + HOW)],
   ['D1-L-5 · ① 1 件', '先にやること 1 件、判断待ち 1 条：卡高不变（237 / 239）顶对齐、下方留白。3 件 = 原画板「プラン · 進行中（多い）」。',
     PP('', FIXC(266, SC(0)) + TODO3N(0, 1) + MPDEC('rows', MQ.slice(1, 2)) + SEATS_CARD(0))],
-  ['D1-L-6 · ① 4+', '判断待ち 6 条 → 3 条 + 卡头「すべて 6 ›」（第 1 条长名单行截断）；知り合いたい人 7 种（列尾，自身变高）。',
+  ['D1-L-6 · ① 4+', '判断待ち 6 条 → 3 条 + D1b 卡头「さらに 3 件 ⌄」（没有全部页 → 卡内原地展开，用户触发；第 1 条长名单行截断）；知り合いたい人 7 种（列尾，自身变高）。',
     PP('', FIXC(266, SC(0)) + FIXC(237, TODO3(0)) + MPDEC('rows', [MLONG, ...MQ], 6) + SEATS7)],
   ['D1-L-7 · 出错（无旧内容）', '关键区一份 snapshot 读不出：各卡框架保留、槽高同骨架，槽内一句；再試行 只放第一张。目标切换写「—」。',
     PP('err', SLOT(' mw-stack', 266, `<div class="mw-line">${I('target')}<span>進み具合</span></div>`, ST('読み込めませんでした')) + SLOT(' mw-list', 237, CHM('まずはこの 3 件から'), ST('読み込めませんでした', 0)) + MPDEC('err') + SLOT(' mw-list', 200, CHM('知り合いたい人'), ST('読み込めませんでした', 0)))],
   ['D1-L-8 · 有旧内容刷新失败 + 可选块超时', '旧内容原位，進み具合 卡头「更新できませんでした · 再試行」；まずはこの 3 件から 1.5s 未到 = 槽内一句 + 再試行（237 不变）；判断待ち 旧内容照常。',
     PP('', FIXC(266, SC(0).replace(/<a>加点の履歴[\s\S]*?<\/a>/, '<span class="il-stale" style="flex:none;margin-right:6px">更新できませんでした</span><span class="btn3 xs">再試行</span>')) + SLOT(' mw-list', 237, CHM('まずはこの 3 件から'), ST('読み込みに時間がかかっています')) + MPDEC('rows') + SEATS_CARD(0))],
+  ['§', 'D1b · 顺序调整定稿（2026-12-07 用户采用）'],
+  ['D1b-L-9 · 定稿 · 確定した直後（少ない）·「人脈にまだ合う人がいません」在「知り合いたい人」卡头下', '用户 12-07 采用 STATE-MATRIX §11-6：横幅从「まずはこの 3 件から」卡底挪进「知り合いたい人」卡（列尾）卡头下，文案去掉「下の…から始めましょう」。出不出现取决于 home 是否生成完，放进列尾卡只让列尾变长。落地以本块为准（旧「プラン · 確定した直後（少ない）」为历史）',
+    PLAN({ fresh: 1 }).replace(/<div class="bnr ">[\s\S]*?<\/div><\/div>/, '').replace(SEATS_CARD(1), SEATS_N(1))],
 ].forEach((b) => add(...b));
 render();
 }

@@ -151,7 +151,7 @@ const BOARDS = [
   ['人物ページ · 読み込み中', '入口：同 1（打开时数据未到）。骨架与真实布局同形：头卡（两行 + 三格）→ 四个动作块先画出但半透明不可点 → 提醒卡 → 时间线', loading()],
 ];
 /* ===== D1 · 秒开状态（2026-12-07 补画）：只追加，往 BOARDS 末尾 push。规格 STATE-MATRIX §0；本页表 parts/contact.md =====
-   ⚑ 顺序调整（待用户过目）：时间线（B，条数无上限）挪到页面最后一块（列尾），资料卡 / 联系方式卡上移；
+   顺序调整（用户 2026-12-07 已采用）：时间线（B，条数无上限）挪到页面最后一块（列尾），资料卡 / 联系方式卡上移；
    固定槽：头卡 139 · 动作块 76（框架·真）· 提醒槽（次の一手 / なぜ / 当てはまる？共用）238 · 资料卡 5 行 330 · 联系方式 4 行 216；时间线 = 列尾。 */
 {
 const Bn = (w, h = 12, ex = '') => `<span class="bone" style="width:${w};height:${h}px;${ex}"></span>`;
@@ -185,12 +185,15 @@ const TLM = [['phone', '電話 · 10 分', '面談の日程を調整。', '11/30
 const tlM = (t) => t === 'bone' ? `<div class="card"><div class="mw-tl">${[0, 1, 2].map(() => `<div><span class="bone c ic"></span><div class="mw-bones">${Bn('58%')}${Bn('86%')}</div></div>`).join('')}</div></div>`
   : t === 'err' ? '' : !t.length ? `<div class="card"><div class="mw-empty inl"><span>まだやりとりの記録はありません</span></div></div>`
   : `<div class="card"><div class="mw-tl">${t.map(([i, b, s, d]) => `<div><span class="ic">${I(i)}</span><div class="m"><b>${b}</b>${s ? `<span>${s}</span>` : ''}</div><time>${d}</time></div>`).join('')}</div></div>`;
-const pgM = (o) => SB + `<div class="mw-v">${navS(o.stale)}${o.deny ? `<div class="card mw-hd c" style="height:139px">${slot(111, st('表示できません', false))}</div>` : `${hd(o.hd)}${act(o.mail, o.phone)}${nudge(o.nudge)}${info(o.info)}${ctc(o.ctc)}${tlM(o.tl)}`}</div>`;
+/* 出会ったイベント（D1b 补画；资料卡之后、联系方式之前，同产品 data-ns-contact-met；数据随 detail 一次揭开）：m = 'err' | { title, date, rows: [icon, label, value, small?] } */
+const metM = (m) => m === 'err' ? `<div class="card"><div class="mw-kv st i"><span class="ic">${I('ticket')}</span><span class="l">出会ったイベント</span><span></span><div class="v">${st('読み込めませんでした')}</div></div></div>`
+  : `<div class="card"><div class="mw-kv st i"><span class="ic">${I('ticket')}</span><span class="l">出会ったイベント</span><span></span><div class="v"><a style="text-decoration:underline;text-underline-offset:3px">${m.title}</a><small>${m.date}</small></div></div>${m.rows.map(([i, l, v, sm]) => `<div class="mw-kv st i"><span class="ic">${I(i)}</span><span class="l">${l}</span><span></span><div class="v">${v}${sm ? `<small>${sm}</small>` : ''}</div></div>`).join('')}</div>`;
+const pgM = (o) => SB + `<div class="mw-v">${navS(o.stale)}${o.deny ? `<div class="card mw-hd c" style="height:139px">${slot(111, st('表示できません', false))}</div>` : `${hd(o.hd)}${act(o.mail, o.phone)}${nudge(o.nudge)}${info(o.info)}${o.met ? metM(o.met) : ''}${ctc(o.ctc)}${tlM(o.tl)}`}</div>`;
 const TAKI = [['力になれること', 'シード〜シリーズA の資金調達、SaaS の事業計画レビュー', '本人'], ['求めていること', '製造業 × SaaS のスタートアップ', '本人'], ['会社 · 役職', '青葉ベンチャーズ · パートナー', '名刺'], ['業界', '投資・金融', '本人'], ['つながり', '招待コード K7Q-29M · 2026/6/21<small>共通の知人：松井 遥、伊藤 直子</small>', '']];
 const TAKC = [['mail', 'm.takahashi@aoba-vc.jp'], ['phone', '090-xxxx-2841'], ['lineapp', 'misaki_aoba'], ['wechat', 'misaki_tk']];
 const TAKH = { name: '高橋 美咲', co: '青葉ベンチャーズ · パートナー（VC）', stats: statsD(3, 2, 2) };
 BOARDS.push(
-  ['D1-P-1 · ③ 骨架', '⚑ 顺序调整：时间线挪到最后（列尾）。返回 / ⋯ / 动作块 4 格 = 框架·真（メール / 電話 未知时 off）；头卡 139（名字 / 会社 · 役職 / 三格数）、提醒槽 238、资料卡 5 行 330、联系方式 4 行 216 = 固定槽；时间线骨架 3 行（列尾）。改现行画板 7：其头卡骨架 122 ≠ 真实 139', pgM({ hd: 'bone', mail: 0, phone: 0, nudge: 'bone', info: 'bone', ctc: 'bone', tl: 'bone' })],
+  ['D1-P-1 · ③ 骨架', '顺序已定（用户 12-07 采用）：时间线在最后（列尾）。返回 / ⋯ / 动作块 4 格 = 框架·真（メール / 電話 未知时 off）；头卡 139（名字 / 会社 · 役職 / 三格数）、提醒槽 238、资料卡 5 行 330、联系方式 4 行 216 = 固定槽；时间线骨架 3 行（列尾）。改现行画板 7：其头卡骨架 122 ≠ 真实 139', pgM({ hd: 'bone', mail: 0, phone: 0, nudge: 'bone', info: 'bone', ctc: 'bone', tl: 'bone' })],
   ['D1-P-2 · ① やりとり 0（名刺だけ · 鈴木 大輔）', '提醒槽：没有次の一手、也没有理由 = 槽内「まだありません」（槽高 238 不变，保留到下次导航）；资料卡 4 行顶对齐（5 行槽）；联系方式 2 行（4 行槽）；时间线 = 列尾一行「まだやりとりの記録はありません」', pgM({ hd: { name: '鈴木 大輔', co: '北辰製作所', stats: statsD(0, 0, 1) }, mail: 1, phone: 1, nudge: 'none', info: [['会社', '北辰製作所', '名刺'], ['役職', '未入力'], ['求めていること', '未入力'], ['つながり', '名刺交換 · 2026/9/12', '']], ctc: [['mail', 'd.suzuki@hokushin-mfg.co.jp'], ['phone', '03-xxxx-5120']], tl: [] })],
   ['D1-P-3 · ① やりとり 1 + プランの確認待ち（小林 誠）', '确认条占提醒槽（同一个 238 槽，卡内顶对齐；点「当てはまる」后换成该人的次の一手）；电话没有 = 动作块「電話」off；时间线 1 条', pgM({ hd: { name: '小林 誠', co: 'K2 パートナーズ', stats: statsD(1, 0, 1) }, mail: 1, phone: 0, nudge: 'fit', info: [['会社', 'K2 パートナーズ', '名刺'], ['求めていること', '未入力'], ['つながり', '名刺交換 · 2026/6/21', '']], ctc: [['mail', 'm.kobayashi@k2-partners.jp']], tl: [['ticket', '第4回 中日创业交流会で名刺交換', '投資先の探し方について少し話した。', '6/21']] })],
   ['D1-P-4 · ① やりとり 3 + 长名', '头卡名字 / 会社 · 役職单行截断（完整文字进 aria-label）；资料卡 5 行恰好填满；时间线 3 条', pgM({ hd: { name: 'Alexandria Montgomery-Fitzgerald', co: LONGCO, stats: statsD(3, 2, 2) }, mail: 1, phone: 1, nudge: 'next', info: [TAKI[0], TAKI[1], ['会社 · 役職', LONGCO, '名刺'], TAKI[3], TAKI[4]], ctc: TAKC, tl: TLR })],
@@ -198,6 +201,14 @@ BOARDS.push(
   ['D1-P-6 · 出错（无旧内容）', '关键区只在头卡槽内说一次「読み込めませんでした · 再試行」；动作块保持 off；提醒槽 / 资料卡 / 联系方式保留槽高、不重复报错；可选块依赖 detail，失败时不发请求', pgM({ hd: 'err', mail: 0, phone: 0, nudge: 'blank', info: 'err', ctc: 'err', tl: 'err' })],
   ['D1-P-7 · 刷新失败（有旧内容）+ 可选块超时', '旧内容原位；返回行右侧「更新できませんでした · 再試行」（不加行）；提醒槽（理由来自可选块）1.5s 未到 = 槽内一句 + 再試行；関係の強さ（列表卡片 · 可选）读不出 =「—」，格子不删', pgM({ stale: true, hd: { ...TAKH, stats: statsD(3, 2, '—') }, mail: 1, phone: 1, nudge: 'timeout', info: TAKI.slice(0, 4), ctc: TAKC.slice(0, 2), tl: TLR })],
   ['D1-P-8 · 403 / 404', '主区「表示できません」，不给再試行，立即撤掉旧数据；返回 ‹ 人脈 照常', pgM({ deny: true })],
+);
+/* D1b（只追加）· 顺序定稿（用户 2026-12-07 采用：时间线在页面最后）+ 出会ったイベント 0 / 1 / 多 / 出错 */
+const METN = { title: '第4回 中日创业交流会', date: '2026/6/21', rows: [['target', 'おすすめの理由', 'SaaS への投資テーマが、あなたの「シリーズA 資金調達」と合います', '申込回答「探している人：製造業 × SaaS」から'], ['users', '同席', 'Round 1 · テーブル 3'], ['users', '同席', 'Round 2 · テーブル 7'], ['user', '自己紹介', '青葉ベンチャーズでシード〜シリーズA の SaaS 投資を担当しています。'], ['flag', '今回いちばん話したいこと', '製造業 DX の資金調達'], ['note', '自分だけのメモ', 'DD は 10/20 まで。KPI シートを先に送る。']] };
+BOARDS.push(
+  ['D1b-P-9 · 定稿 · 顺序（用户 12-07 采用）+ 出会ったイベント 多行', '从上到下：头卡 → 动作块 → 提醒槽 → 资料卡 → 出会ったイベント → 联系方式 → 时间线（页面最后，条数不限、自身变高、下方无元素）。出会ったイベント：おすすめの理由（附依据）/ 同席 每轮一行 / 自己紹介 / 申込回答（题目=标签）/ 自分だけのメモ；见过多场只显示最近一场（同产品）', pgM({ hd: TAKH, mail: 1, phone: 1, nudge: 'next', info: TAKI, met: METN, ctc: TAKC, tl: TLR })],
+  ['D1b-P-10 · 出会ったイベント 1 行', '只有同席 1 行；缺的行不出；卡高随内容。met 随 detail 同一次揭开，骨架不给它留槽：揭开时联系方式 / 时间线下移，但 met 卡 y≈927 在首屏（844）之外，首屏内 0 位移', pgM({ hd: { name: '小林 誠', co: 'K2 パートナーズ', stats: statsD(1, 0, 1) }, mail: 1, phone: 0, nudge: 'fit', info: [['会社', 'K2 パートナーズ', '名刺'], ['求めていること', '未入力'], ['つながり', 'イベント · 2026/6/21', '']], met: { title: '第4回 中日创业交流会', date: '2026/6/21', rows: [['users', '同席', 'Round 1 · テーブル 3']] }, ctc: [['mail', 'm.kobayashi@k2-partners.jp']], tl: [['ticket', '第4回 中日创业交流会で名刺交換', '投資先の探し方について少し話した。', '6/21']] })],
+  ['D1b-P-11 · 出会ったイベント 0', '不是在活动认识的人 = 整张卡不出（不画空卡），资料卡后直接接联系方式', pgM({ hd: { name: '鈴木 大輔', co: '北辰製作所', stats: statsD(0, 0, 1) }, mail: 1, phone: 1, nudge: 'none', info: [['会社', '北辰製作所', '名刺'], ['役職', '未入力'], ['求めていること', '未入力'], ['つながり', '名刺 · 2026/9/12', '']], ctc: [['mail', 'd.suzuki@hokushin-mfg.co.jp'], ['phone', '03-xxxx-5120']], tl: [] })],
+  ['D1b-P-12 · 出会ったイベント 出错', '只有这张卡的会場記録读不到 = 标题行照常 + 值位一句「読み込めませんでした · 再試行」（1 行高）；detail 整体失败按 D1-P-6，此卡不出', pgM({ hd: TAKH, mail: 1, phone: 1, nudge: 'next', info: TAKI, met: 'err', ctc: TAKC, tl: TLR })],
 );
 }
 const render = () => {

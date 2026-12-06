@@ -13,6 +13,7 @@
 <link rel="stylesheet" href="../../kit/ns.css?v=106">
 <!-- 本区域新增组件只写在自己的扩展文件里（收口时并入 ns.css）：-->
 <link rel="stylesheet" href="../../kit/ns-ext-task.css?v=tk4e">
+<link rel="stylesheet" href="../../kit/ns-ext-il.css?v=1">
 <style>
   .doc { min-width: 1520px; }
   .toc { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; margin: 0 0 18px; }
@@ -936,15 +937,85 @@ const render = () => {
   const dark = theme() === 'dark';
   let n = 0; const toc = [];
   const FTAB = (ft) => ft ? `<table class="ftab"><tr><th>字段</th><th>谁来填</th><th>上限</th><th>缺失时</th></tr>${ft.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join('')}</tr>`).join('')}</table>` : '';
-  document.getElementById('boards').innerHTML = BOARDS.map(([t, nt, h, ft]) => {
+  document.getElementById('boards').innerHTML = BOARDS.map(([t, nt, h, ft, lab]) => {
     if (t === '§') { toc.push(`<b>${nt}</b>`); return `<div class="bd"><div class="sh">${nt}</div></div>`; }
     n++; toc.push(`<a href="#b${n}">${n} ${t}</a>`);
-    return `<div class="brd" id="b${n}"><div class="bh"><b>${n} · ${t}</b><span>${nt}</span></div><div class="m3 norail refined f1${dark ? ' dkB dkB2' : ''}" data-theme="${dark ? 'dark' : 'light'}" style="min-height:760px">${h}</div>${FTAB(ft)}</div>`;
+    return `<div class="brd" id="b${n}"><div class="bh"><b>${n} · ${t}</b><span>${nt}</span></div>${lab ? `<div class="lab">${lab}</div>` : ''}<div class="m3 norail refined f1${dark ? ' dkB dkB2' : ''}" data-theme="${dark ? 'dark' : 'light'}" style="min-height:760px">${h}</div>${FTAB(ft)}</div>`;
   }).join('');
   document.getElementById('toc').innerHTML = toc.join('');
 };
 render();
 document.querySelectorAll('[data-ctl="theme2"] button').forEach((b) => b.onclick = () => { b.parentElement.querySelectorAll('button').forEach((x) => x.classList.toggle('on', x === b)); render(); });
+/* ===== D1 · 秒开状态（2026-12-07 补画）：計画（タスク › プラン）· 电脑 ===== */
+{
+const BN = (w, h = 12, r = '') => `<span class="bone il-in" style="width:${w};height:${h}px${r ? `;border-radius:${r}` : ''}"></span>`;
+const ST = (t, btn = 1) => `<div class="il-st"><span>${t}</span>${btn ? '<span class="btn3 xs">再試行</span>' : ''}</div>`;
+const STALE = `<span class="il-stale">${I('refresh')}更新できませんでした<span class="btn3 xs">再試行</span></span>`;
+/* 页头数字（D，タスク 共用的另一份读取）与页签计数：骨架不包胶囊底 */
+const unwrap = (h) => h.replace(/<span class="pill flat">(<span class="bone[^>]*><\/span>)<\/span>/, '$1').replace(/<i>(<span class="bone[^>]*><\/span>)<\/i>/, '$1');
+const H_SK = { n: BN('16px', 14), p: BN('84px', 20, '10px'), pf: 1, c: BN('160px') };
+const H_ERR = { n: '—', p: '完了 — 今週', pf: 1, c: '読み込めませんでした', cx: '<span class="btn3 xs">再試行</span>' };
+const CNT_SK = BN('22px', 16, '8px');
+const TBP = (o = '') => o === 'err' ? `<span class="srcs"><span>${I('flag')}目標：—${I('down')}</span></span>` : o === 'sk' ? `<span class="srcs"><span>${I('flag')}目標 ${BN('24px')}：${BN('150px')}${I('down')}</span></span>` : TB.plan;
+const PPG = (o) => unwrap(PG('plan', TBP(o.tb), GRID(o.l, o.r), { h: o.h, cnt: o.cnt }));
+/* 固定槽位（③ 骨架 = 進行中 版面）：進み具合 135 / まずはこの 3 件から 251 / 判断待ち 349；知り合いたい人 = 左列尾，按条数变高 */
+const FIX = (h, html, col) => html.replace('<div class="card">', `<div class="card il-fixh${col ? ' il-col' : ''}" style="height:${h}px">`);
+const CH = (b, r = '') => `<div class="ch"><b>${b}</b>${r}</div>`;
+const PROG_SK = `<div class="card il-fixh" style="height:135px">${CH('進み具合', `<span class="sp"></span>${BN('64px')}<span class="ib3 xs">${I('more')}</span>`)}<div style="display:flex;align-items:center;gap:16px;height:42px">${BN('104px', 32, '8px')}<div style="flex:1;display:grid;gap:8px">${BN('36%', 14)}${BN('56%')}</div></div><div style="margin-top:14px">${BN('100%', 8, '4px')}</div></div>`;
+const ACT_SK = `<div class="tk2-act">${BN('36px', 36, '50%')}<div class="m" style="display:grid;gap:8px">${BN('46%', 14)}${BN('66%')}</div>${BN('40px', 20, '10px')}${BN('96px', 24, '6px')}</div>`;
+const TODO3_SK = `<div class="card il-fixh" style="height:251px">${CH('まずはこの 3 件から', `<span class="sp"></span>${BN('120px')}`)}${ACT_SK.repeat(3)}</div>`;
+const TYROW_SK = `<div class="crow"><div class="nm">${BN('28px', 28, '8px')}<div style="min-width:0;display:grid;gap:8px">${BN('120px', 14)}${BN('200px')}</div></div><div class="pt">${BN('64px', 10, '5px')}${BN('110px')}</div><span>${BN('64px')}</span><span class="act"></span></div>`;
+const SEATS_SK = (n = 5) => `<div class="card listcard"><div class="ch"><b>知り合いたい人</b><span class="sp"></span>${BN('96px')}</div><div class="thead"><span>タイプ · 役割 × 状況</span><span>人脈にいる</span><span>配点</span><span></span></div><div class="lbody">${TYROW_SK.repeat(n)}</div></div>`;
+const DQ_SK = `<div class="tk2-dq" style="display:grid;gap:8px">${BN('120px')}${BN('84%', 14)}<div style="display:flex;gap:6px">${BN('40%')}<span class="sp" style="flex:1"></span>${BN('56px', 24, '6px')}${BN('64px', 24, '6px')}</div></div>`;
+const DQS = [
+  ['card', '名刺 · 11/27 に登録', '石川 陽介さんを「CFO 経験者」の候補にする', '名刺の肩書き：元 CFO（上場準備）', '外す', '候補にする'],
+  ['note', '面談メモ · 11/27', '高橋さんとの面談で 3 問中 2 問を話せた', '+10 点', '加点しない', '加点する'],
+  ['flag', 'Step 1 の目安', '「投資家リストを作る」を完了にする', '候補 20 社をリストにした', 'まだ', '完了'],
+];
+const LONGDQ = ['card', '名刺 · 12/02 に登録', '田中 一郎さんを「VC パートナー」の候補にする', '株式会社グローバルイノベーションパートナーズ 事業開発本部 シニアマネージャー', '外す', '候補にする'];
+const DQ = ([i, src, t, sub, no, yes]) => `<div class="tk2-dq" style="grid-template-columns:minmax(0,1fr)"><span class="src">${I(i)}${src}</span><b>${t}</b><div class="r"><span class="il-1l" style="flex:1 1 0" title="${sub}">${sub}</span><span class="btn3 xs">${no}</span><span class="btn3 xs p">${yes}</span></div></div>`;
+/* 判断待ち（A）：卡高固定 349 = 3 条；4+ = 3 条 + 卡头「すべて N ›」（原位展开全部，见表） */
+const FN = `<div class="tk2-fn">Orbit は目標の達成を保証しません。このタイプの目標が一般にどう進むかと、各ステップで話すとよい人を示します。</div>`;
+const PDEC = (mode, rows = DQS, total = rows.length) => {
+  const cnt = mode === 'sk' ? BN('22px', 16, '8px') : mode === 'rows' || mode === 'stale' ? `<span class="cnt3">${total > 99 ? '99+' : total}</span>` : '';
+  const right = mode === 'stale' ? STALE : mode === 'rows' && total > 3 ? `<a class="il-expand">さらに ${total - 3} 件${I('down')}</a>` : '<span>選ぶまで点は入りません</span>';
+  const body = mode === 'sk' ? DQ_SK.repeat(3) : mode === 'none' ? ST(`${I('check')}判断待ちはありません · 面談メモを書くと、ここで加点を確認します`, 0) : mode === 'err' ? ST('読み込めませんでした', 0) : rows.slice(0, 3).map(DQ).join('');
+  return `<div class="card il-fixh${['none', 'err'].includes(mode) ? ' il-col' : ''}" style="height:349px"><div class="ch"><b>あなたの判断待ち</b>${cnt}<span class="sp"></span>${right}</div>${body}</div>`;
+};
+const SLOT = (title, h, inner, r = '') => `<div class="card il-fixh il-col" style="height:${h}px">${CH(title, r)}${inner}</div>`;
+const NOPPL = `<div class="bnr" style="margin-bottom:10px">${I('users')}<span>人脈にまだ合う人がいません</span></div>`;
+const TODO3_N = (fresh, n = 3) => { const K = '<div class="tk2-act">', s = TODO3(fresh).replace(/<div class="bnr"[\s\S]*?<\/div>/, ''), p = s.split(K); return FIX(251, p.length - 1 > n ? p.slice(0, n + 1).join(K) + '</div>' : s); };
+const EXTRA_TYPES = [
+  ['F', '海外 VC のアソシエイト', 'Step 2 · 日本の B2B SaaS を見ている', 'oo', '0 / 2 人 · 1人 5点', '配点 10', '0 点'],
+  ['G', '製造業の経営者', 'Step 3 · 在庫管理の導入を決められる立場', 'fo', '1 / 2 人 · 1人 5点', '配点 10', '5 点'],
+];
+const SEATS7 = SEATS_CARD(0).replace('人脈にいる 4 / 9 人', '人脈にいる 5 / 13 人').replace(/<\/div><\/div>$/, EXTRA_TYPES.map((t) => TYROW(t, 0)).join('') + '</div></div>');
+const MADA = BOARDS.find((b) => b[0] === 'プラン · まだない')[2];
+const D1L = [
+  ['§', 'D1 · 秒开状态（2026-12-07 补画）· 計画'],
+  ['D1-L-1 · 骨架（③ · 框架快照 = 有進行中プラン）', '左栏不空：按進行中版面画固定槽位（進み具合 135 / まずはこの 3 件から 251 / 知り合いたい人 = 列尾按 5 行典型）；右栏 判断待ち 3 条 349；summary → detail 在设计上是一次揭开（同一份 snapshot），不分两次长出。页头数字 / 页签计数 = タスク 共用读取，单独骨架。',
+    PPG({ tb: 'sk', h: H_SK, cnt: CNT_SK, l: PROG_SK + TODO3_SK + SEATS_SK(5), r: PDEC('sk') + FN })],
+  ['D1-L-2 · 骨架（③ · 框架快照 = 没有プラン）', '框架快照说没有進行中 → 直接画「まだない」版面，不先画進行中骨架；只有 登録時の目標 与 今月の上限 两处数据画骨架（行内），其余是静态说明，第一帧就是真的。',
+    unwrap(MADA.replace(HDR({}), HDR(H_SK)).replace('To-do <i>5</i>', `To-do <i>${CNT_SK}</i>`).replace('「資金調達」', `「${BN('56px')}」`).replace('今月あと 1 件', `今月あと ${BN('32px')}`))],
+  ['D1-L-3 · ① 0（判断待ち 0 · 先にやること 生成中）', '判断待ち 0 条 = 槽内一句（槽高 349 不变）；まずはこの 3 件から 仍在生成（产品 home.state = pending）= 槽内一句（251 不变），生成好原位换上。',
+    PPG({ l: PROG(0) + SLOT('まずはこの 3 件から', 251, `<div class="il-st"><span>先にやることをまとめています…</span></div>`, '<span class="sp"></span><span>Step 2 · 投資家と会う</span>') + SEATS_CARD(0), r: PDEC('none') + FN })],
+  ['D1-L-4 · ① 確定した直後（少ない）· ⚑ 顺序调整', '⚑「人脈にまだ合う人がいません」横幅从「まずはこの 3 件から」卡底挪到「知り合いたい人」卡头下（左列尾）：它是否出现要等 home 生成完，放在非列尾卡里会把下面的卡推开；判断待ち 0 + サンプル 放在 349 槽内顶对齐；スコアのしくみ 与脚注在右列尾。',
+    PPG({ l: FIX(135, PROG(1)) + TODO3_N(1) + SEATS_CARD(1).replace('<div class="thead">', NOPPL + '<div class="thead">'), r: FIX(349, PLAN_RIGHT(1).split('<div class="card"><div class="ch"><b>スコアのしくみ')[0]) + '<div class="card"><div class="ch"><b>スコアのしくみ' + PLAN_RIGHT(1).split('<div class="card"><div class="ch"><b>スコアのしくみ')[1] })],
+  ['D1-L-5 · ① 1 件', '先にやること 1 件、判断待ち 1 条：两张卡都顶对齐、卡高不变（251 / 349），下方留白；知り合いたい人 不变。3 件 = 上面「プラン · 進行中（多い）」原画板（恰好填满、不出すべて）。',
+    PPG({ l: PROG(0) + TODO3_N(0, 1) + SEATS_CARD(0), r: PDEC('rows', DQS.slice(1, 2)) + FN })],
+  ['D1-L-6 · ① 4+', '判断待ち 6 条 → 3 条 + D1b 卡头「さらに 3 件 ⌄」（计划判断待ち没有全部页 → 点了卡内原地展开，用户触发；第 1 条长名单行截断）；知り合いたい人 7 种（左列尾，自身变高，下方无元素）。',
+    PPG({ l: PROG(0) + FIX(251, TODO3(0)) + SEATS7, r: PDEC('rows', [LONGDQ, ...DQS], 6) + FN })],
+  ['D1-L-7 · 出错（无旧内容）', 'summary / detail 任一读不出 = 关键区整体失败：各卡框架保留、槽高与骨架相同，槽内一句；再試行 只放第一张（一次重读整份 snapshot）。页头数字「—」+ 再試行。',
+    PPG({ tb: 'err', h: H_ERR, cnt: '—', l: SLOT('進み具合', 135, ST('読み込めませんでした')) + SLOT('まずはこの 3 件から', 251, ST('読み込めませんでした', 0)) + `<div class="card listcard il-fixh il-col" style="height:423px"><div class="ch"><b>知り合いたい人</b></div>${ST('読み込めませんでした', 0)}</div>`, r: PDEC('err') + FN })],
+  ['D1-L-8 · 有旧内容刷新失败 + 可选块超时', '旧内容原位保留，进み具合 卡头「更新できませんでした · 再試行」；まずはこの 3 件から（home，可选）1.5s 未到 = 槽内一句 + 再試行（251 不变），生成失败 = 产品现有一句；判断待ち 旧内容照常。',
+    PPG({ l: PROG(0).replace(/<a>加点の履歴[\s\S]*?<\/a>/, STALE) + SLOT('まずはこの 3 件から', 251, ST('読み込みに時間がかかっています'), '<span class="sp"></span><span>Step 2 · 投資家と会う</span>') + SEATS_CARD(0), r: PDEC('rows') + FN })],
+];
+/* D1b（2026-12-07）：顺序调整定稿 —— 用户采用 STATE-MATRIX §11-6：横幅进「知り合いたい人」卡头下；旧画板「プラン · 確定した直後（少ない）」保持原样作历史 */
+const FINAL_L = PLAN({ fresh: 1 }).replace(/<div class="bnr" style="margin-top:10px">[\s\S]*?<\/div>/, '').replace('<div class="thead">', NOPPL + '<div class="thead">');
+D1L.push(['§', 'D1b · 顺序调整定稿（2026-12-07 用户采用）'], ['D1b-L-9 · 定稿 · 確定した直後（少ない）·「人脈にまだ合う人がいません」在「知り合いたい人」卡头下', '用户 12-07 采用：横幅从「まずはこの 3 件から」卡底挪进「知り合いたい人」卡（左列尾）卡头下，文案去掉「下の…から始めましょう」（已经在那张卡里）。它出不出现取决于 home 是否生成完，放在列尾卡里只让列尾变长、不推动别的卡。对标 Linear 项目页：空提示放在它说的那张列表里。落地以本块为准（旧「プラン · 確定した直後（少ない）」为历史）', FINAL_L]);
+D1L.forEach((b) => BOARDS.push(b[0] === '§' ? b : [b[0], b[1], b[2], null, b[0]]));
+render();
+}
 }
 </script>
 </body>

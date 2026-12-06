@@ -5222,5 +5222,95 @@
  "投資家 · 時期 · リードに": {
   "zh": "投资人 · 时间 · 领投方",
   "en": "Investors · Timing · Lead"
+ },
+ "人脈にいる 5 / 13 人": {
+  "zh": "已认识5 / 13人",
+  "en": "5 / 13 people",
+  "src": "product-tmpl"
+ },
+ "読み込めませんでした": {
+  "zh": "加载失败",
+  "en": "Could not load this",
+  "src": "product"
+ },
+ "再試行": {
+  "zh": "重试",
+  "en": "Retry",
+  "src": "product"
+ },
+ "更新できませんでした": {
+  "zh": "没能更新",
+  "en": "Couldn't update",
+  "src": "product"
+ },
+ "登録時の目標「": {
+  "zh": "根据注册时的目标「",
+  "en": "From your signup goal \"",
+  "src": "d1b"
+ },
+ "」から、話すべき人のタイプと進め方を一緒に作ります。": {
+  "zh": "」，一起定出该找哪类人、怎么推进。",
+  "en": "\", we'll work out who to talk to and how to proceed.",
+  "src": "d1b"
+ },
+ "新しい目標：今月あと": {
+  "zh": "新目标：本月还剩",
+  "en": "New goal: left this month",
+  "src": "d1b"
+ },
+ "先にやることをまとめています…": {
+  "zh": "正在整理先做的事…",
+  "en": "Putting together your first steps…",
+  "src": "d1b"
+ },
+ "人脈にまだ合う人がいません": {
+  "zh": "人脉中还没有合适的人",
+  "en": "No one in your network fits yet",
+  "src": "d1b"
+ },
+ "さらに 3 件": {
+  "zh": "再显示 3 条",
+  "en": "Show 3 more",
+  "src": "d1b"
+ },
+ "田中 一郎さんを「VC パートナー」の候補にする": {
+  "zh": "把田中 一郎设为「VC 合伙人」候选",
+  "en": "Make Ichiro Tanaka a \"VC partner\" candidate",
+  "src": "d1b"
+ },
+ "名刺 · 12/02 に登録 · 株式会社グローバルイノベーションパートナーズ 事業開発本部 シニアマネージャー": {
+  "zh": "名片 · 12/02 登记 · Global Innovation Partners 株式会社 事业开发本部 高级经理",
+  "en": "Card · added 12/02 · Global Innovation Partners Inc., BD Senior Manager",
+  "src": "d1b"
+ },
+ "海外 VC のアソシエイト": {
+  "zh": "海外 VC 的投资经理",
+  "en": "Associate at an overseas VC",
+  "src": "d1b"
+ },
+ "Step 2 · 日本の B2B SaaS を見ている": {
+  "zh": "Step 2 · 关注日本 B2B SaaS",
+  "en": "Step 2 · Looking at Japanese B2B SaaS",
+  "src": "d1b"
+ },
+ "製造業の経営者": {
+  "zh": "制造业经营者",
+  "en": "Manufacturing executive",
+  "src": "d1b"
+ },
+ "Step 3 · 在庫管理の導入を決められる立場": {
+  "zh": "Step 3 · 能决定引入库存管理的人",
+  "en": "Step 3 · Can decide on inventory management adoption",
+  "src": "d1b"
+ },
+ "目標：—": {
+  "zh": "目标：—",
+  "en": "Goal: —",
+  "src": "d1b"
+ },
+ "読み込みに時間がかかっています": {
+  "zh": "加载较慢",
+  "en": "Taking longer than usual",
+  "src": "d1b"
  }
 }

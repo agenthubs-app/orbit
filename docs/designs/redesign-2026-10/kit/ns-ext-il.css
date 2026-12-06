@@ -99,3 +99,14 @@ html .m3 .il-tx .mw-ring::before { background: var(--well) !important; }
 html .m3[data-theme="dark"] .il-tx .mw-ring::before { background: var(--d2, var(--well)) !important; }
 /* 首页（D1-H，协调者）：骨架里任务种类 Tag 的彩色圆点不显示 */
 html .m3 .il-tx .ptag::before, html .m3 .il-tx .ptag::after { visibility: hidden; }
+/* D1b 設定 · プロフィール 資料卡（STATE-MATRIX §12-6）：揭开不变高 —— 标签只占一行（放不下的收进「+N」，用户点开才展开）；
+   自己紹介 固定 3 行（多出部分「続きを読む」，用户点开才展开）。骨架与真内容逐行同高 */
+html .m3 .il-clamp .st2-tags { flex-wrap: nowrap; overflow: hidden; }
+html .m3 .il-clamp .st2-tags > * { flex: none; }
+html .m3 .il-clamp .il-bio { height: 66px; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; }
+html .m3 .il-clamp .il-bio-sk { height: 66px; display: grid; align-content: start; gap: 9px; padding-top: 5px; box-sizing: border-box; }
+html .m3 .il-clamp .il-more { color: var(--acc, var(--ink)); font-size: 12px; }
+/* D1b「もっと見る」（STATE-MATRIX §12-2）：没有「全部」页面的摘要卡（フォロー中の主催 / 知り合い / 計画 判断待ち）——
+   卡头右侧（= 原「すべて N ›」位，骨架已预留）「さらに N 件 ⌄」，点了在卡内原地多出最多 10 条，由用户触发、不算布局跳动；全部展开后这行消失 */
+html .m3 .il-expand:not(#_) { display: inline-flex; align-items: center; gap: 2px; white-space: nowrap; }
+html .m3 .il-expand:not(#_) svg.i { width: 14px; height: 14px; }
