@@ -449,7 +449,8 @@
     "16": "[raster] 带 16，区域 y=1440–1530 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 5096/5103。逐项结果见 task-plan-flow-raster-3x-pfapp.json。"
   },
   "rev-58-light-bar": {
-    "0": "[raster] 带 0，区域 y=0–90 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 4232/4186。逐项结果见 task-plan-flow-raster-3x-pfapp.json。"
+    "0": "[raster] 带 0，区域 y=0–90 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 4232/4186。逐项结果见 task-plan-flow-raster-3x-pfapp.json。",
+    "1": "[raster] [raster-accepted] 用户 12-06 已接受同类（iOS 字形与删除线渲染差异）：带 1，按钮文字横向栅格化差 2 设备像素，3x 实测 2 设备像素；布局与内容一致。"
   },
   "rev-58-dark-page": {
     "8": "[raster] 带 8，区域 y=720–810 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 6301/6313。逐项结果见 task-plan-flow-raster-3x-pfapp.json。",
@@ -462,7 +463,8 @@
     "19": "[raster] 带 19，区域 y=1710–1800 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 5384/5462。逐项结果见 task-plan-flow-raster-3x-pfapp.json。"
   },
   "rev-58-dark-bar": {
-    "0": "[raster] 带 0，区域 y=0–90 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 4406/4350。逐项结果见 task-plan-flow-raster-3x-pfapp.json。"
+    "0": "[raster] 带 0，区域 y=0–90 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 4406/4350。逐项结果见 task-plan-flow-raster-3x-pfapp.json。",
+    "1": "[raster] [raster-accepted] 用户 12-06 已接受同类（iOS 字形与删除线渲染差异）：带 1，按钮文字横向栅格化差 2 设备像素，3x 实测 2 设备像素；布局与内容一致。"
   },
   "rev-58-scroll-1-light-page": {
     "0": "[raster] 带 0，区域 y=0–90 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 4539/4545。逐项结果见 task-plan-flow-raster-3x-pfapp.json。",
@@ -477,10 +479,12 @@
   "rev-59-light-page": {
     "7": "[raster] 带 7，区域 y=630–720 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 5355/5357。逐项结果见 task-plan-flow-raster-3x-pfapp.json。",
     "10": "[raster] 带 10，区域 y=900–990 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 7868/7713。逐项结果见 task-plan-flow-raster-3x-pfapp.json。",
+    "18": "[raster] [raster-accepted] 用户 12-06 已接受同类（iOS 字形与删除线渲染差异）：带 18，「✕」由后备字体绘制，字形整体偏移，3x 实测 4 设备像素；布局与内容一致。",
     "20": "[raster] 带 20，区域 y=1800–1890 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 5162/5153。逐项结果见 task-plan-flow-raster-3x-pfapp.json。"
   },
   "rev-59-dark-page": {
     "7": "[raster] 带 7，区域 y=630–720 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 5368/5365。逐项结果见 task-plan-flow-raster-3x-pfapp.json。",
+    "18": "[raster] [raster-accepted] 用户 12-06 已接受同类（iOS 字形与删除线渲染差异）：带 18，「✕」由后备字体绘制，字形整体偏移，3x 实测 4 设备像素；布局与内容一致。",
     "20": "[raster] 带 20，区域 y=1800–1890 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 5193/5175。逐项结果见 task-plan-flow-raster-3x-pfapp.json。"
   },
   "rev-59-scroll-1-light-page": {
@@ -517,10 +521,12 @@
     "0": "[raster] 带 0，区域 y=0–90 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 4906/4859。逐项结果见 task-plan-flow-raster-3x-pfapp.json。"
   },
   "edit-62-scroll-1-light-page": {
-    "11": "[raster] 带 11，区域 y=990–1080 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 7232/7144。逐项结果见 task-plan-flow-raster-3x-pfapp.json。"
+    "11": "[raster] 带 11，区域 y=990–1080 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 7232/7144。逐项结果见 task-plan-flow-raster-3x-pfapp.json。",
+    "15": "[raster] [raster-accepted] 用户 12-06 已接受同类（iOS 字形与删除线渲染差异）：带 15，删除线位置偏低（iOS 删除线渲染），3x 实测 4 设备像素；布局与内容一致。"
   },
   "edit-62-scroll-1-dark-page": {
     "11": "[raster] 带 11，区域 y=990–1080 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 7166/7140。逐项结果见 task-plan-flow-raster-3x-pfapp.json。",
+    "15": "[raster] [raster-accepted] 用户 12-06 已接受同类（iOS 字形与删除线渲染差异）：带 15，删除线位置偏低（iOS 删除线渲染），3x 实测 4 设备像素；布局与内容一致。",
     "16": "[raster] 带 16，区域 y=1440–1500 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 3371/3365。逐项结果见 task-plan-flow-raster-3x-pfapp.json。"
   },
   "edit-62-scroll-2-light-page": {
@@ -537,6 +543,8 @@
   },
   "edit-64-light-sheet": {
     "1": "[raster] 带 1，区域 y=90–180 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 10638/10633。逐项结果见 task-plan-flow-raster-3x-pfapp3.json。",
+    "9": "[raster] [raster-accepted] 用户 12-06 已接受同类（iOS 字形与删除线渲染差异）：带 9，删除线位置偏低（iOS 删除线渲染），3x 实测 2 设备像素；布局与内容一致。",
+    "11": "[raster] [raster-accepted] 用户 12-06 已接受同类（iOS 字形与删除线渲染差异）：带 11，删除线位置偏低（iOS 删除线渲染），3x 实测 2 设备像素；布局与内容一致。",
     "15": "[raster] 带 15，区域 y=1350–1440 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 5599/5600。逐项结果见 task-plan-flow-raster-3x-pfapp3.json。"
   },
   "edit-66-light-sheet": {
@@ -564,7 +572,8 @@
     "22": "[raster] 带 22，区域 y=1980–2010 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 3734/3835。逐项结果见 task-plan-flow-raster-3x-pfapp3.json。"
   },
   "rev-71-light-bar": {
-    "0": "[raster] 带 0，区域 y=0–90 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 4232/4186。逐项结果见 task-plan-flow-raster-3x-pfapp3.json。"
+    "0": "[raster] 带 0，区域 y=0–90 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 4232/4186。逐项结果见 task-plan-flow-raster-3x-pfapp3.json。",
+    "1": "[raster] [raster-accepted] 用户 12-06 已接受同类（iOS 字形与删除线渲染差异）：带 1，按钮文字横向栅格化差 2 设备像素，3x 实测 2 设备像素；布局与内容一致。"
   },
   "rev-71-scroll-1-light-page": {
     "0": "[raster] 带 0，区域 y=0–90 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 4539/4545。逐项结果见 task-plan-flow-raster-3x-pfapp3.json。",
@@ -595,6 +604,8 @@
   "edit-65-light-sheet": {
     "2": "[raster] 带 2，区域 y=180–270 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 3124/3127。逐项结果见 task-plan-flow-raster-3x-pfapp3.json。",
     "5": "[data] 带5 原稿 y=150–180pt：类型选项第二行。原稿「資本政策と投資契約を見てもらう · おすすめ 1人」含模板用途说明，模板数据（plan-templates / plan-template-copy）没有用途字段，App 只显示「おすすめ 1人」；字号 12、颜色 ink-2、缩进与原稿一致。",
+    "11": "[raster] [raster-accepted] 用户 12-06 已接受同类（iOS 字形与删除线渲染差异）：带 11，删除线位置偏低（iOS 删除线渲染），3x 实测 2 设备像素；布局与内容一致。",
+    "12": "[raster] [raster-accepted] 用户 12-06 已接受同类（iOS 字形与删除线渲染差异）：带 12，删除线位置偏低（iOS 删除线渲染），3x 实测 2 设备像素；布局与内容一致。",
     "14": "[raster] 带 14，区域 y=1260–1350 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 5721/5643。逐项结果见 task-plan-flow-raster-3x-pfapp3.json。",
     "16": "[raster] 带 16，区域 y=1440–1530 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 44571/44565。逐项结果见 task-plan-flow-raster-3x-pfapp3.json。"
   },
@@ -602,6 +613,7 @@
     "0": "[raster] 带 0，区域 y=0–90 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 14841/14798。逐项结果见 task-plan-flow-raster-3x-pfapp3.json。"
   },
   "edit-75-scroll-light-changes": {
+    "3": "[raster] [raster-accepted] 用户 12-06 已接受同类（iOS 字形与删除线渲染差异）：带 3，「→」由后备字体绘制，字宽与位置偏移，3x 实测 3 设备像素；布局与内容一致。",
     "7": "[raster] 带 7，区域 y=630–720 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 3141/3265。逐项结果见 task-plan-flow-raster-3x-pfapp3.json。",
     "10": "[raster] 带 10，区域 y=900–990 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 4125/4186。逐项结果见 task-plan-flow-raster-3x-pfapp3.json。",
     "11": "[raster] 带 11，区域 y=990–1080 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 5658/5762。逐项结果见 task-plan-flow-raster-3x-pfapp3.json。",
@@ -609,12 +621,98 @@
   },
   "rev-72-light-page": {
     "7": "[raster] 带 7，区域 y=630–720 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 5355/5357。逐项结果见 task-plan-flow-raster-3x-pfapp3.json。",
-    "10": "[raster] 带 10，区域 y=900–990 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 4234/4078。逐项结果见 task-plan-flow-raster-3x-pfapp3.json。"
+    "10": "[raster] 带 10，区域 y=900–990 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 4234/4078。逐项结果见 task-plan-flow-raster-3x-pfapp3.json。",
+    "18": "[raster] [raster-accepted] 用户 12-06 已接受同类（iOS 字形与删除线渲染差异）：带 18，「✕」由后备字体绘制，字形整体偏移，3x 实测 4 设备像素；布局与内容一致。"
   },
   "rev-72-light-toast": {
     "0": "[raster] 带 0，区域 y=0–90 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 14036/14017。逐项结果见 task-plan-flow-raster-3x-pfapp3.json。"
   },
   "edit-65-dark-sheet": {
-    "5": "[data] 带5 原稿 y=150–180pt：类型选项第二行。原稿「資本政策と投資契約を見てもらう · おすすめ 1人」含模板用途说明，模板数据（plan-templates / plan-template-copy）没有用途字段，App 只显示「おすすめ 1人」；字号 12、颜色 ink-2、缩进与原稿一致。"
+    "2": "[raster] 带 2，区域 y=180–270 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 3201/3191。逐项结果见 task-plan-flow-raster-3x-pfapp3.json。",
+    "5": "[data] 带5 原稿 y=150–180pt：类型选项第二行。原稿「資本政策と投資契約を見てもらう · おすすめ 1人」含模板用途说明，模板数据（plan-templates / plan-template-copy）没有用途字段，App 只显示「おすすめ 1人」；字号 12、颜色 ink-2、缩进与原稿一致。",
+    "11": "[raster] [raster-accepted] 用户 12-06 已接受同类（iOS 字形与删除线渲染差异）：带 11，删除线位置偏低（iOS 删除线渲染），3x 实测 2 设备像素；布局与内容一致。",
+    "12": "[raster] [raster-accepted] 用户 12-06 已接受同类（iOS 字形与删除线渲染差异）：带 12，删除线位置偏低（iOS 删除线渲染），3x 实测 2 设备像素；布局与内容一致。",
+    "14": "[raster] 带 14，区域 y=1260–1350 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 5885/5821。逐项结果见 task-plan-flow-raster-3x-pfapp3.json。"
+  },
+  "edit-64-dark-sheet": {
+    "1": "[raster] 带 1，区域 y=90–180 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 10547/10548。逐项结果见 task-plan-flow-raster-3x-pfapp3.json。",
+    "9": "[raster] [raster-accepted] 用户 12-06 已接受同类（iOS 字形与删除线渲染差异）：带 9，删除线位置偏低（iOS 删除线渲染），3x 实测 2 设备像素；布局与内容一致。",
+    "11": "[raster] [raster-accepted] 用户 12-06 已接受同类（iOS 字形与删除线渲染差异）：带 11，删除线位置偏低（iOS 删除线渲染），3x 实测 2 设备像素；布局与内容一致。",
+    "15": "[raster] 带 15，区域 y=1350–1440 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 5784/5746。逐项结果见 task-plan-flow-raster-3x-pfapp3.json。",
+    "16": "[raster] 带 16，区域 y=1440–1530 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 2160/2134。逐项结果见 task-plan-flow-raster-3x-pfapp3.json。"
+  },
+  "edit-66-dark-sheet": {
+    "2": "[raster] 带 2，区域 y=180–270 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 3201/3191。逐项结果见 task-plan-flow-raster-3x-pfapp3.json。",
+    "3": "[raster] 带 3，区域 y=270–360 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 4527/4472。逐项结果见 task-plan-flow-raster-3x-pfapp3.json。",
+    "4": "[raster] 带 4，区域 y=360–450 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 4145/4121。逐项结果见 task-plan-flow-raster-3x-pfapp3.json。"
+  },
+  "edit-68-dark-page": {
+    "2": "[raster] 带 2，区域 y=180–270 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 5858/5895。逐项结果见 task-plan-flow-raster-3x-pfapp3.json。",
+    "6": "[raster] 带 6，区域 y=540–630 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 5147/5088。逐项结果见 task-plan-flow-raster-3x-pfapp3.json。",
+    "17": "[raster] 带 17，区域 y=1530–1620 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 4319/4319。逐项结果见 task-plan-flow-raster-3x-pfapp3.json。"
+  },
+  "edit-68-dark-bar": {
+    "0": "[raster] 带 0，区域 y=0–90 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 4906/4859。逐项结果见 task-plan-flow-raster-3x-pfapp3.json。"
+  },
+  "edit-69-dark-page": {
+    "2": "[raster] 带 2，区域 y=180–270 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 5858/5895。逐项结果见 task-plan-flow-raster-3x-pfapp3.json。",
+    "4": "[raster] 带 4，区域 y=360–450 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 5133/5075。逐项结果见 task-plan-flow-raster-3x-pfapp3.json。",
+    "15": "[raster] 带 15，区域 y=1350–1440 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 4319/4319。逐项结果见 task-plan-flow-raster-3x-pfapp3.json。"
+  },
+  "edit-69-dark-toast": {
+    "0": "[raster] 带 0，区域 y=0–90 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 6902/6864。逐项结果见 task-plan-flow-raster-3x-pfapp3.json。"
+  },
+  "edit-75-scroll-dark-changes": {
+    "3": "[raster] [raster-accepted] 用户 12-06 已接受同类（iOS 字形与删除线渲染差异）：带 3，「→」由后备字体绘制，字宽与位置偏移，3x 实测 3 设备像素；布局与内容一致。",
+    "7": "[raster] 带 7，区域 y=630–720 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 3167/3283。逐项结果见 task-plan-flow-raster-3x-pfapp3.json。",
+    "10": "[raster] [raster-accepted] 用户 12-06 已接受同类（iOS 字形与删除线渲染差异）：带 10，「→」由后备字体绘制，字宽与位置偏移，3x 实测 2 设备像素；布局与内容一致。",
+    "11": "[raster] 带 11，区域 y=990–1080 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 5584/5735。逐项结果见 task-plan-flow-raster-3x-pfapp3.json。",
+    "13": "[raster] 带 13，区域 y=1170–1260 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 3609/3684。逐项结果见 task-plan-flow-raster-3x-pfapp3.json。"
+  },
+  "rev-71-dark-page": {
+    "7": "[raster] 带 7，区域 y=630–720 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 5495/5508。逐项结果见 task-plan-flow-raster-3x-pfapp3.json。",
+    "10": "[raster] 带 10，区域 y=900–990 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 4843/4861。逐项结果见 task-plan-flow-raster-3x-pfapp3.json。",
+    "12": "[raster] 带 12，区域 y=1080–1170 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 5574/5590。逐项结果见 task-plan-flow-raster-3x-pfapp3.json。",
+    "13": "[raster] 带 13，区域 y=1170–1260 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 4231/4215。逐项结果见 task-plan-flow-raster-3x-pfapp3.json。",
+    "14": "[raster] 带 14，区域 y=1260–1350 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 5330/5329。逐项结果见 task-plan-flow-raster-3x-pfapp3.json。",
+    "15": "[raster] 带 15，区域 y=1350–1440 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 2050/2165。逐项结果见 task-plan-flow-raster-3x-pfapp3.json。",
+    "22": "[raster] 带 22，区域 y=1980–2010 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 3898/3974。逐项结果见 task-plan-flow-raster-3x-pfapp3.json。"
+  },
+  "rev-71-dark-bar": {
+    "0": "[raster] 带 0，区域 y=0–90 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 4406/4350。逐项结果见 task-plan-flow-raster-3x-pfapp3.json。",
+    "1": "[raster] [raster-accepted] 用户 12-06 已接受同类（iOS 字形与删除线渲染差异）：带 1，按钮文字横向栅格化差 2 设备像素，3x 实测 2 设备像素；布局与内容一致。"
+  },
+  "rev-71-scroll-1-dark-page": {
+    "0": "[raster] 带 0，区域 y=0–90 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 4569/4557。逐项结果见 task-plan-flow-raster-3x-pfapp3.json。",
+    "1": "[raster] 带 1，区域 y=90–180 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 5420/5324。逐项结果见 task-plan-flow-raster-3x-pfapp3.json。",
+    "2": "[raster] 带 2，区域 y=180–270 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 3594/3561。逐项结果见 task-plan-flow-raster-3x-pfapp3.json。"
+  },
+  "rev-72-dark-page": {
+    "7": "[raster] 带 7，区域 y=630–720 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 5368/5365。逐项结果见 task-plan-flow-raster-3x-pfapp3.json。",
+    "18": "[raster] [raster-accepted] 用户 12-06 已接受同类（iOS 字形与删除线渲染差异）：带 18，「✕」由后备字体绘制，字形整体偏移，3x 实测 4 设备像素；布局与内容一致。"
+  },
+  "rev-72-dark-toast": {
+    "0": "[raster] 带 0，区域 y=0–90 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 6097/6083。逐项结果见 task-plan-flow-raster-3x-pfapp3.json。"
+  },
+  "rev-73-dark-page": {
+    "5": "[raster] 带 5，区域 y=450–540 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 9318/9485。逐项结果见 task-plan-flow-raster-3x-pfapp3.json。",
+    "10": "[raster] 带 10，区域 y=900–990 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 8979/8957。逐项结果见 task-plan-flow-raster-3x-pfapp3.json。",
+    "12": "[raster] 带 12，区域 y=1080–1170 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 5754/5677。逐项结果见 task-plan-flow-raster-3x-pfapp3.json。",
+    "15": "[raster] 带 15，区域 y=1350–1440 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 4569/4557。逐项结果见 task-plan-flow-raster-3x-pfapp3.json。",
+    "16": "[raster] 带 16，区域 y=1440–1530 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 5836/5730。逐项结果见 task-plan-flow-raster-3x-pfapp3.json。",
+    "17": "[raster] 带 17，区域 y=1530–1620 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 0 设备像素（≤1），两侧墨迹量 3178/3155。逐项结果见 task-plan-flow-raster-3x-pfapp3.json。"
+  },
+  "rev-74-dark-page": {
+    "6": "[raster] 带 6，区域 y=540–630 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 5266/5221。逐项结果见 task-plan-flow-raster-3x-pfapp3.json。",
+    "8": "[raster] 带 8，区域 y=720–810 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 6659/6579。逐项结果见 task-plan-flow-raster-3x-pfapp3.json。"
+  },
+  "rev-76-dark-page": {
+    "4": "[raster] 带 4，区域 y=360–450 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 0 设备像素（≤1），两侧墨迹量 3810/4092。逐项结果见 task-plan-flow-raster-3x-pfapp3.json。",
+    "5": "[raster] 带 5，区域 y=450–540 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 6168/6243。逐项结果见 task-plan-flow-raster-3x-pfapp3.json。"
+  },
+  "rev-77-dark-page": {
+    "4": "[raster] 带 4，区域 y=360–450 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 0 设备像素（≤1），两侧墨迹量 3928/4299。逐项结果见 task-plan-flow-raster-3x-pfapp3.json。",
+    "5": "[raster] 带 5，区域 y=450–540 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 6168/6243。逐项结果见 task-plan-flow-raster-3x-pfapp3.json。",
+    "16": "[raster] 带 16，区域 y=1440–1530 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 4354/4350。逐项结果见 task-plan-flow-raster-3x-pfapp3.json。"
   }
 }

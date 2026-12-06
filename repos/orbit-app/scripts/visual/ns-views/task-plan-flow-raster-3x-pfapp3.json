@@ -553,6 +553,546 @@
    "rawBand": 0.0469,
    "maxContourDevicePx": 1,
    "inkCorePx": "14036/14017"
+  },
+  {
+   "key": "edit-64-dark-sheet",
+   "band": 1,
+   "regionYPoints": "30-60",
+   "regionYDevicePixels": [
+    90,
+    180
+   ],
+   "rawBand": 0.0387,
+   "maxContourDevicePx": 1,
+   "inkCorePx": "10547/10548"
+  },
+  {
+   "key": "edit-64-dark-sheet",
+   "band": 15,
+   "regionYPoints": "450-480",
+   "regionYDevicePixels": [
+    1350,
+    1440
+   ],
+   "rawBand": 0.0491,
+   "maxContourDevicePx": 1,
+   "inkCorePx": "5784/5746"
+  },
+  {
+   "key": "edit-64-dark-sheet",
+   "band": 16,
+   "regionYPoints": "480-510",
+   "regionYDevicePixels": [
+    1440,
+    1530
+   ],
+   "rawBand": 0.0203,
+   "maxContourDevicePx": 1,
+   "inkCorePx": "2160/2134"
+  },
+  {
+   "key": "edit-65-dark-sheet",
+   "band": 2,
+   "regionYPoints": "60-90",
+   "regionYDevicePixels": [
+    180,
+    270
+   ],
+   "rawBand": 0.0221,
+   "maxContourDevicePx": 1,
+   "inkCorePx": "3201/3191"
+  },
+  {
+   "key": "edit-65-dark-sheet",
+   "band": 14,
+   "regionYPoints": "420-450",
+   "regionYDevicePixels": [
+    1260,
+    1350
+   ],
+   "rawBand": 0.0402,
+   "maxContourDevicePx": 1,
+   "inkCorePx": "5885/5821"
+  },
+  {
+   "key": "edit-66-dark-sheet",
+   "band": 2,
+   "regionYPoints": "60-90",
+   "regionYDevicePixels": [
+    180,
+    270
+   ],
+   "rawBand": 0.0221,
+   "maxContourDevicePx": 1,
+   "inkCorePx": "3201/3191"
+  },
+  {
+   "key": "edit-66-dark-sheet",
+   "band": 3,
+   "regionYPoints": "90-120",
+   "regionYDevicePixels": [
+    270,
+    360
+   ],
+   "rawBand": 0.0265,
+   "maxContourDevicePx": 1,
+   "inkCorePx": "4527/4472"
+  },
+  {
+   "key": "edit-66-dark-sheet",
+   "band": 4,
+   "regionYPoints": "120-150",
+   "regionYDevicePixels": [
+    360,
+    450
+   ],
+   "rawBand": 0.0217,
+   "maxContourDevicePx": 1,
+   "inkCorePx": "4145/4121"
+  },
+  {
+   "key": "edit-68-dark-page",
+   "band": 2,
+   "regionYPoints": "60-90",
+   "regionYDevicePixels": [
+    180,
+    270
+   ],
+   "rawBand": 0.0332,
+   "maxContourDevicePx": 1,
+   "inkCorePx": "5858/5895"
+  },
+  {
+   "key": "edit-68-dark-page",
+   "band": 6,
+   "regionYPoints": "180-210",
+   "regionYDevicePixels": [
+    540,
+    630
+   ],
+   "rawBand": 0.0438,
+   "maxContourDevicePx": 1,
+   "inkCorePx": "5147/5088"
+  },
+  {
+   "key": "edit-68-dark-page",
+   "band": 17,
+   "regionYPoints": "510-540",
+   "regionYDevicePixels": [
+    1530,
+    1620
+   ],
+   "rawBand": 0.0407,
+   "maxContourDevicePx": 1,
+   "inkCorePx": "4319/4319"
+  },
+  {
+   "key": "edit-68-dark-bar",
+   "band": 0,
+   "regionYPoints": "0-30",
+   "regionYDevicePixels": [
+    0,
+    90
+   ],
+   "rawBand": 0.0203,
+   "maxContourDevicePx": 1,
+   "inkCorePx": "4906/4859"
+  },
+  {
+   "key": "edit-69-dark-page",
+   "band": 2,
+   "regionYPoints": "60-90",
+   "regionYDevicePixels": [
+    180,
+    270
+   ],
+   "rawBand": 0.0332,
+   "maxContourDevicePx": 1,
+   "inkCorePx": "5858/5895"
+  },
+  {
+   "key": "edit-69-dark-page",
+   "band": 4,
+   "regionYPoints": "120-150",
+   "regionYDevicePixels": [
+    360,
+    450
+   ],
+   "rawBand": 0.0438,
+   "maxContourDevicePx": 1,
+   "inkCorePx": "5133/5075"
+  },
+  {
+   "key": "edit-69-dark-page",
+   "band": 15,
+   "regionYPoints": "450-480",
+   "regionYDevicePixels": [
+    1350,
+    1440
+   ],
+   "rawBand": 0.0407,
+   "maxContourDevicePx": 1,
+   "inkCorePx": "4319/4319"
+  },
+  {
+   "key": "edit-69-dark-toast",
+   "band": 0,
+   "regionYPoints": "0-30",
+   "regionYDevicePixels": [
+    0,
+    90
+   ],
+   "rawBand": 0.0538,
+   "maxContourDevicePx": 1,
+   "inkCorePx": "6902/6864"
+  },
+  {
+   "key": "edit-75-scroll-dark-changes",
+   "band": 7,
+   "regionYPoints": "210-240",
+   "regionYDevicePixels": [
+    630,
+    720
+   ],
+   "rawBand": 0.0283,
+   "maxContourDevicePx": 1,
+   "inkCorePx": "3167/3283"
+  },
+  {
+   "key": "edit-75-scroll-dark-changes",
+   "band": 11,
+   "regionYPoints": "330-360",
+   "regionYDevicePixels": [
+    990,
+    1080
+   ],
+   "rawBand": 0.0225,
+   "maxContourDevicePx": 1,
+   "inkCorePx": "5584/5735"
+  },
+  {
+   "key": "edit-75-scroll-dark-changes",
+   "band": 13,
+   "regionYPoints": "390-420",
+   "regionYDevicePixels": [
+    1170,
+    1260
+   ],
+   "rawBand": 0.0318,
+   "maxContourDevicePx": 1,
+   "inkCorePx": "3609/3684"
+  },
+  {
+   "key": "rev-71-dark-page",
+   "band": 7,
+   "regionYPoints": "210-240",
+   "regionYDevicePixels": [
+    630,
+    720
+   ],
+   "rawBand": 0.0223,
+   "maxContourDevicePx": 1,
+   "inkCorePx": "5495/5508"
+  },
+  {
+   "key": "rev-71-dark-page",
+   "band": 10,
+   "regionYPoints": "300-330",
+   "regionYDevicePixels": [
+    900,
+    990
+   ],
+   "rawBand": 0.0254,
+   "maxContourDevicePx": 1,
+   "inkCorePx": "4843/4861"
+  },
+  {
+   "key": "rev-71-dark-page",
+   "band": 12,
+   "regionYPoints": "360-390",
+   "regionYDevicePixels": [
+    1080,
+    1170
+   ],
+   "rawBand": 0.03,
+   "maxContourDevicePx": 1,
+   "inkCorePx": "5574/5590"
+  },
+  {
+   "key": "rev-71-dark-page",
+   "band": 13,
+   "regionYPoints": "390-420",
+   "regionYDevicePixels": [
+    1170,
+    1260
+   ],
+   "rawBand": 0.0205,
+   "maxContourDevicePx": 1,
+   "inkCorePx": "4231/4215"
+  },
+  {
+   "key": "rev-71-dark-page",
+   "band": 14,
+   "regionYPoints": "420-450",
+   "regionYDevicePixels": [
+    1260,
+    1350
+   ],
+   "rawBand": 0.0594,
+   "maxContourDevicePx": 1,
+   "inkCorePx": "5330/5329"
+  },
+  {
+   "key": "rev-71-dark-page",
+   "band": 15,
+   "regionYPoints": "450-480",
+   "regionYDevicePixels": [
+    1350,
+    1440
+   ],
+   "rawBand": 0.0281,
+   "maxContourDevicePx": 1,
+   "inkCorePx": "2050/2165"
+  },
+  {
+   "key": "rev-71-dark-page",
+   "band": 22,
+   "regionYPoints": "660-670",
+   "regionYDevicePixels": [
+    1980,
+    2010
+   ],
+   "rawBand": 0.0503,
+   "maxContourDevicePx": 1,
+   "inkCorePx": "3898/3974"
+  },
+  {
+   "key": "rev-71-dark-bar",
+   "band": 0,
+   "regionYPoints": "0-30",
+   "regionYDevicePixels": [
+    0,
+    90
+   ],
+   "rawBand": 0.0221,
+   "maxContourDevicePx": 1,
+   "inkCorePx": "4406/4350"
+  },
+  {
+   "key": "rev-71-scroll-1-dark-page",
+   "band": 0,
+   "regionYPoints": "0-30",
+   "regionYDevicePixels": [
+    0,
+    90
+   ],
+   "rawBand": 0.0276,
+   "maxContourDevicePx": 1,
+   "inkCorePx": "4569/4557"
+  },
+  {
+   "key": "rev-71-scroll-1-dark-page",
+   "band": 1,
+   "regionYPoints": "30-60",
+   "regionYDevicePixels": [
+    90,
+    180
+   ],
+   "rawBand": 0.035,
+   "maxContourDevicePx": 1,
+   "inkCorePx": "5420/5324"
+  },
+  {
+   "key": "rev-71-scroll-1-dark-page",
+   "band": 2,
+   "regionYPoints": "60-90",
+   "regionYDevicePixels": [
+    180,
+    270
+   ],
+   "rawBand": 0.0238,
+   "maxContourDevicePx": 1,
+   "inkCorePx": "3594/3561"
+  },
+  {
+   "key": "rev-72-dark-page",
+   "band": 7,
+   "regionYPoints": "210-240",
+   "regionYDevicePixels": [
+    630,
+    720
+   ],
+   "rawBand": 0.0208,
+   "maxContourDevicePx": 1,
+   "inkCorePx": "5368/5365"
+  },
+  {
+   "key": "rev-72-dark-toast",
+   "band": 0,
+   "regionYPoints": "0-30",
+   "regionYDevicePixels": [
+    0,
+    90
+   ],
+   "rawBand": 0.0445,
+   "maxContourDevicePx": 1,
+   "inkCorePx": "6097/6083"
+  },
+  {
+   "key": "rev-73-dark-page",
+   "band": 5,
+   "regionYPoints": "150-180",
+   "regionYDevicePixels": [
+    450,
+    540
+   ],
+   "rawBand": 0.0345,
+   "maxContourDevicePx": 1,
+   "inkCorePx": "9318/9485"
+  },
+  {
+   "key": "rev-73-dark-page",
+   "band": 10,
+   "regionYPoints": "300-330",
+   "regionYDevicePixels": [
+    900,
+    990
+   ],
+   "rawBand": 0.046,
+   "maxContourDevicePx": 1,
+   "inkCorePx": "8979/8957"
+  },
+  {
+   "key": "rev-73-dark-page",
+   "band": 12,
+   "regionYPoints": "360-390",
+   "regionYDevicePixels": [
+    1080,
+    1170
+   ],
+   "rawBand": 0.0244,
+   "maxContourDevicePx": 1,
+   "inkCorePx": "5754/5677"
+  },
+  {
+   "key": "rev-73-dark-page",
+   "band": 15,
+   "regionYPoints": "450-480",
+   "regionYDevicePixels": [
+    1350,
+    1440
+   ],
+   "rawBand": 0.0276,
+   "maxContourDevicePx": 1,
+   "inkCorePx": "4569/4557"
+  },
+  {
+   "key": "rev-73-dark-page",
+   "band": 16,
+   "regionYPoints": "480-510",
+   "regionYDevicePixels": [
+    1440,
+    1530
+   ],
+   "rawBand": 0.0368,
+   "maxContourDevicePx": 1,
+   "inkCorePx": "5836/5730"
+  },
+  {
+   "key": "rev-73-dark-page",
+   "band": 17,
+   "regionYPoints": "510-540",
+   "regionYDevicePixels": [
+    1530,
+    1620
+   ],
+   "rawBand": 0.0221,
+   "maxContourDevicePx": 0,
+   "inkCorePx": "3178/3155"
+  },
+  {
+   "key": "rev-74-dark-page",
+   "band": 6,
+   "regionYPoints": "180-210",
+   "regionYDevicePixels": [
+    540,
+    630
+   ],
+   "rawBand": 0.0275,
+   "maxContourDevicePx": 1,
+   "inkCorePx": "5266/5221"
+  },
+  {
+   "key": "rev-74-dark-page",
+   "band": 8,
+   "regionYPoints": "240-270",
+   "regionYDevicePixels": [
+    720,
+    810
+   ],
+   "rawBand": 0.0237,
+   "maxContourDevicePx": 1,
+   "inkCorePx": "6659/6579"
+  },
+  {
+   "key": "rev-76-dark-page",
+   "band": 4,
+   "regionYPoints": "120-150",
+   "regionYDevicePixels": [
+    360,
+    450
+   ],
+   "rawBand": 0.0374,
+   "maxContourDevicePx": 0,
+   "inkCorePx": "3810/4092"
+  },
+  {
+   "key": "rev-76-dark-page",
+   "band": 5,
+   "regionYPoints": "150-180",
+   "regionYDevicePixels": [
+    450,
+    540
+   ],
+   "rawBand": 0.0336,
+   "maxContourDevicePx": 1,
+   "inkCorePx": "6168/6243"
+  },
+  {
+   "key": "rev-77-dark-page",
+   "band": 4,
+   "regionYPoints": "120-150",
+   "regionYDevicePixels": [
+    360,
+    450
+   ],
+   "rawBand": 0.0398,
+   "maxContourDevicePx": 0,
+   "inkCorePx": "3928/4299"
+  },
+  {
+   "key": "rev-77-dark-page",
+   "band": 5,
+   "regionYPoints": "150-180",
+   "regionYDevicePixels": [
+    450,
+    540
+   ],
+   "rawBand": 0.0336,
+   "maxContourDevicePx": 1,
+   "inkCorePx": "6168/6243"
+  },
+  {
+   "key": "rev-77-dark-page",
+   "band": 16,
+   "regionYPoints": "480-510",
+   "regionYDevicePixels": [
+    1440,
+    1530
+   ],
+   "rawBand": 0.0366,
+   "maxContourDevicePx": 1,
+   "inkCorePx": "4354/4350"
   }
  ],
  "rejected": [
@@ -711,6 +1251,162 @@
    "rawBand": 0.1341,
    "maxContourDevicePx": 4,
    "inkCorePx": "7045/7039"
+  },
+  {
+   "key": "rev-58-dark-bar",
+   "band": 1,
+   "regionYPoints": "30-60",
+   "regionYDevicePixels": [
+    90,
+    180
+   ],
+   "rawBand": 0.0465,
+   "maxContourDevicePx": 2,
+   "inkCorePx": "32537/32563"
+  },
+  {
+   "key": "rev-59-dark-page",
+   "band": 18,
+   "regionYPoints": "540-570",
+   "regionYDevicePixels": [
+    1620,
+    1710
+   ],
+   "rawBand": 0.1354,
+   "maxContourDevicePx": 4,
+   "inkCorePx": "7261/7260"
+  },
+  {
+   "key": "edit-62-scroll-1-dark-page",
+   "band": 15,
+   "regionYPoints": "450-480",
+   "regionYDevicePixels": [
+    1350,
+    1440
+   ],
+   "rawBand": 0.0308,
+   "maxContourDevicePx": 4,
+   "inkCorePx": "4242/4884"
+  },
+  {
+   "key": "edit-64-dark-sheet",
+   "band": 9,
+   "regionYPoints": "270-300",
+   "regionYDevicePixels": [
+    810,
+    900
+   ],
+   "rawBand": 0.0274,
+   "maxContourDevicePx": 2,
+   "inkCorePx": "2995/3405"
+  },
+  {
+   "key": "edit-64-dark-sheet",
+   "band": 11,
+   "regionYPoints": "330-360",
+   "regionYDevicePixels": [
+    990,
+    1080
+   ],
+   "rawBand": 0.0376,
+   "maxContourDevicePx": 2,
+   "inkCorePx": "4770/5164"
+  },
+  {
+   "key": "edit-65-dark-sheet",
+   "band": 11,
+   "regionYPoints": "330-360",
+   "regionYDevicePixels": [
+    990,
+    1080
+   ],
+   "rawBand": 0.0286,
+   "maxContourDevicePx": 2,
+   "inkCorePx": "2908/3326"
+  },
+  {
+   "key": "edit-65-dark-sheet",
+   "band": 12,
+   "regionYPoints": "360-390",
+   "regionYDevicePixels": [
+    1080,
+    1170
+   ],
+   "rawBand": 0.0251,
+   "maxContourDevicePx": 2,
+   "inkCorePx": "3144/3462"
+  },
+  {
+   "key": "edit-75-scroll-dark-changes",
+   "band": 3,
+   "regionYPoints": "90-120",
+   "regionYDevicePixels": [
+    270,
+    360
+   ],
+   "rawBand": 0.0221,
+   "maxContourDevicePx": 3,
+   "inkCorePx": "5388/5514"
+  },
+  {
+   "key": "edit-75-scroll-dark-changes",
+   "band": 10,
+   "regionYPoints": "300-330",
+   "regionYDevicePixels": [
+    900,
+    990
+   ],
+   "rawBand": 0.0262,
+   "maxContourDevicePx": 2,
+   "inkCorePx": "4129/4215"
+  },
+  {
+   "key": "rev-71-dark-page",
+   "band": 17,
+   "regionYPoints": "510-540",
+   "regionYDevicePixels": [
+    1530,
+    1620
+   ],
+   "rawBand": 0.1067,
+   "maxContourDevicePx": 2,
+   "inkCorePx": "7065/6826"
+  },
+  {
+   "key": "rev-71-dark-page",
+   "band": 18,
+   "regionYPoints": "540-570",
+   "regionYDevicePixels": [
+    1620,
+    1710
+   ],
+   "rawBand": 0.0785,
+   "maxContourDevicePx": 2,
+   "inkCorePx": "5719/5902"
+  },
+  {
+   "key": "rev-71-dark-bar",
+   "band": 1,
+   "regionYPoints": "30-60",
+   "regionYDevicePixels": [
+    90,
+    180
+   ],
+   "rawBand": 0.0465,
+   "maxContourDevicePx": 2,
+   "inkCorePx": "32536/32563"
+  },
+  {
+   "key": "rev-72-dark-page",
+   "band": 18,
+   "regionYPoints": "540-570",
+   "regionYDevicePixels": [
+    1620,
+    1710
+   ],
+   "rawBand": 0.1354,
+   "maxContourDevicePx": 4,
+   "inkCorePx": "7261/7260"
   }
  ]
 }
