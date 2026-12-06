@@ -12,7 +12,7 @@
 <script src="../../kit/ns-check.js?v=36"></script>
 <link rel="stylesheet" href="../../kit/ns.css?v=106">
 <link rel="stylesheet" href="../../kit/ns-mobile.css?v=92">
-<link rel="stylesheet" href="../../kit/ns-mobile-ext-mwt2.css?v=5">
+<link rel="stylesheet" href="../../kit/ns-mobile-ext-mwt2.css?v=7">
 <style>
   .doc { min-width: 980px; }
   .toc { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; margin: 0 0 18px; }
@@ -366,12 +366,12 @@ const DRAFT = (mode) => {
       <div><span class="ic">2</span><div class="m"><b>Step 2 · 投資家と会う</b><span>これができたら完了：リード候補 2 社と条件の話ができた</span><span class="mw-lts">${LT('B', 's')}${LT('C', 's')}</span></div></div>
       <div><span class="ic">3</span><div class="m"><b>Step 3 · 条件を固める</b><span>これができたら完了：資本政策を CFO 経験者に見てもらった</span><span class="mw-lts">${LT('E', 's')}</span></div></div></div></div>
     <div class="card"><div class="ch"><b>${I('sparkle')}AI に直してもらう</b><span class="sp"></span>${PIPS(3, 3 - left)}<span>あと ${left} 回</span></div>
-      <div class="mw-stack">${used ? `${UL([['info', '<b>AI 修正は 3回とも使いました</b>'], ['pen', 'ここからは、表の人数と配点を自分で直すか、この内容で確定します。確定後も「方案を見直す」で変更案を作れます。']])}<div class="mw-cmp off"><span class="ta">AI 修正は使い切りました</span><span class="btn3 xs p">修正する</span></div>`
+      <div class="mw-stack">${used ? `${UL([['info', '<b>修正は使い切りました。手動で編集するか、この内容で確定します。</b>'], ['pen', '手動で編集は 1回だけで、保存するとそのまま確定します。確定後も「方案を見直す」で変更案を作れます。']])}<div class="mw-cmp off"><span class="ta">AI 修正は使い切りました</span><span class="btn3 xs p">修正する</span></div>`
       : `<div><div class="mw-p s">現状と考えを、できるだけ一度にまとめて書いてください</div><div class="mw-p s">例：「営業は当面 2人でやる。仲間はデザインを優先。主催者には最初の 1回は無料で試してほしい。」</div></div><div class="mw-cmp"><span class="ta">修正したいことを入力</span>${XS('修正する', 1)}</div><div class="mw-p s">変更がなかった回も 1回と数えます。初版は回数に含みません。</div>`}
       ${fix || used ? `<div><div class="mw-grp">修正の履歴</div>${NUMS(['起業家を先に、CVC は後回しにしたい', ...(used ? ['CFO は 1 人で十分', '今回は変更しません'] : [])])}</div>` : ''}</div></div>
     <div class="card"><div class="ch"><b>プランが使ったあなたの情報</b></div><div class="mw-stack s">${KV([['肩書き', '代表取締役'], ['会社', 'ミライ在庫株式会社'], ['出身', '未記入', XS('補足する')], ['あなたの回答', '投資家：2 社と面談済み · 時期：半年以内 · リードに求めること：業界の知見', '', 1]])}</div></div>
     <div class="card mw-list"><div class="ch"><b>情報源</b><span class="sp"></span><span>6 個</span></div>${[['国内スタートアップ資金調達動向 2026 上期', 'initial.inc · 11/20 取得', 2], ['シリーズA のリード条件に関する調査', 'jvca.jp · 11/18 取得', 3], ['製造業 DX と CVC 投資', 'nikkei.com · 11/12 取得', 4]].map(([t, s, n]) => `<div class="mw-row">${IC('link')}<div class="m"><b>${t}</b><div class="s"><span>${s}</span></div></div><span class="r"><span class="mw-ref">${n}</span></span></div>`).join('')}</div>`,
-    BAR([[BS('作り直す', used ? 'off' : ''), BP('この内容で確定', used ? 'off' : '')]], used ? `${I('alert')}配点の合計が 95 で、100 ではありません · 確定する前に 100 にしてください` : `${I('check')}確定するとプランのホームができ、追跡が始まります`));
+    BAR([[BS('作り直す', used ? 'off' : ''), BS(`${I('pen')}手動で編集`)], [BP('この内容で確定', used ? 'off' : '')]], used ? `${I('alert')}配点の合計が 95 で、100 ではありません · 確定する前に 100 にしてください` : `${I('check')}確定するとプランのホームができ、追跡が始まります`));
 };
 
 add('§', 'プラン');
@@ -441,9 +441,9 @@ add('④ 初版 · 生成中', '入口：③ ›「まとめて回答する」�
   <div class="card mw-bones"><div class="ch"><b>結論</b></div><span class="bone t" style="width:40%"></span><span class="bone"></span><span class="bone w80"></span></div>
   <div class="card"><div class="ch"><b>会うべき人のタイプ</b></div>${[0, 1, 2, 3].map(() => `<div class="mw-sk"><span class="bone c"></span><div><span class="bone t"></span><span class="bone"></span></div><span class="bone"></span></div>`).join('')}</div>${PREMISE(1)}`));
 add('④ 初版 · つくれなかった', '入口：同上（生成失败）。什么都没保存、次数没减 → 空状态卡一个按钮「もう一度」；确定した前提 照常显示。出错保持简单。', FLOW(3, `<div class="card"><div class="mw-empty"><span class="mw-ic acc">${I('alert')}</span><b>初版をつくれませんでした</b><span>何も保存していません。背景と前提は保存されています。通信状況を確認して、もう一度お試しください。</span>${BP(`${I('refresh')}もう一度`)}</div></div>${PREMISE(0)}`));
-add('④ 初版（確認と調整）', '入口：生成完成后自动进入。结论（判定 Tag + 確信度 + 一句粗体 + 理由带来源号）→ 会うべき人のタイプ（每类型两行：名 / 说明 + 右上 ×；第二行 人数 / 配点 调节器 32 高）→ 配点分段条（主色深浅，イベント 灰）+ 合计（26 大数字，只出现一次）→ ステージ（竖向时间线）→ 电脑版右栏 AI 修正（次数格）/ 用到的你的信息 / 情報源。底部固定条：一句「確定すると…」+ 作り直す | この内容で確定。', DRAFT('v0'));
-add('④ 初版 · AI 修正のあと', '入口：④ 初版 › AI 修正「修正する」后。顶部横幅「AI 修正 1 / 3 を反映」+ 不变的点；改到的类型右上「変更」标记、调节器主色边；分段条随配点变化；AI 修正剩 2 次 + 修正の履歴。', DRAFT('fix1'));
-add('④ 初版 · 修正を使い切り + 合計が 100 でない', '入口：同上（3 次用完）。输入框灰掉、写清下一步；合计 95 = 红字（表单校验错误，红色唯一用处），分段条末尾 5 点空槽；底部固定条说明原因，作り直す / この内容で確定 不可用。', DRAFT('used'));
+add('④ 初版（確認と調整）', '入口：生成完成后自动进入。结论（判定 Tag + 確信度 + 一句粗体 + 理由带来源号）→ 会うべき人のタイプ（每类型两行：名 / 说明 + 右上 ×；第二行 人数 / 配点 调节器 32 高）→ 配点分段条（主色深浅，イベント 灰）+ 合计（26 大数字，只出现一次）→ ステージ（竖向时间线）→ 电脑版右栏 AI 修正（次数格）/ 用到的你的信息 / 情報源。底部固定条：一句「確定すると…」+ 作り直す | この内容で確定。（12-06 补：底部固定条第一行「作り直す」+「手動で編集」（次级，pen 图标），第二行主按钮「この内容で確定」；点「手動で編集」进「プランを手動で編集」画板；manualEditAvailable = false（已手动编辑过 / 稿不是 open）时这颗按钮灰掉不可点，点按出 Toast「手動編集はもう使いました」。）', DRAFT('v0'));
+add('④ 初版 · AI 修正のあと', '入口：④ 初版 › AI 修正「修正する」后。顶部横幅「AI 修正 1 / 3 を反映」+ 不变的点；改到的类型右上「変更」标记、调节器主色边；分段条随配点变化；AI 修正剩 2 次 + 修正の履歴。（12-06 补：底部固定条第一行「作り直す」+「手動で編集」（次级，pen 图标），第二行主按钮「この内容で確定」；点「手動で編集」进「プランを手動で編集」画板；manualEditAvailable = false（已手动编辑过 / 稿不是 open）时这颗按钮灰掉不可点，点按出 Toast「手動編集はもう使いました」。）', DRAFT('fix1'));
+add('④ 初版 · 修正を使い切り + 合計が 100 でない', '入口：同上（3 次用完）。输入框灰掉、写清下一步；合计 95 = 红字（表单校验错误，红色唯一用处），分段条末尾 5 点空槽；底部固定条说明原因，作り直す / この内容で確定 不可用。（12-06 补：底部固定条第一行「作り直す」+「手動で編集」（次级，pen 图标），第二行主按钮「この内容で確定」；点「手動で編集」进「プランを手動で編集」画板；manualEditAvailable = false（已手动编辑过 / 稿不是 open）时这颗按钮灰掉不可点，点按出 Toast「手動編集はもう使いました」。）用完时提示句改回旧版「修正は使い切りました。手動で編集するか、この内容で確定します。」，「手動で編集」是此时唯一能改表的路（合计 95 时确定灰掉）。', DRAFT('used'));
 
 /* ---------- メモ ---------- */
 const MEMOS = [
@@ -525,6 +525,25 @@ const DONE4M = (k) => `<div class="card mw-stack"><div class="mw-chk"><div class
   <div class="card"><div class="ch"><b>この会話の記録</b></div><div class="mw-stack s">${KV(k === 'review' ? [['前提', '1 行を直した'], ['見直し', '今月 2 回目 · あと 1 回']] : [['背景', '目的 3段目'], ['質問', '3問'], ['AI 修正', '1回'], ['手動編集', '1回']])}</div></div>
   <div class="mw-p s" style="padding:0 14px">この画面は見るだけです。変えたいときは、プランの「方案を見直す」から。</div>`;
 
+
+/* 12-06b 手動で編集 */
+const MSTEPS = [['実績をつくる', 'エンジェルと起業家 3 人に話を聞けた', ''], ['リード候補と会う', 'リード候補 2 社と条件の話ができた', '投資家と会う'], ['条件を固める', '資本政策を CFO 経験者に見てもらった', '']];
+const MROWS = [['A', 'エンジェル投資家', 3, 3, 15, 15], ['B', 'VC パートナー', 3, 3, 30, 25], ['C', 'CVC 投資担当', 2, 2, 15, 15], ['D', 'シリーズA 経験の起業家', 2, 2, 10, 10], ['E', 'CFO 経験者', 1, 2, 15, 20], ['calendar', 'イベント', 2, 2, 15, 15]];
+const MANUALM = () => {
+  const steps = MSTEPS.map(([t, d, was], i) => `<div class="mwt4-er${was ? ' t' : ''}"><span class="mwt4-gr"></span><span class="mwt4-n">${i + 1}</span><div class="m">${was ? `<div class="inp focus">${t}</div><span>元：${was}</span>` : `<b>${t}</b><span>目安：${d}</span>`}</div><span class="ib3 xs">${I('x')}</span></div>`).join('')
+    + `<div class="mwt4-er t"><span class="mwt4-gr"></span><span class="mwt4-n">4</span><div class="m"><div class="inp">ピッチ資料を固める</div><div class="inp">VC 2 社に資料を見てもらった</div><span>このステップで話すタイプ</span>${CHIPS(['A', 'B', 'C', 'D', 'E'], 1)}</div><span class="ib3 xs">${I('x')}</span></div>`;
+  const rows = MROWS.map(([l, n, c0, c1, p0, p1]) => { const ev = l === 'calendar'; return `<div class="mw-row al">${LT(l)}<div class="m"><b>${n}</b><div class="s"><span class="mwt4-ba">AI の方案 → 今　${p0 !== p1 ? `<s>${p0}</s> → <b>${p1}</b>` : p1}${c0 !== c1 ? ` · <s>${c0}人</s> → <b>${c1}人</b>` : ''}</span></div></div>${ev ? '<span></span>' : `<span class="ib3 xs">${I('x')}</span>`}<div class="mw-line">目標${STEP(`${c1} ${ev ? '回' : '人'}`, c0 !== c1)}<span class="sp"></span>配点${STEP(`${p1} 点`, p0 !== p1)}</div></div>`; }).join('');
+  return FULL('プランを作る', 'プランを手動で編集', 'シリーズA を調達し、2 年で ARR 10億円', `
+    <div class="mw-line" style="padding:0 4px"><span class="mw-p s">1回だけ · 保存すると確定</span><span class="sp"></span>${XS('AI の方案に戻す')}</div>
+    <div class="card"><div class="ch"><b>ステップ</b><span class="sp"></span><span>長押しで並べ替え · タップで編集</span></div><div>${steps}</div><div style="margin-top:10px">${XS(`${I('plus')}Step を追加`)}</div></div>
+    <div class="card mw-list"><div class="ch"><b>人物タイプと配点</b></div><div class="mw-p s">5点刻み · 1つ変えると配点の高いタイプから 5点ずつ調整 · 合計 100</div>${rows}
+      <div class="mw-stack"><div>${XS(`${I('plus')}タイプを追加（テンプレートの枠から選ぶ）`)}</div><div class="mw-big m"><span class="sp"></span><span>合計</span><b>100</b><span>/ 100 点</span></div></div></div>
+    <div class="card"><div class="ch"><b>${I('pen')}変更点</b><span class="sp"></span><span>5件</span></div><div>${[['名前', 'Step 2「投資家と会う」→「リード候補と会う」'], ['追加', '「ピッチ資料を固める」を追加'], ['配点', 'B VC パートナー 30 → 25'], ['人数', 'E CFO 経験者 1人 → 2人（1人 5点）'], ['配点', 'E CFO 経験者 15 → 20']].map(([t, v]) => `<div class="mwt4-chg"><span class="t">${t}</span><span>${v}</span></div>`).join('')}</div></div>
+    <div class="mw-p s" style="padding:0 14px">保存後、AI はこのプランを自動で書き換えません。見直しは「方案を見直す」から、変更案を 1件ずつ ✓ / ✕ で決めます。</div>`,
+    BAR([[BP('このプランで始める')]], `合計 100 / 100 · 変更 5件 · 手動編集は 1回だけ`));
+};
+const MANUALM_USED = () => FULL('プランを作る', 'プランを手動で編集', 'シリーズA を調達し、2 年で ARR 10億円', BNR('info', '手動編集はもう使いました', '', XS('方案に戻る')));
+
 add('§', 'プランを作る · 補画（12-06：背景の わたし / チーム、前提、見直し、確定済み）');
 add('② 背景 · わたし（下書きを確認）', '入口：① ›「iOrbit と具体化する」后第一屏。同电脑版：三块一块一块确认，当前块展开、后面的块一行「下書き：…」。わたし = 对象预览（头像 + 名字 + 肩書き · プロフィールから Tag）→ 立場 4 个 chip（AI 预选）→ やりたいこと 输入（well 底，label 写「目標文から」）。わかったこと 在下面。底部固定条「わたしを確定 → チームへ」。',
   FLOW(1, BG4('me') + KNOWN4('me'), BAR([[BP('わたしを確定 → チームへ')]])),
@@ -572,6 +591,15 @@ add('確定済み（プランができたあと）', '入口：iOrbit 会话记�
 add('見直し · 確定済み', '入口：見直し 修正案 ›「この内容で確定」后 / 再打开这条见直し。同上一块骨架：「方案を更新しました」+ 今回の変更（旧 → 新）+ 记录（前提 n 行 / 今月 n 回目）。',
   REVF(3, DONE4M('review'), BAR([[BP(`プランを見る${I('right')}`)]])),
   { f: [['今回の変更', '系统（采用的改动）', '最多 8 行', '「このまま」确定 → 「今回は変更しませんでした」'], ['記録', '系统', '2 项', '—']] });
+
+add('§', 'プランを作る · 補画（12-06：手動で編集）');
+add('④ 初版 · 手動で編集（1回だけ · 保存すると確定）', '入口：④ 初版 底部条 / AI 修正用完提示 / 見直し 修正案 的「手動で編集」。整页（旧版 PlanManualEditScreen 字段一个不丢）：顶栏 = 标题 + 目的；第一行「1回だけ · 保存すると確定」+ XS「AI の方案に戻す」（撤销全部改动）。ステップ：长按拖动排序、点一行就地改名字和目安（改过写「元：…」），× 删除（至少 1 步），新步骤要填名字 + 目安 + 这一步聊的类型 chip；人物タイプと配点：每行 目標 −+ / 配点 −+（5 点刻み），第二行「AI の方案 → 今」旧 → 新；× 外す → 底部面板写清配点怎么分回；「タイプを追加」从模板空位选；合计。変更点 列表（点一条跳到该行）。底部固定条：一句合计 + 变更数 + 主按钮「このプランで始める」（合计 ≠ 100 或有空名字时灰掉）。',
+  MANUALM(),
+  { f: [['Step 名前', '用户（AI 初稿为底）', '120 字', '空 → 主按钮灰掉，该行红框'], ['完了の目安', '用户', '300 字', '可空'], ['Step 数', '用户', '1 〜 上限', '只剩 1 步 → × 灰掉；到上限 →「Step を追加」灰掉'], ['このステップで話すタイプ', '用户（新步骤）', '多选', '不选 → 没有关联类型'], ['目標人数', '用户', '1 〜 上限；不低于已见人数', '到界 → −/＋ 灰掉'], ['配点', '用户', '0〜100，5 点刻み；不低于已得分', '被拒 → 行下一句原因（已得分 / 已跳过）'], ['スキップ済み', '系统', '—', '配点锁住 + chip'], ['AI の方案 → 今', '系统', '—', '没改 → 只显示数字'], ['変更点', '系统', '—', '没改 →「まだ変更はありません」'], ['合計', '系统', '= 100', '≠ 100 → 红字，主按钮灰掉']] });
+add('④ 初版 · 手動で編集 · もう使った（manualEditAvailable = false）', '入口：已经手动编辑过（或稿已不是 open）时打开编辑页。顶栏同上；正文只一条信息横幅「手動編集はもう使いました」+ XS「方案に戻る」（复查稿 =「プランに戻る」）。初版 / 見直し 页的「手動で編集」此时灰掉，点按出 Toast 同一句；计划页状态 chip「手動編集済み」。',
+  MANUALM_USED(),
+  { f: [['横幅', '固定文案', '1 句', '—'], ['返回按钮', '系统（看稿类型）', '1 个', '初版 →「方案に戻る」；見直し →「プランに戻る」']] });
+
 
 /* ---------- 渲染 ---------- */
 const render = () => {

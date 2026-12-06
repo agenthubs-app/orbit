@@ -3862,5 +3862,157 @@
  "今月 2 回目 · あと 1 回": {
   "zh": "本月第 2 次 · 剩 1 次",
   "en": "2nd this month · 1 left"
+ },
+ "修正は使い切りました。手動で編集するか、この内容で確定します。": {
+  "zh": "修改次数已用完。可以手动编辑，或按现在的内容确定。",
+  "en": "All revisions are used. Edit by hand or confirm as it is."
+ },
+ "プランを手動で編集": {
+  "zh": "手动编辑计划",
+  "en": "Edit the plan by hand"
+ },
+ "1回だけ · 保存すると確定": {
+  "zh": "只有1次 · 保存即确定",
+  "en": "Once only · saving confirms it"
+ },
+ "AI の方案に戻す": {
+  "zh": "恢复为 AI 方案",
+  "en": "Back to the AI plan"
+ },
+ "ステップ": {
+  "zh": "步骤",
+  "en": "Steps"
+ },
+ "実績をつくる": {
+  "zh": "积累背书",
+  "en": "Build a track record"
+ },
+ "条件を固める": {
+  "zh": "敲定条款",
+  "en": "Lock in terms"
+ },
+ "このステップで話すタイプ": {
+  "zh": "这一步要聊的类型",
+  "en": "Types for this step"
+ },
+ "Step を追加": {
+  "zh": "添加步骤",
+  "en": "Add a step"
+ },
+ "人物タイプと配点": {
+  "zh": "人物类型与配分",
+  "en": "Person types and points"
+ },
+ "5点刻み · 1つ変えると配点の高いタイプから 5点ずつ調整 · 合計 100": {
+  "zh": "以5分为单位 · 改一项后从配分高的类型起每次调5分 · 合计100",
+  "en": "Steps of 5 · change one and the highest types give or take 5 at a time · total 100"
+ },
+ "AI の方案 → 今": {
+  "zh": "AI 方案 → 现在",
+  "en": "AI plan → now"
+ },
+ "タイプを追加（テンプレートの枠から選ぶ）": {
+  "zh": "添加类型（从模板中选）",
+  "en": "Add a type"
+ },
+ "変更点": {
+  "zh": "改动",
+  "en": "Changes"
+ },
+ "5件": {
+  "zh": "5 项",
+  "en": "5 items"
+ },
+ "名前": {
+  "zh": "姓名",
+  "en": "Name"
+ },
+ "追加": {
+  "zh": "添加",
+  "en": "Added"
+ },
+ "保存後、AI はこのプランを自動で書き換えません。見直しは「方案を見直す」から、変更案を 1件ずつ ✓ / ✕ で決めます。": {
+  "zh": "保存后，AI 不会自动改写这个计划。重新审视请用「重新审视方案」，逐条 ✓ / ✕ 决定。",
+  "en": "After saving, AI never rewrites this plan. Use “Review the plan” and decide each change with ✓ / ✕."
+ },
+ "このプランで始める": {
+  "zh": "按这个计划开始",
+  "en": "Start with this plan"
+ },
+ "手動編集はもう使いました": {
+  "zh": "手动编辑已经用过了",
+  "en": "The manual edit is already used"
+ },
+ "方案に戻る": {
+  "zh": "返回方案",
+  "en": "Back to plan"
+ },
+ "手動で編集は 1回だけで、保存するとそのまま確定します。確定後も「方案を見直す」で変更案を作れます。": {
+  "zh": "手动编辑只有 1 次，保存后直接确定。确定后仍可通过「调整方案」生成修改方案。",
+  "en": "You can edit by hand once, and saving confirms the plan. After that you can still use Revise the plan to get suggested changes."
+ },
+ "長押しで並べ替え · タップで編集": {
+  "zh": "长按排序 · 点击编辑",
+  "en": "Long-press to reorder · tap to edit"
+ },
+ "目安：エンジェルと起業家 3 人に話を聞けた": {
+  "zh": "标准：和天使投资人、创业者共 3 人聊过",
+  "en": "Done when: talked with 3 angels and founders"
+ },
+ "リード候補と会う": {
+  "zh": "和领投候选见面",
+  "en": "Meet lead candidates"
+ },
+ "元：投資家と会う": {
+  "zh": "原：和投资人见面",
+  "en": "Was: Meet investors"
+ },
+ "目安：資本政策を CFO 経験者に見てもらった": {
+  "zh": "标准：请有 CFO 经验的人看过股权规划",
+  "en": "Done when: a former CFO reviewed the cap table plan"
+ },
+ "ピッチ資料を固める": {
+  "zh": "定稿路演资料",
+  "en": "Finalize the pitch deck"
+ },
+ "VC 2 社に資料を見てもらった": {
+  "zh": "请 2 家 VC 看过资料",
+  "en": "2 VCs reviewed the deck"
+ },
+ "AI の方案 → 今　15": {
+  "zh": "AI 方案 → 现在　15",
+  "en": "AI plan → now　15"
+ },
+ "AI の方案 → 今　10": {
+  "zh": "AI 方案 → 现在　10",
+  "en": "AI plan → now　10"
+ },
+ "2 回": {
+  "zh": "2 次",
+  "en": "2×"
+ },
+ "Step 2「投資家と会う」→「リード候補と会う」": {
+  "zh": "Step 2「和投资人见面」→「和领投候选见面」",
+  "en": "Step 2 \"Meet investors\" → \"Meet lead candidates\""
+ },
+ "「ピッチ資料を固める」を追加": {
+  "zh": "添加「定稿路演资料」",
+  "en": "Added \"Finalize the pitch deck\""
+ },
+ "B VC パートナー 30 → 25": {
+  "zh": "B VC 合伙人 30 → 25",
+  "en": "B VC partners 30 → 25"
+ },
+ "E CFO 経験者 1人 → 2人（1人 5点）": {
+  "zh": "E 有 CFO 经验的人：1人 → 2人（每人 5 分）",
+  "en": "E Former CFOs 1 → 2 people (5 pts each)"
+ },
+ "E CFO 経験者 15 → 20": {
+  "zh": "E 有 CFO 经验的人 15 → 20",
+  "en": "E Former CFOs 15 → 20"
+ },
+ "合計 100 / 100 · 変更 5件 · 手動編集は 1回だけ": {
+  "zh": "合计 100 / 100 · 改动 5 处 · 手动编辑仅1次",
+  "en": "Total 100 / 100 · changes: 5 · one manual edit"
  }
 }

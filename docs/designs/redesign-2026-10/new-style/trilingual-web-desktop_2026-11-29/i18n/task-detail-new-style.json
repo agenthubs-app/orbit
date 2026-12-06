@@ -4669,5 +4669,215 @@
   "zh": "本月第 2 次 · 剩 1 次",
   "en": "2nd this month · 1 left",
   "src": "12-06"
+ },
+ "修正は使い切りました。手動で編集するか、この内容で確定します。": {
+  "zh": "修改次数已用完。可以手动编辑，或按现在的内容确定。",
+  "en": "All revisions are used. Edit by hand or confirm as it is.",
+  "src": "product"
+ },
+ "プランを手動で編集": {
+  "zh": "手动编辑计划",
+  "en": "Edit the plan by hand",
+  "src": "product"
+ },
+ "AI の方案に戻す": {
+  "zh": "恢复为 AI 方案",
+  "en": "Back to the AI plan",
+  "src": "product"
+ },
+ "ステップ": {
+  "zh": "步骤",
+  "en": "Steps",
+  "src": "product"
+ },
+ "ドラッグで並べ替え · 名前と目安はクリックで編集": {
+  "zh": "拖动排序 · 点击名称和标准即可编辑",
+  "en": "Drag to reorder · click a name or target to edit",
+  "src": "product"
+ },
+ "このステップで話すタイプ": {
+  "zh": "这一步要聊的类型",
+  "en": "Types for this step",
+  "src": "product"
+ },
+ "Step を追加": {
+  "zh": "添加步骤",
+  "en": "Add a step",
+  "src": "product"
+ },
+ "人物タイプと配点": {
+  "zh": "人物类型与配分",
+  "en": "Person types and points",
+  "src": "product"
+ },
+ "5点刻み · 1つ変えると配点の高いタイプから 5点ずつ調整 · 合計 100": {
+  "zh": "以5分为单位 · 改一项后从配分高的类型起每次调5分 · 合计100",
+  "en": "Steps of 5 · change one and the highest types give or take 5 at a time · total 100",
+  "src": "product"
+ },
+ "AI の方案 → 今": {
+  "zh": "AI 方案 → 现在",
+  "en": "AI plan → now",
+  "src": "product"
+ },
+ "主催者とつくり手が集まる場へ行く": {
+  "zh": "去主办方和创作者聚集的场合",
+  "en": "Go where organisers and makers gather",
+  "src": "product"
+ },
+ "タイプを追加（テンプレートの枠から選ぶ）": {
+  "zh": "添加类型（从模板中选）",
+  "en": "Add a type",
+  "src": "product"
+ },
+ "変更点": {
+  "zh": "改动",
+  "en": "Changes",
+  "src": "product"
+ },
+ "このプランで始める": {
+  "zh": "按这个计划开始",
+  "en": "Start with this plan",
+  "src": "product"
+ },
+ "保存後、AI はこのプランを自動で書き換えません。見直しは「方案を見直す」から、変更案を 1件ずつ ✓ / ✕ で決めます。": {
+  "zh": "保存后，AI 不会自动改写这个计划。重新审视请用「重新审视方案」，逐条 ✓ / ✕ 决定。",
+  "en": "After saving, AI never rewrites this plan. Use “Review the plan” and decide each change with ✓ / ✕.",
+  "src": "product"
+ },
+ "手動編集はもう使いました": {
+  "zh": "手动编辑已经用过了",
+  "en": "The manual edit is already used",
+  "src": "product"
+ },
+ "方案に戻る": {
+  "zh": "返回方案",
+  "en": "Back to plan",
+  "src": "product"
+ },
+ "手動で編集は 1回だけで、保存するとそのまま確定します。確定後も「方案を見直す」で変更案を作れます。": {
+  "zh": "手动编辑只有 1 次，保存后直接确定。确定后仍可通过「调整方案」生成修改方案。",
+  "en": "You can edit by hand once, and saving confirms the plan. After that you can still use Revise the plan to get suggested changes.",
+  "src": "12-06b"
+ },
+ "シリーズA を調達し、2 年で ARR 10億円 · 1回だけ · 保存すると確定": {
+  "zh": "完成 A 轮融资，2 年内 ARR 达到 10 亿日元 · 仅1次 · 保存即确定",
+  "en": "Raise a Series A and reach ¥1B ARR in 2 years · once · saving confirms",
+  "src": "12-06b"
+ },
+ "目安：エンジェルと起業家 3 人に話を聞けた": {
+  "zh": "标准：和天使投资人、创业者共 3 人聊过",
+  "en": "Done when: talked with 3 angels and founders",
+  "src": "12-06b"
+ },
+ "リード候補と会う": {
+  "zh": "和领投候选见面",
+  "en": "Meet lead candidates",
+  "src": "12-06b"
+ },
+ "元：投資家と会う": {
+  "zh": "原：和投资人见面",
+  "en": "Was: Meet investors",
+  "src": "12-06b"
+ },
+ "目安：資本政策を CFO 経験者に見てもらった": {
+  "zh": "标准：请有 CFO 经验的人看过股权规划",
+  "en": "Done when: a former CFO reviewed the cap table plan",
+  "src": "12-06b"
+ },
+ "ピッチ資料を固める": {
+  "zh": "定稿路演资料",
+  "en": "Finalize the pitch deck",
+  "src": "12-06b"
+ },
+ "VC 2 社に資料を見てもらった": {
+  "zh": "请 2 家 VC 看过资料",
+  "en": "2 VCs reviewed the deck",
+  "src": "12-06b"
+ },
+ "A エンジェル投資家": {
+  "zh": "A 天使投资人",
+  "en": "A Angel investors",
+  "src": "12-06b"
+ },
+ "B VC パートナー": {
+  "zh": "B VC 合伙人",
+  "en": "B VC partners",
+  "src": "12-06b"
+ },
+ "C CVC 投資担当": {
+  "zh": "C CVC 投资负责人",
+  "en": "C CVC investment leads",
+  "src": "12-06b"
+ },
+ "D シリーズA 経験の起業家": {
+  "zh": "D 有 A 轮经验的创业者",
+  "en": "D Founders who raised a Series A",
+  "src": "12-06b"
+ },
+ "E CFO 経験者": {
+  "zh": "E 有 CFO 经验的人",
+  "en": "E Former CFOs",
+  "src": "12-06b"
+ },
+ "同じ分野の創業者に出資": {
+  "zh": "投资过同领域的创业者",
+  "en": "Backed founders in this field",
+  "src": "12-06b"
+ },
+ "製造業 DX に出資する事業会社": {
+  "zh": "投资制造业 DX 的企业",
+  "en": "Companies investing in manufacturing DX",
+  "src": "12-06b"
+ },
+ "この 3 年以内に調達": {
+  "zh": "近 3 年内完成融资",
+  "en": "Raised in the last 3 years",
+  "src": "12-06b"
+ },
+ "上場準備を経験": {
+  "zh": "经历过上市准备",
+  "en": "Has prepared a company for IPO",
+  "src": "12-06b"
+ },
+ "2 回": {
+  "zh": "2 次",
+  "en": "2×",
+  "src": "12-06b"
+ },
+ "/ 100 点 · 濃い = 変更したタイプ": {
+  "zh": "/ 100 分 · 深色 = 改过的类型",
+  "en": "/ 100 pts · dark = changed types",
+  "src": "12-06b"
+ },
+ "Step 2「投資家と会う」→「リード候補と会う」": {
+  "zh": "Step 2「和投资人见面」→「和领投候选见面」",
+  "en": "Step 2 \"Meet investors\" → \"Meet lead candidates\"",
+  "src": "12-06b"
+ },
+ "「ピッチ資料を固める」を追加": {
+  "zh": "添加「定稿路演资料」",
+  "en": "Added \"Finalize the pitch deck\"",
+  "src": "12-06b"
+ },
+ "B VC パートナー 30 → 25": {
+  "zh": "B VC 合伙人 30 → 25",
+  "en": "B VC partners 30 → 25",
+  "src": "12-06b"
+ },
+ "E CFO 経験者 1人 → 2人（1人 5点）": {
+  "zh": "E 有 CFO 经验的人：1人 → 2人（每人 5 分）",
+  "en": "E Former CFOs 1 → 2 people (5 pts each)",
+  "src": "12-06b"
+ },
+ "E CFO 経験者 15 → 20": {
+  "zh": "E 有 CFO 经验的人 15 → 20",
+  "en": "E Former CFOs 15 → 20",
+  "src": "12-06b"
+ },
+ "変更 5件 · 手動編集は 1回だけ": {
+  "zh": "改动 5 处 · 手动编辑仅1次",
+  "en": "Changes: 5 · one manual edit",
+  "src": "12-06b"
  }
 }
