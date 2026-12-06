@@ -1,4 +1,4 @@
-// PF-APP2 · 方案を見直す（task-detail-mobile 画板 58 / 59 / 61）的视图数据。纯函数，无请求。
+// PF-APP2 / PF-APP3 · 方案を見直す（task-detail-mobile 画板 58 / 59 / 61 · 70–74 · 76 / 77）的视图数据。纯函数，无请求。
 // 口径照 Web（orbits …/orbit-ns/tasks/plan-flow/review-live.ts · review-vm.ts，PF-WEB2 已上线）：
 //   前提 = 确定的计划（AI 整理）+ AI 标的「変わったかも」（根拠 = 系统记录）；修正案 = AI（✓ / ✕ 用户选）；次数 / 参考数据 = 系统。
 //   改到的类型排前面；不是人物类型的变更（结论 / Step / イベント / 出处）同表各占一行；确定后留在本页显示「方案を更新しました」。
@@ -20,15 +20,28 @@ export interface RevPremRow {
   editing: string | null;
 }
 export interface RevTypeRow { key: string; letter: string; name: string; value: string; toggle: { accepted: boolean } | null }
-export interface RevKv { label: string; value: string }
+export interface RevKv { label: string; value: string; sub?: string | null }
+/** 画板 73 / 74：没有进行中的见直し时的开始页（数据来自计划概要）。 */
+export interface RevStart {
+  object: { title: string; sub: string; score: number };
+  data: RevKv[];
+  /** 本月用完（画板 74）：标题 · 恢复日 ·（AI 上限时不画圆点）。 */
+  usedUp: { title: string; resets: string; pips: boolean } | null;
+}
+/** 顶部横幅（画板 71）：标题 + 一句 + 可选按钮（retry =「もう一度」，reload =「最新を読み込む」）。 */
+export interface RevNotice { title: string; sub: string | null; action: 'reload' | 'retry' | null }
 export interface ReviewVM {
-  stage: 'send' | 'turn' | 'done';
+  /** start = 画板 73 / 74；failed = 画板 70（读取失败）。 */
+  stage: 'send' | 'turn' | 'done' | 'start' | 'failed';
   goal: string;
   quota: { left: number; limit: number };
   send: { intro: string; rows: RevPremRow[]; other: string; canSend: boolean; usedUp: string | null; data: RevKv[] } | null;
   turn: { banner: string; sub: string | null; rows: RevTypeRow[]; reflow: string; manual: boolean; left: number; canConfirm: boolean; sent: RevKv[] } | null;
   done: { title: string; note: string; changesRight: string; changes: RevKv[]; log: RevKv[] } | null;
-  notice: { text: string; action: 'reload' | 'retry' | null } | null;
+  start?: RevStart | null;
+  notice: RevNotice | null;
+  /** 画板 72：断网（底部条按钮 0.45、✓ / ✕ 不可点 + Toast）。 */
+  offline?: boolean;
   busy: boolean;
 }
 
@@ -106,6 +119,83 @@ export function reviewRowChanges(draft: Pick<PlanDraftView, 'content' | 'turns'>
   return type ? latest.filter(c => c.id && typeChange(c.path, [type.key, type.slot])) : [];
 }
 
+/**
+ * 确定后「この会話の記録 · 前提」（画板 76 / 77）：接口里没有单独字段，从每轮送出的 input 里取。
+ * 服务端写法（flow-service reviewFix）：input = [「标签：值」用「 / 」连起来, 用户原话].join("\n")，userText = 用户原话。
+ * 返回直过的前提标签（去重、按出现顺序）；一行都没直 = []。
+ */
+export function sentPremiseLabels(turns: readonly Pick<PlanDraftTurn, 'input' | 'userText'>[]): string[] {
+  const out: string[] = [];
+  for (const turn of turns) {
+    let input = (turn.input ?? '').trim();
+    const said = turn.userText?.trim();
+    if (said && input.endsWith(said)) input = input.slice(0, input.length - said.length).trim();
+    const line = input.split('\n')[0]?.trim() ?? '';
+    if (!line) continue;
+    for (const part of line.split(' / ')) {
+      const i = part.indexOf('：');
+      if (i <= 0) continue;
+      const label = part.slice(0, i).trim();
+      if (label && !out.includes(label)) out.push(label);
+    }
+  }
+  return out;
+}
+/** 记录里「前提」一行：0 行 =「そのまま送った」；有 =「n 行を直した」+ 标签（最多 4 个，多了「ほか n 項目」）。 */
+export function premiseLogRow(labels: readonly string[], language: OrbitLanguage): RevKv {
+  const t = tOf(language);
+  if (!labels.length) return { label: t('rvLogPremise'), value: t('rvPremiseAsIs') };
+  const names = labels.slice(0, 4).join(' · ');
+  return { label: t('rvLogPremise'), value: t('rvPremiseN', { n: labels.length }), sub: labels.length > 4 ? t('rvPremiseMore', { names, n: labels.length - 4 }) : names };
+}
+
+/** 「前回の確定（10/02）から 8週間」（开始页对象行；当天 =「前回の確定は今日です」）。 */
+export function sinceShort(at: string | null | undefined, language: OrbitLanguage, now: Date = new Date()): string {
+  if (!at) return '';
+  const date = new Date(at);
+  if (Number.isNaN(date.getTime())) return '';
+  const t = tOf(language), days = Math.max(0, Math.floor((now.getTime() - date.getTime()) / 86_400_000));
+  if (days < 1) return t('rvSinceShortToday');
+  const span = days >= 14 ? t('rvSpanWeeks', { n: Math.round(days / 7) }) : t('rvSpanDays', { n: days });
+  return t('rvSinceShort', { date: slashDate(at), span });
+}
+
+/** 下个月 1 日（东京）：「12月1日に戻ります（あと 2日）」。 */
+export function resetsText(language: OrbitLanguage, now: Date = new Date()): string {
+  const t = tOf(language);
+  const tokyo = new Date(now.getTime() + 9 * 3_600_000);
+  const y = tokyo.getUTCFullYear(), m = tokyo.getUTCMonth();
+  const next = Date.UTC(m === 11 ? y + 1 : y, (m + 1) % 12, 1) - 9 * 3_600_000;
+  const days = Math.max(1, Math.ceil((next - now.getTime()) / 86_400_000));
+  return t('rvResets', { m: ((m + 1) % 12) + 1, d: 1, n: days });
+}
+
+export interface StartInput {
+  language: OrbitLanguage;
+  goal: string;
+  score: number;
+  /** 上次确定的时刻；概要里没有 → 计划开始日（同计划主页见直し浮层）。 */
+  confirmedAt: string | null;
+  left: number;
+  limit: number;
+  reason?: 'monthly' | 'ai_budget' | undefined;
+  since: { talked: number; events: number; steps: number } | null;
+  now?: Date;
+}
+/** 画板 73 / 74 的开始页。 */
+export function reviewStartVM(input: StartInput): RevStart {
+  const t = tOf(input.language);
+  return {
+    object: { title: input.goal, sub: sinceShort(input.confirmedAt, input.language, input.now), score: input.score },
+    data: input.since ? [
+      { label: t('rvTalked'), value: t('peopleCount', { n: input.since.talked }) },
+      { label: t('rvEvents'), value: t('rvTimesN', { n: input.since.events }) },
+      { label: t('rvStepsDone'), value: String(input.since.steps) },
+    ] : [],
+    usedUp: input.left > 0 ? null : { title: t(input.reason === 'ai_budget' ? 'rvAiBudget' : 'rvUsedUp'), resets: resetsText(input.language, input.now), pips: input.reason !== 'ai_budget' },
+  };
+}
+
 export interface ReviewInput {
   view: PlanReviewView;
   language: OrbitLanguage;
@@ -120,6 +210,7 @@ export interface ReviewInput {
   /** 「もう一度直す」：回到前提那一屏。 */
   again: boolean;
   notice: ReviewVM['notice'];
+  offline?: boolean;
   now?: Date;
 }
 
@@ -127,7 +218,7 @@ export function reviewVM(input: ReviewInput): ReviewVM {
   const { view, language, earned, planPremise, edits, editing, text, busy, again, notice } = input;
   const t = tOf(language), draft = view.draft, left = view.reviewLeftThisMonth, limit = view.reviewMonthlyLimit;
   const k = Math.max(1, Math.min(limit, limit - left));
-  const base = { goal: draft.goal, quota: { left, limit }, notice, busy };
+  const base = { goal: draft.goal, quota: { left, limit }, notice, busy, offline: Boolean(input.offline), start: null };
   const before = new Map((planPremise ?? []).map(r => [r.key, r.value]));
 
   if (draft.status === 'confirmed') {
@@ -138,13 +229,15 @@ export function reviewVM(input: ReviewInput): ReviewVM {
     const others = draft.turns.flatMap(turn => turn.changes).filter(c => c.accepted !== false && !typeChange(c.path, keys));
     const changes: RevKv[] = [...rows.map(r => ({ label: r.name, value: r.value })), ...others.map(c => ({ label: c.label, value: c.after ?? '' }))].slice(0, 8);
     const date = slashDate(view.lastConfirmedAt);
-    // 「前提 n 行を直した」接口里没有（确定后算不出），同 Web：记录只写见直し 一行。
+    // 记录：前提（从每轮 input 取直过的标签）· ほかに（最后一句用户原话）· 見直し。
+    const said = [...draft.turns].reverse().find(turn => turn.userText?.trim())?.userText?.trim();
+    const log: RevKv[] = [premiseLogRow(sentPremiseLabels(draft.turns), language), ...(said ? [{ label: t('rvSentOther'), value: said }] : []), { label: t('rvLogReview'), value: t('rvLogReviewV', { k, n: left }) }];
     return { ...base, stage: 'done', send: null, turn: null, done: {
-      title: t('rvUpdated'),
+      title: t(changes.length ? 'rvUpdated' : 'rvKept'),
       note: earned !== null ? t('rvUpdatedSub', { n: earned, d: date }) : t('rvUpdatedSubNoEarned', { d: date }),
       changesRight: changes.length ? t('rvAccepted', { n: changes.length }) : '',
       changes: changes.length ? changes : [{ label: '', value: t('rvNoChangeDone') }],
-      log: [{ label: t('rvLogReview'), value: t('rvLogReviewV', { k, n: left }) }],
+      log,
     } };
   }
 
@@ -161,9 +254,9 @@ export function reviewVM(input: ReviewInput): ReviewVM {
       sub: noChange ? t('rvNoChange') : kept.length ? t('unchanged', { text: kept.join(' · ') }) : null,
       rows: [...reviewTypeRows(draft, turn.changes, true, language), ...otherRows(turn.changes, draft.content)],
       reflow: earned ? `${t('rvReflow')} · ${t('rvEarnedLine', { n: earned })}` : t('rvReflow'),
-      manual: draft.manualEditAvailable && !busy,
+      manual: draft.manualEditAvailable && !busy && !input.offline,
       left,
-      canConfirm: reviewDraftChanged(draft, planPremise) && !busy,
+      canConfirm: reviewDraftChanged(draft, planPremise) && !busy && !input.offline,
       sent,
     } };
   }
@@ -179,7 +272,7 @@ export function reviewVM(input: ReviewInput): ReviewVM {
   const intro = [sinceText(view.lastConfirmedAt, language, input.now), view.premiseMarks.length ? t('rvMarked') : '', t('rvFixAsk')].filter(Boolean).join('');
   return { ...base, stage: 'send', turn: null, done: null, send: {
     intro, rows, other: text,
-    canSend: left > 0 && draft.status === 'open' && (changed > 0 || text.trim() !== '') && !busy && notice?.action !== 'reload',
+    canSend: left > 0 && draft.status === 'open' && (changed > 0 || text.trim() !== '') && !busy && !input.offline && notice?.action !== 'reload',
     usedUp: left <= 0 ? t(view.reviewLimitReason === 'ai_budget' ? 'rvAiBudget' : 'rvUsedUp') : null,
     data: [
       { label: t('rvTalked'), value: t('peopleCount', { n: view.sinceConfirmed.talked }) },

@@ -1,14 +1,16 @@
-// PF-APP2 · プランを手動で編集（task-detail-mobile 画板 62 编辑 / 63 已用过）。只画，不请求。
+// PF-APP2 / PF-APP3 · プランを手動で編集（task-detail-mobile 画板 62 编辑 / 63 已用过 / 64 外す / 65 追加 / 66 追加枠なし /
+// 67 读取失败 / 68 保存失败 / 69 断网 / 75 変更点）。只画，不请求。
 // 外框借 NsPlanFlowView（无进度条）；人物类型行与初稿（42）同一套 typeRow / adjustLine / Stepper。
-// 「外す」「タイプを追加」两个面板设计稿没画：用 NsSheet 的通用样式（同 Web 手机，报告已列）。
 import {PanResponder,TextInput,View} from 'react-native';
-import {useRef} from 'react';
+import {useRef,type ReactNode} from 'react';
 import {UiPressable} from '../../../components/ui/Pressable';
 import {useOrbitLocale} from '../../../i18n/OrbitLocaleContext';
 import {NsSheet} from '../../controls';
 import {PlanButton,PlanCard,PlanIcon} from '../../task-plan-components';
-import {SplitButtons} from './NsPlanFlowParts';
-import {FlowText,KV,NsPlanFlowView,Note,PlanHead,PlanTypeIcon,Stepper,useFlowStyles,type FlowActions,type FlowViewModel} from './NsPlanFlowView';
+import {FlowObject,SplitButtons} from './NsPlanFlowParts';
+import {ChangeRow,ErrorBanner,Field as SheetField,LoadFailedCard,MoveRow,OfflineToast,OffButton,RadioOption,SheetStepper} from './NsPlanStateParts';
+import {PlanListLine} from '../../task-plan-components';
+import {FlowText,NsPlanFlowView,PlanHead,PlanTypeIcon,Stepper,useFlowStyles,type FlowActions,type FlowViewModel} from './NsPlanFlowView';
 import {flowText,type FlowCopyKey} from './ns-task-plan-flow-model';
 import type {EditStepRow,EditTypeRow,EditVM} from './ns-plan-edit-model';
 
@@ -17,8 +19,8 @@ export interface EditActions{
  openStep:(id:string|null)=>void;stepTitle:(id:string,s:string)=>void;stepDone:(id:string,s:string)=>void;stepType:(id:string,key:string)=>void;
  removeStep:(id:string)=>void;addStep:()=>void;moveStep:(id:string,to:number)=>void;
  count:(key:string,delta:number)=>void;points:(key:string,delta:number)=>void;
- removeType:(key:string)=>void;addType:()=>void;pickType:(slot:string)=>void;confirmSheet:()=>void;closeSheet:()=>void;
- save:()=>void;notice:()=>void;
+ removeType:(key:string)=>void;addType:()=>void;pickType:(slot:string)=>void;addCount:(delta:number)=>void;addPoints:(delta:number)=>void;confirmSheet:()=>void;closeSheet:()=>void;
+ save:()=>void;notice:()=>void;reload:()=>void;
 }
 /** 设计稿的 Step 行高（拖动时按它换算挪几格）。 */
 const ROW_GUESS=64;
@@ -28,8 +30,12 @@ export function NsPlanEditView({vm,actions:a,initialOffset=0,designOnly=false}:{
  const flowVm:FlowViewModel={stage:0,goal:'',state:'draft',goalKind:null};
  const flowActions={back:a.back} as unknown as FlowActions;
  const hint=(text:string)=><FlowText style={[s.fieldLabel,{color:c.ink,transform:[{translateY:1/3}]}]}>{text}</FlowText>;
- const notice=vm.notice?<PlanCard style={{gap:10}}><Note icon="alert">{vm.notice.text}</Note>{vm.notice.action?<View style={{alignSelf:'flex-start'}}><PlanButton compact raised label={t(vm.notice.action==='reload'?'rvLoadLatest':'retry')} onPress={a.notice} disabled={vm.busy}/></View>:null}</PlanCard>:null;
+ const notice=vm.notice?<ErrorBanner title={vm.notice.title} sub={vm.notice.sub} action={vm.notice.action?t(vm.notice.action==='reload'?'rvLoadLatest':'retry'):null} onAction={a.notice} disabled={vm.busy}/>:null;
  const frame={back:t(vm.review?'rvTitle':'title'),title:t('edTitle'),sub:vm.purpose||null,steps:null};
+ if(vm.failed){
+  const content=<LoadFailedCard title={t('edLoadFailedTitle')} sub={t('edLoadFailedSub')} reload={t('reload')} onReload={a.reload} busy={vm.busy}/>;
+  return <NsPlanFlowView vm={flowVm} actions={flowActions} initialOffset={initialOffset} designOnly={designOnly} frame={{...frame,sub:null}} content={content} footer={null}/>;
+ }
  if(vm.used){
   const content=<>{notice}<View style={s.banner}><View style={s.bannerIcon}><PlanIcon name="info" size={14} color={dark?c.acc:c.accInk}/></View><FlowText style={[s.bold,s.grow]}>{t('manualUsedToast')}</FlowText><PlanButton compact raised label={t(vm.review?'edBackReview':'edBackDraft')} onPress={a.back}/></View></>;
   return <NsPlanFlowView vm={flowVm} actions={flowActions} initialOffset={initialOffset} designOnly={designOnly} frame={frame} content={content} footer={null}/>;
@@ -45,18 +51,41 @@ export function NsPlanEditView({vm,actions:a,initialOffset=0,designOnly=false}:{
     <View style={{height:28,flexDirection:'row',justifyContent:'flex-end',alignItems:'baseline',gap:4}}><FlowText style={[s.fieldLabel,{lineHeight:20}]}>{t('total')}</FlowText><FlowText style={[{fontSize:22,lineHeight:28,fontWeight:'600',letterSpacing:-0.44,marginRight:-2/3,color:c.ink},vm.total!==100&&s.bad]}>{String(vm.total)}</FlowText><FlowText style={[s.fieldLabel,{lineHeight:20}]}>{'/ 100 '+t('pointsN',{n:''}).trim()}</FlowText></View></View>
   </PlanCard>
   <PlanCard><PlanHead icon="pen" title={t('edChanges')} right={vm.changes.length?hint(t('edNItems',{n:vm.changes.length})):null}/>
-   {vm.changes.length?<View>{vm.changes.map((r,i)=><View key={i} style={[{flexDirection:'row',gap:8,paddingBottom:8},i>0&&{paddingTop:8,borderTopWidth:1,borderTopColor:c.line}]}><View style={{width:36,height:20,borderRadius:6,backgroundColor:dark?'rgba(108,124,220,0.18)':'rgba(82,90,214,0.12)',alignItems:'center',justifyContent:'center'}}><FlowText style={{fontSize:12,lineHeight:20,color:c.acc}}>{r.tag}</FlowText></View><FlowText style={s.grow}>{r.text}</FlowText></View>)}</View>:<FlowText style={s.p12}>{t('edNoChanges')}</FlowText>}
+   {vm.changes.length?<View>{vm.changes.map((r,i)=><ChangeRow key={i} {...r} first={i===0}/>)}</View>:<FlowText style={s.p12}>{t('edNoChanges')}</FlowText>}
   </PlanCard>
   <FlowText style={[s.p12,{paddingHorizontal:14}]}>{t('edSaved')}</FlowText>
  </>;
- const footer={note:t('edBarNote',{t:vm.total,n:vm.changes.length}),icon:null,node:<PlanButton primary label={t('edStart')} onPress={a.save} disabled={!vm.canStart}/>};
- const sheet=vm.sheet?.kind==='remove'?<NsSheet visible onClose={a.closeSheet} title={vm.sheet.title} closeLabel={t('cancel')}>
-   <View style={{paddingHorizontal:12,gap:8}}><FlowText style={s.p14}>{vm.sheet.body}</FlowText><View>{vm.sheet.rows.map((r,i)=><KV key={i} label={r.name} value={r.value}/>)}</View></View>
-   <View style={{paddingTop:4}}><SplitButtons height={36} items={[{label:t('cancel'),onPress:a.closeSheet},{label:t('edRemoveDo'),onPress:a.confirmSheet,primary:true,disabled:vm.busy}]}/></View>
-  </NsSheet>:vm.sheet?.kind==='add'?<NsSheet visible onClose={a.closeSheet} title={t('edAddTypeTitle')} closeLabel={t('cancel')}>
-   <View style={{paddingHorizontal:12,gap:8}}>{vm.sheet.options.map(o=><PlanButton key={o.slot} label={o.label} onPress={()=>a.pickType(o.slot)}/>)}</View>
-  </NsSheet>:null;
+ const footer={note:t('edBarNote',{t:vm.total,n:vm.changes.length}),icon:null,node:vm.offline?<OffButton primary label={t('edStart')}/>:<PlanButton primary label={t('edStart')} onPress={a.save} disabled={!vm.canStart}/>};
+ const sheet=vm.sheet?<EditSheetView sheet={vm.sheet} a={a} busy={vm.busy}/>:vm.offline?<OfflineToast text={t('offlineSave')} bottom={110}/>:null;
  return <NsPlanFlowView vm={flowVm} actions={flowActions} busy={vm.busy} initialOffset={initialOffset} designOnly={designOnly} frame={frame} content={content} footer={footer} overlay={sheet}/>;
+}
+
+/** 画板 64 / 65 / 66：外す · タイプを追加 · 追加枠なし。 */
+function EditSheetView({sheet,a,busy}:{sheet:NonNullable<EditVM['sheet']>;a:EditActions;busy:boolean}){
+ const {s}=useFlowStyles(),{language}=useOrbitLocale(),t=(k:FlowCopyKey,p?:Record<string,string|number>)=>flowText(language,k,p);
+ const sub=(text:string)=><View style={{paddingHorizontal:12,marginTop:-4,marginBottom:10}}><FlowText style={s.p12}>{text}</FlowText></View>;
+ const foot=(items:Parameters<typeof SplitButtons>[0]['items'])=><View style={{paddingTop:4}}><SplitButtons height={36} items={items}/></View>;
+ if(sheet.kind==='remove')return <NsSheet visible onClose={a.closeSheet} title={sheet.title} closeLabel={t('cancel')}>
+  <FlowObject lead={<PlanTypeIcon letter={sheet.letter}/>} title={sheet.name} sub={sheet.sub}/>
+  {sheet.body?<View style={{paddingHorizontal:12}}><FlowText style={s.p14}>{sheet.body}</FlowText></View>:null}
+  {sheet.rows.length?<SheetField label={t('edRemoveChanged')}><View>{sheet.rows.map(r=><MoveRow key={r.key} letter={r.letter} name={r.name} from={r.from} to={r.to}/>)}</View>{sheet.keep?<FlowText style={[s.p12,{marginTop:6}]}>{sheet.keep}</FlowText>:null}</SheetField>:null}
+  <View style={{gap:8}}><PlanListLine icon="info">{sheet.effect}</PlanListLine></View>
+  {foot([{label:t('cancel'),onPress:a.closeSheet},{label:t('edRemoveDo'),onPress:a.confirmSheet,primary:true,disabled:busy}])}
+ </NsSheet>;
+ if(sheet.kind==='addNone')return <NsSheet visible onClose={a.closeSheet} title={t('edAddTypeTitle')} closeLabel={t('cancel')}>
+  {sub(t('edAddFrom'))}
+  <View style={{gap:8}}><PlanListLine icon="info">{t('edAddNone1')}</PlanListLine><PlanListLine icon="pen">{t('edAddNone2')}</PlanListLine></View>
+  {foot([{label:t('close'),onPress:a.closeSheet,primary:true}])}
+ </NsSheet>;
+ const line=(label:string,node:ReactNode)=><View style={{height:32,flexDirection:'row',alignItems:'center',gap:8}}><FlowText style={s.fieldLabel}>{label}</FlowText><View style={s.grow}/>{node}</View>;
+ return <NsSheet visible onClose={a.closeSheet} title={t('edAddTypeTitle')} closeLabel={t('cancel')}>
+  {sub(t('edAddFrom'))}
+  <SheetField label={t('edAddKind')}>{sheet.options.map(o=><View key={o.slot} style={{gap:6}}><RadioOption label={o.label} on={o.slot===sheet.slot} onPress={()=>a.pickType(o.slot)}/><FlowText style={[s.p12,{paddingLeft:26}]}>{o.sub}</FlowText></View>)}</SheetField>
+  {line(t('edAddCount'),<SheetStepper value={t('edNPpl',{n:sheet.count})} name={t('edAddCount')} minus={t('decrease',{name:t('edAddCount')})} plus={t('increase',{name:t('edAddCount')})} onChange={d=>{if(d<0?sheet.canFewer:sheet.canMorePeople)a.addCount(d);}} disabled={busy}/>)}
+  {line(t('edKindPoints'),<SheetStepper value={t('pointsN',{n:sheet.points})} name={t('edKindPoints')} minus={t('decrease',{name:t('edKindPoints')})} plus={t('increase',{name:t('edKindPoints')})} onChange={d=>{if(d<0?sheet.canLess:sheet.canMore)a.addPoints(d);}} disabled={busy} on/>)}
+  {sheet.rows.length||!sheet.canAdd?<SheetField label={t('edAddFromOthers')}>{sheet.rows.length?<View>{sheet.rows.map(r=><MoveRow key={r.key} letter={r.letter} name={r.name} from={r.from} to={r.to}/>)}</View>:null}<FlowText style={[s.p12,{marginTop:6},!sheet.canAdd&&s.bad]}>{sheet.canAdd?t('edAddRule'):t('edErrNoRoom')}</FlowText></SheetField>:null}
+  {foot([{label:t('cancel'),onPress:a.closeSheet},{label:t('edAddDo'),onPress:a.confirmSheet,primary:true,disabled:busy||!sheet.canAdd}])}
+ </NsSheet>;
 }
 
 function Grip(){const {c}=useFlowStyles();return <View style={{width:10,height:16}}>{[0,1,2].flatMap(r=>[0,1].map(k=><View key={`${r}${k}`} style={{position:'absolute',left:2.5+k*5-1.2,top:16/6+r*16/3-1.2,width:2.4,height:2.4,borderRadius:1.2,backgroundColor:c.ink2}}/>))}</View>;}

@@ -1228,11 +1228,11 @@
           "name": "page",
           "design": [
             1214,
-            500
+            200
           ],
           "app": [
             217,
-            500
+            200
           ]
         }
       ],
@@ -1280,6 +1280,431 @@
       ],
       "design": "task-detail-mobile.html",
       "board": "b63",
+      "wait": 12000,
+      "designSnap": true
+    },
+    {
+      "id": "edit-64",
+      "path": "/showcase/ns/task-plan-edit?board=64",
+      "regions": [
+        {
+          "name": "sheet",
+          "design": [
+            262,
+            582
+          ],
+          "app": [
+            262,
+            582
+          ]
+        }
+      ],
+      "design": "task-detail-mobile.html",
+      "board": "b64",
+      "wait": 12000,
+      "designSnap": true
+    },
+    {
+      "id": "edit-65",
+      "path": "/showcase/ns/task-plan-edit?board=65",
+      "regions": [
+        {
+          "name": "sheet",
+          "design": [
+            303,
+            541
+          ],
+          "app": [
+            303,
+            541
+          ]
+        }
+      ],
+      "design": "task-detail-mobile.html",
+      "board": "b65",
+      "wait": 12000,
+      "designSnap": true
+    },
+    {
+      "id": "edit-66",
+      "path": "/showcase/ns/task-plan-edit?board=66",
+      "regions": [
+        {
+          "name": "sheet",
+          "design": [
+            619,
+            225
+          ],
+          "app": [
+            619,
+            225
+          ]
+        }
+      ],
+      "design": "task-detail-mobile.html",
+      "board": "b66",
+      "wait": 12000,
+      "designSnap": true
+    },
+    {
+      "id": "edit-67",
+      "path": "/showcase/ns/task-plan-edit?board=67",
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            44,
+            450
+          ],
+          "app": [
+            47,
+            450
+          ]
+        }
+      ],
+      "design": "task-detail-mobile.html",
+      "board": "b67",
+      "wait": 12000,
+      "designSnap": true
+    },
+    {
+      "id": "edit-68",
+      "path": "/showcase/ns/task-plan-edit?board=68",
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            44,
+            670
+          ],
+          "app": [
+            47,
+            670
+          ]
+        },
+        {
+          "name": "bar",
+          "design": [
+            1839,
+            102
+          ],
+          "app": [
+            726,
+            102
+          ]
+        }
+      ],
+      "design": "task-detail-mobile.html",
+      "board": "b68",
+      "wait": 12000,
+      "designSnap": true
+    },
+    {
+      "id": "edit-69",
+      "path": "/showcase/ns/task-plan-edit?board=69",
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            44,
+            620
+          ],
+          "app": [
+            47,
+            620
+          ]
+        },
+        {
+          "name": "toast",
+          "design": [
+            1717,
+            44
+          ],
+          "app": [
+            674,
+            44
+          ]
+        },
+        {
+          "name": "bar",
+          "design": [
+            1769,
+            102
+          ],
+          "app": [
+            726,
+            102
+          ]
+        }
+      ],
+      "design": "task-detail-mobile.html",
+      "board": "b69",
+      "wait": 12000,
+      "designSnap": true
+    },
+    {
+      "id": "edit-75-scroll",
+      "path": "/showcase/ns/task-plan-edit?board=75&y=1160",
+      "regions": [
+        {
+          "name": "changes",
+          "design": [
+            1414,
+            466
+          ],
+          "app": [
+            257,
+            466
+          ]
+        }
+      ],
+      "design": "task-detail-mobile.html",
+      "board": "b75",
+      "wait": 12000,
+      "designSnap": true
+    },
+    {
+      "id": "rev-70",
+      "path": "/showcase/ns/task-plan-review?board=70",
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            44,
+            440
+          ],
+          "app": [
+            47,
+            440
+          ]
+        }
+      ],
+      "design": "task-detail-mobile.html",
+      "board": "b70",
+      "wait": 12000,
+      "designSnap": true
+    },
+    {
+      "id": "rev-71",
+      "path": "/showcase/ns/task-plan-review?board=71",
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            44,
+            670
+          ],
+          "app": [
+            47,
+            670
+          ]
+        },
+        {
+          "name": "bar",
+          "design": [
+            1110,
+            102
+          ],
+          "app": [
+            726,
+            102
+          ]
+        }
+      ],
+      "design": "task-detail-mobile.html",
+      "board": "b71",
+      "wait": 12000,
+      "designSnap": true
+    },
+    {
+      "id": "rev-71-scroll-1",
+      "path": "/showcase/ns/task-plan-review?board=71&y=371",
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            784,
+            300
+          ],
+          "app": [
+            416,
+            300
+          ]
+        }
+      ],
+      "design": "task-detail-mobile.html",
+      "board": "b71",
+      "wait": 12000,
+      "designSnap": true
+    },
+    {
+      "id": "rev-72",
+      "path": "/showcase/ns/task-plan-review?board=72",
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            44,
+            600
+          ],
+          "app": [
+            47,
+            600
+          ]
+        },
+        {
+          "name": "toast",
+          "design": [
+            873,
+            44
+          ],
+          "app": [
+            652,
+            44
+          ]
+        },
+        {
+          "name": "bar",
+          "design": [
+            925,
+            124
+          ],
+          "app": [
+            704,
+            124
+          ]
+        }
+      ],
+      "design": "task-detail-mobile.html",
+      "board": "b72",
+      "wait": 12000,
+      "designSnap": true
+    },
+    {
+      "id": "rev-73",
+      "path": "/showcase/ns/task-plan-review?board=73",
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            44,
+            700
+          ],
+          "app": [
+            47,
+            700
+          ]
+        },
+        {
+          "name": "bar",
+          "design": [
+            841,
+            76
+          ],
+          "app": [
+            752,
+            76
+          ]
+        }
+      ],
+      "design": "task-detail-mobile.html",
+      "board": "b73",
+      "wait": 12000,
+      "designSnap": true
+    },
+    {
+      "id": "rev-74",
+      "path": "/showcase/ns/task-plan-review?board=74",
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            44,
+            300
+          ],
+          "app": [
+            47,
+            300
+          ]
+        },
+        {
+          "name": "bar",
+          "design": [
+            768,
+            76
+          ],
+          "app": [
+            752,
+            76
+          ]
+        }
+      ],
+      "design": "task-detail-mobile.html",
+      "board": "b74",
+      "wait": 12000,
+      "designSnap": true
+    },
+    {
+      "id": "rev-76",
+      "path": "/showcase/ns/task-plan-review?board=76",
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            44,
+            430
+          ],
+          "app": [
+            47,
+            430
+          ]
+        },
+        {
+          "name": "bar",
+          "design": [
+            768,
+            76
+          ],
+          "app": [
+            752,
+            76
+          ]
+        }
+      ],
+      "design": "task-detail-mobile.html",
+      "board": "b76",
+      "wait": 12000,
+      "designSnap": true
+    },
+    {
+      "id": "rev-77",
+      "path": "/showcase/ns/task-plan-review?board=77",
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            44,
+            570
+          ],
+          "app": [
+            47,
+            570
+          ]
+        },
+        {
+          "name": "bar",
+          "design": [
+            768,
+            76
+          ],
+          "app": [
+            752,
+            76
+          ]
+        }
+      ],
+      "design": "task-detail-mobile.html",
+      "board": "b77",
       "wait": 12000,
       "designSnap": true
     }

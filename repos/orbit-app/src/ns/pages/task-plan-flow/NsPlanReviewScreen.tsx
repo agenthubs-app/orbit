@@ -1,11 +1,13 @@
-// PF-APP2 · 方案を見直す 新风格（画板 58 / 59 / 61）。读写沿用旧 PlanReviewScreen（usePlanApi），口径照 Web review-live.ts：
-//   没有开着的见直し（DRAFT_NOT_FOUND）或读失败 → 旧页面（开始入口 / 重试卡都在那边，新稿没画）；
+// PF-APP2 / PF-APP3 · 方案を見直す 新风格（画板 58 / 59 / 61 · 70–74 · 76 / 77）。读写沿用旧 PlanReviewScreen（usePlanApi），口径照 Web review-live.ts：
+//   没有开着的见直し（DRAFT_NOT_FOUND）→ 开始页（画板 73；本月用完 = 74，「手動で編集」走计划的 openManualEdit）；读失败 → 画板 70；
+//   断网（serverReachability）→ 画板 72：按钮 0.45 + Toast；
 //   确定后留在本页，重读这份草稿显示「方案を更新しました」；STALE / 已关闭 →「最新を読み込む」（重开不扣次数）；
 //   AI 失败 →「もう一度」重送（不扣次数）；用完 → 重读，按用完状态显示。打开页面只读，写都在点击时发生。
 import {useRouter,type Href} from 'expo-router';
 import {useCallback,useEffect,useRef,useState} from 'react';
 import type {PlanDraftChange,PlanPremiseRow,PlanReviewView} from '../../../api/contract/plan-v2';
 import {planDraftEditHref,planTaskSegmentHref} from '../../../api/compute/plan-href';
+import type {PlanV2Detail} from '../../../api/contract/plan-v2';
 import {useOrbitApiBaseUrl} from '../../../api/ApiBaseUrlProvider';
 import {useOrbitAuthSession} from '../../../api/AuthSessionProvider';
 import {openMainTab} from '../../../components/shell-navigation';
@@ -13,13 +15,14 @@ import {useToast} from '../../../components/ui/Toast';
 import {useOrbitLocale} from '../../../i18n/OrbitLocaleContext';
 import {usePlanApi,type PlanFailure,type PlanResult} from '../../../screens/plan/plan-api';
 import {newIdempotencyKey} from '../../../screens/plan/plan-model';
-import {PlanReviewScreen} from '../../../screens/plan/PlanReviewScreen';
 import {NsPlanReviewView,type ReviewActions} from './NsPlanReviewView';
-import {reviewPremiseEdits,reviewRowChanges,reviewVM,type ReviewVM} from './ns-plan-review-model';
+import {reviewPremiseEdits,reviewRowChanges,reviewStartVM,reviewVM,type ReviewVM} from './ns-plan-review-model';
+import {usePlanOffline} from './use-plan-offline';
 import {flowText} from './ns-task-plan-flow-model';
 
-type Load={kind:'loading'}|{kind:'legacy'}|{kind:'ready';view:PlanReviewView};
-type Problem={kind:'stale'}|{kind:'fix'}|{kind:'step';retry:(()=>void)|null}|null;
+type Load={kind:'loading'}|{kind:'failed'}|{kind:'start';plan:PlanV2Detail}|{kind:'ready';view:PlanReviewView};
+/** step = 确定 / 开始失败；toggle = ✓ / ✕ 失败（画板没画，同 71 的横幅）。 */
+type Problem={kind:'stale'}|{kind:'fix'}|{kind:'step';retry:(()=>void)|null}|{kind:'toggle'}|null;
 
 export function NsPlanReviewScreen({planId}:{planId:string}){
  const api=usePlanApi(),router=useRouter(),auth=useOrbitAuthSession(),server=useOrbitApiBaseUrl(),toast=useToast(),{language}=useOrbitLocale();
@@ -34,6 +37,7 @@ export function NsPlanReviewScreen({planId}:{planId:string}){
  const [again,setAgain]=useState(false);
  const running=useRef(false),sequence=useRef(0);
  const back=planTaskSegmentHref('app',planId);
+ const offline=usePlanOffline(()=>toast.success(flowText(language,'reconnected')));
 
  const read=useCallback(async(draftId?:string)=>{
   const run=(sequence.current+=1);
@@ -42,8 +46,9 @@ export function NsPlanReviewScreen({planId}:{planId:string}){
   setEarned(plan.ok?plan.data.score.total:null);
   setPlanPremise(plan.ok?plan.data.premise:null);
   if(current.ok&&(current.data.draft.status==='open'||current.data.draft.status==='confirmed')){setLoad({kind:'ready',view:current.data});return;}
-  // 开始见直し的入口 / 读取失败的重试卡新稿没画 → 旧页面（它自己重读）。
-  setLoad({kind:'legacy'});
+  // 没有进行中的见直し（404 / 草稿已关）→ 开始页（要计划概要）；其余 = 读取失败。
+  const none=current.ok||(current.failure.kind==='other'&&current.failure.reason==='DRAFT_NOT_FOUND');
+  setLoad(none&&plan.ok?{kind:'start',plan:plan.data}:{kind:'failed'});
  },[api,planId]);
  useEffect(()=>{if(!auth.ready||!server.ready)return;void read();},[auth.ready,read,server.ready]);
 
@@ -80,7 +85,7 @@ export function NsPlanReviewScreen({planId}:{planId:string}){
    const result=await write(()=>api.toggleChange(draft.draftId,change.id!,accepted,newIdempotencyKey('review-toggle')));
    if(!result)return;
    if(result.ok){setView(result.data);continue;}
-   if(!isStale(result.failure))setProblem({kind:'step',retry:null});
+   if(!isStale(result.failure))setProblem({kind:'toggle'});
    return;
   }
  };
@@ -91,6 +96,22 @@ export function NsPlanReviewScreen({planId}:{planId:string}){
   // 新稿 61：确定后留在本页显示「方案を更新しました」（重读这份草稿）。
   if(result.ok){void read(draft.draftId);return;}
   if(!isStale(result.failure))setProblem({kind:'step',retry:()=>void confirm()});
+ };
+ /** 画板 73「見直しを始める」：开草稿（不扣次数）。 */
+ const start=async()=>{
+  const result=await write(()=>api.startReview(planId,newIdempotencyKey('review-start')));
+  if(!result)return;
+  if(result.ok){setView(result.data);setEdits({});setText('');setEditing(null);setAgain(false);return;}
+  if(!isStale(result.failure))setProblem({kind:'step',retry:()=>void start()});
+ };
+ /** 画板 74「手動で編集」：本月见直し用完时从计划开手动编辑（同计划主页）。 */
+ const manualPlan=async()=>{
+  if(load.kind==='start'&&!load.plan.quota.manualEditAvailable){toast.info(flowText(language,'manualUsedToast'));return;}
+  const result=await write(()=>api.openManualEdit(planId,newIdempotencyKey('manual-open')));
+  if(!result)return;
+  if(result.ok){router.push(planDraftEditHref('app',result.data.draftId) as Href);return;}
+  if(result.failure.kind==='used'){toast.info(flowText(language,'manualUsedToast'));return;}
+  if(!isStale(result.failure))setProblem({kind:'step',retry:()=>void manualPlan()});
  };
  const reloadLatest=async()=>{
   const result=await write(()=>api.startReview(planId,newIdempotencyKey('review-start')));
@@ -114,12 +135,25 @@ export function NsPlanReviewScreen({planId}:{planId:string}){
   confirm:()=>{void confirm();},
   openPlan:()=>openMainTab(router,back),
   notice:()=>{if(problem?.kind==='stale')void reloadLatest();else if(problem?.kind==='fix')void send();else if(problem?.kind==='step'&&problem.retry)problem.retry();},
+  reload:()=>{setLoad({kind:'loading'});void read();},
+  start:()=>{void start();},
+  manualPlan:()=>{void manualPlan();},
  };
 
- if(load.kind==='legacy')return <PlanReviewScreen planId={planId}/>;
- const notice:ReviewVM['notice']=problem?.kind==='stale'?{text:flowText(language,'rvStale'),action:'reload'}:problem?.kind==='fix'?{text:flowText(language,'rvFixFailed'),action:'retry'}:problem?.kind==='step'?{text:flowText(language,'rvStepFailed'),action:problem.retry?'retry':null}:null;
- const vm:ReviewVM=view?reviewVM({view,language,earned,planPremise,edits,editing,text,busy,again,notice})
-  :{stage:'send',goal:'',quota:{left:0,limit:0},send:null,turn:null,done:null,notice:null,busy:true};
+ const tx=(k:Parameters<typeof flowText>[1])=>flowText(language,k);
+ const notice:ReviewVM['notice']=problem?.kind==='stale'?{title:tx('rvStaleTitle'),sub:tx('rvStaleSub'),action:'reload'}
+  :problem?.kind==='fix'?{title:tx('rvFixFailedTitle'),sub:tx('rvFixFailedSub'),action:'retry'}
+  :problem?.kind==='toggle'?{title:tx('rvToggleFailedTitle'),sub:tx('rvToggleFailedSub'),action:null}
+  :problem?.kind==='step'?{title:tx('rvConfirmFailedTitle'),sub:tx('rvConfirmFailedSub'),action:problem.retry?'retry':null}:null;
+ const empty={goal:'',quota:{left:0,limit:0},send:null,turn:null,done:null,start:null,notice,busy,offline};
+ let vm:ReviewVM;
+ if(view)vm=reviewVM({view,language,earned,planPremise,edits,editing,text,busy,again,notice,offline});
+ else if(load.kind==='start'){
+  const p=load.plan,since=p.sinceConfirmed;
+  vm={...empty,stage:'start',goal:p.goal,quota:{left:p.quota.reviewLeftThisMonth,limit:p.quota.reviewMonthlyLimit},
+   start:reviewStartVM({language,goal:p.goal,score:p.score.total,confirmedAt:p.startsOn,left:p.quota.reviewLeftThisMonth,limit:p.quota.reviewMonthlyLimit,reason:p.quota.reviewLimitReason,since:since?{talked:since.talkedPeople,events:since.events,steps:since.stepsDone}:null})};
+ }else if(load.kind==='failed')vm={...empty,stage:'failed'};
+ else vm={...empty,stage:'send',busy:true};
  return <NsPlanReviewView vm={vm} actions={actions}/>;
 }
 
