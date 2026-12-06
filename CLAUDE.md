@@ -49,3 +49,8 @@ This project is indexed by GitNexus as **orbit** (98854 symbols, 211901 relation
 - NEVER create worktrees under the project directory (e.g. `.worktrees/`) or anywhere on the internal disk — full checkouts run to ~650MB–1GB each and previously accumulated 28GB locally.
 - If `/Volumes/ORICO` is not mounted, stop and ask the user; do not fall back to the internal disk.
 - Removing a worktree (`git worktree remove`) never deletes the branch or its commits; only uncommitted changes in that worktree are lost, so check `git -C <worktree> status` first.
+
+
+# 下一步清单
+
+- 待办统一记在仓库根目录 `NEXT.md`（按 epic 分章节）。开工前先读；发现新问题加一行；认领、做完、验收按文件开头的五步更新状态，并用 `git commit -- NEXT.md` 提交。
