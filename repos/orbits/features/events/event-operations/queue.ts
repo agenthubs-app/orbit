@@ -1,5 +1,6 @@
+import { isSelfhost } from "../../../shared/runtime-target";
 import { randomUUID } from "node:crypto";
-import { send } from "@vercel/queue";
+import { send } from "../../../shared/runtime-target/queue";
 
 export const EVENT_OPERATIONS_QUEUE_TOPIC = "event-operations";
 const QUEUE_RETENTION_SECONDS = 7 * 24 * 60 * 60;
@@ -100,7 +101,7 @@ export function isEventOperationsQueueWake(
  */
 export async function publishEventOperationsWake({
   delaySeconds = 0,
-  enabled = process.env.VERCEL === "1",
+  enabled = isSelfhost() || process.env.VERCEL === "1",
   id = randomUUID,
   reason,
   sendMessage = (topic, message, options) => send(topic, message, options),

@@ -31,6 +31,7 @@ const reportOnlyCsp = [
 ].join("; ");
 
 const nextConfig = {
+  ...(process.env.ORBIT_RUNTIME_TARGET === "selfhost" ? { output: "standalone" } : {}),
   env: {
     ORBIT_BUILD_AT: orbitBuildAt,
   },
@@ -40,7 +41,9 @@ const nextConfig = {
   outputFileTracingRoot: __dirname,
   typescript: {
     tsconfigPath:
-      process.env.NODE_ENV === "production" ? "tsconfig.build.json" : "tsconfig.json",
+      process.env.NODE_ENV === "production"
+        ? (process.env.ORBIT_RUNTIME_TARGET === "selfhost" ? "deploy/selfhost/tsconfig.json" : "tsconfig.build.json")
+        : "tsconfig.json",
   },
   // dev 模式经 zrok 隧道(orbit.shares.zrok.io)对外演示时，Next 16 的跨
   // origin 防护会静默拒绝 hydration 与 HMR websocket；显式放行该域名。
@@ -53,6 +56,7 @@ const nextConfig = {
   //   浏览器里读、回到页面先显示上次结果再后台刷新（orbit-last-answer），服务端只给框架，所以可以长缓存——
   //   一级页之间切换直接显示，不再等服务器（Gmail / Linear 的做法）。router.refresh 时缓存照常作废。
   experimental: {
+    ...(process.env.ORBIT_RUNTIME_TARGET === "selfhost" ? { cpus: 2 } : {}),
     staleTimes: { dynamic: 30, static: 900 },
   },
   // R15 复核 m3：旧关系邀请接口仍生成 `/app/invitations/<token>`，页面已删。配置里的 redirects 在

@@ -100,6 +100,11 @@ export interface NsHomeVM {
   nudges: NsHomeNudge[];
   /** 手机：活动当天的会場モード横条；null = 今天没有 */
   venue: { pre: boolean; cover: string | null; sub: NsMsg; href: string } | null;
+  /** 12-06：活动结束后 7 天内的「会った人を人脈に追加」横条候选；null / 缺 = 没有 */
+  after?: NsHomeAfter | null;
 }
 
-export type NsHomeFixtureVariant = "default" | "fresh" | "noplan" | "pre" | "in";
+/** sample = 设计稿示例直接给人数；live 不给，由 useNsHomeAfter 读会場の記録后算。 */
+export interface NsHomeAfter { eventId: string; title: string; cover: string | null; href: string; sample?: { source: "recs" | "same" | "none"; n: number } }
+
+export type NsHomeFixtureVariant = "default" | "fresh" | "noplan" | "pre" | "in" | "after";

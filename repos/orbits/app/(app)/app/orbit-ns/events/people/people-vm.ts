@@ -38,8 +38,6 @@ export interface NsPeopleVM {
   counts: { planFit: number; known: number; all: number };
   /** 参加者の構成（申込时的身份分布；接口没有 → 只在示例数据画）。 */
   mix: { say: { n: number }; parts: { l: string | NsText; n: number; c: string }[] } | null;
-  /** 「参加者をまとめて人脈に追加」（E4 后端待授权 → 只在示例数据画）。 */
-  bulk: boolean;
   people: NsPeoplePerson[];
   /** 示例数据：总人数大于名单（设计稿画第 1 页，共 48 名）。 */
   totalForPager: number | null;

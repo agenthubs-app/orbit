@@ -3134,5 +3134,293 @@
  "採用 · 資金調達": {
   "zh": "招聘 · 融资",
   "en": "Hiring · Fundraising"
+ },
+ "タスク": {
+  "zh": "任务",
+  "en": "Task"
+ },
+ "会った人を人脈に追加": {
+  "zh": "把见过的人加入人脉",
+  "en": "Add people you met"
+ },
+ "5人を人脈に追加": {
+  "zh": "将 5 人加入人脉",
+  "en": "Add 5 to network"
+ },
+ "選択中": {
+  "zh": "已选",
+  "en": "Selected"
+ },
+ "業界": {
+  "zh": "行业",
+  "en": "Industry"
+ },
+ "デザイン": {
+  "zh": "设计",
+  "en": "Design"
+ },
+ "7人を人脈に追加": {
+  "zh": "将 7 人加入人脉",
+  "en": "Add 7 to network"
+ },
+ "製造業": {
+  "zh": "制造业",
+  "en": "Manufacturing"
+ },
+ "未設定": {
+  "zh": "未填写",
+  "en": "Not set"
+ },
+ "2人を表示": {
+  "zh": "显示 2 人",
+  "en": "Show 2"
+ },
+ "4人を人脈に追加": {
+  "zh": "将 4 人加入人脉",
+  "en": "Add 4 to network"
+ },
+ "7人を人脈に追加しました": {
+  "zh": "已将 7 人加入人脉",
+  "en": "Added 7 to your network"
+ },
+ "人脈で見る": {
+  "zh": "在人脉中查看",
+  "en": "View in network"
+ },
+ "閉じる": {
+  "zh": "关闭",
+  "en": "Close"
+ },
+ "メッセージ": {
+  "zh": "消息",
+  "en": "Messages"
+ },
+ "通知": {
+  "zh": "通知",
+  "en": "Notifications"
+ },
+ "すべて既読": {
+  "zh": "全部已读",
+  "en": "Mark all read"
+ },
+ "リマインダー": {
+  "zh": "提醒",
+  "en": "Reminder"
+ },
+ "昨日": {
+  "zh": "昨天",
+  "en": "Yesterday"
+ },
+ "イベントを開く": {
+  "zh": "打开活动",
+  "en": "Open event"
+ },
+ "通知の詳細": {
+  "zh": "通知详情",
+  "en": "Notification details"
+ },
+ "今日はまだ誰も人脈に追加していません": {
+  "zh": "今天还没有把任何人加入人脉",
+  "en": "You haven't added anyone yet"
+ },
+ "人脈に追加する人を選ぶ": {
+  "zh": "选择要加入人脉的人",
+  "en": "Choose who to add"
+ },
+ "おすすめの 3人がまだ人脈にいません": {
+  "zh": "推荐的 3 人还不在人脉里",
+  "en": "3 recommended people to add"
+ },
+ "張 雨涵・劉 洋・清水 玲奈": {
+  "zh": "張 雨涵・劉 洋・清水 玲奈",
+  "en": "張 雨涵・劉 洋・清水 玲奈"
+ },
+ "選ぶ": {
+  "zh": "选择",
+  "en": "Choose"
+ },
+ "人脈に入れておくと、このあとも連絡やメモを続けられます": {
+  "zh": "加入人脉后，之后也能继续联系、记笔记",
+  "en": "Keep them in your network to stay in touch and keep notes"
+ },
+ "12/6（土）終了 · 参加 48名": {
+  "zh": "12/6（周六）已结束 · 参加 48 人",
+  "en": "Ended 12/6 (Sat) · 48 attended"
+ },
+ "おすすめの人 · 6人": {
+  "zh": "推荐的人 · 6 人",
+  "en": "Recommended · 6"
+ },
+ "シリーズA 調達済み。エンジニア採用の相談先を探しています": {
+  "zh": "已完成 A 轮融资，正在找人聊工程师招聘",
+  "en": "Raised Series A; looking for advice on hiring engineers"
+ },
+ "参加者から選ぶ": {
+  "zh": "从参加者中选",
+  "en": "Pick from attendees"
+ },
+ "日中創業交流会 Vol.5 · 48名": {
+  "zh": "日中創業交流会 Vol.5 · 48 人",
+  "en": "日中創業交流会 Vol.5 · 48 people"
+ },
+ "同席": {
+  "zh": "同桌",
+  "en": "Same table"
+ },
+ "EC・物流": {
+  "zh": "电商・物流",
+  "en": "E-commerce & logistics"
+ },
+ "ハードウェア": {
+  "zh": "硬件",
+  "en": "Hardware"
+ },
+ "不動産・金融": {
+  "zh": "房地产・金融",
+  "en": "Real estate & finance"
+ },
+ "商社": {
+  "zh": "商社",
+  "en": "Trading"
+ },
+ "M&A・コンサル": {
+  "zh": "并购・咨询",
+  "en": "M&A & consulting"
+ },
+ "/ 6 名": {
+  "zh": "/ 6 人",
+  "en": "/ 6"
+ },
+ "陳 思遠・張 雨涵・劉 洋・林 美和 ほか 3人": {
+  "zh": "陳 思遠・張 雨涵・劉 洋・林 美和 等 3 人",
+  "en": "陳 思遠, 張 雨涵, 劉 洋, 林 美和 and 3 more"
+ },
+ "つながりを続ける": {
+  "zh": "保持联系",
+  "en": "Stay in touch"
+ },
+ "交流を記録": {
+  "zh": "记一笔交流",
+  "en": "Log a touchpoint"
+ },
+ "おすすめの 5人がまだ人脈にいません": {
+  "zh": "推荐的 5 人还不在人脉里",
+  "en": "5 recommended people to add"
+ },
+ "陳 思遠・張 雨涵・劉 洋 ほか": {
+  "zh": "陳 思遠・張 雨涵・劉 洋 等",
+  "en": "陳 思遠, 張 雨涵, 劉 洋 and others"
+ },
+ "件 未読": {
+  "zh": " 条未读",
+  "en": " unread"
+ },
+ "今週 9 件": {
+  "zh": "本周 9 条",
+  "en": "9 this week"
+ },
+ "最新": {
+  "zh": "最新",
+  "en": "Latest"
+ },
+ "日中創業交流会 Vol.5 · おすすめの 5人 · 09:00": {
+  "zh": "日中創業交流会 Vol.5 · 推荐的 5 人 · 09:00",
+  "en": "日中創業交流会 Vol.5 · 5 recommended · 09:00"
+ },
+ "種類：すべて": {
+  "zh": "类型：全部",
+  "en": "Type: All"
+ },
+ "日中創業交流会 Vol.5 · おすすめの 5人がまだ": {
+  "zh": "日中創業交流会 Vol.5 · 推荐还差 5 人",
+  "en": "日中創業交流会 Vol.5 · 5 recommended to go"
+ },
+ "名刺の取り込みが終わりました": {
+  "zh": "名片导入完成",
+  "en": "Card import finished"
+ },
+ "更新": {
+  "zh": "更新",
+  "en": "Update"
+ },
+ "3 枚 · 新しい人 2": {
+  "zh": "3 张 · 新的人 2",
+  "en": "3 cards · 2 new people"
+ },
+ "取り込みを開く": {
+  "zh": "查看导入",
+  "en": "Open import"
+ },
+ "CFO Night の申込は 12/12 まで": {
+  "zh": "CFO Night 报名截止 12/12",
+  "en": "CFO Night sign-up closes 12/12"
+ },
+ "まだの人": {
+  "zh": "还没加的人",
+  "en": "Not added yet"
+ },
+ "陳 思遠・張 雨涵・劉 洋 ほか 2人": {
+  "zh": "陳 思遠・張 雨涵・劉 洋 等 2 人",
+  "en": "陳 思遠, 張 雨涵, 劉 洋 and 2 more"
+ },
+ "この通知のもと": {
+  "zh": "通知来源",
+  "en": "Source"
+ },
+ "12/6（土）日中創業交流会 Vol.5 · 終了": {
+  "zh": "12/6（周六）日中創業交流会 Vol.5 · 已结束",
+  "en": "12/6 (Sat) 日中創業交流会 Vol.5 · Ended"
+ },
+ "対応済みにする": {
+  "zh": "标为已处理",
+  "en": "Mark as done"
+ },
+ "おすすめ 6人": {
+  "zh": "推荐 6 人",
+  "en": "6 recommended"
+ },
+ "同じテーブル 6人": {
+  "zh": "同桌 6 人",
+  "en": "6 tablemates"
+ },
+ "選択を解除": {
+  "zh": "取消选择",
+  "en": "Clear selection"
+ },
+ "3人を人脈に追加": {
+  "zh": "将 3 人加入人脉",
+  "en": "Add 3 to network"
+ },
+ "名刺交換": {
+  "zh": "交换名片",
+  "en": "Card swaps"
+ },
+ "あなたが主催": {
+  "zh": "你主办的活动",
+  "en": "You're hosting"
+ },
+ "レポート": {
+  "zh": "报告",
+  "en": "Report"
+ },
+ "受付率 93% · 名刺交換 52件": {
+  "zh": "签到率 93% · 交换名片 52 次",
+  "en": "93% checked in · 52 card swaps"
+ },
+ "41名 · 受付 38名": {
+  "zh": "41 人 · 已签到 38 人",
+  "en": "41 people · 38 checked in"
+ },
+ "運営ページを開く": {
+  "zh": "打开运营页",
+  "en": "Open host console"
+ },
+ "会った人を人脈に追加 · おすすめ 5人がまだ": {
+  "zh": "把见过的人加入人脉 · 还有 5 位推荐",
+  "en": "Add people you met · 5 recommended left"
+ },
+ "Round 1 · 2 テーブル C": {
+  "zh": "第 1 · 2 轮 C 桌",
+  "en": "Round 1 · 2 Table C"
  }
 }

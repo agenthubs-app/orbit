@@ -1,5 +1,6 @@
+import { isSelfhost } from "../../shared/runtime-target";
 import { createHash, randomUUID } from "node:crypto";
-import { send } from "@vercel/queue";
+import { send } from "../../shared/runtime-target/queue";
 import type { LiveRecord, LiveRecordStoreLike } from "../../shared/storage/live-record-store";
 import { createPostgresLiveRecordStore } from "../../shared/storage/postgres-live-record-store";
 import {
@@ -323,7 +324,7 @@ export function createCanonicalReminderWakePublisher({
 
 /** The production publisher: live wherever the queue exists, inert elsewhere. */
 export function createConfiguredCanonicalReminderWakePublisher(env: Record<string, string | undefined> = process.env): CanonicalReminderWakePublisher {
-  return createCanonicalReminderWakePublisher({ enabled: env.VERCEL === "1" });
+  return createCanonicalReminderWakePublisher({ enabled: isSelfhost(env) || env.VERCEL === "1" });
 }
 
 /** Seconds from `now` until a wake for `fireAt` should be delivered (never negative). */

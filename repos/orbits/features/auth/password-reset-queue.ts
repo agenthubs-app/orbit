@@ -1,4 +1,4 @@
-import { send } from "@vercel/queue";
+import { send } from "../../shared/runtime-target/queue";
 
 export async function enqueuePasswordResetDelivery(): Promise<void> {
   // Wakeup only: never persist an email, password, bearer token or mail content in the queue.

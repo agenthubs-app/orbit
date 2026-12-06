@@ -1,5 +1,5 @@
 // 2026-11-21 活动图片读取：private Blob → 公开响应。对象名内容寻址（内容变了地址就变），所以可让浏览器与 CDN 长缓存。
-import { get } from "@vercel/blob";
+import { get } from "../../../../../shared/runtime-target/storage";
 
 import { eventCoverObjectFromRoute } from "../../../../../features/events/host/cover-image";
 

@@ -1,8 +1,9 @@
+import { isSelfhost } from "../../../shared/runtime-target";
 import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import { join, resolve, sep } from "node:path";
 
-import { get } from "@vercel/blob";
+import { get } from "../../../shared/runtime-target/storage";
 
 import type { TransactionalSqlExecutor } from "../../../shared/storage/transactional-postgres";
 import type { ExportImage } from "./archive";
@@ -49,7 +50,7 @@ export function createAccountExportImageReader(input: {
 }
 
 export function createConfiguredAccountImageOpener(workspaceId: string, env: Record<string, string | undefined> = process.env) {
-  const privateImages = env.VERCEL === "1" || env.ORBIT_BATCH_IMAGE_STORAGE === "private-blob";
+  const privateImages = isSelfhost(env) || env.VERCEL === "1" || env.ORBIT_BATCH_IMAGE_STORAGE === "private-blob";
   const privatePrefix = `orbit-card-images/${hash(workspaceId)}/`;
   const localRoot = resolve(env.ORBIT_BATCH_UPLOAD_DIR?.trim() || ".orbit-batch-uploads");
   return async (key: string, source: "v1" | "v2"): Promise<Buffer | null> => {

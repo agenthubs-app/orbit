@@ -47,11 +47,14 @@ const bars = (arr, cls = '') => `<div class="mw-bars ${cls}">${arr.map((v, k) =>
 /* 11-30：不做完引导也能用；引导 = 第 2 位横条（同会場モード），可 × 关掉；没有 プラン 时按 目標 + 供需 + 業界 推荐 */
 const TODO_NP = [TODO[0], TODO[1], ['松井 遥さんに紹介を頼む', '求めている', 'goal', '今週']];
 const GUIDE = (n) => `<div class="card mw-list mw-live"><div class="mw-row"><span class="mw-ic acc">${I('flag')}</span><div class="m"><b>はじめの 2 ステップ</b><div class="s"><span>${n} / 2 完了 · 人脈 · プラン</span></div></div><span class="r"><span class="ib3 xs" title="閉じる">${I('x')}</span>${I('right')}</span></div></div>`;
+/* 12-06：活动结束后 → 同一位置一条「今日のふりかえり」横条（同会場モード横条），提醒去 ふりかえり 把会った人加进人脈；可 × 关掉 */
+const AFTERB = `<div class="card mw-list mw-live"><div class="mw-row"><span class="mw-th" style="background-image:url('https://images.pexels.com/photos/29241211/pexels-photo-29241211.jpeg?auto=compress&cs=tinysrgb&w=200')"></span><div class="m"><b>会った人を人脈に追加</b><div class="s"><span>日中創業交流会 Vol.5 · おすすめ 5人</span></div></div><span class="r"><span class="ib3 xs" title="閉じる">${I('x')}</span>${I('right')}</span></div></div>`;
 const home = (fresh, live, o = {}) => SB + `<div class="mw-v">
   ${SHELL}
   <div class="mw-top"><h2>おはようございます</h2></div>
   <div class="mw-sub">11月29日（土）· 佐藤 健一さん</div>
   ${live ? `<div class="card mw-list mw-live"><div class="mw-row"><span class="mw-th" style="background-image:url('https://images.pexels.com/photos/29241211/pexels-photo-29241211.jpeg?auto=compress&cs=tinysrgb&w=200')"></span><div class="m"><b>${live === 'pre' ? '会場モード · 受付 QR' : '会場モード'}</b><div class="s"><span>${live === 'pre' ? '日中創業交流会 Vol.5 · 18:30 開始 · 勝どき' : '日中創業交流会 Vol.5 · Round 1 · 残り 32分'}</span></div></div><span class="r">${I('right')}</span></div></div>` : ''}
+  ${o.after ? AFTERB : ''}
   ${fresh ? GUIDE(0) : o.guide !== undefined ? GUIDE(o.guide) : ''}
   <div class="mw-mini q2">
     ${[['人脈', fresh ? 0 : 5, '人', [0,0,0,0,0,0,0,20,20,40,40,100], fresh ? 'まだいません' : '<span class="pill up sm"><em class="ar">↑</em> 2</span>今月'], ['今月の名刺交換', 0, '枚', [0,10,0,30,0,20,0,0,40,0,20,0], '先月 2 枚'], ['参加イベント', fresh ? 0 : 2, '回', [0,0,0,0,0,0,0,0,100,0,0,0], fresh ? '—' : '最後 6/21'], ['交流の記録', fresh ? 0 : 4, '回', [0,0,0,0,0,0,0,0,0,30,30,100], fresh ? '—' : '<span class="pill up sm"><em class="ar">↑</em> 2</span>']].map(([l, n, u, arr, sub]) => `<div><span class="l">${l}</span><b>${n}<small>${u}</small></b>${bars(fresh ? arr.map(() => 0) : arr)}<span class="s">${sub}</span></div>`).join('')}
@@ -114,6 +117,7 @@ const BOARDS = [
   ['ホーム · 活動当日 · 受付後', '入口：同上（受付済み）。横条 =「会場モード」+ 活动名 · 当前轮次 · 剩余时间，点进去 = 会場モード（当前这一轮的页签）', home(false, 'in')],
   ['ホーム · 新用户', '入口：注册后第一次进入（11-30 起不拦人、没有示例模式）。第 2 位 = 引导横条「はじめの 2 ステップ · 0 / 2」（同会場モード横条；× 关掉后不再出现，头像菜单里还有入口）；今日やること = 空状态一句 + 名刺をスキャン；其他页面都能用，各自显示真实空状态', home(true)],
   ['ホーム · プランなし（引導 1 / 2）', '入口：做了 人脈、没做 プラン（可以一直不做）。横条显示「1 / 2 完了」；推荐依据换成 注册时的 目標 + 供需（对方的「提供できること」对上你的「求めていること」，或反过来）+ 業界：今日やること 里原来带「プラン」Tag 的一条换成「求めている」Tag 的一条（松井 遥さんに紹介を頼む），iOrbit 提醒卡写「あなたが求めている投資家に、2 人会えます」。有 プラン 时理由优先写 プラン', home(false, null, { noplan: 1, guide: 1 })],
+  ['ホーム · 活動終了後（ふりかえり入口）', '12-06 补画。入口：参加したイベントが終わった後（当天结束起）。同会場モード横条的位置（第二位）换成「会った人を人脈に追加」：左 = 活动封面，中 = 標題 + 活动名 · おすすめ N人（还不在人脈的），右 = × + ›。点 = イベントの ふりかえり（第一张卡「会った人を人脈に追加」，events-detail-mobile #51）。消失：推荐的人都进了人脈 / × 关掉 / 结束后 7 天。没有推荐 = 第二行写「活动名 · 同じテーブル 6人」；都没有 = 只写活动名。对标 Luma 活动后首页「Event recap」、Meetup「How was the event?」卡。字段：活动 = 本人参加確定且 endsAt 已过 7 天内最近的一场；人数 = recommendations[] 中不在人脈的人数；× = 用户×活动「横条已关」（新字段）', home(false, null, { after: 1 })],
 ];
 const render = () => {
   document.getElementById('boards').innerHTML = BOARDS.map(([t, n, h], i) => `<div class="brd" id="b${i + 1}"><div class="bh"><b>${i + 1} · ${t}</b><span>${n}</span></div><div class="mw-pair"><div class="m3 norail refined f1 mw" data-theme="light">${h}</div><div class="m3 norail refined f1 mw dkB dkB2" data-theme="dark">${h}</div></div></div>`).join('');

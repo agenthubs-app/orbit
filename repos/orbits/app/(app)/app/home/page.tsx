@@ -6,7 +6,7 @@
  * the agent page still use them).
  *
  * 2026-11-30 新风格 P2（sprints/NS-new-style/WEB-1TO1-PLAN.md §10）：ORBIT_NS 含 home 时走新页面；
- * 本机门禁用设计稿示例数据（ORBIT_REDESIGN_MOCK=ns-home，非生产），`?nsfx=fresh|noplan|pre|in` 选画板。
+ * 本机门禁用设计稿示例数据（ORBIT_REDESIGN_MOCK=ns-home，非生产），`?nsfx=fresh|noplan|pre|in|after` 选画板。
  */
 import { redirect } from "next/navigation";
 import { auth } from "../../../../auth";
@@ -17,7 +17,7 @@ import { nsDesignFixtureOn, nsEnabledPages } from "../orbit-ns/ns-routes";
 
 export const dynamic = "force-dynamic";
 
-const VARIANTS: readonly NsHomeFixtureVariant[] = ["default", "fresh", "noplan", "pre", "in"];
+const VARIANTS: readonly NsHomeFixtureVariant[] = ["default", "fresh", "noplan", "pre", "in", "after"];
 
 export default async function AppPersonalHomePage({ searchParams }: { searchParams?: Promise<{ nsfx?: string | string[] }> } = {}) {
   const session = await auth();

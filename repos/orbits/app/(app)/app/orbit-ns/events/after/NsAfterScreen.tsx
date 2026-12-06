@@ -4,7 +4,8 @@
 //   电脑 events-detail-new-style.html「会後 · ふりかえり（空 / 少量 · 3人 / 大量 · 24人）」「お礼の下書き · 抽屉」；
 //   手机 events-detail-mobile.html 画板 23 / 24 / 26 / 27（お礼の下書き = 整页 + 底部操作条）。
 // 数据：after-live.ts（与旧 AfterPage 同一接口 / 缓存）或示例数据（shared/mock/ns-design/events-after.ts）。
-// 真实数据不画：まとめて人脈に追加 / 行内「人脈に追加」（E4 后端待授权）、「下書きを作成」（要调 AI）、音声メモ（没有这个功能）、按桌分组（接口没有桌号）。
+// 12-06：「まとめて人脈に追加」删除 → 会った人を人脈に追加 卡 / 入口卡 / 参加者から選ぶ（after-add.tsx）。
+// 真实数据不画：行内「人脈に追加」、「下書きを作成」（要调 AI）、音声メモ（没有这个功能）、按桌分组（接口没有桌号）。
 import Link from "next/link";
 import { Fragment, useEffect, useMemo, useState, type CSSProperties, type ReactNode } from "react";
 
@@ -14,12 +15,14 @@ import { journeyApi } from "../../../orbit-2026/events/journey-api";
 import { NsShell } from "../../NsShell";
 import { Av } from "../../ns-avatar";
 import { I, useNsText, type NsMsg, type NsTextFn } from "../../ns-ui";
+import { NsNetworkActions } from "../../network/NsNetworkActions";
 import { NsToast, go, nsCopy, useEscape, useMobile, type NsLayers } from "../../overlays/ns-overlay";
 import { Back, Ch, EV_ROOT, NavM, ObE, Ph, Pr, See } from "../detail/ev-parts";
 import { nsCoverStyle } from "../../ns-cover";
 import { TextBox } from "../going/NsGoingScreen";
 import { NsLoading, NsMissing } from "../prep/state-parts";
 import { AX } from "./after-copy";
+import { NsAddCard, NsAddEntry, mergeLayers, nsAddCardShows, useNsAddPick, useNsAddState, useNsAfterAdd } from "./after-add";
 import { nsAfterVM, useNsAfterAnswer } from "./after-live";
 import type { NsAfterDraft, NsAfterGroup, NsAfterStep, NsAfterVM } from "./after-vm";
 
@@ -29,8 +32,8 @@ const RCOL = { "--rcol": "360px" } as CSSProperties;
 const PAGE = 8;
 
 export function NsAfterScreen({ eventId, fixture }: { eventId: string; fixture?: NsAfterVM }) {
-  if (fixture) return <AfterView vm={fixture} design onToggle={() => undefined} onConfirm={() => undefined} />;
-  return <AfterLive eventId={eventId} />;
+  if (fixture) return <NsNetworkActions><AfterView vm={fixture} design onToggle={() => undefined} onConfirm={() => undefined} /></NsNetworkActions>;
+  return <NsNetworkActions><AfterLive eventId={eventId} /></NsNetworkActions>;
 }
 
 function AfterLive({ eventId }: { eventId: string }) {
@@ -41,7 +44,8 @@ function AfterLive({ eventId }: { eventId: string }) {
   const [toast, setToast] = useState<NsMsg | null>(null);
   useEffect(() => { if (!toast) return; const id = window.setTimeout(() => setToast(null), 2000); return () => window.clearTimeout(id); }, [toast]);
   const data = answer.data;
-  const vm = useMemo(() => (data ? nsAfterVM(data, language, excluded) : null), [data, language, excluded]);
+  const live = useNsAfterAdd(eventId, language);
+  const vm = useMemo(() => (data ? { ...nsAfterVM(data, language, excluded), add: live.add } : null), [data, language, excluded, live.add]);
   const back = data?.title ?? AX.event;
   if (answer.failure === "not_found") return <NsMissing back={back} backHref={detailHref(eventId)} title={AX.notFound} action={{ label: AX.event, href: "/app/events" }} />;
   if (!vm) {
@@ -68,6 +72,17 @@ const stepLine = (s: NsAfterStep, t: T) => (s.draft ? t({ t: AX.drafted, p: { v:
 function AfterView({ vm, design = false, onToggle, onConfirm, busy = false, toast = null, onCopied }: { vm: NsAfterVM; design?: boolean; onToggle: (id: string) => void; onConfirm: () => void; busy?: boolean; toast?: NsMsg | null; onCopied?: (ok: boolean) => void }) {
   const t = useNsText();
   const mobile = useMobile();
+  const [addError, setAddError] = useState<NsMsg | null>(null);
+  useEffect(() => { if (!addError) return; const id = window.setTimeout(() => setAddError(null), 2000); return () => window.clearTimeout(id); }, [addError]);
+  const add = vm.add ?? null;
+  const addApi = useNsAddState({ eventId: vm.eventId, add, design, onError: setAddError });
+  const pickLayers = useNsAddPick({ eventId: vm.eventId, eventTitle: vm.event.title, add, api: addApi, t, mobile, design });
+  const showCard = Boolean(add) && (addApi.done !== null || (vm.layout === "empty" && nsAddCardShows(add)));
+  const cardD = showCard && add ? <NsAddCard add={add} api={addApi} t={t} mobile={false} /> : null;
+  const cardM = showCard && add ? <NsAddCard add={add} api={addApi} t={t} mobile /> : null;
+  const entryD = add && vm.layout === "few" ? <NsAddEntry add={add} api={addApi} t={t} mobile={false} /> : null;
+  const entryM = add && vm.layout === "few" ? <NsAddEntry add={add} api={addApi} t={t} mobile /> : null;
+  const pickProps = add ? go(addApi.openPick) : null;
   const [draftId, setDraftId] = useState<string | null>(vm.draftOpen?.stepId ?? null);
   const [q, setQ] = useState("");
   const [tab, setTab] = useState<"all" | "checked" | "none">("all");
@@ -120,13 +135,6 @@ function AfterView({ vm, design = false, onToggle, onConfirm, busy = false, toas
   ) : null;
   const actsD = <div className="ev2-acts"><span className="nt" /><span className="sp" /><Link className="btn3" href={back}>{t(AX.later)}</Link><span className="btn3 p" {...confirmProps}>{confirmLabel}</span></div>;
   const stepsD = vm.steps.length ? <div className="card"><Ch title={t(AX.next)} right={<span>{t(AX.onlyChecked)}</span>} />{tabsD}<div className="ev2-ns">{head}{shown.map(rowD)}</div>{pagerD}{actsD}</div> : null;
-  const chips = [AX.fName, AX.fCompany, AX.fTitle, AX.fTags, AX.fContact];
-  const bulkD = vm.bulk !== null ? (
-    <div className="card"><div className="ev3-hd"><div><span className="k">{t(AX.bulkK)}</span><b>{t(AX.bulkSay)}</b></div></div><div className="ev2-gap s" />
-      <div className="ev5-cr"><span className="l">{t(AX.in)}</span><div>{chips.map((c, i) => <span key={i} className="chipS">{t(c)}</span>)}</div></div>
-      <div className="ev5-cr"><span className="l">{t(AX.out)}</span><div><span className="chipS"><I n="lock" />{t(AX.fPrivate)}</span></div></div>
-      <p className="ev2-note">{t(AX.noConsent)}</p><div className="ev2-acts"><span className="btn3">{t(AX.bulkBtn, { n: vm.bulk })}</span></div></div>
-  ) : null;
   const fromD = (
     <div className="card"><Ch title={t(AX.fromCards)} />
       <div className="ev2-rel"><i className=""><I n="scan" /></i><div><p>{t(AX.scan)}</p><span>{t(AX.scanSub)}</span></div><Link className="btn3 xs" href="/app/contacts/new/scan">{t(AX.scanBtn)}</Link></div>
@@ -136,7 +144,7 @@ function AfterView({ vm, design = false, onToggle, onConfirm, busy = false, toas
   const eventD = <div className="card"><Ch title={t(AX.event)} right={<See label={t(AX.detail)} href={back} />} /><ObE cv={vm.event.cover} eventId={vm.eventId} t={vm.event.title} s={t(vm.event.sub)} /></div>;
   const sampleRows = vm.layout === "empty" && vm.steps.length ? <><div className="ev4-smph"><span className="ptag plain">{t(AX.sample)}</span>{t(AX.sampleSub)}</div><div className="ev2-ns ev4-smp">{head}{vm.steps.map(rowD)}</div></> : null;
   const emptyD = (
-    <div className="card ev2-empty s"><div className="none2"><I n="users" /><b>{t(AX.emptyTitle)}</b><span>{t(AX.emptySub)}</span><Link className="btn3 p" href={`${back}/people`}>{t(AX.pick)}</Link></div>{sampleRows}</div>
+    <div className="card ev2-empty s"><div className="none2"><I n="users" /><b>{t(AX.emptyTitle)}</b><span>{t(AX.emptySub)}</span>{pickProps ? <span className="btn3 p" {...pickProps}>{t(AX.pick)}</span> : <Link className="btn3 p" href={`${back}/people`}>{t(AX.pick)}</Link>}</div>{sampleRows}</div>
   );
   const addRowD = (
     <div className="card addrow">
@@ -146,9 +154,10 @@ function AfterView({ vm, design = false, onToggle, onConfirm, busy = false, toas
     </div>
   );
   const voiceD = vm.voice ? <div className="card"><Ch title={t(AX.voiceCard)} /><p className="ev2-note" /></div> : null;
-  const cols: [ReactNode, ReactNode] = vm.layout === "empty" ? [<>{emptyD}{addRowD}</>, <>{bulkD}{eventD}{voiceD}</>]
-    : vm.layout === "many" ? [<>{kpiD}{stepsD}</>, <>{sumD(true)}{eventD}</>]
-    : [<>{kpiD}{metD}{sumD(false)}{stepsD}</>, <>{bulkD}{fromD}{eventD}</>];
+  // 12-06：空 + 有可加的人 = 主栏只放「会った人を人脈に追加」卡（#43 / #46，右栏只留活动）；加过 = 卡原地变完成（#47）。
+  const cols: [ReactNode, ReactNode] = vm.layout === "empty" ? (cardD ? [cardD, eventD] : [<>{emptyD}{addRowD}</>, <>{eventD}{voiceD}</>])
+    : vm.layout === "many" ? [<>{cardD}{kpiD}{stepsD}</>, <>{sumD(true)}{eventD}</>]
+    : [<>{cardD}{kpiD}{metD}{sumD(false)}{stepsD}</>, <>{entryD}{fromD}{eventD}</>];
   const desktop = <><Back href={back} label={vm.backLabel} /><Ph title={t(AX.title)} sub={t(vm.sub)} /><div className="grid"><div className="col">{cols[0]}</div><div className="col">{cols[1]}</div></div></>;
 
   // ——— 手机 ———
@@ -178,7 +187,6 @@ function AfterView({ vm, design = false, onToggle, onConfirm, busy = false, toas
   const tabsM = vm.tabs ? <>{design ? <div className="inp mw-isrch"><I n="search" /><span>{t(AX.search)}</span></div> : <TextBox cls="inp mw-isrch" icon="search" value={q} onChange={setQ} placeholder={t(AX.search)} />}
     <div className="mw-choice">{([["all", AX.all, vm.tabs.all], ["checked", AX.checkedN, vm.tabs.checked], ["none", AX.notDrafted, vm.tabs.notDrafted]] as const).map(([k, l, n]) => <span key={k} className={`mw-chip${tab === k ? " on" : ""}`} {...go(() => setTab(k))}>{t(l, { n })}</span>)}</div></> : null;
   const stepsM = vm.steps.length ? <div className="card mw-list"><Ch title={t(AX.next)} right={<span>{t(AX.onlyChecked)}</span>} />{tabsM}{vm.tabs ? <div className="mw-scroll5">{filtered.map(rowM)}</div> : vm.steps.map(rowM)}{btnsM}</div> : null;
-  const bulkM = vm.bulk !== null ? <div className="card"><div className="mw-stack s"><div className="mw-band"><span className="mw-k">{t(AX.bulkK)}</span><p>{t(AX.bulkSay)}</p></div><div><p className="mw-p s" /></div></div><div className="mw-btns"><span className="btnS">{t(AX.bulkBtn, { n: vm.bulk })}</span></div></div> : null;
   const fromM = (tiles: boolean) => (
     <div className="card mw-list"><Ch title={t(AX.fromCards)} /><div className="mw-stack s"><div>
       {tiles ? <>
@@ -192,16 +200,16 @@ function AfterView({ vm, design = false, onToggle, onConfirm, busy = false, toas
   );
   const eventM = <div className="card mw-list"><Ch title={t(AX.event)} right={<See label={t(AX.detail)} href={back} />} /><div className="mw-obj"><span className="mw-th" style={nsCoverStyle(vm.event.cover, vm.eventId, { withIcon: false })} /><div className="m"><b>{vm.event.title}</b><span>{t(vm.event.sub)}</span></div></div></div>;
   const emptyM = (
-    <div className="card mw-list"><div className="mw-empty"><span className="mw-ic"><I n="users" /></span><b>{t(AX.emptyTitle)}</b><span>{t(AX.emptySub)}</span><Link className="btnP" href={`${back}/people`}>{t(AX.pick)}</Link></div>
+    <div className="card mw-list"><div className="mw-empty"><span className="mw-ic"><I n="users" /></span><b>{t(AX.emptyTitle)}</b><span>{t(AX.emptySub)}</span>{pickProps ? <span className="btnP" {...pickProps}>{t(AX.pick)}</span> : <Link className="btnP" href={`${back}/people`}>{t(AX.pick)}</Link>}</div>
       {vm.steps.length ? <><div className="mw-smph"><span className="ptag plain">{t(AX.sample)}</span><span>{t(AX.sampleSub)}</span></div><div className="mw-smp">{vm.steps.map(rowM)}</div></> : null}</div>
   );
   const mobileBody = (
     <>
       <NavM href={back} label={vm.backLabel} />
       <div className="mw-top"><h2>{t(AX.title)}</h2><span className="sp" /></div><div className="mw-sub">{t(vm.sub)}</div>
-      {vm.layout === "empty" ? <>{emptyM}{fromM(true)}{bulkM}{eventM}</>
-        : vm.layout === "many" ? <>{miniM}{stepsM}{sumM}{eventM}</>
-        : <>{miniM}{metM}{sumM}{stepsM}{bulkM}{fromM(false)}{eventM}</>}
+      {vm.layout === "empty" ? (cardM ? <>{cardM}{eventM}</> : <>{emptyM}{fromM(true)}{eventM}</>)
+        : vm.layout === "many" ? <>{cardM}{miniM}{stepsM}{sumM}{eventM}</>
+        : <>{cardM}{miniM}{metM}{sumM}{stepsM}{entryM}{fromM(false)}{eventM}</>}
     </>
   );
 
@@ -232,11 +240,12 @@ function AfterView({ vm, design = false, onToggle, onConfirm, busy = false, toas
       );
     }
   }
-  if (toast) {
-    const node = <NsToast msg={toast} mobile={mobile} />;
+  const shownToast = toast ?? addError;
+  if (shownToast) {
+    const node = <NsToast msg={shownToast} mobile={mobile} />;
     if (mobile) layers.mobileOverlay = node; else layers.desktop = <>{layers.desktop}{node}</>;
   }
-  return <NsShell active="calendar" rootClass={EV_ROOT} mainStyle={RCOL} main={desktop} mobile={mobileBody} mobileTop={false} layers={layers} />;
+  return <NsShell active="calendar" rootClass={EV_ROOT} mainStyle={RCOL} main={desktop} mobile={mobileBody} mobileTop={false} layers={mergeLayers(layers, pickLayers)} />;
 }
 
 function DraftPageM({ d, t, sub, onBack }: { d: NsAfterDraft; t: T; sub: string; onBack: () => void }) {

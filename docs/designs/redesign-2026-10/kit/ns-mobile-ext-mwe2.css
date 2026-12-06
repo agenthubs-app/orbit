@@ -18,3 +18,20 @@ html .m3.mw .mwe2-rt .p0 { left: 82px; top: 0; } html .m3.mw .mwe2-rt .p1 { righ
 html .m3.mw .mwe2-poster { position: relative; height: 200px; border-radius: 12px; background: var(--well) center / cover no-repeat; box-shadow: var(--sh-card); }
 html .m3.mw[data-theme="dark"] .mwe2-poster { box-shadow: none; }
 html .m3.mw .mwe2-poster .st { position: absolute; right: 12px; top: 12px; height: 22px; padding: 0 8px; border-radius: 6px; display: inline-flex; align-items: center; font-size: 12px; font-weight: 600; background: rgba(20, 18, 24, .66); color: #fff; }
+
+/* ===== 12-06 · 会後に人脈へ追加（手机）：选人行已在人脈 = 灰勾；入口横幅；完成态 ===== */
+html .m3.mw .mw-row.pk.off .ck { background: var(--well); box-shadow: none; }
+html .m3.mw .mw-row.pk.off .m > b { color: var(--ink-2); }
+html .m3.mw .mwe7-ok { display: grid; justify-items: center; gap: 8px; text-align: center; padding: 4px 0; }
+html .m3.mw .mwe7-ok > i { width: 40px; height: 40px; border-radius: 50%; background: var(--acc); color: #fff; display: grid; place-items: center; }
+html .m3.mw .mwe7-ok > i svg.i { width: 20px; height: 20px; stroke-width: 2.5; }
+html .m3.mw .mwe7-ok > b { font-size: 18px; font-weight: 600; color: var(--ink); }
+html .m3.mw .mwe7-ok > div { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--ink-2); min-width: 0; max-width: 100%; }
+html .m3.mw .mwe7-ok > div > span:last-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+html .m3.mw .mw-row .r.acts2 { display: flex; gap: 6px; }
+html .m3.mw .mwe7-bn { display: flex; align-items: center; gap: 12px; padding: 12px 14px; min-width: 0; }
+html .m3.mw .mwe7-bn > .mw-ic { flex: none; }
+html .m3.mw .mwe7-bn > p { margin: 0; flex: 1; min-width: 0; font-size: 14px; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html .m3.mw .mwe7-bn > .btn3 { flex: none; }
+html .m3.mw .mwe7-cnt { font-size: 12px; color: var(--ink-2); }
+html .m3.mw .mwe7-cnt b { font: 600 14px var(--num); color: var(--ink); margin: 0 2px; }

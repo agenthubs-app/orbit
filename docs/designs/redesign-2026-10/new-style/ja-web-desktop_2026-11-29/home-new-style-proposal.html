@@ -78,6 +78,10 @@
   <div class="section-title"><h2>B1′ · ホーム · プランなし（引導 1 / 2）</h2><span>入口：做了 人脈、没做 プラン（可以一直不做）。横条显示「1 / 2 完了」；推荐依据换成 注册时的 目標 + 供需（对方的「提供できること」对上你的「求めていること」，或反过来）+ 業界：今日やること 里原来带「プラン · Step 3」的一条换成「求めている · 「見込み顧客」を紹介できる人 · 製造業」，iOrbit 提醒卡写「あなたが求めている投資家に、2 人会えます」；不写定额（x / y、あと n 人）。有 プラン 时理由优先写 プラン（上方 B）</span></div>
   <div class="m3 norail refined f1" id="hP" data-theme="light"></div>
 
+  <div style="height:20px"></div>
+  <div class="section-title"><h2>B1″ · ホーム · 活動終了後（ふりかえり入口 · 12-06）</h2><span>入口：参加したイベントが終わった後（当天结束起）。KPI 条下第 1 条 = 横条「今日のふりかえり · 日中創業交流会 Vol.5」+「おすすめの 5人がまだ人脈にいません」（左图标 + 两行 + 右侧 × 与 ›，同引导横条）。点 = イベントの ふりかえり（第一张卡「会った人を人脈に追加」，events-detail-new-style #43）。消失：推荐的人都进了人脈 / × 关掉 / 结束后 7 天。没有推荐 = 第二行写「同じテーブルだった 6人」；都没有 = 只写活动名。和引导横条同时有时，这条在上。对标 Luma 活动后首页「Event recap」、Meetup「How was the event?」卡。字段：活动 = 本人参加確定且 endsAt 已过 7 天内最近的一场；人数 = recommendations[] 中不在人脈的人数；× = 用户×活动「横条已关」（新字段）</span></div>
+  <div class="m3 norail refined f1" id="hA" data-theme="light"></div>
+
   <div class="section-title"><h2>B2 · 卡片精修：把「白卡浮起来」做细</h2><span>上方可切换「现在 / 精修」对比；「紹介カード」演示了鼠标悬停的样子</span></div>
   <div class="box">
     <ol>
@@ -122,6 +126,8 @@ const TODO = [
   ['高橋さんに DD 資料を送る', 'プラン', 'goal', 'Step 3 · 10/20 までと言われている', NS.av('高', 'mc1'), '高橋 美咲', '今日', 0],
 ];
 const TODO_NP = [TODO[0], TODO[1], ['松井 遥さんに紹介を頼む', '求めている', 'goal', '「見込み顧客」を紹介できる人 · 製造業', NS.av('松', 'mc1'), '松井 遥', '今週', 0]];
+/* 12-06：活动结束后 KPI 下第 1 条 =「今日のふりかえり」横条（同引导横条），提醒去 ふりかえり 把会った人加进人脈 */
+const AFTERB = `<div class="card hov" style="margin-top:14px;padding:6px 12px"><div class="ad"><span class="ai">${I('users')}</span><div class="m"><b>今日のふりかえり · 日中創業交流会 Vol.5</b><span>おすすめの 5人がまだ人脈にいません</span></div><span class="ib3 xs" title="閉じる">${I('x')}</span>${I('right')}</div></div>`;
 const homeHtml = (o = {}) => { const fresh = !!o.fresh, np = !!(o.noplan || fresh); return `<aside class="side3"><div class="lg">O</div><a class="ns-sch" title="検索（⌘K）">${ic('search')}検索</a>${[['home', 'ホーム', 1], ['users', '人脈'], ['sparkle', 'iOrbit'], ['calendar', 'イベント'], ['task', 'タスク'], ['inbox', '受信箱']].map(([i, l, on]) => `<a class="${on ? 'on' : ''}">${ic(i)}${l}</a>`).join('')}<span class="sp"></span><a>${ic('brief')}主催</a><a>${ic('settings')}設定</a></aside>
 <section class="main3">
   <div class="top"><h2>おはようございます、佐藤さん</h2><span class="sub">11月29日（土）</span><span class="sp"></span><span class="btn3">${I('grid')}&nbsp;編集</span></div>
@@ -131,6 +137,7 @@ const homeHtml = (o = {}) => { const fresh = !!o.fresh, np = !!(o.noplan || fres
     <div class="kpi"><div class="l">${I('ticket')}参加したイベント</div><div class="v"><b>${fresh ? 0 : 2}</b><span>回</span></div>${spark(fresh ? Array(12).fill(0) : [0, 0, 0, 0, 0, 0, 0, 0, 100, 0, 0, 0])}<div class="dl"><span class="pill flat">${fresh ? 'まだありません' : '最後 6/21'}</span></div><div class="note">${fresh ? '申し込んだイベントが、ここに数えられます' : '第4回 中日创业交流会'}</div></div>
     <div class="kpi"><div class="l">${I('pen')}交流の記録</div><div class="v"><b>${fresh ? 0 : 4}</b><span>回</span></div>${spark(fresh ? Array(12).fill(0) : [0, 0, 0, 0, 0, 0, 0, 0, 0, 30, 30, 100])}${fresh ? '<div class="dl"><span class="pill flat">まだありません</span></div><div class="note">会った・話したを残すと、ここに数えられます</div>' : '<div class="dl"><span class="pill up"><em class="ar">↑</em> 2</span>今月</div><div class="note">面談 2 · メール 1 · 電話 1</div>'}</div>
   </div>
+  ${o.after ? AFTERB : ''}
   ${fresh ? GUIDE(0) : o.guide !== undefined ? GUIDE(o.guide) : ''}
   <div class="grid">
     <div class="col">
@@ -182,6 +189,7 @@ document.getElementById('hL').innerHTML = homeHtml();
 document.getElementById('hD').innerHTML = homeHtml();
 document.getElementById('hN').innerHTML = homeHtml({ fresh: 1 });
 document.getElementById('hP').innerHTML = homeHtml({ noplan: 1, guide: 1 });
+document.getElementById('hA').innerHTML = homeHtml({ after: 1 });
 
 document.querySelectorAll('[data-ctl="fontset"] button').forEach(b => b.onclick = () => {
   const ks = ['f1', 'f2', 'f3', 'f4', 'f5', 'f6', 'f7'];

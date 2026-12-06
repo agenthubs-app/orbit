@@ -1,0 +1,12 @@
+[Unit]
+Description=Orbit backup restore drill
+Requires=docker.service
+After=docker.service
+
+[Service]
+Type=oneshot
+User=root
+WorkingDirectory=/srv/orbit-selfhost/current/deploy/selfhost
+ExecStart=/srv/orbit-selfhost/current/deploy/selfhost/restore-drill.sh --execute
+Nice=10
+UMask=0077

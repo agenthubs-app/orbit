@@ -1,18 +1,12 @@
 import { handleCallback } from "@vercel/queue";
-import { isCardQueueWake } from "../../../../features/acquisition/business-card-queue-dispatch";
-import { CardWorkPending, runConfiguredCardQueueTick } from "../../../../features/acquisition/business-card-queue-worker";
+import { isSelfhost } from "../../../../shared/runtime-target";
+import { handler } from "../../../../shared/runtime-target/handlers/business-card";
 
 export const maxDuration = 300;
+const consume = handleCallback(handler.handle, { retry: handler.retry, visibilityTimeoutSeconds: handler.visibilityTimeoutSeconds });
 
-const consume = handleCallback(async (message: unknown) => {
-  if (!isCardQueueWake(message)) return;
-  try { await runConfiguredCardQueueTick(message.pipeline); } catch (error) {
-    if (error instanceof CardWorkPending) throw error;
-    throw new Error("Business-card background execution unavailable.");
-  }
-}, {
-  visibilityTimeoutSeconds: 360,
-  retry: (error) => ({ afterSeconds: error instanceof CardWorkPending ? error.afterSeconds : 60 }),
-});
-
-export async function POST(request: Request): Promise<Response> { return consume(request); }
+export async function POST(request: Request): Promise<Response> {
+  // Selfhost consumes only from PostgreSQL, never through a public callback.
+  if (isSelfhost()) return new Response(null, { status: 404 });
+  return consume(request);
+}

@@ -137,6 +137,28 @@
     "light"
    ],
    "note": "手机 6 · プランなし · 浅色"
+  },
+  {
+   "id": "W-NS-HOME-07L",
+   "app": "/app/home?nsfx=after",
+   "design": "new-style/ja-web-desktop_2026-11-29/home-new-style-proposal.html",
+   "board-index": 4,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "12-06 活動終了後 ふりかえり 横条 · 浅色"
+  },
+  {
+   "id": "W-NS-HOME-M07L",
+   "app": "/app/home?nsfx=after",
+   "design": "new-style/ja-web-mobile_2026-11-30/home-mobile.html",
+   "board-index": 12,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "手机 7 · 活動終了後 · 浅色"
   }
  ],
  "_note2": "app-remove：本机 qa 账号未确认匹配资料，登录后全站弹「プロフィールを確認してください」（MatchFieldsConfirmHost，与页面无关），截图前移除。"

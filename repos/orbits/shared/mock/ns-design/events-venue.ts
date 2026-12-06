@@ -136,7 +136,9 @@ function recordMemo(): RecordVM {
     fixture: { ...vm.fixture!, details: { ...vm.fixture!.details, "陳 思遠": { answers: d.answers.slice(0, 2), contacts: d.contacts.slice(0, 1), memo: "倉庫選びのチェックリストを送る · 来週 30 分話す" } } } };
 }
 
-const BASE = { record: { full: nsVenueRecordFixture(), empty: nsVenueRecordFixture(true), memo: recordMemo() }, eventId: "e5", title: "日中創業交流会 Vol.5 · 東京", short: "日中創業交流会 Vol.5" };
+/** 12-06 #48：横幅示例（おすすめの 5人 · 陳 思遠・張 雨涵・劉 洋 ほか）；#50：预选 張 雨涵・劉 洋・小林 誠。 */
+function recordBanner() { const vm = nsVenueRecordFixture(); return { n: 5, people: ["陳 思遠", "張 雨涵", "劉 洋"].flatMap((n) => vm.people.filter((p) => p.name === n)) }; }
+const BASE = { record: { full: nsVenueRecordFixture(), empty: nsVenueRecordFixture(true), memo: recordMemo(), banner: recordBanner(), select: ["張 雨涵", "劉 洋", "小林 誠"] }, eventId: "e5", title: "日中創業交流会 Vol.5 · 東京", short: "日中創業交流会 Vol.5" };
 const live = (added: number, now: number, pct: number, remain: number) => ({ cover: PX(31558042), coverM: PX(31558042, 200), place: { t: VX.placeChecked, p: { place: "勝どきビュータワー 2F ラウンジ", n: 23 } }, added, now, pct, remain });
 const liveSub = (time: string, i: number): NsMsg => ({ j: [time, { t: VX.roundOf, p: { i, n: 2 } }] });
 const EMPTY = { qr: null, flow: { range: "18:30–21:30", start: "18:30", end: "21:30", items: FLOW }, seats: [], recBrief: null, live: null, counts: { recs: 8, all: 48 }, table: null, rounds: [T1, T2], next: null, wanted: null, later: null, recs: RECS5, all: ALL, allSkeleton: 2, mobileCards: [], mobileTab: 0, toast: null, msg: null, map: null, agenda: AGENDA, facts: {} } satisfies Partial<NsVenueVM>;

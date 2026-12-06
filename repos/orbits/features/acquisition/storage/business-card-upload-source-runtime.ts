@@ -1,5 +1,5 @@
-import { del } from "@vercel/blob";
-import { send } from "@vercel/queue";
+import { del } from "../../../shared/runtime-target/storage";
+import { send } from "../../../shared/runtime-target/queue";
 import { getConfiguredIngestV2 } from "../business-card-ingest-v2/configured";
 import type { CardPipeline, CardQueueWake } from "../business-card-queue-dispatch";
 import { usesPrivateBusinessCardBlob } from "./business-card-private-blob-store";

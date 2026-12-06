@@ -392,7 +392,11 @@ export function NsVenueScreen({ eventId, fixture }: { eventId: string; fixture?:
   // fx-event is the visual suite's documented alias for the fixture's e5.
   // Other event URLs keep reading their own data on the shared review server.
   if (fixture && eventId !== "fx-event" && fixture.eventId !== eventId) return <Live eventId={eventId} />;
-  if (fixture?.record && search?.get("view") === "record") return <NsVenueRecord vm={search.get("empty") === "1" ? fixture.record.empty : search.get("memo") === "1" && fixture.record.memo ? fixture.record.memo : fixture.record.full} />;
+  if (fixture?.record && search?.get("view") === "record") {
+    const record = search.get("empty") === "1" ? fixture.record.empty : search.get("memo") === "1" && fixture.record.memo ? fixture.record.memo : fixture.record.full;
+    const banner = search.get("banner") === "1" ? fixture.record.banner ?? null : null, select = search.get("select") === "1" ? fixture.record.select : undefined;
+    return <NsVenueRecord vm={record.fixture && (banner || select) ? { ...record, fixture: { ...record.fixture, banner, ...(select ? { select } : {}) } } : record} />;
+  }
   return fixture ? <Screen vm={fixture} /> : <Live eventId={eventId} />;
 }
 

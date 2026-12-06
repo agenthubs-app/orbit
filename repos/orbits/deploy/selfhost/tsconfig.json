@@ -1,0 +1,19 @@
+{
+  "extends": "../../tsconfig.build.json",
+  "include": [
+    "../../next-env.d.ts",
+    "../../types/**/*.d.ts",
+    "../../auth.ts",
+    "../../proxy.ts",
+    "../../instrumentation.ts",
+    "../../app/**/*.ts",
+    "../../app/**/*.tsx",
+    "../../features/**/*.ts",
+    "../../features/**/*.tsx",
+    "../../shared/**/*.ts",
+    "../../shared/**/*.tsx",
+    "../../.next/types/**/*.ts",
+    "./*.ts"
+  ],
+  "exclude": ["../../node_modules", "../../tests", "../../scripts"]
+}

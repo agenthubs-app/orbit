@@ -23,6 +23,9 @@ import { ADD_SCAN_HREF } from "../../orbit-2026/add/AddContactDoors";
 import { agentHrefForPrompt } from "../../orbit-product-href";
 import { NsNetworkActions, useNsNetworkActions } from "../network/NsNetworkActions";
 import { headDate, useNsHomeLive } from "./home-live";
+import { useNsHomeAfter } from "./home-after";
+import { AX } from "../events/after/after-copy";
+import { RX } from "../events/venue/record-copy";
 import type { NsHomeEvent, NsHomeKpi, NsHomeKpiKey, NsHomeTodo, NsHomeVM } from "./home-vm";
 import { Av, useNsSelfSeed } from "../ns-avatar";
 
@@ -36,6 +39,8 @@ const KPI_HEAD: Record<NsHomeKpiKey, [icon: string, label: NsText, mobileLabel: 
   logs: ["pen", { ja: "交流の記録", zh: "往来记录", en: "Interactions" }, { ja: "交流の記録", zh: "往来记录", en: "Interactions" }, { ja: "回", zh: "次", en: "\u200b" }, null],
 };
 const go = (fn: () => void) => ({ role: "button" as const, tabIndex: 0, style: { cursor: "pointer" } as CSSProperties, onClick: fn });
+const AFTER_TITLE: NsText = { ja: "今日のふりかえり · {title}", zh: "今日回顾 · {title}", en: "Today's recap · {title}" };
+const AFTER_SAME: NsText = { ja: "同じテーブルだった {n}人がまだ人脈にいません", zh: "同桌的 {n} 人还不在人脉里", en: "{n} tablemates to add" };
 const stop = (fn: () => void) => (e: React.MouseEvent) => { e.stopPropagation(); fn(); };
 
 /** kit NS.meta(lead, label, sub, tone)。 */
@@ -77,6 +82,7 @@ function AskBox({ placeholder, onAsk }: { placeholder: string; onAsk: (q: string
 
 function NsHomeView({ vm: input, closeGuide, design = false }: { vm: NsHomeVM | NsHomeFrameVM; closeGuide: () => void; design?: boolean }) {
   const { vm, pending } = nsHomeFrame(input);
+  const after = useNsHomeAfter(vm.after, design);
   const router = useRouter();
   const actions = useNsNetworkActions();
   const selfSeed = useNsSelfSeed();
@@ -118,6 +124,7 @@ function NsHomeView({ vm: input, closeGuide, design = false }: { vm: NsHomeVM | 
       <div className="card kpis" data-ns-card="home-kpis" style={kpiGrid}>
         {vm.kpis.map((k, i) => <Kpi pending={pending.kpis[i]} key={k.key} k={k} t={t} onOpen={KPI_HEAD[k.key][4] ? nav(KPI_HEAD[k.key][4]!) : undefined} />)}
       </div>
+      {after ? <div className="card hov" data-ns-card="home-after" style={{ marginTop: 14, padding: "6px 12px" }}><div className="ad" {...go(nav(after.href))}><span className="ai"><I n="users" /></span><div className="m"><b>{t({ t: AFTER_TITLE, p: { title: after.title } })}</b><span>{t(after.sample.source === "recs" ? { t: RX.bannerN, p: { n: after.sample.n } } : after.sample.source === "same" ? { t: AFTER_SAME, p: { n: after.sample.n } } : AX.addTitle)}</span></div><span className="ib3 xs" title={t({ ja: "閉じる", zh: "关闭", en: "Close" })} role="button" tabIndex={0} onClick={stop(after.close)}><I n="x" /></span><I n="right" /></div></div> : null}
       {vm.guide ? <div className="card hov" style={{ marginTop: 14, padding: "6px 12px" }}><div className="ad" {...go(nav(vm.guide.href))}><span className="ai"><I n="flag" /></span><div className="m"><b>{t({ ja: "はじめの 2 ステップ", zh: "开始的 2 步", en: "Getting started · 2 steps" })}</b><span>{guideText}</span></div><span className="ib3 xs" title={t({ ja: "閉じる", zh: "关闭", en: "Close" })} role="button" tabIndex={0} onClick={stop(closeGuide)}><I n="x" /></span><I n="right" /></div></div> : null}
       <div className="grid">
         <div className="col">
@@ -172,6 +179,7 @@ function NsHomeView({ vm: input, closeGuide, design = false }: { vm: NsHomeVM | 
       <div className="mw-top"><h2>{t(GREET[vm.greeting])}</h2></div>
       <div className="mw-sub">{pending.me || !hasFullName ? t(vm.date) : <>{mobileNameParts[0]}<span data-ns-data-slot>{vm.fullName}</span>{mobileNameParts[1]}</>}</div>
       {vm.venue ? <div className="card mw-list mw-live"><div className="mw-row" {...go(nav(vm.venue.href))}><span className="mw-th" style={vm.venue.cover ? { backgroundImage: `url('${vm.venue.cover}')` } : undefined} /><div className="m"><b>{t(vm.venue.pre ? { ja: "会場モード · 受付 QR", zh: "会场模式 · 签到 QR", en: "Venue mode · check-in QR" } : { ja: "会場モード", zh: "会场模式", en: "Venue mode" })}</b><div className="s"><span>{t(vm.venue.sub)}</span></div></div><span className="r"><I n="right" /></span></div></div> : null}
+      {after ? <div className="card mw-list mw-live" data-ns-card="home-after"><div className="mw-row" {...go(nav(after.href))}><span className="mw-th" style={nsCoverStyle(after.cover, after.eventId)} /><div className="m"><b>{t(AX.addTitle)}</b><div className="s"><span>{after.sample.source === "none" ? after.title : `${after.title} · ${t(after.sample.source === "recs" ? { t: AX.recsN, p: { n: after.sample.n } } : { t: AX.sameN, p: { n: after.sample.n } })}`}</span></div></div><span className="r"><span className="ib3 xs" title={t({ ja: "閉じる", zh: "关闭", en: "Close" })} role="button" tabIndex={0} onClick={stop(after.close)}><I n="x" /></span><I n="right" /></span></div></div> : null}
       {vm.guide ? <div className="card mw-list mw-live"><div className="mw-row" {...go(nav(vm.guide.href))}><span className="mw-ic acc"><I n="flag" /></span><div className="m"><b>{t({ ja: "はじめの 2 ステップ", zh: "开始的 2 步", en: "Getting started · 2 steps" })}</b><div className="s"><span>{guideText}</span></div></div><span className="r"><span className="ib3 xs" title={t({ ja: "閉じる", zh: "关闭", en: "Close" })} role="button" tabIndex={0} onClick={stop(closeGuide)}><I n="x" /></span><I n="right" /></span></div></div> : null}
       <div className="mw-mini q2">
         {vm.kpis.map((k, i) => (

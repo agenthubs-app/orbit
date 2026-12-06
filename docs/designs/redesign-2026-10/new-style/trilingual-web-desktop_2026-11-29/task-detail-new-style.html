@@ -12,7 +12,7 @@
 <script src="../../kit/ns-check.js?v=36"></script>
 <link rel="stylesheet" href="../../kit/ns.css?v=106">
 <!-- 本区域新增组件只写在自己的扩展文件里（收口时并入 ns.css）：-->
-<link rel="stylesheet" href="../../kit/ns-ext-task.css?v=tk3a">
+<link rel="stylesheet" href="../../kit/ns-ext-task.css?v=tk4a">
 <style>
   .doc { min-width: 1520px; }
   .toc { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; margin: 0 0 18px; }
@@ -23,6 +23,10 @@
   .brd .bh b { font-size: 14px; font-weight: 800; color: var(--ink); }
   .brd .bh span { font-size: 12px; color: var(--ink-3); }
   .bd .sh { font-size: 18px; font-weight: 800; color: var(--ink); margin: 44px 0 0; }
+  .ftab { margin-top: 10px; border-collapse: collapse; font-size: 12px; line-height: 18px; width: 100%; background: #fff; color: #2a2930; }
+  .ftab th, .ftab td { border: 1px solid #e5e3ea; padding: 6px 10px; text-align: left; vertical-align: top; }
+  .ftab th { background: #f5f4f7; font-weight: 600; }
+  .ftab td:first-child { width: 220px; font-weight: 600; }
 </style>
 </head>
 <body>
@@ -351,6 +355,86 @@ const MEMO = (o = {}) => PG('memo', TB.memo, GRID(MEMO_LIST(o.sel ?? 0), o.right
 /* ============ 画板 ============ */
 /* 入口审计 11-29：候补行选中后，卡头出选择条「話した / 面談を提案」（产品 PlanTypeDetailScreen selBar）= 面談を提案 抽屉的入口 */
 const TYPE_PAGE_SEL = (ov) => TYPE_PAGE(0, ov).replace('<span>推薦度順</span></div><div class="thead tk2-cd">', '<span>1 人を選択中</span><span class="btn3 xs">話した</span><span class="btn3 xs p">面談を提案</span></div><div class="thead tk2-cd">').replace('<span class="btn3 xs">候補にする</span></span></div>`).join', '<span class="btn3 xs">候補にする</span></span></div>`).join');
+/* ============ 12-06 补画：背景の わたし / チーム · 前提 · 見直し · 確定済み ============ */
+const CAPS4 = ['ピッチ', '事業計画・財務モデル', 'KPI 管理', '投資家対応', '法務・手続き', 'プロダクト開発', '市場調査', 'ストーリー'];
+const MEM4 = [['佐', '佐藤', 'プロフィール', 'あなた'], ['佐', '佐々木', '人脈から', ''], ['王', '王', '手入力', '']];
+/* 勾选：行 = 能力，列 = 成员（1 = 会） */
+const CK4 = [[1, 0, 1], [0, 0, 0], [0, 1, 0], [1, 0, 0], [0, 0, 0], [0, 1, 1], [1, 0, 0], [1, 0, 0]];
+const CAPTAB = (edit) => { const ck = CK4.map((r, i) => (edit && i === 4) ? [0, 1, 0] : r);
+  const head = `<div class="thead tk4-cap" style="--n:4"><span>資金調達に必要な力 · 8 · 固定</span>${MEM4.map(([a, n, src, me]) => `<div class="tk4-mh"><span>${NS.av(a, 'xs')}${n}</span><span class="ptag ${src === 'プロフィール' ? 'goal' : 'plain'}">${me || src}</span></div>`).join('')}<span class="btn3 xs">${I('plus')}追加</span><span></span></div>`;
+  const rows = CAPS4.map((c, i) => { const n = ck[i].reduce((a, b) => a + b, 0); return `<div class="crow tk4-cap" style="--n:4"><div class="nm"><b>${c}${edit && i === 4 ? `<span class="mk2 chg">${I('refresh')}変更</span>` : ''}</b></div>${ck[i].map((v) => `<span class="ckslot"><i class="ck ${v ? 'dn' : ''}">${v ? I('check') : ''}</i></span>`).join('')}<span></span>${n ? `<span class="tk4-cnt">${n}人</span>` : '<span class="ptag goal">空き</span>'}</div>`; }).join('');
+  return `<div class="tk4-capw">${head}${rows}</div>`; };
+const GAPS4 = (edit) => edit ? '事業計画・財務モデル' : '事業計画・財務モデル · 法務・手続き';
+const ROW4 = (i, st, b, s, btn = '') => `<div class="tk2-q"><i class="${st}">${st === 'done' ? I('check') : i}</i><div><b>${b}</b><span>${s}</span></div>${btn}</div>`;
+const ME_FORM = (edit) => `<div class="tk2-q"><i class="on">1</i><div><b>わたし${edit ? '' : ''}</b>
+  <div style="margin-top:10px">${OBJ(NS.av('佐', 'm'), '佐藤 健', 'ミライ在庫株式会社 · 代表取締役', '<span class="ptag plain">プロフィールから</span>', 1)}</div>
+  <div class="fld" style="margin-top:12px"><label>この目標での、あなたの立場${edit ? `<span class="mk2 chg">${I('refresh')}変更</span>` : ''}</label><div class="tk2-chips">${['代表・オーナー', '共同創業者', '社内の担当者', '個人として'].map((x, i) => `<span class="tk2-chip${i === (edit ? 1 : 0) ? ' on' : ''}">${x}</span>`).join('')}</div>${edit ? '<div class="hint">代表・オーナー → 共同創業者</div>' : ''}</div>
+  <div class="fld" style="margin-top:12px"><label>やりたいこと<span class="ptag plain" style="margin-left:6px">目標文から</span></label><div class="inp wl">製造業の中小企業に在庫管理 SaaS を広げたい</div></div>
+  <div class="tk2-pa" style="margin-top:12px">${edit ? `<span class="nt">${I('info')}保存すると、目的の候補をつくり直します</span><span class="btn3">キャンセル</span><span class="btn3 p">保存</span>` : '<span class="btn3 p">わたしを確定 → チームへ</span>'}</div></div></div>`;
+const TEAM_FORM = (edit) => `<div class="tk2-q"><i class="on">2</i><div><b>チーム</b>
+  <div class="fld" style="margin-top:10px"><label>体制</label><span class="seg3" style="justify-self:start"><span>一人</span><span class="on">チーム</span></span></div>
+  <div style="margin-top:12px">${CAPTAB(edit)}</div>
+  <div class="tk2-pa" style="margin-top:12px"><span class="nt">${I('info')}${edit ? '保存すると、目的の候補をつくり直します' : '格子をクリックで付け外し · 空きはその場で計算'}</span>${edit ? '<span class="btn3">キャンセル</span><span class="btn3 p">保存</span>' : '<span class="btn3 p">チームを確定 → 目的へ</span>'}</div></div></div>`;
+const PURPOSE_NEXT = ROW4(3, '', '目的', '下書き：シリーズA を調達し、2 年で ARR 10億円');
+const PURPOSE_CUR = ROW4(3, 'on', '目的', 'いま確認中 · 最終的な目的は、どれがいちばん近い？');
+const BGCARD = (st) => `<div class="card"><div class="ch"><b>背景の確認</b><span class="sp"></span><span>違うところだけ直してください</span></div>
+  ${st === 'me' ? '<p class="tk2-s" style="margin-bottom:10px">プロフィール・目標・人脈から、あなた · チーム · 目的の 3つをまとめて下書きしました。上から順に、違うところだけ直してください。</p>' : ''}
+  ${st === 'me' || st === 'meEdit' ? ME_FORM(st === 'meEdit') : ROW4(1, 'done', 'わたし', '代表・オーナー · 製造業の中小企業に在庫管理 SaaS を広げたい', '<span class="btn3 xs">直す</span>')}
+  ${st === 'me' ? ROW4(2, '', 'チーム', '下書き：チーム 3名（佐々木、王）· 空き：' + GAPS4()) : st === 'meEdit' ? ROW4(2, 'done', 'チーム', 'チーム 3名（佐々木、王）· 空き：' + GAPS4(), '<span class="btn3 xs">直す</span>') : TEAM_FORM(st === 'teamEdit')}
+  ${st === 'me' || st === 'team' ? PURPOSE_NEXT : PURPOSE_CUR}</div>`;
+/* わかったこと（同 ② 的三栏） */
+const KNOWN4 = (st, q) => { const me = st === 'me', team = st === 'team';
+  const R = [['わたし', '代表・オーナー · ミライ在庫', me ? 0 : 1], ['やりたいこと', '製造業の中小企業に在庫管理 SaaS を広げる', me ? 0 : 1], ['体制', me ? '—' : 'チーム 3名（佐々木、王）', me ? -1 : team ? 0 : 1], ['空白', me ? '—' : GAPS4(st === 'teamEdit'), me ? -1 : team ? 0 : 1], ['目的', st === 'q' || st === 'all' ? 'シリーズA を調達し、2 年で ARR 10億円' : me || team ? '—' : '確認中', st === 'q' || st === 'all' ? 1 : me || team ? -1 : 0], ['前提', st === 'all' ? '5 件 · 推測 1' : st === 'q' ? '質問のあとに、ここへまとまります' : '—', st === 'all' ? 1 : st === 'q' ? 0 : -1]];
+  const done = R.filter((r) => r[2] === 1).length;
+  return `<div class="card"><div class="ch"><b>わかったこと</b>${q ? '<span class="sp"></span><span class="btn3 xs anc">背景を直す</span>' : ''}</div><div class="tk3-kh">${PB(done / R.length * 100)}<span><b class="num">${done}</b> / ${R.length} 確認済み</span></div>
+  ${R.map(([l, v, s]) => `<div class="tk3-kr"><span class="l">${l}</span><span class="v${s === 1 ? '' : ' mut'}">${v}</span><span class="s${s === 0 ? ' on' : ''}">${s === 1 ? I('check') : s === 0 ? (st === 'q' ? '質問中' : '確認中') : 'これから'}</span></div>`).join('')}</div>`; };
+/* メンバーを追加（Modal M） */
+const ADDMEM = (tab) => MDL('', 'メンバーを追加', 'Orbit に登録していなくても OK', `<span class="seg3" style="justify-self:start"><span class="${tab === 'net' ? 'on' : ''}">人脈から選ぶ</span><span class="${tab === 'man' ? 'on' : ''}">自分で書く</span></span>
+  ${tab === 'net' ? `<div class="inp wl">${I('search')}<span style="color:var(--ink-2)">名前・会社・タグで検索</span></div><div class="tk2-s">候補（タグ「共同創業者」· 空きの力を持つ人を上に）</div>
+  <div class="mlist">${[['佐', '佐々木 恵', 'ミライ在庫 · 取締役', '<span class="ptag plain">メンバー</span>', 'dis'], ['王', '王 陽', '業務委託 · 手入力', '<span class="ptag plain">メンバー</span>', 'dis'], ['石', '石川 誠', '元 CFO · 上場準備 2 社', '<span class="ptag goal">空き：事業計画・財務モデル</span>', 'on'], ['中', '中村 由紀', '中村法律事務所 · 弁護士', '<span class="ptag goal">空き：法務・手続き</span>', ''], ['林', '林 志明', 'Delta Partners · パートナー', '', '']].map(([a, n, s, tg, st]) => `<div class="crow tk2-cd" style="grid-template-columns:minmax(0,1fr) auto 36px !important"><div class="nm">${NS.av(a, '')}<div style="min-width:0"><b>${n}</b><span>${s}</span></div></div>${tg || '<span></span>'}<span class="ckslot"><i class="ck ${st === 'on' ? 'dn' : ''}" ${st === 'dis' ? 'style="opacity:.35"' : ''}>${st ? I('check') : ''}</i></span></div>`).join('')}</div>
+  <div class="tk3-obj s" style="display:block"><div style="display:flex;align-items:center;gap:8px"><b style="font-size:14px">石川 誠さんの「できること」</b><span class="sp" style="flex:1"></span><span class="tk2-s">名刺・面談メモから</span></div><div class="tk2-chips" style="margin-top:8px">${CAPS4.map((c, i) => `<span class="tk2-chip${[1, 2, 3].includes(i) ? ' on' : ''}">${c}</span>`).join('')}</div></div>`
+  : `<div class="fld"><label>名前か呼び名</label><div class="inp wl focus">王 陽</div></div>
+  <div class="fld"><label>関わり方</label><div class="tk2-chips">${['共同創業者', '社員', '業務委託', 'アドバイザー'].map((x, i) => `<span class="tk2-chip${i === 2 ? ' on' : ''}">${x}</span>`).join('')}</div></div>
+  <div class="fld"><label>できること（必要な力から選ぶ）</label><div class="tk2-chips">${CAPS4.map((c, i) => `<span class="tk2-chip${[5].includes(i) ? ' on' : ''}">${c}</span>`).join('')}<span class="tk2-chip on">${I('plus')}その他</span></div><div class="inp wl" style="margin-top:8px">デザイン、Web 制作</div><div class="hint">その他は「、」で区切ります</div></div>
+  <div class="tk2-memo"><div class="sw2"><div>人脈にも登録する<span>オフならこのプランの中だけ</span></div><span class="sw"><i></i></span></div></div>`}`,
+  `<span class="sp"></span><span class="btn3">キャンセル</span><span class="btn3 p">${tab === 'net' ? '1名を追加' : '追加する'}</span>`);
+/* ③ 質問 主列（与画板 39 同内容，压在 ConfirmDialog 下） */
+const Q3MAIN = `<div class="card"><div class="ch"><b>あと 3つだけ、確認させてください</b><span class="sp"></span><span>題庫「資金調達」</span></div>
+  <div class="tk2-q"><i>1</i><div><b>いま、投資家とはどこまで話していますか？</b><span>選んだ理由：リードを探す段階か、条件を詰める段階かで順番が変わります</span><div style="margin-top:8px"><div class="opt rd"><i></i>まだ話していない</div><div class="opt rd on"><i></i>2〜3 社と面談した</div><div class="opt rd"><i></i>条件の話まで進んでいる</div></div></div></div>
+  <div class="tk2-q"><i>2</i><div><b>調達したい時期は？</b><span>選んだ理由：時期が近いほど、イベントより紹介を優先します</span><div class="tk2-chips" style="margin-top:8px"><span class="tk2-chip">3 か月以内</span><span class="tk2-chip on">半年以内</span><span class="tk2-chip">1 年以内</span><span class="ptag ask">推測</span></div></div></div></div>`;
+/* 確定した前提（項目 · 内容 · 出処） */
+const PREM_ROWS = [['目的', 'シリーズA を調達し、2 年で ARR 10億円', '背景'], ['体制', 'チーム 3名 · 空き：事業計画・財務モデル', '背景'], ['投資家', '2〜3 社と面談した', 'Q1'], ['時期', '半年以内', 'Q2 · 推測'], ['リードに', '業界の知見', 'Q3']];
+const PREM4 = () => `<div class="card"><div class="ch"><b>確定した前提</b><span class="sp"></span><span>行をクリックで直せます</span></div>
+  ${PREM_ROWS.map(([l, v, src]) => l === '時期' ? `<div class="kv2"><div class="l"><span>${l}</span><span>${src}</span></div><div class="v"><div class="tk2-chips" style="margin-top:4px"><span class="tk2-chip">3 か月以内</span><span class="tk2-chip on">半年以内</span><span class="tk2-chip">1 年以内</span></div><div class="tk2-pa" style="margin-top:8px"><span class="btn3 xs">キャンセル</span><span class="btn3 xs p">この内容にする</span></div></div></div>`
+    : `<div class="kv2"><div class="l"><span>${l}</span><span>${src}</span></div><div class="v">${v}</div></div>`).join('')}
+  <div class="tk2-pa" style="margin-top:12px;padding-top:12px;border-top:1px solid var(--line)"><span class="nt">${I('info')}初版は回数に含みません · この後 AI 修正 3回</span><span class="btn3 p">${I('sparkle')}この前提で初版をつくる</span></div></div>`;
+/* 見直し：页头三段 */
+const RSTEPS = (cur) => `<div class="stp">${['前提', 'AI 修正', '手動編集'].map((s, i) => `<span class="st ${i < cur ? 'done' : i === cur ? 'cur' : ''}"><i>${i < cur ? I('check') : i + 1}</i>${s}</span>`).join('<span class="ln"></span>')}</div>`;
+const REVHEAD = (body, cur, ov = '') => SUB('sparkle', 'タスク · プラン', `<h2>方案を見直す</h2><span class="tk2-sub">目標：シリーズA で 3 億円を調達する</span>`, RSTEPS(cur), body, ov);
+const RRAIL = (left) => `<div class="card"><div class="ch"><b>見直し · 今月</b><span class="sp"></span><span class="tk2-qc">${[0, 1, 2].map((i) => `<i class="${i < 3 - left ? 'u' : ''}"></i>`).join('')}<span>あと ${left} 回</span></span></div><div class="tk2-li"><span>${I('info')}送るたびに 1回（変更がなくても 1回）· 毎月1日に戻ります · 初めてのプラン作成は含みません</span></div></div>
+  <div class="card"><div class="ch"><b>今回参考にするデータ</b><span class="sp"></span><span>プランの記録から自動</span></div><div class="kv2"><div class="l"><span>話した人</span></div><div class="v">5人</div></div><div class="kv2"><div class="l"><span>イベント</span></div><div class="v">2回</div></div><div class="kv2"><div class="l"><span>Step 完了</span></div><div class="v">1</div></div></div>`;
+const REV = (mode) => mode === 'send' ? REVHEAD(GRID(`<div class="card"><div class="ch"><b>確定した前提</b><span class="sp"></span><span>印 = 変わったかもしれない</span></div>
+  <p class="tk2-s" style="margin-bottom:10px">前回の確定（10/04）から 8週間です。記録と面談メモから、変わったかもしれない前提に印を付けました。違うところを直して送ってください。</p>
+  <div class="kv2"><div class="l"><span>目的</span><span>背景</span></div><div class="v">シリーズA を調達し、2 年で ARR 10億円</div></div>
+  <div class="kv2"><div class="l"><span>投資家<span class="ptag ask" style="margin-left:6px">変わったかも</span></span><span class="btn3 xs">「条件の話まで進んでいる」にする</span></div><div class="v">2〜3 社と面談した</div><div class="tk2-s" style="margin-top:4px">根拠：高橋さんとの面談メモ（11/27）· 記録 3件</div></div>
+  <div class="kv2"><div class="l"><span>時期</span><span>Q2 · 推測</span></div><div class="v">半年以内</div></div>
+  <div class="kv2"><div class="l"><span>リードに<span class="ptag ask" style="margin-left:6px">変わったかも</span></span><span class="btn3 xs">「事業会社とのつながり」にする</span></div><div class="v">業界の知見</div><div class="tk2-s" style="margin-top:4px">根拠：王さんとの面談メモ（11/24）</div></div>
+  <div class="fld" style="margin-top:12px"><label>ほかに変わったこと（任意）</label><div class="tarea wl" style="min-height:72px"><span style="color:var(--ink-2)">例：リード候補が決まりそうです。CVC にも並行で当たりたいです。</span></div></div>
+  <div class="tk2-pa" style="margin-top:12px"><span class="nt">${I('layers')}見直し 今月あと 2 → 1回 · 変更がなくても 1回</span><span class="btn3 p">${I('sparkle')}前提を送って修正案をつくる</span></div></div>`, RRAIL(2)), 0)
+  : REVHEAD(GRID(`<div class="bnr">${I('refresh')}<span>見直し · AI 修正を反映（今月 2 / 3 回目）</span><span class="sub">変わらない点：ステージ · CFO · 獲得済みの 38点</span></div>
+  <div class="card listcard"><div class="ch"><b>会うべき人のタイプ</b><span class="sp"></span><span>✓ / ✕ で変更ごとに選べます</span></div>
+  <div class="thead tk2-ty" style="grid-template-columns:minmax(0,1fr) 112px 112px 72px !important"><span>タイプ</span><span>人数</span><span>配点</span><span>採用</span></div><div class="lbody">
+  ${[['B', 'VC パートナー', 'Step 2 · リード候補が 2 社に', '3 → 2 人', '30 → 25 点', 1], ['C', 'CVC 投資担当', 'Step 2 · 並行で当たる', '2 → 3 人', '15 → 20 点', 1], ['A', 'エンジェル投資家', 'Step 1', '3 人', '15 点', 0], ['D', 'シリーズA 経験の起業家', 'Step 1', '2 人', '10 点', 0], ['E', 'CFO 経験者', 'Step 3', '1 人', '15 点', 0]].map(([l, n, s, p, pt, ch]) => `<div class="crow tk2-ty" style="grid-template-columns:minmax(0,1fr) 112px 112px 72px !important"><div class="nm"><i class="tk2-lt">${l}</i><div style="min-width:0"><b>${n}</b><span>${s}</span></div></div><span class="tk4-cnt">${p}</span><span class="tk4-cnt">${pt}</span>${ch ? `<span class="tk2-pa"><span class="btn3 xs p">${I('check')}</span><span class="btn3 xs">${I('x')}</span></span>` : '<span></span>'}</div>`).join('')}</div>
+  <div class="tk2-tot"><span>✕ にした分の配点は、ほかのタイプに戻して合計 100 にします</span><span class="sp"></span><span>合計 </span><b>100</b><span>/ 100 点</span></div></div>
+  <div class="bnr">${I('check')}<span>獲得済み 38 → 38</span><span class="sp"></span><span class="btn3">手動で編集（1回）</span><span class="btn3">もう一度直す（あと 1 回）</span><span class="btn3">このままにする</span><span class="btn3 p">この内容で確定</span></div>`, RRAIL(1) + `<div class="card"><div class="ch"><b>送った前提</b></div><div class="kv2"><div class="l"><span>投資家</span></div><div class="v">2〜3 社と面談した → 条件の話まで進んでいる</div></div><div class="kv2"><div class="l"><span>ほかに</span></div><div class="v">CVC にも並行で当たりたい</div></div></div>`), 1);
+/* 確定済み */
+const DONE4 = (k) => `<div class="card"><div class="tk2-q" style="border-top:0;padding-top:0"><i class="done">${I('check')}</i><div><b>${k === 'review' ? '方案を更新しました' : 'このプランは確定済みです'}</b><span>${k === 'review' ? '獲得済みの 38点はそのままです · 12/06 に確定' : 'タスクの「プラン」から進められます · 10/04 に確定'}</span></div><span class="btn3 p">プランを見る${I('right')}</span></div></div>
+  ${k === 'review' ? `<div class="card"><div class="ch"><b>今回の変更</b><span class="sp"></span><span>2 件を採用</span></div><div class="kv2"><div class="l"><span>VC パートナー</span></div><div class="v">3 → 2 人 · 30 → 25 点</div></div><div class="kv2"><div class="l"><span>CVC 投資担当</span></div><div class="v">2 → 3 人 · 15 → 20 点</div></div></div>`
+  : `<div class="card"><div class="ch"><b>確定した方案</b></div><div class="tk2-cc">まずエンジェルと起業家に話を聞いて実績を固め、VC はリードを取れる 5 社に絞って当たるのがおすすめです。</div>
+  ${[['A', 'エンジェル投資家', '3 人 · 15 点'], ['B', 'VC パートナー', '3 人 · 30 点'], ['C', 'CVC 投資担当', '2 人 · 15 点'], ['D', 'シリーズA 経験の起業家', '2 人 · 10 点'], ['E', 'CFO 経験者', '1 人 · 15 点']].map(([l, n, v]) => `<div class="tk2-pl"><i class="tk2-lt s">${l}</i><b>${n}</b><span class="sp"></span><em>${v}</em></div>`).join('')}</div>`}
+  <div class="tk2-s">この画面は見るだけです。変えたいときは、プランの「方案を見直す」から。</div>`;
+const HIST4 = (k) => `<div class="card"><div class="ch"><b>この会話の記録</b></div>${(k === 'review' ? [['前提', '1 行を直した'], ['見直し', '今月 2 回目 · あと 1 回']] : [['背景', '目的 3段目'], ['質問', '3問'], ['AI 修正', '1回'], ['手動編集', '1回']]).map(([l, v]) => `<div class="kv2"><div class="l"><span>${l}</span></div><div class="v">${v}</div></div>`).join('')}</div>`;
+
 const BOARDS = [
   ['§', 'カレンダー'],
   ['カレンダー · 月（多い）', '入口：タスク › 页签「カレンダー」（默认月视图）。页签 カレンダー，默认月视图。格内一行一条（时刻 + 名），超 3 条收「ほか n件」；今天 = 主色实心圆，选中的 11/26 = 主色浅底，右栏显示那天的予定（CalendarAgendaRail）。数据：Orbit 个人予定 + 面談 + 参加予定活动 + Google（只读）。手法（11-29 夜）：图形锚点 = 右栏选中那天加 9:00–21:00 日程条（块色 = 种类，与月格圆点一致），一眼看出这天哪段满。',
@@ -552,9 +636,9 @@ const BOARDS = [
     TYPE_PAGE(0, MDL('s', 'この分野をスキップしますか？', '', `${OBJ('<i class="tk2-lt">B</i>', 'VC パートナー', '配点 30', `${seats('ffo')}<span>→</span>${seats('kkk')}`)}<p class="tk2-p">「VC パートナー」をスキップすると満点（30点）を記録します。あとで取り消せます。話した人の点とは分けて、斜線で表示します。</p>`, `<span class="sp"></span><span class="btn3">キャンセル</span><span class="btn3 p">スキップする</span>`))],
 
   ['§', 'プランを作る（住在 iOrbit）'],
-  ['① 目標', '入口：プラン · まだない ›「プランをつくる」/ 菜单「目標を追加」。目标一句 + 目标类型（从文推测、可改）→「iOrbit と具体化する」。右栏 流程与上限 + 作りかけ 的续接。手法：流程页，页头步骤条即图形锚点；表单本身不改。',
-    SUB('sparkle', 'タスク · プラン', `<h2>プランを作る</h2>`, STEPS(0), GRID(`<div class="card"><div class="ch"><b>何を達成したいですか？</b></div><p class="tk2-s">うまく言葉にならなくても大丈夫。iOrbit が、あなたとチームのことを確認しながら具体的にします。</p>
-      <div class="fld" style="margin-top:12px"><label>目標</label><div class="tarea focus" style="min-height:72px">シリーズA で 3 億円を調達したい</div></div>
+  ['① 目標', '入口：プラン · まだない ›「プランをつくる」/ 菜单「目標を追加」。目标一句 + 目标类型（从文推测、可改）→「iOrbit と具体化する」。12-06：标题改「事業で何を実現したいですか？」+ 说明改成「今の仕事と…一文で」；输入框改 well 浅灰底（和卡片底区分）；输入框下方常显一行例子（不是占位符，打字后也还在）。右栏 流程与上限 + 作りかけ 的续接。手法：流程页，页头步骤条即图形锚点；表单本身不改。',
+    SUB('sparkle', 'タスク · プラン', `<h2>プランを作る</h2>`, STEPS(0), GRID(`<div class="card"><div class="ch"><b>事業で何を実現したいですか？</b></div><p class="tk2-s">今の仕事と、実現したいことを一文で。iOrbit が質問しながら具体的にします。</p>
+      <div class="fld" style="margin-top:12px"><label>目標</label><div class="tarea wl" style="min-height:72px">製造業向けの在庫管理 SaaS をしています。シリーズA で 3 億円を調達したい</div><div class="hint">例：越境 EC をしています。今年中に日本の小売3社と取引を始めたい</div></div>
       <div class="fld" style="margin-top:12px"><label>目標タイプ<span class="tk2-s" style="margin-left:auto">目標タイプは文から推測 · 変えられます</span></label><div class="frow" style="grid-template-columns:repeat(3,1fr)">${[['wallet', '資金調達', 1], ['chart', '上市・収益化'], ['users', '新規開拓'], ['user', '採用'], ['link', '事業提携'], ['route', 'キャリア']].map(([i, b, on]) => `<div class="ocard ${on ? 'on' : ''}">${I(i)}<div><b>${b}</b></div></div>`).join('')}</div></div>
       <div class="tk2-pa" style="margin-top:14px"><span class="btn3 p">${I('sparkle')}iOrbit と具体化する</span></div></div>`,
       `<div class="card"><div class="ch"><b>このあとの流れ</b><span class="sp"></span><span>回数の上限つき</span></div>${[['背景の確認', 'わたし · チーム · 目的を AI がまとめて下書き → 順に確認'], ['質問 5つまで', '背景でわからないことだけ、一度に聞きます'], ['AI の初版', 'ステップ · 話すべき人のタイプ · 業界の現状'], ['AI 修正 3回まで', '変更点だけを表示 · 変更なしも 1回']].map(([b, s], i) => `<div class="tk2-q"><i>${i + 1}</i><div><b>${b}</b><span>${s}</span></div></div>`).join('')}</div>
@@ -608,15 +692,91 @@ const BOARDS = [
       <div class="fld"><label>関連</label><div class="tk2-chips"><span class="tk2-lc">${NS.av('高', '')}高橋 美咲<span class="x">${I('x')}</span></span></div></div>
       <div class="tk2-memo"><div class="sw2"><div>プランの話せたに使う<span>面談メモと連絡先1人が必要です</span></div><span class="sw on"><i></i></span></div></div>`,
       `<span class="sp"></span><span class="btn3">キャンセル</span><span class="btn3 p">保存</span>`) + `<div class="pop" data-align="left" style="width:280px"><div class="mlab">@ のあとに入れる相手を選ぶ</div><div class="mlab">人</div><div class="mi on">${NS.av('松', '')}松井 遥<em>起業家</em></div><div class="mi">${NS.av('松', '')}松本 健<em>CVC</em></div><div class="sep"></div><div class="mlab">イベント</div><div class="mi">${I('ticket')}松山 起業家ナイト<em>12/9</em></div></div>` })],
+  ['§', 'プランを作る · 補画（12-06：背景の わたし / チーム、前提、見直し、確定済み）'],
+  ['② 背景 · わたし（下書きを確認）', '入口：① ›「iOrbit と具体化する」后第一屏（AI 把 わたし / チーム / 目的 三块一起下书き好）。旧版 Web 是一屏三块 + 底部一个按钮；新稿统一成 App 的「一块一块确认」：当前块展开（编号圈主色描边），后面的块只显示一行「下書き：…」。わたし = 对象预览（头像 + 名字 + 肩書き · プロフィールから）→ 立場 4 选 1（AI 预选）→ やりたいこと 输入（well 底，「目標文から」）。主按钮「わたしを確定 → チームへ」在块内右下。右栏 わかったこと 同 ②（わたし = 確認中）。',
+    FLOW(1, GRID(BGCARD('me'), KNOWN4('me'))),
+    [['名字 · 肩書き · 会社', '系统（プロフィール）', '名字 1 行；肩書き · 会社 合一行，超出省略', '没有肩書き → 只显示名字；不编造'],
+     ['立場（4 选 1）', 'AI 预选，用户改', '固定 4 个：代表・オーナー / 共同創業者 / 社内の担当者 / 個人として', 'AI 没把握 → 不预选，「わたしを確定」灰掉直到选一个'],
+     ['やりたいこと', 'AI 从目標文起草，用户改', '300 字；显示 1 行，超出在框内滚动', 'AI 起草失败 → 空框 + 占位「やりたいこと」，可留空'],
+     ['チーム / 目的 的「下書き：…」', 'AI', '各 1 行，超出省略', '下書き失败 → 「下書きできませんでした · 自分で選べます」']]],
+  ['② 背景 · わたしを直す', '入口：② 背景（目的 确认中）› わたし 行「直す」。已确认的块重新展开、就地修改：改过的字段 label 旁「変更」标记 + 下方一行「旧 → 新」；块内按钮 キャンセル | 保存（不跳回第 1 块，保存后回到原来正在确认的「目的」）。目的的阶梯由目標文 + やりたいこと + チーム 推出，保存后阶梯会重算，所以写一句后果。只在「背景の確認」阶段能直接改；进入質問后要走「背景を直す」确认（见后面一块）。',
+    FLOW(1, GRID(BGCARD('meEdit'), KNOWN4('meEdit'))),
+    [['立場 / やりたいこと', '用户', '同上', '—'],
+     ['「旧 → 新」', '系统（与已确认值比较）', '1 行', '没改 → 不显示，「保存」灰掉'],
+     ['后果说明', '固定文案', '1 句', '—']]],
+  ['② 背景 · チーム（必要な力の表）', '入口：わたし 确认后自动展开。体制 一人 / チーム（分段，AI 按人数预选）；下面「資金調達に必要な力」表：行 = 目标类型固定的 8 项能力，列 = 成员（あなた + 人脈から / 手入力，列头 头像 + 名 + 来源 Tag），格子点一下付け外し；最右列 = 几个人会（n人）或「空き」（主色字，唯一强调）。列头最后一格「＋ 追加」= 加成员入口（放在表里，动作发生的地方）。主按钮「チームを確定 → 目的へ」。右栏 わかったこと：体制 / 空白 随勾选即时更新。',
+    FLOW(1, GRID(BGCARD('team'), KNOWN4('team'))),
+    [['体制 一人 / チーム', 'AI 按成员数预选，用户改', '2 选 1', '—（一人时表只剩「あなた」一列）'],
+     ['必要な力（行）', '系统（目标类型模板）', '固定 8 行，不增减', '目标类型不明 → 不显示表，只留体制'],
+     ['成员（列）', '系统（あなた）+ 用户添加', '列最多 6（あなた + 5）；名只取姓/名的第一段', '只有自己 → 1 列'],
+     ['来源 Tag', '系统', 'プロフィール / 人脈から / 手入力', '—'],
+     ['勾选', 'AI 预勾（プロフィール · 名刺 · 面談メモ），用户改', '—', '没把握 → 不勾（显示为空，人来补）'],
+     ['n人 / 空き', '系统（当场计算）', '—', '—']]],
+  ['② チーム · メンバーを追加（人脈から選ぶ）', '入口：チーム 表 › 列头「＋ 追加」。Modal M：分段 人脈から選ぶ / 自分で書く；搜索框（well 底）→ 已在团队的人置顶（「メンバー」Tag、勾选灰显不可点）→ 候补（共同創業者 Tag 或能补「空き」的人排前面，Tag「空き：…」）。选中后底部预览「○○さんの「できること」」（依据：名刺・面談メモから）。一次最多选 5 人。脚：キャンセル | n名を追加。',
+    FLOW(1, GRID(BGCARD('team'), KNOWN4('team')), ADDMEM('net')),
+    [['候补列表', '系统（人脈，空き 优先排序，不调 AI）', '默认 8 人，搜索后最多 20 人', '人脈为空 → 一句「名前を入れると、人脈から探します」'],
+     ['空き：… Tag', '系统（对照能力表）', '只显示 1 个', '补不了空缺 → 不显示'],
+     ['できること 预览', '系统（名刺 · 面談メモ 里提取过的能力）', '最多 8 个 chip', '没有记录 → 不显示预览块'],
+     ['选中数', '用户', '最多 5', '0 → 「追加」灰掉']]],
+  ['② チーム · メンバーを追加（自分で書く）', '入口：同上 › 分段「自分で書く」。不在人脈里的人（对方不必注册 Orbit）：名前か呼び名 → 関わり方 4 选 1 → できること（必要な力 8 项多选 + 「＋ その他」→ 出现一行输入，用「、」分隔）→ 开关「人脈にも登録する」（关 = 只在这个计划里）。名字和関わり方必填，脚「追加する」才可点。',
+    FLOW(1, GRID(BGCARD('team'), KNOWN4('team')), ADDMEM('man')),
+    [['名前か呼び名', '用户', '80 字', '空 → 「追加する」灰掉'],
+     ['関わり方', '用户', '4 选 1：共同創業者 / 社員 / 業務委託 / アドバイザー', '未选 → 「追加する」灰掉'],
+     ['できること', '用户', '8 项多选 + その他 最多 10 项', '可都不选（该列全空）'],
+     ['人脈にも登録する', '用户', '开 / 关，默认关', '—']]],
+  ['② 背景 · チームを直す', '入口：② 背景（目的 确认中）› チーム 行「直す」。表重新展开：改过的格子所在行 能力名旁「変更」标记；空き 当场重算（这里 法務・手続き 由 空き 变成 1人）。块内 キャンセル | 保存，保存后回到「目的」，目的阶梯重算。',
+    FLOW(1, GRID(BGCARD('teamEdit'), KNOWN4('teamEdit'))),
+    [['同「チーム」', '—', '—', '—'],
+     ['変更 标记', '系统（与已确认值比较）', '每行 1 个', '没改 → 「保存」灰掉']]],
+  ['背景を直す（質問のあと · ConfirmDialog）', '入口：③ 質問 › 右栏 わかったこと 卡头「背景を直す」。进入質問之后，背景已经用来出题，改背景 = 回答、前提、初版都作废，从背景重来：Modal S 写清后果，按钮 キャンセル | 背景を直す。对象预览 = わかったこと 已确认的 5 项缩成一行。',
+    FLOW(2, GRID(Q3MAIN, KNOWN4('q', 1)), MDL('s', '背景を直しますか？', '', `${OBJ(`<i class="tk2-lt">${I('user')}</i>`, '背景 · 5 項目を確認済み', 'わたし · やりたいこと · 体制 · 空白 · 目的')}<p class="tk2-p">質問への回答・確定した前提・初版は破棄され、背景の確認からやり直します。質問は直した背景でつくり直します。</p>`, `<span class="sp"></span><span class="btn3">キャンセル</span><span class="btn3 p">背景を直す</span>`)),
+    [['对象预览', '系统', '1 行', '—'],
+     ['后果说明', '固定文案', '1 段', '—']]],
+  ['④ 前提の確認（初版の前）', '入口：③「まとめて回答する」后，初版还没开始做（中途离开再回来 / 改了前提）。产品状态 premise 且没有初版。主列：确定した前提 表（项目 · 内容 · 出处 三栏，出处 = 背景 / Q1… / 推測），点一行就地改（这里「時期」正在改：选项 chip + キャンセル | この内容にする）；表下主按钮「この前提で初版をつくる」+ 一句次数。右栏 わかったこと 全部 ✓。',
+    FLOW(3, GRID(PREM4('edit'), KNOWN4('all'))),
+    [['项目 · 内容', 'AI 从背景 + 回答整理', '最多 9 行；内容 2 行，超出省略', '没回答的问题 → 按推测写，出处标「推測」'],
+     ['出处', '系统', '背景 / 記録 / Q 编号', '—'],
+     ['就地修改', '用户', '有选项的题 = 只给选项 chip（同产品）；背景行 / 自由回答 = 输入 300 字', '空 → 「この内容にする」灰掉'],
+     ['次数说明', '固定文案', '1 行', '—']]],
+  ['④ 前提を直す（初版のあと · ConfirmDialog）', '入口：④ 初版（確認と調整）› 右栏「プランが使ったあなたの情報」卡头 XS「前提を直す」（画板 42–44 落地时同样要有这颗按钮，之前漏画）/ 生成中 右栏「前提を直す」。已经有初版时改前提 = 这个初版和修正履歴作废、重新做初版（不计次数）：Modal S，对象预览 = 当前初版（结论一句 + AI 修正 已用次数），按钮 キャンセル | 前提を直す。确认后进入「前提の確認（初版の前）」。',
+    DRAFT('fix1', MDL('s', 'この案と修正履歴を破棄しますか？', '', `${OBJ(`<i class="tk2-lt">${I('flag')}</i>`, '初版 · AI 修正 1 回', '条件付きで実行できる · 確信度 中')}<p class="tk2-p">前提を直すと、この案と修正履歴は破棄されます。初版はつくり直します。</p>`, `<span class="sp"></span><span class="btn3">キャンセル</span><span class="btn3 p">前提を直す</span>`)).replace('<b>プランが使ったあなたの情報</b>', '<b>プランが使ったあなたの情報</b><span class="sp"></span><span class="btn3 xs anc">前提を直す</span>'),
+    [['对象预览', '系统（当前初版）', '1 行', '没修正过 → 「初版」不写次数'],
+     ['后果说明', '固定文案', '1 句', '—']]],
+  ['見直し · 前提を確かめる', '入口：プラン › 目標 ▾ ›「方案を見直す」›「iOrbit で見直す」。同一个流程页，页头 r2 换成见直し三段（前提 → AI 修正 → 手動編集）；一句「前回の確定から n 週間」+ 说明。确定した前提 表：AI 按记录/面談メモ 预标「変わったかも」的行（Tag + 根拠一行 + XS「○○にする」），用户可改任何行；下面「ほかに変わったこと（任意）」well 输入。主按钮「前提を送って修正案をつくる」+ 次数「あと 2 → 1 回」。右栏：見直し · 今月（次数格 + 规则）、今回参考にするデータ。',
+    REV('send'),
+    [['前回の確定から', '系统', 'n 日 / n 週間', '当天 → 「前回の確定は今日です」'],
+     ['変わったかも 标记', 'AI（记录 / 面談メモ）', '最多 3 行', '没有 → 不标，说明句改为「違うところを直して送ってください」'],
+     ['根拠', 'AI 摘要 + 系统（记录件数）', '1 行，超出省略', '没有根拠 → 不标这一行'],
+     ['「○○にする」', 'AI 建议值', '1 个', '没有建议值 → 只给「直す」'],
+     ['ほかに変わったこと', '用户', '300 字', '可空；前提都没改且空 → 主按钮灰掉 + 一句'],
+     ['今回参考にするデータ', '系统', '3 个数字', '0 也照常显示'],
+     ['次数', '系统', '月 3 回', '用完 → 见方案「見直し 使い切り」画板（已有）']]],
+  ['見直し · 修正案（✓ / ✕ で選ぶ）', '入口：上一块「前提を送って修正案をつくる」后。产品状态 = 复查中的初稿（kind review）。顶部横幅「見直し · AI 修正を反映（今月 1 / 3 回目）」+ 不变的点 + 已得分保留；会うべき人のタイプ 表每个改动行右侧 ✓ / ✕（默认 ✓，✕ 的配点分回别的类型，合计保持 100）；底部确认条 この内容で確定 / このままにする / もう一度直す（あと n 回）/ 手動で編集（1回）。',
+    REV('turn'),
+    [['横幅', '系统 + AI（不变的点）', '不变的点最多 4 个', '没有改动 → 横幅改「今回は変更しません · 変更なしでも 1回」，表不出 ✓/✕'],
+     ['改动行 ✓ / ✕', 'AI 出改动，用户选', '每行 1 组', '—'],
+     ['獲得済み', '系统', '1 行', '0 点 → 不写'],
+     ['もう一度直す', '系统次数', 'あと n 回', '0 → 按钮灰掉，写「来月 1日に戻ります」']]],
+  ['確定済み（プランができたあと）', '入口：iOrbit 会话记录 / 通知 再打开这条「プランを作る」（产品状态 planned）。流程页只读：页头步骤条全 ✓；主列一张确认卡（✓ + 「このプランは確定済みです」+ 一句 + 主按钮「プランを見る」），下面「確定した方案」只读摘要（结论 + 类型 / 配点 一行一类）+ 一句「この画面は見るだけです。変えたいときは、プランの「方案を見直す」から。」；右栏「この会話の記録」= 背景 · 目的 n段目 / 質問 n問 / AI 修正 n回 / 手動編集 n回。',
+    FLOW(4, GRID(DONE4('planned'), HIST4('planned'))),
+    [['确认卡', '固定文案', '—', '—'],
+     ['確定した方案 摘要', '系统（已确定的初稿）', '结论 1 句；类型最多 8 行', '旧版计划（非 v3）→ 只显示结论 + 「プランを見る」'],
+     ['この会話の記録', '系统', '4 项', '某项为 0 → 不显示该项'],
+     ['确定日', '系统', '日期', '—']]],
+  ['見直し · 確定済み', '入口：見直し 修正案 ›「この内容で確定」后，或再次打开这条见直し会话（复查稿已确定）。与上一块同一骨架：确认卡改「方案を更新しました」+ 已得分不变；摘要只列这次改动（旧 → 新）；右栏记录改为见直し的：前提 n 行を直す / AI 修正 n 回 / 今月あと n 回。',
+    REVHEAD(GRID(DONE4('review'), HIST4('review')), 3),
+    [['改动列表', '系统（采用了的改动）', '最多 8 行', '「このままにする」确定 → 一句「今回は変更しませんでした」'],
+     ['获得分', '系统', '—', '—']]],
 ];
 const theme = () => document.querySelector('[data-ctl="theme2"] .on').dataset.v;
 const render = () => {
   const dark = theme() === 'dark';
   let n = 0; const toc = [];
-  document.getElementById('boards').innerHTML = BOARDS.map(([t, nt, h]) => {
+  const FTAB = (ft) => ft ? `<table class="ftab"><tr><th>字段</th><th>谁来填</th><th>上限</th><th>缺失时</th></tr>${ft.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join('')}</tr>`).join('')}</table>` : '';
+  document.getElementById('boards').innerHTML = BOARDS.map(([t, nt, h, ft]) => {
     if (t === '§') { toc.push(`<b>${nt}</b>`); return `<div class="bd"><div class="sh">${nt}</div></div>`; }
     n++; toc.push(`<a href="#b${n}">${n} ${t}</a>`);
-    return `<div class="brd" id="b${n}"><div class="bh"><b>${n} · ${t}</b><span>${nt}</span></div><div class="m3 norail refined f1${dark ? ' dkB dkB2' : ''}" data-theme="${dark ? 'dark' : 'light'}" style="min-height:760px">${h}</div></div>`;
+    return `<div class="brd" id="b${n}"><div class="bh"><b>${n} · ${t}</b><span>${nt}</span></div><div class="m3 norail refined f1${dark ? ' dkB dkB2' : ''}" data-theme="${dark ? 'dark' : 'light'}" style="min-height:760px">${h}</div>${FTAB(ft)}</div>`;
   }).join('');
   document.getElementById('toc').innerHTML = toc.join('');
 };

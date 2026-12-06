@@ -1,3 +1,4 @@
+import { isSelfhost } from "../../../shared/runtime-target";
 /**
  * 2026-11-20 主办方上传的活动图片（`POST /api/host/events/[id]/cover`）：校验 → 转 webp、按 focusY 裁成 2:1、最长边 1600 →
  * 存 Vercel Blob（private，经 `/api/event-covers/…` 公开读取，见 blobStore）。HEIC 先用 heic-convert 转 JPEG（同名片识别的做法）。
@@ -113,7 +114,7 @@ export function eventCoverObjectFromRoute(scope: string, file: string): string |
 // 生产 Blob store 是 private（名片同库），封面也存 private，经 `/api/event-covers/…` 公开读出并让 CDN 长缓存。
 const blobStore: EventCoverStore = {
   async put({ eventId, webp, workspaceId }) {
-    const { put } = await import("@vercel/blob");
+    const { put } = await import("../../../shared/runtime-target/storage");
     const name = eventCoverObjectName(workspaceId, eventId, webp);
     await put(name, webp, { access: "private", addRandomSuffix: false, allowOverwrite: true, contentType: "image/webp" });
     return eventCoverRoutePath(name);
@@ -135,7 +136,7 @@ function localStore(rootDir: string): EventCoverStore {
 
 /** 按环境选存储：Blob 令牌 / Vercel → Blob；本机非生产 → public/orbit-covers/uploads；否则 null（路由报 COVER_STORAGE_UNCONFIGURED）。 */
 export function configuredEventCoverStore(env: Record<string, string | undefined> = process.env): EventCoverStore | null {
-  if (env.BLOB_READ_WRITE_TOKEN?.trim() || env.VERCEL === "1") return blobStore;
+  if (isSelfhost(env) || env.BLOB_READ_WRITE_TOKEN?.trim() || env.VERCEL === "1") return blobStore;
   if (env.NODE_ENV === "production") return null;
   return localStore(env.ORBIT_EVENT_COVER_DIR ?? "public/orbit-covers/uploads");
 }

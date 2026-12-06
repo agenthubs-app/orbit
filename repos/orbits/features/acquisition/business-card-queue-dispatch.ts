@@ -1,4 +1,4 @@
-import { send } from "@vercel/queue";
+import { send } from "../../shared/runtime-target/queue";
 import type { BusinessCardBatchService } from "./business-card-batch-service";
 import type { BusinessCardIngestRepository } from "./business-card-ingest-v2/repository";
 
