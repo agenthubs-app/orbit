@@ -62,6 +62,7 @@ import { NsTaskFollowScreen } from "../task-todo/NsTaskFollowScreen";
 import { todoHandoffStorage } from "../../../screens/todo/todo-handoff-storage";
 import { pendingTodoHandoff, retryTodoHandoffItem, type TodoHandoffRecord } from "../../../screens/todo/todo-handoff-state";
 import { todoText, type TodoPerson } from "../task-todo/ns-task-todo-model";
+import { usePullRefresh } from "../../pull-refresh";
 
 const UPCOMING_PATH = "/api/events/mine?range=upcoming";
 const TOAST_MS = 5_000;
@@ -135,6 +136,8 @@ export function NsTaskScreen({ scopeKey = "default", entry }: { scopeKey?: strin
   const [proposal, setProposal] = useState<TodoPerson | null>(null);
   const [follow, setFollow] = useState<{ connectionId: string; taskId: string; contactId: string } | null>(null);
   const refreshAll = () => { source.refresh(); todo.refresh(); followups.refresh(); };
+  // 进页时的后台同步不画下拉圈（12-06 TAB-NOANIM：切到タスク时整页被拉开再收回）；只有自己下拉才转。
+  const pull = usePullRefresh(source.refreshing, () => { refreshAll(); upcomingRead.refresh(); profileCopy.refresh?.(); });
   const closeDraft = () => { setOpenedDraft(null); if (entry) router.setParams({ entry: undefined }); };
 
   // 条件（種類 / 検索）与名单窗口
@@ -402,8 +405,8 @@ export function NsTaskScreen({ scopeKey = "default", entry }: { scopeKey?: strin
             if (ok && alive.current) setShown(n => n + NS_TASK_PAGE_SIZE);
           });
         }}
-        onRefresh={() => { refreshAll(); upcomingRead.refresh(); profileCopy.refresh?.(); }}
-        refreshing={source.refreshing}
+        onRefresh={pull.onRefresh}
+        refreshing={pull.refreshing}
         todoToast={toast?.note}
         toast={toast ? { text: toast.text, ...(toast.undo ? { actionLabel: t("tasks.ns.undo"), onAction: toast.undo } : {}) } : null}
         sheet={<>

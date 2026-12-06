@@ -69,8 +69,10 @@ routeTest('the business calendar reads and renders the final Sunday from both ca
 });
 routeTest('pull to refresh reaches the stack ScrollView and refreshes all three business sources',async t=>{
  const p=await open(t,{meetingRefreshing:true});await p.getByTestId('ns-task-calendar').waitFor();
- assert.equal(await p.evaluate(()=>(window as any).refreshControl.refreshing),true);
+ // 12-06 TAB-NOANIM: a background read does not pull the page open; only the user's own pull spins.
+ assert.equal(await p.evaluate(()=>(window as any).refreshControl.refreshing),false);
  await p.evaluate(()=>(window as any).refreshControl.onRefresh());assert.deepEqual(await p.evaluate(()=>(window as any).refreshes),['source','meeting','external']);
+ await p.waitForFunction(()=>(window as any).refreshControl.refreshing===true);
 });
 routeTest('a business meeting opens the real preview, reads its detail and preserves the formal detail link',async t=>{
  const p=await open(t);await p.getByRole('button',{name:'Sunday meeting',exact:true}).click();await p.getByTestId('ns-calendar-detail-sheet').waitFor();

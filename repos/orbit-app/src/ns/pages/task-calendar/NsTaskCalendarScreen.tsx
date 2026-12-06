@@ -18,6 +18,7 @@ import { NsTaskCalendarView } from './NsTaskCalendarView';
 import { NsCalendarDetailScreen } from './NsCalendarDetailScreen';
 import { NsText } from '../../NsText';
 import { useNsTheme } from '../../theme';
+import { usePullRefresh } from '../../pull-refresh';
 export function NsTaskCalendarScreen(){
  const router=useRouter();const toast=useToast();const auth=useOrbitAuthSession();const server=useOrbitApiBaseUrl();const {language,t}=useOrbitLocale();const {timeZone}=useOrbitTimeZone();
  const {c}=useNsTheme();
@@ -37,9 +38,11 @@ export function NsTaskCalendarScreen(){
  const meetingNoticeStyle={fontSize:14,lineHeight:20,color:c.ink2};
  const notice=<>{source.offline?<OfflineNotice lastSyncedAt={source.offline.lastSyncedAt} queues="schedule"/>:null}{meetings.copy?.offline&&meetingTime?<NsText accessibilityRole="alert" style={meetingNoticeStyle}>{t('calendar.view.meetingSnapshot',{time:meetingTime})}</NsText>:null}{meetings.copy?.stale?<NsText accessibilityRole="alert" style={meetingNoticeStyle}>{t('calendar.view.meetingStale')}</NsText>:null}</>;
  const refresh=()=>{source.refresh();meetings.refresh();external.refresh();};
+ // 12-06 TAB-NOANIM：进页的后台同步不把整页拉开转圈，只有自己下拉才转。
+ const pull=usePullRefresh(source.refreshing||meetings.refreshing||external.refreshing,refresh);
  const connect=()=>{try{void Linking.openURL(new URL('/api/integrations/google_calendar/authorize?returnTo=calendar',server.baseUrl).toString()).catch(()=>toast.error(t('calendar.view.externalOpenFailed')));}catch{toast.error(t('calendar.view.externalOpenFailed'));}};
  const choose=(next:string)=>{setSelected(null);setDate(next);router.setParams({date:next});};
  return <NsTaskCalendarView data={data} onBack={()=>router.canGoBack()?router.back():router.replace('/task' as Href)} onDate={choose} onMode={next=>{setSelected(null);setMode(next);router.setParams({mode:next});}} onShift={dir=>choose(shiftCalendarSelection(date,mode,dir))} onToday={()=>{const n=new Date();setNow(n);choose(localParts(n,timeZone).date);}} onCreate={()=>router.push(`/schedule/personal/new?date=${encodeURIComponent(date)}` as Href)} onConnect={connect} onRetry={refresh} onOpen={e=>{if(!e.id.startsWith('sample'))setSelected(e);}}
-  refreshControl={<RefreshControl refreshing={source.refreshing||meetings.refreshing||external.refreshing} onRefresh={refresh}/>} selectedId={selected?.id} notice={notice}
+  refreshControl={<RefreshControl refreshing={pull.refreshing} onRefresh={pull.onRefresh}/>} selectedId={selected?.id} notice={notice}
   sheet={selectedEntry?<NsCalendarDetailScreen entry={selectedEntry} onClose={()=>setSelected(null)} onRefresh={refresh}/>:null}/>;
 }

@@ -101,7 +101,22 @@ export function iorbitLayerScreenOptions(route: StackRoute): LayerOptions | null
  * the bottom page (openMainTab) and appears at once, with no slide. iOrbit is the full-screen layer
  * (iorbitLayerScreenOptions). Every other page keeps the stack's slide.
  */
-export function rootStackScreenOptions(route: StackRoute): { animation?: "none" | "slide_from_bottom"; animationDuration?: number; gestureEnabled?: false } {
-  if (isTabPageRoute(route)) return { animation: "none" };
+type StackOptions = { animation?: "none" | "slide_from_bottom"; animationDuration?: number; gestureEnabled?: false };
+
+/** 12-06 TAB-NOANIM: a tab page appears at once (it is always the bottom page of its stack: nothing to swipe back to). */
+const TAB_PAGE_OPTIONS: StackOptions = { animation: "none" };
+
+export function rootStackScreenOptions(route: StackRoute): StackOptions {
+  if (isTabPageRoute(route)) return TAB_PAGE_OPTIONS;
+  return iorbitLayerScreenOptions(route) ?? {};
+}
+
+/**
+ * The (app) group's own stack. /contacts and /events are its bottom page, so 人脈 ↔ イベント is a
+ * REPLACE inside this stack (openMainTab): without this the replace slid in from the side (12-06).
+ * iOrbit pushed into this stack keeps the full-screen layer; every other page keeps the slide.
+ */
+export function appGroupScreenOptions(route: StackRoute): StackOptions {
+  if (route.name === "contacts" || route.name === "events") return TAB_PAGE_OPTIONS;
   return iorbitLayerScreenOptions(route) ?? {};
 }

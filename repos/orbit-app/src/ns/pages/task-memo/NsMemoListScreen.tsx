@@ -14,6 +14,7 @@ import { MemoText, useMemoStyles } from "../../task-memo-components";
 import { NsMemoListView } from "./NsMemoViews";
 import { memoDate, memoGroup, memoMentionLink, type MemoFilter, type MemoRow } from "./ns-task-memo-model";
 import { taskMemoCopy } from "./task-memo-copy";
+import { usePullRefresh } from "../../pull-refresh";
 
 const GROUPS = ["week", "last", "older"] as const;
 const MUTATION_LABEL = { queued: "notes.outboxQueued", conflict: "notes.outboxConflict", failed: "notes.outboxFailed" } as const;
@@ -36,6 +37,8 @@ export function NsMemoListScreen({ actorId, scopeKey }: { actorId: string; scope
     return () => clearTimeout(timer);
   }, [query]);
   const source = useNotesListSource({ actorId, scopeKey, association: "all", contactId, noteKind: filter, q: debouncedQuery });
+  // 12-06 TAB-NOANIM：进页的后台同步不把整页拉开转圈，只有自己下拉才转。
+  const pull = usePullRefresh(source.refreshing, source.refresh);
   const notes = source.notes?.filter(note => !deleted.has(note.id)) ?? [];
   const blank = source.notes !== null && notes.length === 0 && !query.trim() && filter === "all" && !contactId
     && !source.loading && !source.failure && !source.invalid;
@@ -96,7 +99,7 @@ export function NsMemoListScreen({ actorId, scopeKey }: { actorId: string; scope
     })}
     ownTab={Boolean(contactId)} empty={blank} loading={source.loading} loadingMore={source.loadingMore} total={source.total}
     hasMore={source.hasMore} onLoadMore={source.loadMore} notice={notice} addDisabled={source.offline && Platform.OS === "web"}
-    refresh={{ refreshing: source.refreshing, onRefresh: source.refresh }}
+    refresh={{ refreshing: pull.refreshing, onRefresh: pull.onRefresh }}
     onBack={() => contactId && router.canGoBack() ? router.back() : router.replace("/task")}
     onOpen={id => router.push(`/notes/${encodeURIComponent(id)}` as Href)} onDelete={id => { void offerDelete(id); }}
     onAdd={() => router.push(contactId ? `/notes/new?contactId=${encodeURIComponent(contactId)}` as Href : "/notes/new")} />;
