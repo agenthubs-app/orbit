@@ -1,3 +1,4 @@
+import { isSelfhost } from "../../../shared/runtime-target";
 import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { join, resolve, sep } from "node:path";
 import { resolveLiveDatabaseConnectionConfig } from "../../../shared/storage/live-database-config";
@@ -41,7 +42,7 @@ export function createBusinessCardBatchImageStore({
         async beforePut(objectKey) {
           const runtime = journal(); await runtime.prepare();
           await registerCardImageWrite({ pool: runtime.pool, workspaceId, objectKey, pipeline: "v1",
-            ...(env.VERCEL === "1" ? {} : { wake: async () => {} }),
+            ...((isSelfhost(env) || env.VERCEL === "1") ? {} : { wake: async () => {} }),
           });
         },
         async reap() {

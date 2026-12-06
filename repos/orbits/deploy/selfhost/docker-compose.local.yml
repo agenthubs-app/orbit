@@ -1,0 +1,8 @@
+# Local-only S3-compatible fake. Never use Moto as production object storage.
+services:
+  web-blue:
+    ports: ["127.0.0.1:3300:3000"]
+  s3:
+    image: motoserver/moto:5.1.17
+    networks: [backend]
+    ports: ["127.0.0.1:9000:5000"]

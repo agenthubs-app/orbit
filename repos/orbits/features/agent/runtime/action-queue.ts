@@ -1,4 +1,4 @@
-import { send } from "@vercel/queue";
+import { send } from "../../../shared/runtime-target/queue";
 import type { AgentActionWake } from "./background-dispatch";
 
 export async function enqueueAgentAction(message: AgentActionWake): Promise<void> {

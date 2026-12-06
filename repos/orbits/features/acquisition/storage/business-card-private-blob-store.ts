@@ -1,5 +1,6 @@
+import { isSelfhost } from "../../../shared/runtime-target";
 import { createHash, randomUUID } from "node:crypto";
-import { del, get, list, put } from "@vercel/blob";
+import { del, get, list, put } from "../../../shared/runtime-target/storage";
 
 import type { IngestDerivativeStore } from "../business-card-ingest-v2/derivative-store";
 import type { BusinessCardBatchImageStore } from "./business-card-batch-image-store";
@@ -49,7 +50,7 @@ const blobClient: PrivateCardBlobClient = {
 export function usesPrivateBusinessCardBlob(
   env: Record<string, string | undefined> = process.env,
 ): boolean {
-  return env.VERCEL === "1" || env.ORBIT_BATCH_IMAGE_STORAGE === "private-blob";
+  return isSelfhost(env) || env.VERCEL === "1" || env.ORBIT_BATCH_IMAGE_STORAGE === "private-blob";
 }
 
 function digestIdentifier(value: string): string {

@@ -1,3 +1,4 @@
+import { isSelfhost } from "../../../../../shared/runtime-target";
 import { handleUpload, type HandleUploadBody } from "@vercel/blob/client";
 import { getConfiguredCardUploadSources } from "../../../../../features/acquisition/storage/business-card-upload-source-runtime";
 import { getConfiguredIngestV2SourceConsumer } from "../../../../../features/acquisition/business-card-ingest-v2/configured-source-consumer";
@@ -63,6 +64,7 @@ export function createCardUploadHandlers({
       const payload = body.payload as Record<string, unknown> | undefined;
       // No completion callback is requested: only verified consumption of the
       // private object can create a target. Reject unsolicited callback events.
+      if (isSelfhost()) return error(404, "UPLOAD_TOKEN_UNAVAILABLE");
       if (body.type !== "blob.generate-client-token" || !payload || Array.isArray(payload) ||
           typeof payload.pathname !== "string" || payload.pathname.length > 300 ||
           typeof payload.clientPayload !== "string" || !UUID.test(payload.clientPayload) ||
@@ -107,7 +109,7 @@ export function createCardUploadHandlers({
   async function mode(): Promise<Response> {
     try {
       if (!await resolveActor()) return error(401, "UNAUTHORIZED");
-      return Response.json({ data: { directUpload: privateUploads() } }, { headers });
+      return Response.json({ data: { directUpload: !isSelfhost() && privateUploads() } }, { headers });
     } catch { return error(503, "UPLOAD_UNAVAILABLE"); }
   }
   return { reserve, token, consume, mode };

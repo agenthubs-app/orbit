@@ -1,6 +1,6 @@
 import type { Pool } from "pg";
 import { createHash } from "node:crypto";
-import { send } from "@vercel/queue";
+import { send } from "../../../shared/runtime-target/queue";
 import type { CardPipeline } from "../business-card-queue-dispatch";
 
 const CLEANUP_DELAY_SECONDS = 24 * 60 * 60;

@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 
-import { del, get, put } from "@vercel/blob";
+import { del, get, put } from "../../../../shared/runtime-target/storage";
 
 export interface PrivateAccountExportBlobClient {
   put(key: string, bytes: Buffer, options: { access: "private"; contentType: "application/zip"; allowOverwrite: false }): Promise<void>;

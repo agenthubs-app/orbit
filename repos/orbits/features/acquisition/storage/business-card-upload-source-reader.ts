@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { get } from "@vercel/blob";
+import { get } from "../../../shared/runtime-target/storage";
 import type { CardUploadSource } from "./business-card-upload-sources";
 import { CardUploadSourceError } from "./business-card-upload-source-error";
 
