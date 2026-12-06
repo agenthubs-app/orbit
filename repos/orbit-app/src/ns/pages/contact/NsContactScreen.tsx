@@ -74,6 +74,8 @@ export function NsContactScreen({ contactId, now = () => Date.now() }: { contact
   const [valueLine, setValueLine] = useState<ValueLine | null | undefined>(() => valueLineCache.get(`${contactId}:${valueLineLang(language)}`));
   const [fit, setFit] = useState<PlanContactFit | null>(null);
   const [connection, setConnection] = useState<InviteConnectionView | null>(null);
+  // 12-06 出会ったイベント（读时现算；失败 / 离线 = 不画）。
+  const [origin, setOrigin] = useState<unknown>(null);
   const [reach, setReach] = useState<{ contactId: string; value: ReachEligibility | null } | null>(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const [action, setAction] = useState<NsContactAction | null>(null);
@@ -104,6 +106,10 @@ export function NsContactScreen({ contactId, now = () => Date.now() }: { contact
     });
     void inviteApi.connection(contactId).then((result) => {
       if (live && result.ok) setConnection(result.data);
+    });
+    setOrigin(null);
+    void client.get<unknown>(`/api/contacts/${encodeURIComponent(contactId)}/event-origin`).then((result) => {
+      if (live && result.success) setOrigin(result.data ?? null);
     });
     return () => { live = false; };
   }, [client, inviteApi, contactId, language]);
@@ -146,8 +152,8 @@ export function NsContactScreen({ contactId, now = () => Date.now() }: { contact
   const data = useMemo(() => {
     if (!contact) return null;
     const timeline = nsTimelineNotes(contact, justLogged, (body) => localizedCardNotes(body, t("network.edit.met"), meetingLabels));
-    return nsContactData({ contact, payload, card, timeline, connection, shared, goalLabel, relation: valueLine?.relation ?? null, fit: candidate }, tt);
-  }, [contact, justLogged, payload, card, connection, shared, goalLabel, valueLine, candidate, t]); // eslint-disable-line react-hooks/exhaustive-deps -- meetingLabels / tt follow t
+    return nsContactData({ contact, payload, card, timeline, connection, shared, goalLabel, relation: valueLine?.relation ?? null, fit: candidate, origin }, tt);
+  }, [contact, justLogged, payload, card, connection, shared, goalLabel, valueLine, candidate, origin, t]); // eslint-disable-line react-hooks/exhaustive-deps -- meetingLabels / tt follow t
 
   const back = () => (router.canGoBack() ? router.back() : router.replace("/contacts" as Href));
   const offline = local.available ? local.freshness.offline : false;

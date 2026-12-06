@@ -691,6 +691,7 @@ export const appCopyKinds: readonly (readonly [pattern: string, kind: string])[]
   ["taskPlanFlowNs.goalSubtitle", "label"],
   ["taskPlanFlowNs.goalTitle", "label"],
   ["taskPlanFlowNs.goalBody", "sentence"],
+  ["taskPlanFlowNs.goalExample", "label"],
   ["taskPlanFlowNs.goalKind", "label"],
   ["taskPlanFlowNs.goalHint", "sentence"],
   ["taskPlanFlowNs.create", "fullButton"],

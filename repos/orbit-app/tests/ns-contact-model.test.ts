@@ -117,3 +117,26 @@ test("every person-page key exists in ja / zh / en; zh has no 「・」 and en i
   for (const key of keys) assert.ok(!(zh as Record<string, string>)[key]!.includes("・"), key);
   assert.equal(tr(zh)("network.person.copied", { name: "LINE ID" }), "已复制LINE ID");
 });
+
+test("出会ったイベント: a contact added from 会場の記録 keeps the event's match reason, table, intro, answers and memo; others draw nothing", () => {
+  const origin = {
+    eventId: "ev-1", title: "日中創業交流会", startsAt: "2026-12-01T09:00:00Z", endsAt: null,
+    attendee: { attendeeId: "p1", recommended: true, why: "販路を探している点が合う", whyDetail: "プラン「販路」と重なる", sharedRounds: [{ round: 1, table: "A" }], intro: "越境EC", answers: [{ q: "求めていること", a: "日本の販路" }, { q: "", a: "dropped" }], memo: "来月連絡" },
+  };
+  const rows = nsContactData(input({ origin }), t).met!;
+  assert.deepEqual(rows.map((r) => [r.key, r.label, r.value]), [
+    ["met-event", "出会ったイベント", "日中創業交流会"],
+    ["met-why", "おすすめの理由", "販路を探している点が合う"],
+    ["met-table-0", "同席", "Round 1 · テーブル A"],
+    ["met-intro", "自己紹介", "越境EC"],
+    ["met-answer-0", "求めていること", "日本の販路"],
+    ["met-memo", "自分だけのメモ", "来月連絡"],
+  ]);
+  assert.equal(rows[0]!.small, "2026/12/1");
+  assert.equal(rows[1]!.small, "プラン「販路」と重なる");
+  // Not visible (not registered / private profile): just the event line.
+  assert.deepEqual(nsContactData(input({ origin: { ...origin, attendee: null } }), t).met!.map((r) => r.key), ["met-event"]);
+  assert.deepEqual(nsContactData(input({ origin: null }), t).met, []);
+  assert.deepEqual(nsContactData(input(), t).met, []);
+  for (const dict of [ja, zh, en]) for (const key of ["met", "metReason", "metTable", "metTableRow", "metIntro", "metMemo"]) assert.ok((dict as Record<string, string>)[`network.person.${key}`], key);
+});

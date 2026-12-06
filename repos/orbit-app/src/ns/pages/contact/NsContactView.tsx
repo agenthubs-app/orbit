@@ -94,6 +94,7 @@ export function NsContactView(p: NsContactViewProps) {
               ? <NsTimelineCard testID="ns-contact-timeline" entries={d.timeline} />
               : <NsCard testID="ns-contact-timeline-empty" style={s.plain}><NsInlineEmpty text={t("network.detail.noInteractions")} /></NsCard>}
             <NsKvCard testID="ns-contact-profile" rows={d.profile} noneLabel={t("network.person.none")} />
+            {d.met?.length ? <NsKvCard testID="ns-contact-met" rows={d.met} noneLabel={t("network.person.none")} /> : null}
             {d.methods.length ? (
               <NsMethodsCard testID="ns-contact-methods" copyLabel={t("network.person.copy")}
                 rows={d.methods.map((m) => ({ key: m.kind, icon: NS_METHOD_ICON[m.kind], value: m.value, onPress: () => p.onMethod(m.kind, m.value), onCopy: () => p.onCopy(m.kind, m.value) }))} />

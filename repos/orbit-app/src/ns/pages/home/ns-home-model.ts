@@ -13,6 +13,14 @@ import type { NsHomeTodoItem } from "./NsHomeView";
 type Lang = "ja" | "zh" | "en";
 export type HomeT = (key: string, values?: Record<string, string | number>) => string;
 
+/** 加人入口（名刺をスキャン；App 的 /contacts/new 也重定向到这里）。 */
+export const HOME_SCAN_HREF = "/contacts/new/scan";
+
+/** はじめの 2 ステップ 横条：人脈 一步没做完 → 加人（名刺をスキャン）；做完 → プラン。与 Web home-live.ts 同一规则。 */
+export function homeGuideHref(steps: { contacts: boolean } | null): string {
+  return steps?.contacts ? "/task?seg=plan" : HOME_SCAN_HREF;
+}
+
 const DAY = 86_400_000;
 const LOCALE = { ja: "ja-JP", zh: "zh-CN", en: "en-US" } as const;
 

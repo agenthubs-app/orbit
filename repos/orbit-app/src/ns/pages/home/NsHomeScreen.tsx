@@ -56,7 +56,7 @@ import type { NsIllKind } from "../../components";
 import type { NsMiniStat, NsMiniStatSlot } from "../../home-components";
 import type { NsDecisionRowData, NsMoveButton } from "../../task-components";
 import { NsHomeView } from "./NsHomeView";
-import { eventWhen, eventsStat, homeCard, homeEvents, homeNudges, homeTodo, homeVenue, networkStat, zonedParts, type HomeT } from "./ns-home-model";
+import { HOME_SCAN_HREF, eventWhen, eventsStat, homeCard, homeEvents, homeGuideHref, homeNudges, homeTodo, homeVenue, networkStat, zonedParts, type HomeT } from "./ns-home-model";
 import { nsAiMoves, nsDecisions, nsFallbackMoves, type NsMoveData, type TaskT } from "../task/ns-task-model";
 import { NsHomeEditView, NsWidgetLibraryView } from "../home-edit/NsHomeEditView";
 import { NsHomeWidget, type HeMoveView, type NsHomeWidgetData } from "../home-edit/NsHomeWidgets";
@@ -74,7 +74,7 @@ const guideStateSchema = z.object({ bannerCollapsed: z.boolean().catch(false) })
 const UPCOMING_PATH = "/api/events/mine?range=upcoming";
 const PAST_PATH = "/api/events/mine?range=past&limit=50";
 const DISCOVER_PATH = "/api/events/discover?period=upcoming&sort=date";
-const ADD_HREF: Record<NsIllKind, string> = { meishi: "/contacts/new/scan", memo: "/contacts/new/manual", qr: "/contacts/new/invite", stack: "/contacts/new/invite" };
+const ADD_HREF: Record<NsIllKind, string> = { meishi: HOME_SCAN_HREF, memo: "/contacts/new/manual", qr: "/contacts/new/invite", stack: "/contacts/new/invite" };
 
 function parsed<T>(state: { kind: string; data?: unknown }, schema: z.ZodType<T>): T | null {
   if (state.kind !== "success" && state.kind !== "empty") return null;
@@ -316,7 +316,7 @@ export function NsHomeScreen() {
       showTodo={todoView !== null}
       todoLoading={todoView === null && todo.state.kind === "loading"}
       onVenue={() => venue && go(`/events/${encodeURIComponent(venue.eventId)}/live`)}
-      onGuide={() => go(steps?.contacts ? "/task?seg=plan" : "/contacts")}
+      onGuide={() => go(homeGuideHref(steps))}
       onCloseGuide={() => { setGuideClosed(true); void saveTaskPlanDemoCollapse(client, true); }}
       onTodo={() => go("/task?seg=todo")}
       onTodoAll={() => go("/task?seg=todo")}

@@ -5,7 +5,7 @@ import type { EventDiscoverResponse } from "../src/api/contract/event-discover";
 import type { MyEventsResponse } from "../src/api/contract/events-mine";
 import type { TodoPageContract } from "../src/api/contract/todo-page";
 import { createTranslator } from "../src/i18n/messages";
-import { eventsStat, homeCard, homeEvents, homeTodo, homeVenue, networkStat, type HomeT } from "../src/ns/pages/home/ns-home-model";
+import { HOME_SCAN_HREF, eventsStat, homeCard, homeEvents, homeGuideHref, homeTodo, homeVenue, networkStat, type HomeT } from "../src/ns/pages/home/ns-home-model";
 
 // NS ホーム（home-mobile.html）的取数规则：与 Web 新首页 home-live.ts 同一套。
 const t = createTranslator("ja") as unknown as HomeT;
@@ -92,4 +92,11 @@ test("紹介カード: company / role / name / できること / contacts, and w
   assert.equal(card.missing, "あと 1 項目：求めていること");
   assert.equal(card.missingHref, "/profile/tags");
   assert.equal(homeCard(null, null, "Fallback", t).missing, null);
+});
+
+test("はじめの 2 ステップ: 人脈 step not done opens add-contact (scan), not the 人脈 list; done opens プラン", () => {
+  assert.equal(HOME_SCAN_HREF, "/contacts/new/scan");
+  assert.equal(homeGuideHref({ contacts: false }), HOME_SCAN_HREF);
+  assert.equal(homeGuideHref(null), HOME_SCAN_HREF);
+  assert.equal(homeGuideHref({ contacts: true }), "/task?seg=plan");
 });

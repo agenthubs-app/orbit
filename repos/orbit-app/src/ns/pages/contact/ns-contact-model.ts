@@ -56,6 +56,42 @@ export interface NsContactData {
   timeline: NsTimelineEntry[];
   profile: NsKvRow[];
   methods: NsContactMethod[];
+  /** 12-06 出会ったイベント：会場の記録で見ていた情報（推荐理由 / 同席 / 自己紹介 / 申込回答 / 自分だけのメモ）；不是在活动上认识的人 = 空，不画。 */
+  met?: NsKvRow[];
+}
+
+/** GET /api/contacts/:id/event-origin 的 data（Web shared/contract/contact-event-origin.ts）；null = 不是在活动上认识的人。 */
+export interface NsContactEventOrigin {
+  eventId: string; title: string; startsAt: string; endsAt: string | null;
+  attendee: { attendeeId: string; recommended: boolean; why: string | null; whyDetail: string | null; sharedRounds: readonly { round: number; table: string }[]; intro: string | null; answers: readonly { q: string; a: string }[]; memo: string | null } | null;
+}
+
+const text = (v: unknown) => (typeof v === "string" ? v.trim() : "");
+/** 出会ったイベント 的行（宽进：字段缺失 / 类型不对的行丢掉，不报错）。 */
+export function nsMetRows(origin: unknown, t: ContactT): NsKvRow[] {
+  if (typeof origin !== "object" || origin === null) return [];
+  const o = origin as Record<string, unknown>;
+  const title = text(o.title);
+  if (!title) return [];
+  const a = (typeof o.attendee === "object" && o.attendee !== null ? o.attendee : null) as Record<string, unknown> | null;
+  const date = tokyoYmd(text(o.startsAt));
+  const rows: NsKvRow[] = [{ key: "met-event", icon: "ticket", label: t("network.person.met"), value: title, small: date || null }];
+  if (!a) return rows;
+  const why = text(a.why);
+  if (why) rows.push({ key: "met-why", icon: "target", label: t("network.person.metReason"), value: why, small: text(a.whyDetail) || null });
+  (Array.isArray(a.sharedRounds) ? a.sharedRounds : []).forEach((r, i) => {
+    const round = (r as { round?: unknown }).round, table = text((r as { table?: unknown }).table);
+    if (typeof round === "number" && table) rows.push({ key: `met-table-${i}`, icon: "users", label: t("network.person.metTable"), value: t("network.person.metTableRow", { round, table }) });
+  });
+  const intro = text(a.intro);
+  if (intro) rows.push({ key: "met-intro", icon: "user", label: t("network.person.metIntro"), value: intro });
+  (Array.isArray(a.answers) ? a.answers : []).forEach((x, i) => {
+    const q = text((x as { q?: unknown }).q), v = text((x as { a?: unknown }).a);
+    if (q && v) rows.push({ key: `met-answer-${i}`, icon: "flag", label: q, value: v });
+  });
+  const memo = text(a.memo);
+  if (memo) rows.push({ key: "met-memo", icon: "note", label: t("network.person.metMemo"), value: memo });
+  return rows;
 }
 
 export type TimelineEntryNote = DetailContact["notes"][number];
@@ -132,6 +168,8 @@ export interface NsContactInput {
   goalLabel: string | null;
   relation: string | null;
   fit: PlanContactFit["fits"][number] | null;
+  /** 出会ったイベント（读不到 / 不是在活动上认识 = null）。 */
+  origin?: unknown;
 }
 
 export function nsContactData(input: NsContactInput, t: ContactT): NsContactData {
@@ -199,6 +237,7 @@ export function nsContactData(input: NsContactInput, t: ContactT): NsContactData
     id: c.id, name: c.displayName, initial: initialOf(c.displayName), seed: c.id, avatar: nsContactAvatarChoice(card),
     org: orgLine, orgShort: orgLine, interactions: timeline.length, mutual: null, strength: tier ? STRENGTH[tier] : null,
     email, phone, linked: Boolean(conn), fit, nudge: fit ? null : nudge, timeline, profile, methods,
+    met: nsMetRows(input.origin, t),
   };
 }
 

@@ -978,6 +978,7 @@ const surfaceKeys: readonly SurfaceKey[] = [
   ["src/ns/pages/contact/NsContactScreen.tsx","GET","/api/contacts/:id"],
   ["src/ns/pages/contact/NsContactScreen.tsx","GET","/api/contacts/value-lines"],
   ["src/ns/pages/contact/NsContactScreen.tsx","GET","/api/contacts/:id/shared-contact-methods"],
+  ["src/ns/pages/contact/NsContactScreen.tsx","GET","/api/contacts/:id/event-origin"],
   ["src/ns/pages/contact/NsContactScreen.tsx","POST","/api/agent/plans/v2/:id/types/:id/candidates/:id/decision"],
   ["src/screens/network/NetworkScreen.tsx","POST","/api/contacts/:id/restore"],
   ["src/data/sync/contact-outbox-upload.ts","DELETE","/api/contacts/:id"],
