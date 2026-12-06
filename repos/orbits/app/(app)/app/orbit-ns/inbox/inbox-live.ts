@@ -66,16 +66,19 @@ const SOURCE_LABELS: Record<string, NsText> = {
   reminder_plan: { zh: "提醒设置", en: "Reminder", ja: "リマインダー" }, task: { zh: "待办", en: "Task", ja: "タスク" }, schedule: { zh: "日程", en: "Schedule", ja: "予定" }, appointment: { zh: "会面", en: "Meeting", ja: "面談" },
   batch: { zh: "名片导入", en: "Card import", ja: "名刺の取り込み" }, connection: { zh: "联系", en: "Connection", ja: "つながり" }, note: { zh: "笔记", en: "Note", ja: "メモ" }, message: { zh: "消息", en: "Message", ja: "メッセージ" },
   contact: { zh: "联系人", en: "Contact", ja: "連絡先" }, goal: { zh: "目标", en: "Goal", ja: "目標" }, read_cost_alert: { zh: "用量", en: "Usage", ja: "利用量" }, event_contact_request: { zh: "活动联系请求", en: "Event contact request", ja: "イベントの連絡先リクエスト" },
-  event_deadline: { zh: "报名截止", en: "Registration deadline", ja: "申込の期限" }, event_prep: { zh: "活动准备", en: "Event prep", ja: "イベントの準備" }, event_pick: { zh: "推荐活动", en: "Event pick", ja: "おすすめイベント" }, mail_summary: { zh: "邮件", en: "Mail", ja: "メール" }, event_host_notice: { zh: "主办方通知", en: "Host notice", ja: "主催者からのお知らせ" },
+  event_deadline: { zh: "报名截止", en: "Registration deadline", ja: "申込の期限" }, event_prep: { zh: "活动准备", en: "Event prep", ja: "イベントの準備" }, event_pick: { zh: "推荐活动", en: "Event pick", ja: "おすすめイベント" }, mail_summary: { zh: "邮件", en: "Mail", ja: "メール" }, event_host_notice: { zh: "主办方通知", en: "Host notice", ja: "主催者からのお知らせ" }, event_after_add: { zh: "活动", en: "Event", ja: "イベント" },
   automation_result: { zh: "定时任务", en: "Scheduled task", ja: "定期タスク" }, agent_card: { zh: "等你确认的修改", en: "Change waiting for you", ja: "確認待ちの変更" }, external_proposal: { zh: "外部提议", en: "External proposal", ja: "外部からの提案" },
 };
-const SOURCE_ICONS: Record<string, string> = { schedule: "calendar", appointment: "calendar", event_deadline: "ticket", event_prep: "ticket", event_pick: "ticket", event_host_notice: "ticket", event_contact_request: "users", task: "task", contact: "user", connection: "users", note: "note", message: "mail", mail_summary: "mail", goal: "target", batch: "layers", reminder_plan: "clock" };
+const SOURCE_ICONS: Record<string, string> = { schedule: "calendar", appointment: "calendar", event_deadline: "ticket", event_prep: "ticket", event_pick: "ticket", event_host_notice: "ticket", event_after_add: "calendar", event_contact_request: "users", task: "task", contact: "user", connection: "users", note: "note", message: "mail", mail_summary: "mail", goal: "target", batch: "layers", reminder_plan: "clock" };
 const TARGET_LABELS: Record<string, NsText> = {
   task: { zh: "打开待办", en: "Open task", ja: "タスクを開く" }, schedule: { zh: "打开日程", en: "Open schedule", ja: "予定を開く" }, appointment: { zh: "打开面谈准备", en: "Open meeting prep", ja: "面談の準備を開く" }, event: { zh: "打开活动", en: "Open event", ja: "イベントを開く" },
   conversation: { zh: "打开消息", en: "Open messages", ja: "メッセージを開く" }, batch: { zh: "查看导入", en: "Open import", ja: "取り込みを開く" }, source: { zh: "打开原始信息", en: "Open source", ja: "元の情報を開く" },
 };
 /** 行内操作（悬停出的小按钮）用短一点的说法（设计稿 N()：準備を開く）；详情按钮用 TARGET_LABELS。 */
 const ROW_TARGET_LABELS: Record<string, NsText> = { ...TARGET_LABELS, appointment: { ja: "準備を開く", zh: "打开准备", en: "Open prep" } };
+// AE-WEB2（设计 #49 / #57）：会后加人脉通知的行尾 / 详情主按钮 =「選ぶ」（去 ふりかえり 的卡）。
+const AFTER_ADD_LABEL: NsText = { ja: "選ぶ", zh: "去选择", en: "Choose" };
+const isAfterAdd = (n: { sources: readonly { sourceKind: string }[] }) => n.sources[0]?.sourceKind === "event_after_add";
 const TONES: NsAvatarTone[] = ["mc1", "mc2", "mc3", "mc4", "mc5"];
 const toneOf = (id: string): NsAvatarTone => TONES[[...id].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) >>> 0, 7) % TONES.length]!;
 const deviceZone = () => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || "Asia/Tokyo"; } catch { return "Asia/Tokyo"; } };
@@ -580,6 +583,7 @@ export function useNsInboxLive(): NsInboxLive {
     const iconOf = (n: NotificationRow) => {
       const s = n.sources[0]?.sourceKind;
       if (s === "event_deadline" || s === "event_pick" || s === "event_prep" || s === "event_host_notice") return "ticket";
+      if (s === "event_after_add") return "users";
       if (agentEntryKind(n) === "card" || agentEntryKind(n) === "proposal" || secretaryKind(n) || n.kind === "suggestion") return "sparkle";
       if (n.kind === "reminder") return "clock";
       return "refresh";
@@ -591,7 +595,7 @@ export function useNsInboxLive(): NsInboxLive {
       const [kind, kc] = kindOf(n);
       const href = notificationWebSourceHref(n);
       const open = n.disposition === "open";
-      const act: NsNotifRow["act"] = agent || !open ? null : href ? { key: "open", label: ROW_TARGET_LABELS[n.target.kind] ?? TARGET_LABELS.source! } : n.actions.includes("accept") ? { key: "accept", label: IX.addTask } : n.actions.includes("handle") ? { key: "handle", label: IX.handle } : null;
+      const act: NsNotifRow["act"] = agent || !open ? null : href ? { key: "open", label: isAfterAdd(n) ? AFTER_ADD_LABEL : ROW_TARGET_LABELS[n.target.kind] ?? TARGET_LABELS.source! } : n.actions.includes("accept") ? { key: "accept", label: IX.addTask } : n.actions.includes("handle") ? { key: "handle", label: IX.handle } : null;
       const h = hours(n);
       const sub = agent ? [n.object?.name, agent === "proposal" && h !== null ? nsText(IX.mHoursLeft, lang, { n: h }) : null].filter(Boolean).join(" · ") : [n.reason, n.sources[0]?.excerpt].filter(Boolean).join(" · ");
       return { id: n.id, icon: iconOf(n), title: n.title, sub, kind, kc, time: listTime(n.occurredAt), unread: !n.readAt && open, act, group: dayGroup(n.occurredAt, nNow, timeZone) };
@@ -619,7 +623,7 @@ export function useNsInboxLive(): NsInboxLive {
       const open = chosen.disposition === "open";
       const can = (a: NotifAction) => open && chosen.actions.includes(a);
       const buttons: NsNotifDetail["buttons"] = [];
-      if (open && href) buttons.push({ key: "open", label: TARGET_LABELS[chosen.target.kind] ?? TARGET_LABELS.source!, primary: true });
+      if (open && href) buttons.push({ key: "open", label: isAfterAdd(chosen) ? AFTER_ADD_LABEL : TARGET_LABELS[chosen.target.kind] ?? TARGET_LABELS.source!, primary: true });
       if (can("accept")) buttons.push({ key: "accept", label: IX.addTask, primary: !href });
       if (can("accept") && can("dismiss")) buttons.push({ key: "dismiss", label: IX.notNeeded, primary: false });
       if (can("snooze")) buttons.push({ key: "snooze", label: IX.snooze, primary: false });

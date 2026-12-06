@@ -11,7 +11,9 @@ export const inboxNotificationReadBatchSchema: z.ZodType<InboxNotificationReadBa
 }).strict();
 const SOURCE_KINDS = ['reminder_plan','task','schedule','appointment','batch','connection','note','message','contact','goal','read_cost_alert','event_contact_request','event_deadline','event_prep','event_pick','mail_summary','event_host_notice',
   // agent-design AG15: scheduled-task results, cards waiting for a click, external proposals (AG17).
-  'automation_result','agent_card','external_proposal'] as const;
+  'automation_result','agent_card','external_proposal',
+  // AE-WEB2: post-event "add the people you met" reminder. Older clients skip it (readableItems).
+  'event_after_add'] as const;
 const TARGET_KINDS = ['task','schedule','appointment','event','conversation','batch','source','card','automation'] as const;
 const ACTIONS = ['read','dismiss','handle','snooze','accept'] as const;
 const copyShape = (text: z.ZodString) => z.object({zh:z.object({title:text,reason:text}),en:z.object({title:text,reason:text}),ja:z.object({title:text,reason:text})});

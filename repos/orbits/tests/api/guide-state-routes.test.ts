@@ -84,6 +84,7 @@ test("GET returns the default state; PATCH bannerCollapsed persists and reads ba
     bannerCollapsed: false,
     completedAt: null,
     currentStep: null,
+    dismissedAfterEvents: [],
     grandfathered: null,
     step1Skipped: false,
     version: 2,
@@ -323,4 +324,37 @@ test("W0006: another actor's currentStep and skip flag are never touched", async
   assert.equal(spoof.status, 400);
   const alice = ((await (await handlersFor("actor:alice").GET()).json()) as { data: { currentStep: number } }).data;
   assert.equal(alice.currentStep, 3);
+});
+
+/* ── AE-WEB2（12-06）：首页会后横条「已关」= 用户 × 活动 ───────────────── */
+
+test("AE-WEB2: PATCH dismissAfterEvent appends once per event, newest first, per actor", async () => {
+  const { handlersFor, recordsFor } = harness();
+  const read = async (id: string) => ((await (await handlersFor(id).GET()).json()) as { data: { dismissedAfterEvents: string[]; bannerCollapsed: boolean } }).data;
+  assert.equal((await handlersFor("actor:alice").PATCH(patch({ dismissAfterEvent: "evt-1" }))).status, 200);
+  assert.equal((await handlersFor("actor:alice").PATCH(patch({ dismissAfterEvent: "evt-2" }))).status, 200);
+  // 重复关同一场 = 不写（记录只一条、顺序不变）。
+  assert.equal((await handlersFor("actor:alice").PATCH(patch({ dismissAfterEvent: "evt-1" }))).status, 200);
+  assert.deepEqual((await read("actor:alice")).dismissedAfterEvents, ["evt-2", "evt-1"]);
+  assert.equal((await read("actor:alice")).bannerCollapsed, false);
+  assert.equal((await recordsFor("actor:alice")).length, 1);
+  assert.deepEqual((await read("actor:bob")).dismissedAfterEvents, []);
+});
+
+test("AE-WEB2: dismissAfterEvent keeps the newest 30 events", async () => {
+  const { handlersFor } = harness();
+  for (let i = 0; i < 32; i += 1) await handlersFor("actor:alice").PATCH(patch({ dismissAfterEvent: `evt-${i}` }));
+  const data = ((await (await handlersFor("actor:alice").GET()).json()) as { data: { dismissedAfterEvents: string[] } }).data;
+  assert.equal(data.dismissedAfterEvents.length, 30);
+  assert.equal(data.dismissedAfterEvents[0], "evt-31");
+  assert.ok(!data.dismissedAfterEvents.includes("evt-0"));
+});
+
+test("AE-WEB2: an invalid dismissAfterEvent is a 400 and writes nothing", async () => {
+  const { handlersFor, recordsFor } = harness();
+  for (const body of [{ dismissAfterEvent: "" }, { dismissAfterEvent: 1 }, { dismissAfterEvent: "a b" }, { dismissAfterEvent: "x".repeat(201) }, { dismissAfterEvent: null }]) {
+    const response = await handlersFor("actor:alice").PATCH(patch(body));
+    assert.equal(response.status, 400, JSON.stringify(body));
+  }
+  assert.deepEqual(await recordsFor("actor:alice"), []);
 });

@@ -87,6 +87,19 @@ const ENDED: NsEvDetailVM = {
   ended: { attended: true, date: "6/21（土）", checkInNo: "17", record: true, recap: true, met: [P("王", "王 磊", "華信キャピタル · アソシエイト · テーブル 2"), P("高", "高橋 誠", "M&A アドバイザー · テーブル 2"), P("清", "清水 玲奈", "日新商事 · 新規事業 · テーブル 5")] },
 };
 
+// 12-06 主催者が開いたとき：手机 #60（開催前）/ 电脑 #51 · 手机 #59（終了）。
+const HOST_PRE: NsEvDetailVM = {
+  ...OPEN, badge: "host", kpis: [{ k: "until", days: 7 }, { k: "going", n: 48, cap: 60 }], kpisM: [{ k: "until", days: 7 }, { k: "going", n: 48, cap: 60 }],
+  join: null, rel: [],
+  hosting: { report: null, applied: 48, checkedIn: null, cap: 60, todo: { kind: "profile_incomplete", n: 7 }, mine: null },
+};
+const HOST_ENDED: NsEvDetailVM = {
+  ...ENDED, ended: null, known: [],
+  kpis: [{ k: "hostCount", l: "attend", n: 41 }, { k: "hostCount", l: "checkin", n: 38 }, { k: "hostCount", l: "exchanges", n: 52 }],
+  kpisM: [{ k: "hostCount", l: "attend", n: 41 }, { k: "hostCount", l: "checkin", n: 38 }, { k: "hostCount", l: "exchanges", n: 52 }],
+  hosting: { report: { rate: 93, exchanges: 52 }, applied: 41, checkedIn: 38, cap: null, todo: null, mine: { recap: { k: "recs", n: 5 }, record: "Round 1 · 2 テーブル C" } },
+};
+
 export function nsEventDetailDesignFixture(variant: NsEvDetailFixtureVariant = "default", language: "ja" | "zh" | "en" = "ja"): NsEvDetailFixture {
   const fixture: NsEvDetailFixture = (() => { switch (variant) {
     case "few": return { vm: FEW, status: "ok", overlay: null };
@@ -95,6 +108,8 @@ export function nsEventDetailDesignFixture(variant: NsEvDetailFixtureVariant = "
     case "cancel": return { vm: GOING, status: "ok", overlay: "cancel" };
     case "today": return { vm: TODAY, status: "ok", overlay: null };
     case "ended": return { vm: ENDED, status: "ok", overlay: null };
+    case "host": return { vm: HOST_PRE, status: "ok", overlay: null };
+    case "hostEnded": return { vm: HOST_ENDED, status: "ok", overlay: null };
     case "loading": return { vm: null, status: "loading", overlay: null };
     case "missing": return { vm: null, status: "missing", overlay: null };
     default: return { vm: OPEN, status: "ok", overlay: null };

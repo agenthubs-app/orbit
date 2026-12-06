@@ -3,7 +3,7 @@
  * 数据都在客户端读 GET /api/events/[id]/overview（规则评估，不调 AI）。
  *
  * 2026-11-30 新风格 NSW4-D（sprints/NS-new-style/WEB-1TO1-PLAN.md §10）：ORBIT_NS 含 eventDetail 时已登录走新页面（NsEventDetailLive）；
- * 本机门禁用设计稿示例数据（ORBIT_REDESIGN_MOCK=ns-eventDetail，非生产），`?nsfx=few|going|menu|cancel|today|ended|loading|missing` 选画板。
+ * 本机门禁用设计稿示例数据（ORBIT_REDESIGN_MOCK=ns-eventDetail，非生产），`?nsfx=few|going|menu|cancel|today|ended|loading|missing|host|hostEnded` 选画板。
  */
 import { auth } from "../../../../../auth";
 import { getOrbitServerLanguage } from "../../orbit-language-server";
@@ -15,7 +15,7 @@ import { nsDesignFixtureOn, nsEnabledPages } from "../../orbit-ns/ns-routes";
 
 export const dynamic = "force-dynamic";
 
-const VARIANTS: readonly NsEvDetailFixtureVariant[] = ["default", "few", "going", "menu", "cancel", "today", "ended", "loading", "missing"];
+const VARIANTS: readonly NsEvDetailFixtureVariant[] = ["default", "few", "going", "menu", "cancel", "today", "ended", "loading", "missing", "host", "hostEnded"];
 
 export default async function AppEventDetailPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams?: Promise<Record<string, string | string[] | undefined>> }) {
   const [{ id }, session, language, search] = await Promise.all([params, auth(), getOrbitServerLanguage(), searchParams ?? Promise.resolve({} as Record<string, string | string[] | undefined>)]);

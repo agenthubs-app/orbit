@@ -7011,6 +7011,111 @@
         }
       }
     },
+    "contact-event-origin.ts::ContactEventOriginAttendee": {
+      "kind": "object",
+      "members": {
+        "attendeeId": {
+          "optional": false,
+          "kind": "text",
+          "type": "string"
+        },
+        "recommended": {
+          "optional": false,
+          "kind": "text",
+          "type": "boolean"
+        },
+        "why": {
+          "optional": false,
+          "kind": "text",
+          "type": "null | string"
+        },
+        "whyDetail": {
+          "optional": false,
+          "kind": "text",
+          "type": "null | string"
+        },
+        "sharedRounds": {
+          "optional": false,
+          "kind": "array",
+          "readonly": true,
+          "element": {
+            "kind": "object",
+            "members": {
+              "round": {
+                "optional": false,
+                "kind": "text",
+                "type": "number"
+              },
+              "table": {
+                "optional": false,
+                "kind": "text",
+                "type": "string"
+              }
+            }
+          }
+        },
+        "intro": {
+          "optional": false,
+          "kind": "text",
+          "type": "null | string"
+        },
+        "answers": {
+          "optional": false,
+          "kind": "array",
+          "readonly": true,
+          "element": {
+            "kind": "object",
+            "members": {
+              "q": {
+                "optional": false,
+                "kind": "text",
+                "type": "string"
+              },
+              "a": {
+                "optional": false,
+                "kind": "text",
+                "type": "string"
+              }
+            }
+          }
+        },
+        "memo": {
+          "optional": false,
+          "kind": "text",
+          "type": "null | string"
+        }
+      }
+    },
+    "contact-event-origin.ts::ContactEventOrigin": {
+      "kind": "object",
+      "members": {
+        "eventId": {
+          "optional": false,
+          "kind": "text",
+          "type": "string"
+        },
+        "title": {
+          "optional": false,
+          "kind": "text",
+          "type": "string"
+        },
+        "startsAt": {
+          "optional": false,
+          "kind": "text",
+          "type": "string"
+        },
+        "endsAt": {
+          "optional": false,
+          "kind": "text",
+          "type": "null | string"
+        },
+        "attendee": {
+          "optional": false,
+          "kind": "text",
+          "type": "ContactEventOriginAttendee | null"
+        }
+      }
+    },
     "contact-fields.ts::ContactEditableField": {
       "kind": "enum",
       "values": [
@@ -17697,6 +17802,7 @@
         "'batch'",
         "'connection'",
         "'contact'",
+        "'event_after_add'",
         "'event_contact_request'",
         "'event_deadline'",
         "'event_host_notice'",

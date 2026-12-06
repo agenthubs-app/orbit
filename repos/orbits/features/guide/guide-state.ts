@@ -37,7 +37,20 @@ export interface GuideState {
   /** null：尚未做过首次判定。 */
   grandfathered: boolean | null;
   step1Skipped: boolean;
+  /**
+   * 12-06 会后加人脉：首页「活動終了後」横条点过 × 的活动（用户 × 活动），新的在前，最多
+   * {@link MAX_DISMISSED_AFTER_EVENTS} 个（横条只看结束 7 天内的活动，旧的挤出去也不会再出现）。
+   */
+  dismissedAfterEvents: string[];
   version: number;
+}
+
+/** 首页会后横条「已关」最多记多少场（够覆盖 7 天窗口，记录不无限长）。 */
+export const MAX_DISMISSED_AFTER_EVENTS = 30;
+
+/** eventId 形状：与活动 id 相同的宽松校验（非空、≤200、无空白）。 */
+export function isDismissibleEventId(value: unknown): value is string {
+  return typeof value === "string" && value.length > 0 && value.length <= 200 && !/\s/u.test(value);
 }
 
 /**
@@ -47,6 +60,8 @@ export interface GuideState {
 export interface GuideStatePatch {
   bannerCollapsed?: boolean;
   currentStep?: GuideStartStep;
+  /** 12-06：把这一场记为「首页会后横条已关」（只追加，不能撤销）。 */
+  dismissAfterEvent?: string;
 }
 
 export interface GuideStateService {
@@ -64,6 +79,7 @@ export interface GuideStatePayload extends Record<string, unknown> {
   bannerCollapsed?: boolean;
   completedAt?: string;
   currentStep?: number | null;
+  dismissedAfterEvents?: string[];
   grandfathered?: boolean;
   step1Skipped?: boolean;
   version: number;
@@ -78,6 +94,11 @@ function completedAtFrom(payload: GuideStatePayload | null | undefined): string 
   return typeof value === "string" && Number.isFinite(Date.parse(value)) ? value : null;
 }
 
+function dismissedFrom(payload: GuideStatePayload | null | undefined): string[] {
+  const list = payload?.dismissedAfterEvents;
+  return Array.isArray(list) ? list.filter(isDismissibleEventId).slice(0, MAX_DISMISSED_AFTER_EVENTS) : [];
+}
+
 function stateFrom(record: LiveRecord<GuideStatePayload> | null): GuideState {
   const payload = record?.payload;
   return {
@@ -87,6 +108,7 @@ function stateFrom(record: LiveRecord<GuideStatePayload> | null): GuideState {
     currentStep: isGuideStartStep(payload?.currentStep) ? payload.currentStep : null,
     grandfathered: typeof payload?.grandfathered === "boolean" ? payload.grandfathered : null,
     step1Skipped: payload?.step1Skipped === true,
+    dismissedAfterEvents: dismissedFrom(payload),
     version: GUIDE_STATE_VERSION,
   };
 }
@@ -194,6 +216,14 @@ export function createStorageGuideStateService(input: {
           if (!isGuideStartStep(patch.currentStep)) throw new Error("currentStep must be 1–3.");
           if (current?.currentStep !== patch.currentStep) {
             next.currentStep = patch.currentStep;
+            changed = true;
+          }
+        }
+        if (patch.dismissAfterEvent !== undefined) {
+          if (!isDismissibleEventId(patch.dismissAfterEvent)) throw new Error("dismissAfterEvent must be an event id.");
+          const prior = dismissedFrom(current);
+          if (!prior.includes(patch.dismissAfterEvent)) {
+            next.dismissedAfterEvents = [patch.dismissAfterEvent, ...prior].slice(0, MAX_DISMISSED_AFTER_EVENTS);
             changed = true;
           }
         }

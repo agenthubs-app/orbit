@@ -25,8 +25,9 @@ type T = NsTextFn;
 const BADGE: Record<NsEvBadge, { text: NsMsg; cls: string }> = {
   open: { text: DX.bOpen, cls: "" }, going: { text: DX.bGoing, cls: "going" }, pending: { text: DX.bPending, cls: "going" }, waitlisted: { text: DX.bWaitlisted, cls: "" },
   ended: { text: DX.bEnded, cls: "" }, live: { text: DX.bLive, cls: "going" }, closed: { text: DX.bClosed, cls: "" }, soon: { text: DX.bSoon, cls: "warn" },
-  cancelled: { text: DX.bCancelled, cls: "" }, rejected: { text: DX.bRejected, cls: "" },
+  cancelled: { text: DX.bCancelled, cls: "" }, rejected: { text: DX.bRejected, cls: "" }, host: { text: DX.bHost, cls: "going" },
 };
+const HOST_KPI = { attend: DX.kAttend, checkin: DX.kCheckin, exchanges: DX.kExch } as const;
 
 export interface NsEvDetailActions {
   share: () => void;
@@ -88,6 +89,7 @@ function kpiCell(k: NsEvKpi, t: T, key: number) {
     case "going": return <Kpi key={key} l={t(k.k === "applied" ? DX.kApplied : DX.kGoing)} n={String(k.n)} u={t(DX.uOfPeople, { n: k.cap })} extra={<i className="ev3-bar"><u style={{ width: `${pct(k.n, k.cap)}%` }} /></i>} />;
     case "meetings": return <Kpi key={key} l={t(DX.kMeetings)} n={String(k.n)} u={t(DX.uCase)} />;
     case "next": return <Kpi key={key} l={t(DX.kNext)} n={String(k.done)} u={t(DX.uOfDone, { n: k.total })} extra={<Dots n={k.total} d={k.done} />} />;
+    case "hostCount": return <Kpi key={key} l={t(HOST_KPI[k.l])} n={k.n === null ? "—" : String(k.n)} u={k.n === null ? undefined : t(k.l === "exchanges" ? DX.uCase : DX.uPeople)} />;
   }
 }
 const pct = (n: number, cap: number) => (cap > 0 ? Math.round(Math.min(1, n / cap) * 100) : 0);
@@ -106,6 +108,7 @@ function kpiCellM(k: NsEvKpi, t: T, key: number) {
     case "going": return cell(t(DX.kGoing), String(k.n), t(DX.uOfPeople, { n: k.cap }), <span className="mw-pb w mw-meter lv2" style={{ "--p": `${pct(k.n, k.cap)}%` } as CSSProperties}><i /></span>);
     case "meetings": return cell(t(DX.kMeetings), String(k.n), t(DX.uCase));
     case "next": return cell(t(DX.kNext), String(k.done), t(DX.uOfDone, { n: k.total }), <span className="mw-pips">{Array.from({ length: k.total }, (_, i) => <i key={i} className={i < k.done ? "on" : ""} />)}</span>);
+    case "hostCount": return cell(t(HOST_KPI[k.l]), k.n === null ? "—" : String(k.n), k.n === null ? undefined : t(k.l === "exchanges" ? DX.uCase : DX.uPeople));
   }
 }
 
@@ -234,8 +237,18 @@ export function NsEventDetailScreen({ vm, status, actions, overlay: initialOverl
   ) : null;
   const metD = vm.ended?.met.length ? <div className="card"><Ch title={t(DX.metCard)} right={<See label={t(DX.seeAttendees)} href={`/app/events/${id}/people`} />} />{vm.ended.met.map((p) => <Pr key={p.id} a={p.a} n={p.name} sub={p.sub} seed={p.seed} tail={<span className="ev2v-ok"><I n="check" />{t(DX.inNetwork)}</span>} />)}</div> : null;
 
+  // ——— 12-06 主催者が開いたとき（#51 / #59 / #60）———
+  const hr = hostRows(vm, t, id);
+  const ops = `/app/events/${id}/operations`;
+  const hostMeD = hr ? <div className="card"><Ch title={t(DX.hostMe)} />{hr.me.map((r) => <div key={r.key} className="ad"><span className="ai"><I n={r.icon} /></span><div className="m"><b>{r.b}</b><span>{r.sub}</span></div><Link className="btn3 xs" href={r.href}>{r.btn}</Link></div>)}<div className="ev2-acts"><Link className="btnP" href={ops}>{t(DX.hostOps)}</Link></div></div> : null;
+  const hostMineD = hr?.mine.length ? <div className="card"><Ch title={t(DX.mine)} />{hr.mine.map((r) => <div key={r.key} className="ad"><span className="ai"><I n={r.icon} /></span><div className="m"><b>{r.b}</b><span>{r.sub}</span></div><Link className="btn3 xs" href={r.href}>{r.btn}</Link></div>)}</div> : null;
+
   let colA: ReactNode, colB: ReactNode;
-  if (vm.state === "open") { colA = <>{introD}{agendaD}{peopleD}</>; colB = <>{joinD}{relD}{hostD}</>; }
+  if (vm.hosting) {
+    if (vm.state === "ended") { colA = <>{introD}{agendaD}</>; colB = <>{hostMeD}{hostMineD}</>; }
+    else if (vm.state === "open") { colA = <>{introD}{agendaD}{peopleD}</>; colB = <>{hostMeD}</>; }
+    else { colA = <>{mineD}{pplD}{peopleD}</>; colB = <>{hostMeD}{knownD}{introD}</>; }
+  } else if (vm.state === "open") { colA = <>{introD}{agendaD}{peopleD}</>; colB = <>{joinD}{relD}{hostD}</>; }
   else if (vm.state === "ended") { colA = <>{introD}{agendaD}{metD}{peopleD}</>; colB = <>{endedD}{hostD}</>; }
   else { colA = <>{mineD}{pplD}{peopleD}</>; colB = <>{knownD}{introD}{hostD}</>; }
 
@@ -338,16 +351,23 @@ export function NsEventDetailScreen({ vm, status, actions, overlay: initialOverl
   const endedM = vm.ended ? <div className="card mw-list"><Ch title={t(DX.joined)} /><div className="mw-line">{vm.ended.attended ? <Tag k="offer" l={t(DX.attended)} /> : <Tag k="plain" l={t(DX.notCheckedIn)} />}<span>{dateNo(vm, t)}</span></div></div> : null;
   const metM = vm.ended?.met.length ? <div className="card mw-list"><Ch title={t(DX.metCard)} right={<See label={t(DX.seeAttendees)} href={`/app/events/${id}/people`} />} />{vm.ended.met.map((p) => <div key={p.id} className="mw-row"><Av cls="avM m" t={p.a} seed={p.seed} /><div className="m"><b>{p.name}</b><div className="s"><span>{p.sub}</span></div></div><span className="r"><span className="mw-st acc">{t(DX.inNetwork)}</span></span></div>)}</div> : null;
 
+  const liM = (r: HostRow) => <div key={r.key} className="mw-li nr"><span className="mw-ic acc"><I n={r.icon} /></span><div className="m"><b>{r.b}</b><span>{r.sub}</span></div><Link className="btn3 xs" href={r.href}>{r.btn}</Link></div>;
+  const hostMeM = hr ? <div className="card mw-list"><Ch title={t(DX.hostMe)} />{hr.me.map(liM)}</div> : null;
+  const hostMineM = hr?.mine.length ? <div className="card mw-list"><Ch title={t(DX.mine)} />{hr.mine.map(liM)}</div> : null;
+
   let bodyM: ReactNode;
-  if (vm.state === "open") bodyM = <>{coverM}{joinM}{relM}{introM}{agendaM}{vm.people?.kind === "sample" ? peopleM : null}{hostM}{vm.people?.kind !== "sample" ? peopleM : null}</>;
+  if (vm.hosting) bodyM = vm.state === "ended" ? <>{coverM}{hostMeM}{hostMineM}{introM}{agendaM}</> : vm.state === "open" ? <>{coverM}{hostMeM}{introM}{agendaM}</> : <>{coverM}{hostMeM}{mineM}{pplM}{knownM}{introM}{agendaM}</>;
+  else if (vm.state === "open") bodyM = <>{coverM}{joinM}{relM}{introM}{agendaM}{vm.people?.kind === "sample" ? peopleM : null}{hostM}{vm.people?.kind !== "sample" ? peopleM : null}</>;
   else if (vm.state === "ended") bodyM = <>{coverM}{endedM}{metM}{introM}{agendaM}{hostM}</>;
   else if (vm.state === "today") bodyM = <>{coverM}{mineM}{pplM}{knownM}{introM}{hostM}</>;
   else bodyM = <>{coverM}{mineM}{pplM}{knownM}{introM}{hostM}{peopleM}</>;
 
   const actM: ReactNode[] = [];
-  if (vm.state === "open" && vm.join) actM.push(vm.join.action === "full" ? <span key="f" className="btnP" style={off(true)}>{t(DX.full)}</span> : <Link key="r" className="btnP" href={actions.register}>{t(vm.join.action === "waitlist" ? DX.waitlist : DX.join)}</Link>);
-  if (vm.mine?.report) actM.push(<span key="rep" className="btnS">{t(DX.report)}</span>);
-  if (vm.mine?.venueMode) actM.push(<Link key="v" className="btnP" href={`/app/events/${id}/live?view=live`}>{t(DX.venueMode)}</Link>);
+  if (vm.hosting) actM.push(<Link key="ops" className="btnP" href={ops}>{t(DX.hostOps)}</Link>);
+  else if (vm.state === "open" && vm.join) actM.push(vm.join.action === "full" ? <span key="f" className="btnP" style={off(true)}>{t(DX.full)}</span> : <Link key="r" className="btnP" href={actions.register}>{t(vm.join.action === "waitlist" ? DX.waitlist : DX.join)}</Link>);
+  if (!vm.hosting && vm.mine?.report) actM.push(<span key="rep" className="btnS">{t(DX.report)}</span>);
+  if (vm.hosting) { /* 主催：底部只放「運営ページを開く」（#59 / #60） */ }
+  else if (vm.mine?.venueMode) actM.push(<Link key="v" className="btnP" href={`/app/events/${id}/live?view=live`}>{t(DX.venueMode)}</Link>);
   else if (vm.mine?.goPrep) actM.push(<Link key="p" className="btnP" href={`/app/events/${id}/prep`}>{t(DX.goPrep)}</Link>);
   if (vm.ended?.record) actM.push(<Link key="rc" className={vm.ended.recap ? "btnS" : "btnP"} href={`/app/events/${id}/live?view=record`}>{t(DX.venueRecord)}</Link>);
   if (vm.ended?.recap) actM.push(<Link key="rp" className="btnP" href={`/app/events/${id}/after`}>{t(DX.recap)}</Link>);
@@ -421,4 +441,35 @@ function LoadingM() {
       <div className="card"><div className="mw-bones"><span className="bone t" /><span className="bone w80" /><span className="bone w80" /><span className="bone w40" /></div></div>
     </>
   );
+}
+
+interface HostRow { key: string; icon: string; b: string; sub: string; btn: string; href: string }
+/** 「あなたが主催」/「あなたの参加」两卡的行（电脑 HROW4 / 手机 li 同一份数据）。 */
+function hostRows(vm: NsEvDetailVM, t: T, id: string): { me: HostRow[]; mine: HostRow[] } | null {
+  const h = vm.hosting;
+  if (!h) return null;
+  const ended = vm.state === "ended";
+  const tab = (x: string) => `/app/events/${id}/operations?tab=${x}`;
+  const me: HostRow[] = [];
+  if (ended) {
+    const sub = [h.report?.rate != null ? t(DX.hostRate, { n: h.report.rate }) : null, h.report?.exchanges != null ? t(DX.hostExch, { n: h.report.exchanges }) : null].filter(Boolean).join(" · ") || "—";
+    me.push({ key: "report", icon: "chart", b: t(DX.hostReport), sub, btn: t(DX.hostOpen), href: tab("report") });
+  } else if (h.todo?.kind === "checkin") {
+    me.push({ key: "checkin", icon: "check", b: t(DX.hostCheckin), sub: [t(DX.hostPplGoing, { n: h.applied }), h.checkedIn != null ? t(DX.hostPplChecked, { n: h.checkedIn }) : null].filter(Boolean).join(" · "), btn: t(DX.hostOpen), href: `/app/events/${id}/operations/check-in` });
+  } else if (h.todo) {
+    const profile = h.todo.kind === "profile_incomplete";
+    me.push({ key: "todo", icon: "flag", b: t(profile ? DX.hostTodoProfile : DX.hostTodoReview, { n: h.todo.n }), sub: t(profile ? DX.hostTodoProfileSub : DX.hostTodoReviewSub), btn: t(DX.hostCheck), href: profile ? `/app/events/${id}/operations?notice=profile_incomplete` : tab("people") });
+  }
+  const ppl = ended
+    ? [t(DX.hostPplEnded, { n: h.applied }), h.checkedIn ? t(DX.hostPplChecked, { n: h.checkedIn }) : null]
+    : [t(DX.hostPplGoing, { n: h.applied }), h.cap ? t(DX.hostPplCap, { n: h.cap }) : null];
+  me.push({ key: "people", icon: "users", b: t(DX.hostPeople), sub: ppl.filter(Boolean).join(" · "), btn: t(DX.hostOpen), href: tab("people") });
+  const mine: HostRow[] = [];
+  if (ended && h.mine) {
+    const r = h.mine.recap;
+    const sub = r.k === "recs" ? t(DX.mineRecapRecs, { n: r.n }) : r.k === "same" ? t(DX.mineRecapSame, { n: r.n }) : r.k === "pick" ? t(DX.mineRecapPick) : t(DX.mineRecapPlain);
+    mine.push({ key: "recap", icon: "users", b: t(DX.mineRecap), sub, btn: t(DX.hostOpen), href: `/app/events/${id}/after` });
+    if (h.mine.record) mine.push({ key: "record", icon: "pin", b: t(DX.venueRecord), sub: h.mine.record, btn: t(DX.hostOpen), href: `/app/events/${id}/live?view=record` });
+  }
+  return { me, mine };
 }

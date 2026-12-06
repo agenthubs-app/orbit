@@ -11,8 +11,8 @@ export type NsVenueResponse = EventVenueResponse & Partial<Pick<VenueRecordRespo
 import { eventVenueResponseObject, eventVenuePersonObject } from "../../../../../../shared/api-schema/event-venue";
 import { eventsCall } from "../../../orbit-2026/events/events-api";
 const recordPerson = eventVenuePersonObject.extend({ checkedIn: z.boolean().optional() });
-export const recordRosterPerson = recordPerson.extend({checkedIn:z.boolean(),tables:z.array(z.object({round:z.number(),table:z.string()})),shared:z.boolean(),recommended:z.boolean(),addedHere:z.boolean()});
-export const recordRosterSchema = z.object({people:z.array(recordRosterPerson),context:z.array(recordRosterPerson),total:z.number(),attendeeTotal:z.number(),nextCursor:z.string().nullable(),offset:z.number(),counts:z.object({met:z.number(),known:z.number(),wanted:z.number(),wantedTotal:z.number()}),tableCounts:z.array(z.object({round:z.number(),table:z.string(),count:z.number()}))}) as unknown as z.ZodType<RecordRosterResult>;
+export const recordRosterPerson = recordPerson.extend({checkedIn:z.boolean(),tables:z.array(z.object({round:z.number(),table:z.string()})),shared:z.boolean(),recommended:z.boolean(),addedHere:z.boolean(),industry:z.string().nullable().optional()});
+export const recordRosterSchema = z.object({people:z.array(recordRosterPerson),context:z.array(recordRosterPerson),total:z.number(),attendeeTotal:z.number(),nextCursor:z.string().nullable(),offset:z.number(),counts:z.object({met:z.number(),known:z.number(),wanted:z.number(),wantedTotal:z.number()}),tableCounts:z.array(z.object({round:z.number(),table:z.string(),count:z.number()})),industries:z.array(z.object({label:z.string(),n:z.number()})).optional()}) as unknown as z.ZodType<RecordRosterResult>;
 export const recordResponse = eventVenueResponseObject.extend({ attendees:z.array(recordPerson), recommendations:z.array(recordPerson),recordRoster:recordRosterSchema.optional(),recordHeader:z.object({venue:z.string().nullable(),coverUrl:z.string().nullable()}).optional() }) as unknown as z.ZodType<NsVenueResponse>;
 import { useJourneyAnswer } from "../../../orbit-2026/events/use-journey-answer";
 

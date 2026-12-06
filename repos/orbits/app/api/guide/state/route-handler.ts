@@ -7,6 +7,7 @@ import type {
 } from "../../../../features/guide/guide-state";
 import { resolveGuideStateService } from "../../../../features/guide/service-factory";
 import { isGuideStartStep } from "../../../../features/guide/start-steps";
+import { isDismissibleEventId } from "../../../../features/guide/guide-state";
 import {
   failure,
   runtimeBoundaryHeaders,
@@ -31,10 +32,10 @@ export interface GuideStateRouteDependencies {
   serviceForActor?: (actorId: string) => ServiceResolution<GuideStateService>;
 }
 
-const PATCHABLE_FIELDS = new Set(["bannerCollapsed", "currentStep"]);
+const PATCHABLE_FIELDS = new Set(["bannerCollapsed", "currentStep", "dismissAfterEvent"]);
 
 /**
- * PATCH 只接受客户端可写的两个字段的任意非空子集：
+ * PATCH 只接受客户端可写字段的任意非空子集（12-06 加 `dismissAfterEvent`：string，活动 id，只追加）：
  *   - `bannerCollapsed`：boolean；
  *   - `currentStep`：整数 1–3（W0035 删去「活动」一步，4 也是 400）。
  * W0054（W54-1）：第 1 步不能再跳过，`step1Skipped`（任何取值）与其他多出的字段一样是 400；
@@ -50,7 +51,7 @@ function parsePatch(body: unknown): GuideStatePatch {
   if (keys.length === 0 || keys.some((key) => !PATCHABLE_FIELDS.has(key))) {
     throw new AppError(
       "VALIDATION_ERROR",
-      "Only bannerCollapsed and currentStep can be changed.",
+      "Only bannerCollapsed, currentStep and dismissAfterEvent can be changed.",
     );
   }
   const input = body as Record<string, unknown>;
@@ -66,6 +67,12 @@ function parsePatch(body: unknown): GuideStatePatch {
       throw new AppError("VALIDATION_ERROR", "currentStep must be an integer from 1 to 3.");
     }
     patch.currentStep = input.currentStep;
+  }
+  if ("dismissAfterEvent" in input) {
+    if (!isDismissibleEventId(input.dismissAfterEvent)) {
+      throw new AppError("VALIDATION_ERROR", "dismissAfterEvent must be an event id.");
+    }
+    patch.dismissAfterEvent = input.dismissAfterEvent;
   }
   return patch;
 }

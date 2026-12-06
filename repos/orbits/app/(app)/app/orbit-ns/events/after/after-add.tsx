@@ -5,7 +5,8 @@
 //   手机：同一张卡 + 整页「参加者から選ぶ」（#52）+ 絞り込み 底部面板（#53）+ 完成态（#55）。
 // 写入：复用单人追加接口 POST /api/contact-drafts/event-attendees/import（逐个调用，不另造写入路径）。
 // 名单：卡里 = 会場の記録接口的 context（recommendations / rounds）；对话框 = 同一接口的服务端分页（q / shared / wanted）。
-// 業界：接口没有对方公開プロフィールの業界 → 真实数据 industries = null，「業界」按钮不画（字段表「全员未填 = 不画」）。
+// 業界（AE-WEB2）：会場の記録接口给每人公開プロフィールの業界 + 计数（industries）；全员未填 = null，「業界」按钮不画。
+// 名单排序（服务端）：おすすめ → 会いたい人 → 同席 → 名前順。
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { z } from "zod";
@@ -46,7 +47,7 @@ function personOf(p: RecordRosterPerson, data: NsVenueResponse, lang: OrbitLangu
   return {
     id: p.attendeeId, a: p.initial, seed: `attendee:${p.attendeeId}`, name: p.name,
     sub: [p.org, p.role].filter(Boolean).join(" · "), subM: p.org ?? p.role ?? "",
-    why, where, tags, industry: null,
+    why, where, tags, industry: p.industry ?? null,
     known: Boolean(p.contactId) || p.relation === "known" || p.relation === "exchanged", contactId: p.contactId ?? null,
   };
 }
@@ -61,7 +62,7 @@ export function nsAfterAddFromVenue(data: NsVenueResponse, lang: OrbitLanguage):
   return {
     source, list: source === "recs" ? recs : mates, total: roster.attendeeTotal,
     counts: { rec: recs.length, same: roster.counts.met, wanted: roster.counts.wantedTotal },
-    industries: null, pending: recs.filter((p) => !p.known),
+    industries: roster.industries?.length ? roster.industries : null, pending: recs.filter((p) => !p.known),
   };
 }
 /** 真实数据：读会場の記録（活动结束 + 本人报名才有；其他情况接口 404 → null，卡不画）。 */
@@ -237,26 +238,29 @@ function rosterPerson(p: RecordRosterPerson): NsAddPerson {
   if (p.recommended) tags.push("rec");
   if (p.wanted) tags.push("wanted");
   if (p.shared) tags.push("same");
-  return { id: p.attendeeId, a: p.initial, seed: `attendee:${p.attendeeId}`, name: p.name, sub: [p.org, p.role].filter(Boolean).join(" · "), subM: p.org ?? p.role ?? "", why: "", where: null, tags, industry: null, known: Boolean(p.contactId), contactId: p.contactId ?? null };
+  return { id: p.attendeeId, a: p.initial, seed: `attendee:${p.attendeeId}`, name: p.name, sub: [p.org, p.role].filter(Boolean).join(" · "), subM: p.org ?? p.role ?? "", why: "", where: null, tags, industry: p.industry ?? null, known: Boolean(p.contactId), contactId: p.contactId ?? null };
 }
 const clientSide = (chips: ReadonlySet<Chip>) => chips.has("rec") || chips.has("sel");
-function localFilter(people: NsAddPerson[], chips: ReadonlySet<Chip>, q: string, sel: ReadonlyMap<string, NsAddPerson>) {
+function localFilter(people: NsAddPerson[], chips: ReadonlySet<Chip>, q: string, sel: ReadonlyMap<string, NsAddPerson>, inds: ReadonlySet<string> = NO_INDS) {
   const needle = q.trim().toLowerCase();
-  return people.filter((p) => (!chips.has("rec") || p.tags.includes("rec")) && (!chips.has("same") || p.tags.includes("same")) && (!chips.has("wanted") || p.tags.includes("wanted")) && (!chips.has("sel") || sel.has(p.id)) && (!needle || `${p.name} ${p.sub}`.toLowerCase().includes(needle)));
+  return people.filter((p) => (!chips.has("rec") || p.tags.includes("rec")) && (!chips.has("same") || p.tags.includes("same")) && (!chips.has("wanted") || p.tags.includes("wanted")) && (!chips.has("sel") || sel.has(p.id)) && (!inds.size || (p.industry !== null && inds.has(p.industry))) && (!needle || `${p.name} ${p.sub}`.toLowerCase().includes(needle)));
 }
-function rosterParams(chips: ReadonlySet<Chip>, q: string, page: number, limit = PAGE) {
-  return new URLSearchParams({ cursor: String((page - 1) * PAGE), limit: String(limit), q, shared: chips.has("same") ? "1" : "0", wanted: chips.has("wanted") ? "1" : "0", outside: "0" });
+const NO_INDS: ReadonlySet<string> = new Set();
+function rosterParams(chips: ReadonlySet<Chip>, q: string, page: number, limit = PAGE, inds: ReadonlySet<string> = NO_INDS) {
+  const params = new URLSearchParams({ cursor: String((page - 1) * PAGE), limit: String(limit), q, shared: chips.has("same") ? "1" : "0", wanted: chips.has("wanted") ? "1" : "0", outside: "0" });
+  if (inds.size) params.set("industry", [...inds].sort().join("\n"));
+  return params;
 }
-function usePickList({ eventId, add, chips, q, page, sel, design, active, append }: { eventId: string; add: NsAfterAdd; chips: ReadonlySet<Chip>; q: string; page: number; sel: ReadonlyMap<string, NsAddPerson>; design: boolean; active: boolean; append: boolean }): PickList {
+function usePickList({ eventId, add, chips, inds, q, page, sel, design, active, append }: { eventId: string; add: NsAfterAdd; chips: ReadonlySet<Chip>; inds: ReadonlySet<string>; q: string; page: number; sel: ReadonlyMap<string, NsAddPerson>; design: boolean; active: boolean; append: boolean }): PickList {
   const local = design || clientSide(chips);
-  const params = rosterParams(chips, q, page);
+  const params = rosterParams(chips, q, page, PAGE, inds);
   const key = `events:after-pick:${eventId}:${params}:${active && !local ? "on" : "off"}`;
   const answer = useJourneyAnswer<RecordRosterResult | null>(key, async () => {
     if (!active || local) return { ok: true as const, data: null };
     return eventsCall(`/api/events/${encodeURIComponent(eventId)}/attendees/record?${params}`, undefined, recordRosterSchema);
   }, FRESH.list);
   const [acc, setAcc] = useState<{ key: string; rows: NsAddPerson[] }>({ key: "", rows: [] });
-  const baseKey = `${chips.size}:${[...chips].join(",")}:${q}`;
+  const baseKey = `${chips.size}:${[...chips].join(",")}:${[...inds].sort().join(",")}:${q}`;
   const remote = answer.data && answer.data.offset === (page - 1) * PAGE ? answer.data.people.map(rosterPerson) : null;
   useEffect(() => {
     if (!append || !remote) return;
@@ -271,7 +275,7 @@ function usePickList({ eventId, add, chips, q, page, sel, design, active, append
   }
   if (local) {
     const pool = [...new Map([...add.list, ...(chips.has("rec") ? [] : [...sel.values()])].map((p) => [p.id, p])).values()];
-    const all = localFilter(chips.has("sel") ? [...new Map([...pool, ...sel.values()].map((p) => [p.id, p])).values()] : pool, chips, q, sel);
+    const all = localFilter(chips.has("sel") ? [...new Map([...pool, ...sel.values()].map((p) => [p.id, p])).values()] : pool, chips, q, sel, inds);
     const pages = Math.max(1, Math.ceil(all.length / PAGE));
     return { rows: append ? all.slice(0, page * PAGE) : all.slice((page - 1) * PAGE, page * PAGE), total: all.length, pages, loading: false, failed: false, reload: () => undefined, more: page < pages };
   }
@@ -280,15 +284,15 @@ function usePickList({ eventId, add, chips, q, page, sel, design, active, append
   return { rows, total, pages: Math.max(1, Math.ceil(total / PAGE)), loading: !remote && !answer.failure, failed: Boolean(answer.failure), reload: () => void answer.reload(), more: Boolean(answer.data?.nextCursor) };
 }
 /** 「N人を表示」：暂存筛选下的人数（服务端筛选 = limit 1 只取 total；客户端筛选 = 本地数）。 */
-function useStagedCount({ eventId, add, chips, q, sel, design, active }: { eventId: string; add: NsAfterAdd; chips: ReadonlySet<Chip>; q: string; sel: ReadonlyMap<string, NsAddPerson>; design: boolean; active: boolean }): number | null {
+function useStagedCount({ eventId, add, chips, inds, q, sel, design, active }: { eventId: string; add: NsAfterAdd; chips: ReadonlySet<Chip>; inds: ReadonlySet<string>; q: string; sel: ReadonlyMap<string, NsAddPerson>; design: boolean; active: boolean }): number | null {
   const local = design || clientSide(chips);
-  const params = rosterParams(chips, q, 1, 1);
+  const params = rosterParams(chips, q, 1, 1, inds);
   const answer = useJourneyAnswer<RecordRosterResult | null>(`events:after-pick-count:${eventId}:${params}:${active && !local ? "on" : "off"}`, async () => {
     if (!active || local) return { ok: true as const, data: null };
     return eventsCall(`/api/events/${encodeURIComponent(eventId)}/attendees/record?${params}`, undefined, recordRosterSchema);
   }, FRESH.list);
   if (design) return null;
-  if (local) return localFilter([...new Map([...add.list, ...sel.values()].map((p) => [p.id, p])).values()], chips, q, sel).length;
+  if (local) return localFilter([...new Map([...add.list, ...sel.values()].map((p) => [p.id, p])).values()], chips, q, sel, inds).length;
   return answer.data?.total ?? null;
 }
 
@@ -304,13 +308,16 @@ export function useNsAddPick({ eventId, eventTitle, add, api, t, mobile, design 
   const [pop, setPop] = useState<{ left: number; top: number } | null>(fx?.open === "industry" && !mobile ? { left: -1, top: 200 } : null);
   const [sheet, setSheet] = useState<boolean>(fx?.open === "industry" && mobile);
   const [staged, setStaged] = useState<Set<Chip>>(new Set(fx?.open === "industry" ? ["same"] : []));
+  // 業界（真实数据）：已应用 / 弹层与面板里暂存的选择。示例数据 #45 / #53 的勾选由 fixture 决定，不走这里。
+  const [inds, setInds] = useState<Set<string>>(new Set());
+  const [stagedInds, setStagedInds] = useState<Set<string>>(new Set());
   const sentinel = useRef<HTMLDivElement>(null);
   // 示例数据 #45 / #53：業界 弹层（电脑）/ 絞り込み 面板（手机）打开着；useMobile 首帧是电脑，换端时跟着切。
   useEffect(() => { if (fx?.open !== "industry") return; setSheet(mobile); setPop(mobile ? null : { left: -1, top: 200 }); }, [mobile, fx?.open]);
   useEscape(open && !mobile && !pop, api.closePick, api.busy);
   useEscape(Boolean(pop), () => setPop(null));
-  const list = usePickList({ eventId, add: add ?? EMPTY_ADD, chips, q, page, sel: api.sel, design, active: open, append: mobile });
-  const stagedN = useStagedCount({ eventId, add: add ?? EMPTY_ADD, chips: staged, q, sel: api.sel, design, active: open && sheet });
+  const list = usePickList({ eventId, add: add ?? EMPTY_ADD, chips, inds, q, page, sel: api.sel, design, active: open, append: mobile });
+  const stagedN = useStagedCount({ eventId, add: add ?? EMPTY_ADD, chips: sheet ? staged : chips, inds: stagedInds, q, sel: api.sel, design, active: open && (sheet || Boolean(pop)) });
   useEffect(() => {
     if (!open || !mobile || design || !sentinel.current || !list.more || list.loading) return;
     const o = new IntersectionObserver((entries) => { if (entries.some((e) => e.isIntersecting)) setPage((p) => p + 1); });
@@ -320,6 +327,8 @@ export function useNsAddPick({ eventId, eventTitle, add, api, t, mobile, design 
   if (!open || !add) return {};
   const n = api.sel.size;
   const toggleChip = (c: Chip) => { setChips((cur) => { const next = new Set(cur); if (next.has(c)) next.delete(c); else next.add(c); return next; }); setPage(1); };
+  const stageInd = (label: string) => setStagedInds((cur) => { const next = new Set(cur); if (next.has(label)) next.delete(label); else next.add(label); return next; });
+  const indOn = (label: string) => design ? Boolean(fx?.open === "industry" && ["SaaS", "EC・物流"].includes(label)) : stagedInds.has(label);
   const chipList: [Chip, NsMsg, number][] = ([["rec", AX.tagRec, add.counts.rec], ["same", AX.fSame, add.counts.same], ["wanted", AX.tagWanted, add.counts.wanted], ["sel", AX.fSel, n]] as [Chip, NsMsg, number][]).filter(([c, , cnt]) => c === "sel" || cnt > 0);
   const sub = t(AX.pickSub, { title: eventTitle, n: add.total });
   const search = (m: boolean) => design
@@ -330,12 +339,12 @@ export function useNsAddPick({ eventId, eventTitle, add, api, t, mobile, design 
   const retry = list.failed ? <span className="btn3" {...go(list.reload)}>{t(AX.retry)}</span> : null;
 
   if (mobile) {
-    const nf = design ? 0 : chips.size;
+    const nf = design ? 0 : chips.size + inds.size;
     const body = (
       <>
         <div className="mw-nav"><span className="bk" {...go(api.closePick)}><I n="left" />{t(AX.title)}</span><span className="sp" /></div>
         <div className="mw-top"><h2>{t(AX.fromAttendees)}</h2><span className="sp" /></div><div className="mw-sub">{sub}</div>
-        <div className="mw-tool">{search(true)}<span className={`ib3${sheet ? " anc" : ""}`} aria-label={t(AX.filters)} {...go(() => { setStaged(new Set(chips)); setSheet(true); })}><I n="sliders" />{nf ? <span className="n">{nf}</span> : null}</span></div>
+        <div className="mw-tool">{search(true)}<span className={`ib3${sheet ? " anc" : ""}`} aria-label={t(AX.filters)} {...go(() => { setStaged(new Set(chips)); setStagedInds(new Set(inds)); setSheet(true); })}><I n="sliders" />{nf ? <span className="n">{nf}</span> : null}</span></div>
         <div className="card mw-list">{list.rows.map((p) => <RowM key={p.id} p={p} api={api} t={t} kind="all" />)}{noRows}{retry}{design || list.loading || list.more ? SKEL_M : null}<div ref={sentinel} /></div>
       </>
     );
@@ -349,8 +358,8 @@ export function useNsAddPick({ eventId, eventTitle, add, api, t, mobile, design 
         <div className="mw-sheet" role="dialog" aria-modal="true" aria-label={t(AX.filters)}><span className="gr" />
           <div className="sh"><b>{t(AX.filters)}</b><span className="sp" /><span className="ib3 xs" aria-label={t(AX.close)} {...go(() => setSheet(false))}><I n="x" /></span></div>
           <div><div className="mw-grp">{t(AX.show)}</div><div className="mw-choice">{chipList.map(([c, l, cnt]) => oc(c, t(l), cnt, staged.has(c), () => stage(c)))}</div></div>
-          {add.industries ? <div><div className="mw-grp">{t(AX.industry)}</div><div className="mw-choice">{add.industries.map((it) => oc(it.label, it.label, it.n, Boolean(fx?.open === "industry" && ["SaaS", "EC・物流"].includes(it.label))))}</div></div> : null}
-          <div className="mw-btns w"><span className="btnS" {...go(() => setStaged(new Set()))}>{t(AX.clear)}</span><span className="btnP" {...go(() => { setChips(new Set(staged)); setPage(1); setSheet(false); })}>{showN === null ? t(AX.show) : t(AX.showN, { n: showN })}</span></div>
+          {add.industries ? <div><div className="mw-grp">{t(AX.industry)}</div><div className="mw-choice">{add.industries.map((it) => oc(it.label, it.label, it.n, indOn(it.label), design ? undefined : () => stageInd(it.label)))}</div></div> : null}
+          <div className="mw-btns w"><span className="btnS" {...go(() => { setStaged(new Set()); setStagedInds(new Set()); })}>{t(AX.clear)}</span><span className="btnP" {...go(() => { setChips(new Set(staged)); setInds(new Set(stagedInds)); setPage(1); setSheet(false); })}>{showN === null ? t(AX.show) : t(AX.showN, { n: showN })}</span></div>
         </div>
       </>
     ) : null;
@@ -358,7 +367,7 @@ export function useNsAddPick({ eventId, eventTitle, add, api, t, mobile, design 
   }
 
   const industryBtn = add.industries ? (
-    <span className={`${pop ? "" : ""}${pop ? " anc" : ""}`.trim()} {...go((() => { const fn = (el: HTMLElement | null) => { const r = el?.getBoundingClientRect(); setPop(pop ? null : { left: r ? Math.max(8, r.right - 248) : -1, top: r ? r.bottom + 6 : 200 }); }; return () => fn(document.querySelector<HTMLElement>("[data-ev7-industry]")); })())} data-ev7-industry="">{t(AX.industry)}<I n="down" /></span>
+    <span className={`${inds.size && !design ? "on" : ""}${pop ? " anc" : ""}`.trim()} {...go((() => { const fn = (el: HTMLElement | null) => { const r = el?.getBoundingClientRect(); if (!pop) setStagedInds(new Set(inds)); setPop(pop ? null : { left: r ? Math.max(8, r.right - 248) : -1, top: r ? r.bottom + 6 : 200 }); }; return () => fn(document.querySelector<HTMLElement>("[data-ev7-industry]")); })())} data-ev7-industry="">{t(AX.industry)}{inds.size && !design ? <i>{inds.size}</i> : null}<I n="down" /></span>
   ) : null;
   const pager = list.pages > 1 || design && !fx?.filter ? (
     <div className="pager"><span className="pcnt"><b className="num">{list.total ? `${(page - 1) * PAGE + 1}–${Math.min(page * PAGE, list.total)}` : "0"}</b> / {t(RX.count, { n: list.total })}</span><span className="sp" />
@@ -366,8 +375,8 @@ export function useNsAddPick({ eventId, eventTitle, add, api, t, mobile, design 
   ) : <div className="pager"><span className="pcnt"><b className="num">{list.total ? `1–${list.total}` : "0"}</b> / {t(RX.count, { n: list.total })}</span></div>;
   const popNode = pop && add.industries ? (
     <div className="pop ev7-pop ns-fixed" style={{ position: "fixed", zIndex: 41, ...(pop.left < 0 ? { left: "calc(50% + 130px)", top: pop.top } : { left: pop.left, top: pop.top }) }}><div className="mlab">{t(AX.industry)}</div>
-      {add.industries.map((it) => { const on = Boolean(fx?.open === "industry" && ["SaaS", "EC・物流"].includes(it.label)); return <div key={it.label} className="mi"><span className={`opt cb ${on ? "on" : ""}`}><i>{on ? <I n="check" /> : null}</i>{it.label}</span><em>{it.n}</em></div>; })}
-      <div className="sep" /><div className="ev2-pf"><span className="btn3 xs" {...go(() => setPop(null))}>{t(AX.clear)}</span><span className="btn3 xs p" {...go(() => setPop(null))}>{t(AX.showN, { n: 2 })}</span></div></div>
+      {add.industries.map((it) => { const on = indOn(it.label); return <div key={it.label} className="mi" role="checkbox" aria-checked={on} {...(design ? {} : go(() => stageInd(it.label)))}><span className={`opt cb ${on ? "on" : ""}`}><i>{on ? <I n="check" /> : null}</i>{it.label}</span><em>{it.n}</em></div>; })}
+      <div className="sep" /><div className="ev2-pf"><span className="btn3 xs" {...go(() => { if (design) { setPop(null); return; } setStagedInds(new Set()); setInds(new Set()); setPage(1); setPop(null); })}>{t(AX.clear)}</span><span className="btn3 xs p" {...go(() => { if (!design) { setInds(new Set(stagedInds)); setPage(1); } setPop(null); })}>{design ? t(AX.showN, { n: 2 }) : stagedN === null ? t(AX.show) : t(AX.showN, { n: stagedN })}</span></div></div>
   ) : null;
   const dialog = (
     <div className="ovl ns-fixed" onClick={(e) => { if (e.target === e.currentTarget && !api.busy) api.closePick(); }}>

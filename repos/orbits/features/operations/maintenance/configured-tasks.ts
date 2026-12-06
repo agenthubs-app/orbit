@@ -45,6 +45,7 @@ import { clearDailySlot, writeDailySlot } from "../../notifications/secretary/di
 import { createHostArchiveMaintenanceTask, createHostMatchingUsageMaintenanceTask, createHostNoticeMaintenanceTask } from "../../events/host/maintenance";
 import { createEventAssessmentRecomputeMaintenanceTask, eventPickNotification } from "../../events/assessment/recompute-job";
 import { createAutomationDispatchMaintenanceTask } from "../../agent/automations/dispatch-configured";
+import { createPostEventAddInboxMaintenanceTask } from "../../notifications/post-event-add-inbox-job";
 import type { MaintenanceTask } from "./pass";
 
 // The production task list. Each task checks its own configuration and reports
@@ -344,6 +345,40 @@ export function createConfiguredMaintenanceTasks({
           recommendations: (actorId: string) => journey.dailyCandidates(actorId, 'ja'),
           write: (actorId: string, winner: import("../../../shared/contract/event-discover").EventDiscoverRow, day: string, at: string) => writeDailySlot(repository, actorId, winner, day, at),
           clear: (actorId: string, day: string, at: string) => clearDailySlot(repository, actorId, day, at),
+        };
+      },
+    }),
+    // AE-WEB2 (12-06): 受信箱「会った人を人脈に追加」 — first local 08:00 after the event, once per person × event, only when
+    // someone recommended (else a tablemate) is still outside the network. Local DB reads only; at most every 10 minutes.
+    createPostEventAddInboxMaintenanceTask({
+      resolve: async () => {
+        const { createConfiguredInboxRuntime } = await import("../../notifications/inbox-record-service-factory");
+        const inbox = createConfiguredInboxRuntime();
+        if (!inbox) return null;
+        const { readPostEventAddCandidates, postEventAddPlan, postEventAddSemanticKey } = await import("../../notifications/post-event-add-inbox");
+        const { inboxNotificationId } = await import("../../notifications/inbox-record-service");
+        const { INBOX_RECORD_COLLECTION } = await import("../../notifications/storage/inbox-record-repository");
+        return {
+          candidates: (now: string) => readPostEventAddCandidates(inbox.client, inbox.workspaceId, now),
+          existing: async (candidates) => {
+            const ids = new Map(candidates.map((c) => [inboxNotificationId(c.actorId, postEventAddSemanticKey(c.eventId)), `${c.actorId}\u0000${c.eventId}`]));
+            const found = await inbox.client.query<{ record_id: string }>(
+              `select record_id from orbit_records where workspace_id=$1 and collection_name=$2 and record_id=any($3::text[])`,
+              [inbox.workspaceId, INBOX_RECORD_COLLECTION, [...ids.keys()]],
+            );
+            return new Set(found.rows.flatMap((row) => { const key = ids.get(row.record_id); return key ? [key] : []; }));
+          },
+          evaluate: async (candidate) => {
+            const { readVenueRecordLive } = await import("../../events/journey/venue-record-live");
+            const { recordListQuery } = await import("../../events/journey/venue-record-reader");
+            try {
+              return postEventAddPlan(await readVenueRecordLive(candidate.actorId, candidate.eventId, recordListQuery.parse({ context: "1", limit: "1" }), "ja"));
+            } catch (error) {
+              if ((error as { code?: unknown })?.code === "NOT_FOUND") return null;
+              throw error;
+            }
+          },
+          write: (notification) => inbox.service.upsert(notification),
         };
       },
     }),

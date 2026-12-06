@@ -48,7 +48,7 @@ const profileSchema = z.object({
   }).passthrough().optional().catch(undefined),
 }).passthrough();
 type ProfileAnswer = z.infer<typeof profileSchema>;
-const guideStateSchema = z.object({ bannerCollapsed: z.boolean().catch(false) }).passthrough();
+const guideStateSchema = z.object({ bannerCollapsed: z.boolean().catch(false), dismissedAfterEvents: z.array(z.string()).catch([]).optional() }).passthrough();
 
 const PAST_PATH = "/api/events/mine?range=past&limit=50";
 const UPCOMING_PATH = "/api/events/mine?range=upcoming";
@@ -288,7 +288,12 @@ export function useNsHomeLive(): NsHomeLive {
       todoPending: todo.kind === "loading" || (!todoView?.rows.length && summary.kind === "loading"),
       nudges: [secretary, upcoming, discover].some(r => r.kind === "loading") ? null : homeNudges(ready<SecretaryPreviewDTO>(secretary), eventIndex, now, lang),
       venue: upData ? homeVenue(upData, now, lang) : null,
-      after: pastData ? homeAfter(pastData, now) : null,
+      // 12-06：横条「已关」= 服务端 用户×活动（/api/guide/state dismissedAfterEvents）；读失败时 home-after 用本机记录兜底。
+      after: pastData && guideState.kind !== "loading" ? (() => {
+        const hit = homeAfter(pastData, now);
+        const dismissed = ready<{ dismissedAfterEvents?: string[] }>(guideState)?.dismissedAfterEvents ?? [];
+        return hit && !dismissed.includes(hit.eventId) ? hit : null;
+      })() : null,
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [nowMs, lang, guideClosed, session?.name, ...all.map((r) => (r.kind === "ready" ? r.data : r.kind))]);

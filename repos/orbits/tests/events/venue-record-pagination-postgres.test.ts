@@ -7,6 +7,9 @@ import { typeOfPerson } from "../../shared/compute/event-attendee-typing";
 test("record list rejects unbounded / malformed cursors and limits",()=>{
  for(const q of [{limit:0},{limit:51},{limit:1.5},{cursor:"-1"},{cursor:"1 OR true"},{cursor:"01"},{q:"x".repeat(201)}])assert.equal(recordListQuery.safeParse(q).success,false);
  assert.deepEqual(recordListQuery.parse({}).limit,10);
+ assert.deepEqual(recordListQuery.parse({}).industry,[]);
+ assert.deepEqual(recordListQuery.parse({industry:" SaaS \nEC\n\nSaaS"}).industry,["SaaS","EC"]);
+ assert.equal(recordListQuery.safeParse({industry:"x".repeat(1001)}).success,false);
 });
 test("wanted SQL patterns retain the shared typing word boundaries and literal labels",()=>{
  for(const type of [{key:"vc_partner",shortLabel:"VC"},{key:"x",shortLabel:"SaaS (R&D)"}])for(const value of ["VC Partner","vcx","Ventures","R&D","SaaS","Business","CVC","投资人"]){
@@ -52,12 +55,22 @@ test("PostgreSQL record pagination: bounded leaves, exact counts, visibility, ac
   assert.equal(first.people.find(p=>p.attendeeId==="p02")?.contactId,null);
   const second=await read({cursor:first.nextCursor});const third=await read({cursor:second.nextCursor});assert.equal(third.people.length,3);assert.equal(third.nextCursor,null);
   const ids=[...first.people,...second.people,...third.people].map(p=>p.attendeeId);assert.equal(new Set(ids).size,23);
-  const unshared=[...first.people,...second.people,...third.people].filter(p=>!p.shared).map(p=>p.name);assert.deepEqual(unshared,[...unshared].sort((a,b)=>a.localeCompare(b,"ja")),"SQL keeps the existing Japanese roster order");
+  // AE-WEB2: おすすめ first, then 会いたい人 → 同席 → name order.
+  assert.equal(first.people[0]?.attendeeId,"p02");
+  const unshared=[...first.people,...second.people,...third.people].filter(p=>!p.shared&&!p.recommended).map(p=>p.name);assert.deepEqual(unshared,[...unshared].sort((a,b)=>a.localeCompare(b,"ja")),"SQL keeps the existing Japanese roster order");
   assert.ok(returnedBytes<25000);assert.ok(!JSON.stringify([first,second,third]).includes("PRIVATE"));
   const empty=await read({cursor:"100"});assert.equal(empty.people.length,0);assert.equal(empty.total,23);
   assert.equal((await read({shared:"1"})).total,1);assert.equal((await read({outside:"1"})).total,22);
   assert.equal((await read({q:"Renamed"})).total,1);assert.equal((await read({q:"Table C"})).total,1);
   assert.equal((await read({q:"' OR true --"})).total,0);
+  // AE-WEB2: public-profile industry, facet counts over attendees (me excluded) and the industry filter.
+  await pool.query(`update orbit_records set payload=payload||'{"publicProfile":{"industry":"SaaS"}}' where collection_name='profiles' and user_id in ('p03','p04')`);
+  await pool.query(`update orbit_records set payload=payload||'{"publicProfile":{"industry":"EC"}}' where collection_name='profiles' and user_id='p05'`);
+  await pool.query(`insert into orbit_records values('w','profiles','me','me-profile','active','{"displayName":"Me","publicProfile":{"industry":"SaaS"}}',now())`);
+  const facets=await read();assert.deepEqual(facets.industries,[{label:"SaaS",n:2},{label:"EC",n:1}]);
+  assert.equal(facets.people.find(p=>p.attendeeId==="p01")?.industry,null);
+  const saas=await read({industry:"SaaS"});assert.equal(saas.total,2);assert.ok(saas.people.every(p=>p.industry==="SaaS"));
+  assert.equal((await read({industry:"SaaS\nEC"})).total,3);
   const context=await read({context:"1"});assert.equal(context.context.length,23);assert.equal(context.tableCounts.find(t=>t.round===1&&t.table==="A")?.count,1);
  }finally{await pool.query("rollback");await pool.end();}
 });

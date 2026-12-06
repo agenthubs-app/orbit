@@ -4,7 +4,7 @@ import type { NsMsg } from "../../ns-text";
 
 /** 这一页画哪一块：申込前 / 参加確定（含審査中・キャンセル待ち）/ 当日 / 終了。 */
 export type NsEvDetailState = "open" | "going" | "today" | "ended";
-export type NsEvBadge = "open" | "going" | "pending" | "waitlisted" | "ended" | "live" | "closed" | "soon" | "cancelled" | "rejected";
+export type NsEvBadge = "open" | "going" | "pending" | "waitlisted" | "ended" | "live" | "closed" | "soon" | "cancelled" | "rejected" | "host";
 export type NsEvPerson = { id: string; a: string; name: string; sub: string; seed?: string | null; tag?: { k: string; l: NsMsg } | null; note?: string | null };
 /** 头卡数字条一格。 */
 export type NsEvKpi =
@@ -18,7 +18,9 @@ export type NsEvKpi =
   | { k: "wanted"; n: number; avs: NsEvPerson[] }
   | { k: "met"; n: number; avs: NsEvPerson[] }
   | { k: "meetings"; n: number }
-  | { k: "next"; done: number; total: number };
+  | { k: "next"; done: number; total: number }
+  /** 12-06 主催者が開いたとき（終了）：参加 / 受付 / 名刺交換（null = 没记录，写「—」）。 */
+  | { k: "hostCount"; l: "attend" | "checkin" | "exchanges"; n: number | null };
 export type NsEvTimelineItem = { at: string; label: string; flex: number; round?: boolean; em?: string | null; seat?: string | null };
 export type NsEvRel = { icon: string; main: string; bold?: string | null; basis?: string | null; warn?: boolean };
 
@@ -74,8 +76,26 @@ export interface NsEvDetailVM {
   /** 手机名单（设计稿手机 申込前 也画名单；真实数据 = people）。 */
   peopleM?: NsEvDetailVM["people"];
   cancel: { fee: number | null; wanted: number; sub: string };
+  /**
+   * 12-06 主催者が自分のイベントを開いたとき（电脑 #51 / 手机 #59 #60）：「あなたが主催」卡 + 結束后「あなたの参加」卡。
+   * 只在 overview.hosting = true 时有；数字来自 運営 overview（applied / checkedIn / reportSummary），没有的不编。
+   */
+  hosting?: NsEvHosting | null;
+}
+
+export interface NsEvHosting {
+  /** 終了：レポート 一行（受付率 % / 名刺交換 件；null = 没有聚合，不写那一段）。 */
+  report: { rate: number | null; exchanges: number | null } | null;
+  /** 参加者 一行：参加確定 / 受付（null = 没受付记录）/ 定員。 */
+  applied: number;
+  checkedIn: number | null;
+  cap: number | null;
+  /** 開催前：いま対応すること 第一条（同 運営 › 概要）；当日 = 受付。 */
+  todo: { kind: "profile_incomplete" | "review_pending"; n: number } | { kind: "checkin" } | null;
+  /** 終了：あなたの参加 卡。ふりかえり 一句（recs / same = 还不在人脈的人数；pick = 没推荐也没同桌）；会場の記録 = 本人被排了桌才有。 */
+  mine: null | { recap: { k: "recs" | "same"; n: number } | { k: "pick" } | { k: "plain" }; record: string | null };
 }
 
 /** 示例数据选画板：`?nsfx=`。 */
-export type NsEvDetailFixtureVariant = "default" | "few" | "going" | "menu" | "cancel" | "today" | "ended" | "loading" | "missing";
+export type NsEvDetailFixtureVariant = "default" | "few" | "going" | "menu" | "cancel" | "today" | "ended" | "loading" | "missing" | "host" | "hostEnded";
 export type NsEvDetailFixture = { vm: NsEvDetailVM | null; status: "ok" | "loading" | "missing"; overlay: "menu" | "cancel" | null };

@@ -10,7 +10,8 @@ import { relevanceRows, type RelevanceTone } from "../../../orbit-2026/events/Re
 import type { NsText } from "../../ns-text";
 import { nsGroupPublishAt } from "../register/register-live";
 import { DX } from "./detail-copy";
-import type { NsEvBadge, NsEvDetailState, NsEvDetailVM, NsEvKpi, NsEvPerson, NsEvTimelineItem } from "./detail-vm";
+import type { HostOverviewResponse } from "../../../../../../shared/contract/host-console";
+import type { NsEvBadge, NsEvDetailState, NsEvDetailVM, NsEvHosting, NsEvKpi, NsEvPerson, NsEvTimelineItem } from "./detail-vm";
 
 const TONE_ICON: Record<RelevanceTone, string> = { lav: "users", teal: "hand", blue: "target", warn: "wallet" };
 const CHECK: Record<EventPrepResponse["checklist"][number]["key"], NsText> = { cards: DX.clCards, intro: DX.clIntro, materials: DX.clMaterials, qr: DX.clQr, return: DX.clReturn };
@@ -154,5 +155,53 @@ export function buildEventDetailVM(data: EventOverviewResponse, prep: EventPrepR
     ended: state === "ended" && (status === "attended" || data.venueRecord) ? { attended: status === "attended" || Boolean(data.venueRecord?.checkedIn), date: (() => { const d = dateTail(data.startsAt, language, false); return d ? `${d.date}${d.tail}` : ""; })(), checkInNo: null, record: Boolean(data.venueRecord), recap: status === "attended", met: [] } : null,
     lockNote: false,
     cancel: { fee: data.priceYen || null, wanted: data.attendees.filter((a) => a.wanted).length, sub: [eventRange(data.startsAt, null, language), data.venue?.trim()].filter(Boolean).join(" · ") },
+  };
+}
+
+/** 「あなたの参加」の席：全ラウンド同じテーブル = 「Round 1 · 2 テーブル C」，否则逐轮列出。没有席 = null。 */
+export function hostRecordLine(rounds: readonly { round: number; table: string }[] | null | undefined, language: OrbitLanguage): string | null {
+  const list = [...(rounds ?? [])].filter((r) => r.table).sort((a, b) => a.round - b.round);
+  if (!list.length) return null;
+  const tables = [...new Set(list.map((r) => r.table))];
+  const nums = list.map((r) => r.round).join(" · ");
+  if (tables.length === 1) {
+    const t = tables[0];
+    return language === "zh" ? `第 ${nums} 轮 · ${t} 桌` : language === "en" ? `Round ${nums} · Table ${t}` : `Round ${nums} テーブル ${t}`;
+  }
+  return list.map((r) => (language === "zh" ? `第 ${r.round} 轮 ${r.table} 桌` : language === "en" ? `R${r.round} Table ${r.table}` : `R${r.round} テーブル ${r.table}`)).join(" · ");
+}
+
+/**
+ * 12-06 主催者が自分のイベントを開いたとき（电脑 #51 / 手机 #59 #60）：在参加者版视图数据上换掉
+ * 数字条 / 参加卡 / 主催介绍卡，加「あなたが主催」与（終了后）「あなたの参加」。
+ * 数字只用 運営 overview（applied / checkedIn / reportSummary，与 運営 › レポート 同源）；overview 还没到 = 只用活动自己的人数，其余写「—」/ 不写。
+ */
+export function withHosting(vm: NsEvDetailVM, overview: HostOverviewResponse | null, mine: NsEvHosting["mine"]): NsEvDetailVM {
+  const ended = vm.state === "ended";
+  const applied = overview?.applied ?? (vm.capacity?.kind === "attended" ? vm.capacity.n : vm.kpis.find((k): k is Extract<NsEvKpi, { k: "going" }> => k.k === "going")?.n ?? 0);
+  const checkedIn = overview ? overview.checkedIn : null;
+  const cap = overview?.capacity ?? (vm.capacity?.kind === "cap" ? vm.capacity.n : null);
+  const summary = overview?.reportSummary ?? null;
+  const first = overview?.todos.find((t) => t.count > 0) ?? null;
+  const hosting: NsEvHosting = {
+    report: ended ? { rate: summary?.checkInRate ?? null, exchanges: summary?.exchanges ?? null } : null,
+    applied, checkedIn, cap,
+    todo: ended ? null : vm.state === "today" ? { kind: "checkin" } : first ? { kind: first.kind, n: first.count } : null,
+    mine: ended ? mine : null,
+  };
+  const startKpi = vm.kpis.find((k) => k.k === "until" || k.k === "starts") ?? null;
+  const going: NsEvKpi | null = cap ? { k: "going", n: applied, cap } : null;
+  const kpis: NsEvKpi[] = ended
+    ? [{ k: "hostCount", l: "attend", n: applied }, { k: "hostCount", l: "checkin", n: checkedIn && checkedIn > 0 ? checkedIn : null }, { k: "hostCount", l: "exchanges", n: summary?.exchanges ?? null }]
+    : compact([startKpi, going]);
+  return {
+    ...vm,
+    badge: ended ? vm.badge : "host",
+    menu: false,
+    kpis, kpisM: kpis,
+    join: null, rel: [],
+    ended: null,
+    known: ended ? [] : vm.known,
+    hosting,
   };
 }

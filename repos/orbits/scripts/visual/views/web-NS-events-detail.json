@@ -1798,6 +1798,57 @@
      "wait": 300
     }
    ]
+  },
+  {
+   "id": "W-NS-EVD-H01L",
+   "app": "/app/events/fx-event?nsfx=hostEnded",
+   "design": "new-style/ja-web-desktop_2026-11-29/events-detail-new-style.html",
+   "board-index": 50,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "12-06 主催者が開いた（終了）· 电脑 #51 · 浅色",
+   "steps": [
+    {
+     "eval": "(() => { const s = document.createElement('style'); s.textContent = '[data-orbit-2026-host]:has([data-match-confirm]){display:none!important}'; document.head.appendChild(s); })()",
+     "wait": 300
+    }
+   ]
+  },
+  {
+   "id": "W-NS-EVD-HM01L",
+   "app": "/app/events/fx-event?nsfx=hostEnded",
+   "design": "new-style/ja-web-mobile_2026-11-30/events-detail-mobile.html",
+   "board-index": 124,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "12-06 主催者が開いた（終了）· 手机 #59 · 浅色",
+   "steps": [
+    {
+     "eval": "(() => { const s = document.createElement('style'); s.textContent = '[data-orbit-2026-host]:has([data-match-confirm]){display:none!important}'; document.head.appendChild(s); })()",
+     "wait": 300
+    }
+   ]
+  },
+  {
+   "id": "W-NS-EVD-HM02L",
+   "app": "/app/events/fx-event?nsfx=host",
+   "design": "new-style/ja-web-mobile_2026-11-30/events-detail-mobile.html",
+   "board-index": 126,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "12-06 主催者が開いた（開催前）· 手机 #60 · 浅色",
+   "steps": [
+    {
+     "eval": "(() => { const s = document.createElement('style'); s.textContent = '[data-orbit-2026-host]:has([data-match-confirm]){display:none!important}'; document.head.appendChild(s); })()",
+     "wait": 300
+    }
+   ]
   }
  ]
 }

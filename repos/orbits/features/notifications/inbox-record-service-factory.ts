@@ -25,6 +25,7 @@ import {isReadCostAdmin} from '../operations/read-cost/config';
 import {eventContactRequestSourceState} from './event-contact-request-inbox';
 import {readEventSecretarySourceState} from './secretary/source-access';
 import {isAgentInboxSourceKind,readAgentInboxSourceState} from './agent-inbox-source';
+import {POST_EVENT_ADD_SOURCE_KIND,readPostEventAddSourceState} from './post-event-add-inbox';
 
 /**
  * Typed notifications (reminder / suggestion / update) are the inbox. The rollout
@@ -54,6 +55,8 @@ export function createInboxRuntime(input:{client:TransactionalPostgresClient;wor
       return readEventSecretarySourceState(client,input.workspaceId,actorId,source,now());
     // R17：主催の定型お知らせ（审核结果 / 中止 / 变更 / 共同运营邀请）只写给本人，指向活动页，没有逐条授权的私有源。
     if(source.sourceKind==='event_host_notice')return 'available';
+    // AE-WEB2: 会后加人脉 — gone once the reader added anyone from this event after it fired, or left the event.
+    if(source.sourceKind===POST_EVENT_ADD_SOURCE_KIND)return readPostEventAddSourceState(client,input.workspaceId,actorId,source);
     // agent-design AG15: a scheduled task's result (its run) or a card waiting for a click, in the reader's own partition.
     if(isAgentInboxSourceKind(source.sourceKind))return readAgentInboxSourceState(client,input.workspaceId,actorId,source);
     if(source.objectId==='discovery') {
