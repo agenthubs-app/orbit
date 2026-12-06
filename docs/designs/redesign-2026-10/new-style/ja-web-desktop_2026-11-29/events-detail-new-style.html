@@ -13,6 +13,7 @@
 <link rel="stylesheet" href="../../kit/ns.css?v=106">
 <!-- 本区域新增组件只写在自己的扩展文件里（收口时并入 ns.css）：-->
 <link rel="stylesheet" href="../../kit/ns-ext-events.css?v=5as">
+<link rel="stylesheet" href="../../kit/ns-ext-il.css?v=1">
 <style>
   .doc { min-width: 1520px; }
   .toc { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; margin: 0 0 18px; }
@@ -871,6 +872,68 @@ B.push(['イベント詳細 · 終了（主催者が開いたとき）', '12-06 
    ['数字条（終了）', '参加 = 参加確定人数；受付 = checkedIn 人数；名刺交換 = 本场交换次数（同 運営 › レポート）', '没受付记录 = 写「—」'],
    ['あなたが主催 卡', 'レポート 一句 = 受付率 + 名刺交換；参加者 = 参加 / 受付 人数', '—'],
    ['あなたの参加 卡', 'ふりかえり：结束后对 hosts[] 一律显示；会場の記録：本人 registration + rounds 有记录才显示', '没报名 = 只有 ふりかえり 一行；推荐 / 同桌都没有 = 第二句写「参加者から選んで人脈に追加」']]]);
+
+/* ===== D1 · 秒开状态（2026-12-07 补画，只往 B 末尾追加）=====
+   规则 = docs/handoff/instant-load-2026-12/STATE-MATRIX.md §0；本页表 = parts/event-detail.md。
+   不再用通用骨架（#25）：版面（open / going / ended / 主催）由框架快照里的服务端身份决定，骨架 = 该版面的真框架 + 数据位（SK：.il-tx / .il-img）。
+   ⚑ 顺序：open / ended 的 アジェンダ 挪到主列列尾（会变行数）；紹介 = 折叠高度固定槽；知り合い / 会った人 = 3 行固定槽（A）；
+   准备清单（going 的「会う準備」脚）、あなたが主催（主催）= 可选块（F），原位超时 / 失败。 */
+const SK = (html, sels, imgs = '.ev2-cv, .ev3-mix, .ev3-tl, .ev4-seats') => { const t = document.createElement('template'); t.innerHTML = html;
+  t.content.querySelectorAll(imgs).forEach((e) => e.classList.add('il-img'));
+  t.content.querySelectorAll(sels).forEach((e) => e.classList.add('il-tx')); return t.innerHTML; };
+const SK_HERO = '.ev3-hm .tr h2, .ev2-host, .ev3-fx > div, .ev3-kpi .v';
+const SK_MD = '.ev2-md > *, .ev2-more';
+const SK_AG = '.ev2-ag > div > time, .ev2-ag > div > div, .ev2-ag > div > em, .card > .ch > span:not(.sp)';
+const D1_RETRY = '<span class="btn3 xs">再試行</span>';
+const D1_ST = (t, b = true) => `<div class="il-st">${t}${b ? D1_RETRY : ''}</div>`;
+const D1_STALE = `<span class="il-stale">更新できませんでした${D1_RETRY}</span>`;
+const D1_LONG = '株式会社グローバルイノベーションパートナーズ 事業開発本部 シニアマネージャー';
+const MD_H = 255, MD_HR = 255, KNOWN_H = 227, MET_H = 227, REL_H = 187, HOSTME_H = 235;
+/* 卡：紹介（折叠固定槽；短文案 = 顶对齐留白） */
+const D1_MD = (h = MD_H, short = false) => `<div class="card il-fixh" style="height:${h}px">${ch('紹介')}${short ? '<div class="ev2-md"><p>新年最初の交流会です。詳細は決まり次第お知らせします。</p></div>' : MD5}</div>`;
+const D1_AG = (rows = AG5, range = '18:30–21:30') => `<div class="card">${ch('アジェンダ', range ? `<span>${range}</span>` : '')}${rows.length ? agenda(rows) : '<p class="ev2-note">主催者はまだアジェンダを公開していません</p>'}</div>`;
+const D1_REG = `<div class="card">${ch('参加登録')}${seats(48, 60)}<div class="ev4-lg"><span>申込 <b class="num">48</b></span><span class="e">残り <b class="num">12</b></span></div>${kv('参加', '申し込むとすぐ確定')}<div class="ev2-acts"><span class="btnP">参加登録</span></div></div>`;
+const D1_REL = (rows = 2) => `<div class="card il-fixh" style="height:${REL_H}px">${ch('あなたに関係すること')}${rel('users', '会いたい人 · 投資家 <b>4</b>名 · 起業家 6名', '申込者のプロフィールより')}${rows > 1 ? rel('target', '目標の「資金調達」に近いテーマ', 'イベント説明より') : ''}</div>`;
+const KN = [['王', '王 磊', '華信キャピタル · 6/21 第4回で名刺交換'], ['佐', '佐藤 健', 'ブルーム証券 · 10/14 にメール'], ['グ', D1_LONG, '10/2 の勉強会で名刺交換'], ['伊', '伊藤 直子', '東都ベンチャーズ · 9/28 に面談'], ['高', '高橋 誠', 'M&A アドバイザー · 6/21 第4回']];
+/* A 类 3 行固定槽：n = 条数；total > 3 → 卡头「すべて N ›」 */
+const D1_KNOWN = (n = 2, total = n) => `<div class="card il-fixh${n === 0 ? ' il-col' : ''}" style="height:${KNOWN_H}px">${ch('知り合い', total > 3 ? see(`すべて ${total}`) : '')}${n === 0 ? D1_ST('人脈の人はまだ申し込んでいません', false) : KN.slice(0, Math.min(n, 3)).map(([a, nm, sub]) => pr(a, nm, sub)).join('')}</div>`;
+const MT = [['王', '王 磊', '華信キャピタル · アソシエイト · テーブル 2', IN5], ['高', '高橋 誠', 'M&A アドバイザー · テーブル 2', IN5], ['清', '清水 玲奈', '日新商事 · 新規事業 · テーブル 5', IN5], ['グ', D1_LONG, 'テーブル 5', ADD5], ['劉', '劉 洋', '深圳ハードウェア · テーブル 5', ADD5]];
+const D1_MET = (n = 3, total = n) => `<div class="card il-fixh${n === 0 ? ' il-col' : ''}" style="height:${MET_H}px">${ch('会った人', total > 3 ? see(`すべて ${total}`) : see('参加者を見る'))}${n === 0 ? D1_ST('同じテーブルの記録はありません', false) : MT.slice(0, Math.min(n, 3)).map(([a, nm, sub, x]) => pr(a, nm, sub, x)).join('')}</div>`;
+const D1_HOST = (past = [['6/21', '第4回 中日创业交流会', 41], ['5/24', '第3回 中日创业交流会', 36]], next = '') => `<div class="card">${ch('主催', see('主催者ページ'))}
+  ${pr('日', '日中创新创业协会', '開催 5回 · あなたの参加 2回', '<span class="btn3 xs">フォロー中</span>')}${next}
+  ${past.length ? `<div class="sect">過去のイベント</div>${past.map(([d, t, n]) => kv(d, t, `<small>${n}名</small>`)).join('')}` : ''}</div>`;
+/* going：あなたの参加（脚 = 会う準備，F）；prep = 'ok' | 'sk' | 'to' */
+const D1_ME = (prep = 'ok', right = '') => `<div class="card ev3-me">${EV3_HD('あなたの参加', '参加確定 · 会う準備はあと 2 つ', right)}
+  <div class="sect">当日の流れ</div>
+  <div class="ev3-tl">${PUB5}${EV3_FLOW.map(([t, l, w, x]) => `<div style="flex:${w}" class="${x === 'seat' ? 'r' : ''}"><i></i><time>${t}</time><b>${l}</b>${x === 'seat' ? `<em class="seat">${I('users')}席 · 公開後に表示</em>` : x ? `<em>${x}</em>` : ''}</div>`).join('')}<time class="end">21:30</time></div>
+  <p class="ev2-note">グループとおすすめは 12/6 17:30（開始 1 時間前）に公開 · 席とテーマは主催者が決めます</p>
+  <div class="ev2-acts ev3-ft">${prep === 'to' ? `<div class="ev3-prep il-st l" style="min-height:0">読み込みに時間がかかっています${D1_RETRY}</div>` : `<div class="ev3-prep${prep === 'sk' ? ' il-tx' : ''}"><span>会う準備</span><b class="num">2<small>/ 4</small></b><span class="ev3-pips"><i class="d"></i><i class="d"></i><i></i><i></i></span><span class="nx">次：「求めていること」を書く</span></div>`}<span class="sp"></span><span class="btnP">会う準備へ</span></div></div>`;
+const D1_HERO_END = (kpi) => HERO4({ cv: PX(19020778), m: '6', d: '21', t: '第4回 中日创业交流会', badge: '終了', past: 'past', fx: [['calendar', '6/21（土）18:30–21:30'], ['pin', '勝どきビュータワー 2F ラウンジ'], ['ticket', '¥3,000'], ['users', '参加 41名']], kpi });
+const D1_END_KPI = [KPI4('会った人', `<b class="num">3<small>人</small></b>${avs(['王', '高', '清'])}`), KPI4('面談', '<b class="num">0<small>件</small></b>'), KPI4('次の一手', `<b class="num">2<small>/ 3 確定</small></b>${dots(3, 2)}`)];
+const D1_HOST_KPI = [KPI4('参加', '<b class="num">41<small>人</small></b>'), KPI4('受付', '<b class="num">38<small>人</small></b>'), KPI4('名刺交換', '<b class="num">52<small>件</small></b>')];
+const D1_OPEN_HERO = HERO4({ badge: '申込受付中', fx: FX5, kpi: [KPI4('開催まで', '<b class="num">7<small>日</small></b>'), KPI4('申込締切', '<b class="num">12/4<small>（木）23:59</small></b>'), KPI4('グループ公開', '<b class="num">12/6<small>17:30</small></b>'), KNOWN4] });
+const D1_PART = `<div class="card">${ch('参加')}<div class="ev2-sts">${tag('offer', '参加した')}<span>6/21（土）· 受付番号 17</span></div><div class="ev2-acts"><span class="btnS">会場の記録</span><span class="btnP">ふりかえり</span></div></div>`;
+const D1_HOSTME = (mode = 'ok') => `<div class="card il-fixh${mode === 'ok' || mode === 'sk' ? '' : ' il-col'}" style="height:${HOSTME_H}px">${ch('あなたが主催')}${mode === 'to' ? D1_ST('読み込みに時間がかかっています') : mode === 'err' ? D1_ST('読み込めませんでした') : HROW4('chart', 'レポート', '受付率 93% · 名刺交換 52件', '開く') + HROW4('users', '参加者', '41名 · 受付 38名', '開く')}<div class="ev2-acts" style="margin-top:auto"><span class="btnP">運営ページを開く</span></div></div>`;
+const D1_MINE = (mode = 'ok') => `<div class="card">${ch('あなたの参加')}${mode === 'to' ? `<div class="il-slot" style="height:116px">${D1_ST('読み込みに時間がかかっています')}</div>` : HROW4('users', '今日のふりかえり', '会った人を人脈に追加 · おすすめ 5人がまだ', '開く') + HROW4('pin', '会場の記録', 'Round 1 · 2 テーブル C', '開く')}</div>`;
+/* 四种版面（⚑ 顺序已调） */
+const L_OPEN = (o = {}) => PAGE2(back('イベント') + (o.hero ?? D1_OPEN_HERO) + GRID(D1_MD(MD_H, o.short) + GATE4(o.gate ?? '参加登録すると、参加者の名前と一言が見られます') + D1_AG(o.ag ?? AG5, o.range), D1_REG + D1_REL(o.rel ?? 2) + D1_HOST(o.past)));
+const L_GOING = (o = {}) => PAGE2(back('イベント') + EV3_HERO + GRID(D1_ME(o.prep, o.stale ? D1_STALE : '') + EV3_PPL, D1_KNOWN(o.known ?? 2, o.knownTotal) + D1_MD(MD_HR) + D1_HOST()));
+const L_END = (o = {}) => PAGE2(back('イベント') + D1_HERO_END(D1_END_KPI) + GRID(D1_MD(MD_H, o.short) + D1_MET(o.met ?? 3, o.metTotal) + D1_AG(o.ag ?? AG4), D1_PART + D1_HOST([['5/24', '第3回 中日创业交流会', 36], ['4/25', '第2回 中日创业交流会', 33]], kv('次回', '<b>12/6（土）</b>Vol.5', '<small>申込受付中</small>'))));
+const L_HOST = (o = {}) => PAGE2(back('イベント') + D1_HERO_END(D1_HOST_KPI) + GRID(D1_MD(MD_H) + D1_AG(AG4), D1_HOSTME(o.hostme) + D1_MINE(o.mine)));
+const SK_COMMON = [SK_HERO, SK_MD, SK_AG].join(', ');
+B.push(['D1-V-1 · ③ 骨架 · open（未报名）', '秒开 D1。框架快照里的身份 = 未报名 → 第一帧就是「申込前」版面：返回 / 卡标题 / 「参加登録」主按钮 / 数字条标签是真的；数据位按真实盒子画骨架条（封面留盒、状态牌真）。⚑ アジェンダ 挪到主列列尾（会变行数）；紹介 = 折叠高度 255 固定槽；あなたに関係すること = 2 行固定槽 187（A）；主催 = 右列列尾', SK(L_OPEN(), [SK_COMMON, '.ev4-lg, .ev2-kv, .ev2-rel, .ev2-pr, .ev4-lg'].join(', '))]);
+B.push(['D1-V-2 · ③ 骨架 · going（已报名）', '身份 = 参加確定 → 「参加確定」版面：あなたの参加 卡框架真（区块头标签 / 当日の流れ 小标题 / 「会う準備へ」）；脚部「会う準備 2/4」= 可选块（F，另读 prep），骨架在原位；知り合い = 3 行固定槽 227（A）；紹介 = 折叠槽 255；主催 = 右列列尾', SK(L_GOING({ prep: 'sk' }), [SK_COMMON, '.ev3-hd b, .ev3-hd a, .ev2-note, .ev3-lg, .ev3-pc, .ev2-pr, .ev2-kv'].join(', '))]);
+B.push(['D1-V-3 · ③ 骨架 · ended（已结束 · 参加した）', '身份 = 参加した → 「終了」版面：数字条 3 格；⚑ 会った人（3 行固定槽 227，A）在 紹介 下、アジェンダ 挪到主列列尾；右栏 参加（会場の記録 / ふりかえり 按钮真）→ 主催（列尾，带「次回」）', SK(L_END(), [SK_COMMON, '.ev2-pr, .ev2-kv, .ev2-sts'].join(', '))]);
+B.push(['D1-V-4 · ③ 骨架 · 主催（主催者が開いたとき）', '身份 = hosts[] 含本人 → 主催版面（同 #51）：紹介 → アジェンダ（列尾）；右栏「あなたが主催」= 可选块（F，另读 host overview）固定槽 235，「運営ページを開く」真；あなたの参加 = 列尾（另读，1–2 行）', SK(L_HOST(), [SK_COMMON, '.ad .m > span, .ev2-pr, .ev2-kv'].join(', '))]);
+/* ① 对照：同一张卡 0 / 1 / 3 / 4+，卡宽 = 真实列宽（主列 920 / 右列 360） */
+const AG9 = [...AG5, ['21:30', '二次会（任意）', '会場近くの店'], ['22:30', '終了', '']];
+B.push(['D1-V-5 · ① 0 / 1 / 3 / 4+ · アジェンダ（主列列尾）· 知り合い（A 3 行槽）', '左：アジェンダ 0（一句，主催未公開）/ 1 / 3 / 9 行 —— 列尾按行数长短，下面没有别的块。右：知り合い 0（槽内一句）/ 1 / 3（恰好填满，不出すべて）/ 5（3 行 + 卡头「すべて 5 ›」，第 3 行长名单行截断）—— 槽高 227 不变', PAGE2(back('イベント') + GRID(D1_AG([], '') + D1_AG(AG5.slice(0, 1), '18:30–19:00') + D1_AG(AG5.slice(0, 3), '18:30–19:45') + D1_AG(AG9, '18:30–22:30'), D1_KNOWN(0) + D1_KNOWN(1) + D1_KNOWN(3) + D1_KNOWN(3, 5)))]);
+B.push(['D1-V-6 · ① 0 / 1 / 3 / 4+ · 会った人（ended，A 3 行槽）· 主催の過去', '左：会った人 0（槽内一句）/ 1（顶对齐留白）/ 3 / 5（3 行 + 「すべて 5 ›」）—— 槽高 227 不变。右：主催（列尾）過去のイベント 0（不画小标题）/ 1 / 2（最多 2 条，同原稿）', PAGE2(back('イベント') + GRID(D1_MET(0) + D1_MET(1) + D1_MET(3) + D1_MET(3, 5), D1_HOST([]) + D1_HOST([['6/21', '第4回 中日创业交流会', 41]]) + D1_HOST()))]);
+B.push(['D1-V-7 · ① 少 · open「情報が少ない」（申込 0 · アジェンダ未公開 · 関係 1 行）', '同原稿 #2 的数据换成本版面：紹介 短文案在折叠槽 255 里顶对齐留白（不收缩）；あなたに関係すること 1 行在 2 行槽里顶对齐；アジェンダ 在列尾只剩一句；参加者 = 0 申込', L_OPEN({ hero: HERO4({ cv: PX(31558042), m: '1', d: '24', t: '日中創業交流会 Vol.6 · 新年会', badge: '申込受付中', fx: [['calendar', '1/24（土）14:00–17:30'], ['pin', '新橋（会場は申込者に連絡）'], ['ticket', '参加費 未定 · 主催者が未入力'], ['users', '定員 60名']], kpi: [KPI4('開催まで', '<b class="num">56<small>日</small></b>'), KPI4('申込締切', '<b class="num">1/22<small>（木）23:59</small></b>'), KPI4('グループ公開', '<b class="num">1/24<small>13:00</small></b>'), KPI4('知り合い', '<b class="num">0<small>人</small></b>')] }), short: true, rel: 1, ag: [], range: '', gate: 'まだ申込はありません', past: [] })]);
+B.push(['D1-V-8 · 出错 + 超时 · going（有旧内容）', 'overview（关键）有旧内容 → 旧内容原位，あなたの参加 区块头右侧「更新できませんでした · 再試行」（不加行）；会う準備（F）1.5s 未到 → 脚部原位一句 + 再試行，脚高不变，「会う準備へ」按钮照常；之后到了原位换上', L_GOING({ prep: 'to', stale: true })]);
+const D1_VOID = (html, top = 0) => html.replace('class="card"', `class="card il-void" style="--il-top:${top}px"`);
+B.push(['D1-V-9 · 出错 · open（关键，无旧内容）', '没有旧内容时 overview 失败：版面照快照不变，头卡槽（与 ③ 同高）居中「読み込めませんでした」+ 再試行；其他卡留卡头、槽内空（同高），只说一次。403 / 404 走原稿 #26「見つかりません」', PAGE2(back('イベント') + `<div class="card ev3-hero il-void">${D1_OPEN_HERO.replace(/^<div class="card ev3-hero">/, '').replace(/<\/div>$/, '')}${D1_ST('読み込めませんでした')}</div>` + GRID(D1_VOID(D1_MD(MD_H).replace('class="card il-fixh"', 'class="card"'), 45) + D1_VOID(GATE4('参加登録すると、参加者の名前と一言が見られます')) + D1_VOID(D1_AG(), 45), D1_VOID(D1_REG, 45) + `<div class="card il-void" style="height:${REL_H}px;box-sizing:border-box">${ch('あなたに関係すること')}</div>` + D1_VOID(D1_HOST(), 45)))]);
+B.push(['D1-V-10 · 出错 + 超时 · 主催（可选块）', 'あなたが主催（host overview，F）读取失败 → 槽 235 内一句 + 再試行，「運営ページを開く」照常可点；あなたの参加（另读）1.5s 超时 → 槽内一句 + 再試行（列尾）', L_HOST({ hostme: 'err', mine: 'to' })]);
 
 const theme = () => document.querySelector('[data-ctl="theme2"] .on').dataset.v;
 const render = () => {

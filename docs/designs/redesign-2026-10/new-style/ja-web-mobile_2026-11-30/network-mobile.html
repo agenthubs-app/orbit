@@ -12,6 +12,7 @@
 <script src="../../kit/ns-check.js?v=36"></script>
 <link rel="stylesheet" href="../../kit/ns.css?v=106">
 <link rel="stylesheet" href="../../kit/ns-mobile.css?v=92">
+<link rel="stylesheet" href="../../kit/ns-ext-il.css?v=1">
 <style>
   .doc { min-width: 980px; }
   .toc { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; margin: 0 0 18px; }
@@ -92,6 +93,49 @@ const BOARDS = [
   /* 12-01 补画（只追加在末尾，画板 5） */
   ['人脈 · 0 人（新用户）', '入口：注册后第一次点底部「人脈」，或删光所有人之后（条件：名单读完为 0 人、没有搜索和筛选；有条件却 0 人 = 名单里「該当なし」）。产品现状：主卡 0 人 + 12 根空柱、搜索框、一张没有行的空名单卡。对标 iOS 通讯录 / Attio 手机版的空联系人页：一句「还没有人」+ 添加入口，没有可搜的就不放搜索。主卡（0 人 + 12 根空柱）不画（规则 6.x-30：没有可陪衬的主数字卡不用卡；0 人由名单卡那一句说清）；加人 4 个入口照常（这就是下一步，不再另放按钮）；分析进度一行照常（环 0、「あと 10 人で人脈分析が始まります」）；搜索 + 絞り込み 不画（没有可搜可筛的）；名单卡留在原位，只放一句「まだ誰もいません」（第一个人加进来后，行就出现在这里，版面不跳；同电脑版）', net0()],
 ];
+/* ===== D1 · 秒开状态（2026-12-07 补画）：只追加，往 BOARDS 末尾 push。规格 STATE-MATRIX §0；本页表 parts/network.md =====
+   名单 = 列尾（B）：骨架行（61 高 = 真实行高）铺到首屏底；滑到底 2 行 .mw-sk；新着 = .il-new 覆盖层。
+   主卡里的「関係の強さ」段（≥10 人）与「解锁进度卡」（<10 人）二选一，有无由框架快照（人数是否 ≥10）决定（E），不后插。 */
+{
+const Bn = (w, h = 12, ex = '') => `<span class="bone" style="width:${w};height:${h}px;${ex}"></span>`;
+const RT = `<span class="btn3 xs">再試行</span>`;
+const st = (t, retry = true) => `<div class="il-st">${t}${retry ? RT : ''}</div>`;
+const ADD = `<div class="mw-add raised c q4">${[['meishi', '名刺スキャン'], ['memo', '交流を記録'], ['qr', '交換用 QR'], ['stack', '招待コード']].map(([k, t]) => `<div><span class="ill s ${k}"><i></i></span><b>${t}</b></div>`).join('')}</div>`;
+const TOOL = `<div class="mw-tool"><span class="lsrch">${I('search')}<span>名前・会社・メモで検索</span></span><span class="ib3">${I('sliders')}</span></div>`;
+const LONGM = ['A', 'Alexandria Montgomery-Fitzgerald', '株式会社グローバルイノベーションパートナーズ 事業開発本部 シニアマネージャー', '情報不足', 'plain', '役職と「求めていること」が未入力', '名刺交換', '12/05'];
+/* 长名行：名字与会社 · 役职各自单行截断（同 row() 的样子，只是两段都能收缩） */
+const rowL = ([a, n, c, tag, k, memo, how, t]) => `<div class="mw-row" aria-label="${n} ${c}"><span class="avM m">${a}</span><div class="m" style="min-width:0"><b style="display:flex;align-items:baseline;gap:4px;min-width:0;min-height:21px"><span class="il-1l" style="flex:0 1 auto">${n}</span><span class="il-1l" style="flex:1 1 0;font-size:12px;font-weight:400;color:var(--ink-2)">${c}</span></b><div class="s"><span class="ptag ${k}">${tag}</span><span>${memo}</span></div></div><span class="r"><b>${t}</b><span>${how}</span></span></div>`;
+const SKR = `<div class="mw-sk" style="min-height:61px"><span class="bone c"></span><div><span class="bone"></span><span class="bone"></span></div><span class="bone"></span></div>`;
+const STK = `<div style="grid-column:1/-1;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)"><div class="mw-stk">${[['var(--acc)', 6], ['color-mix(in oklab,var(--acc) 62%,var(--card))', 22], ['var(--acc-2)', 68], ['var(--ink-4)', 4]].map(([c, w]) => `<i style="--c:${c};width:${w}%"></i>`).join('')}</div>
+      <div class="mw-leg">${[['var(--acc)', 'コア', 18], ['color-mix(in oklab,var(--acc) 62%,var(--card))', 'やりとり', 64], ['var(--acc-2)', '新しい', 192], ['var(--ink-4)', '休眠中', 12]].map(([c, l, n]) => `<div><span style="--c:${c}">${l}</span><b>${n}</b></div>`).join('')}</div></div>`;
+/* 「関係の強さ」段（F）：与真实段同高（分隔线 + 12 + 64 = 77）的槽；主数字位按 5 位 + 千分位预留 134 宽（§0.5），柱位不随数字宽度左右移 */
+const stkSlot = (inner) => `<div style="grid-column:1/-1;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)"><div class="il-slot" style="height:64px">${inner}</div></div>`;
+const STK_SK = stkSlot(`<div style="display:grid;gap:12px;padding-top:2px">${Bn('100%', 10, 'border-radius:5px')}<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px">${[0, 1, 2, 3].map(() => `<div style="display:grid;gap:6px">${Bn('70%')}${Bn('40%', 14)}</div>`).join('')}</div></div>`);
+/* 主卡：h = 'bone' | 'err' | { n, up, bars } ；many = 框架快照「≥10 人」；stk = 'bone' | 'ok' | 'timeout' */
+const hero = (h, many, stk) => `<div class="card mw-hero">
+    <span class="l">${I('users')}${many ? '全員' : 'いまの人脈'}</span>
+    <div class="v" style="min-width:134px">${h === 'bone' ? `<b>${Bn('72px', 36, 'display:inline-block;vertical-align:middle;border-radius:8px')}<small>人</small></b><span class="d" style="min-height:20px">${Bn('64px', 12)}</span>` : h === 'err' ? '<b>—<small>人</small></b><span class="d" style="min-height:20px"></span>' : `<b>${h.n}<small>人</small></b><span class="d" style="min-height:20px">${h.up ? `<span class="pill up sm"><em class="ar">↑</em> ${h.up}</span>今月` : ''}</span>`}</div>
+    ${h === 'bone' || h === 'err' ? `<div class="mw-bars">${Array(12).fill(0).map(() => `<i style="height:4%"></i>`).join('')}</div>` : bars(h.bars)}
+    <div class="mw-axis"><span>12月</span><span>毎月の追加</span><span>11月</span></div>
+    ${many ? (stk === 'bone' ? STK_SK : stk === 'timeout' ? stkSlot(st('読み込みに時間がかかっています')) : STK) : ''}
+  </div>`;
+const unlock = (k) => `<div class="card" style="display:flex;align-items:center;gap:10px;padding:10px 14px">${k === 'bone' ? `<span class="mw-ring" style="--p:0"></span><span style="flex:1">${Bn('70%')}</span>` : `<span class="mw-ring" style="--p:${k * 10}">${k}</span><span style="font-size:12px;color:var(--ink-2);flex:1">あと ${10 - k} 人で人脈分析が始まります</span>`}</div>`;
+const listM = (body, nw = 0) => `<div class="card mw-list il-anchor" style="padding-top:6px;padding-bottom:10px">${body}${nw ? `<span class="il-new">${I('plus')}新着 ${nw} 件</span>` : ''}</div>`;
+const top = (stale) => `<div class="mw-top"><h2>人脈</h2>${stale ? `<span class="il-stale">更新できませんでした${RT}</span>` : ''}</div>`;
+const pageM = ({ h, many, stk, unl, list, stale }) => SB + `<div class="mw-v">${SHELL}${top(stale)}${hero(h, many, stk)}${ADD}${many ? '' : unlock(unl)}${TOOL}${list}</div>` + TAB('users');
+const BARS1 = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 100], BARS3 = [0, 0, 0, 0, 0, 0, 0, 0, 0, 33, 33, 100], BARSM = [30, 42, 25, 38, 55, 40, 62, 48, 70, 58, 90, 100];
+const EMPTY = `<div class="il-slot" style="height:305px;justify-content:center"><div class="mw-empty"><span class="mw-ic">${I('users')}</span><b>まだ誰もいません</b></div></div>`;
+BOARDS.push(
+  ['D1-N-1 · ③ 骨架（框架快照：≥10 人）', '框架·真 = 壳层、页名、主卡标签「全員」与轴、加人 4 个入口、搜索 + 絞り込み；数据槽 = 主数字 / 涨跌 / 12 柱 / 関係の強さ 段（F，65 高槽）/ 名单。名单是列尾：骨架行 61 高铺到首屏底（844 − 名单 y 531 ≈ 5 行），不多画。<10 人版见 D1-N-8', pageM({ h: 'bone', many: true, stk: 'bone', list: listM(SKR.repeat(5)) })],
+  ['D1-N-2 · ① 0 人（不再换 em0 版面）', '改 12-01 画板 5：0 人时主卡、搜索 + 絞り込み、解锁进度卡位置都不变（主卡写 0 人、12 根空柱）；只在名单卡里出「まだ誰もいません」。第一个人加进来后行出现在同一位置', pageM({ h: { n: 0, up: 0, bars: Array(12).fill(0) }, many: false, unl: 0, list: listM(EMPTY.replace('height:305px', 'height:183px')) })],
+  ['D1-N-3 · ① 1 人', '框架快照 <10 人：主卡无関係の強さ段 + 解锁进度卡（あと 9 人）；名单 1 行（列尾，自身变矮，下方无元素）', pageM({ h: { n: 1, up: 1, bars: BARS1 }, many: false, unl: 1, list: listM(row(P[0])) })],
+  ['D1-N-4 · ① 3 人（长名单行截断）', '名字 + 会社 · 役职同一行，超出末尾「…」；第二行要点一句同样截断（完整文字进 aria-label）', pageM({ h: { n: 3, up: 3, bars: BARS3 }, many: false, unl: 3, list: listM(row(P[0]) + rowL(LONGM) + row(P[2])) })],
+  ['D1-N-5 · ① 4+（286 人 · 新着 · 滑到底加载）', '名单顶「新着 3 件」浮条 = 覆盖层（不占行，点了才插入并滚到顶）；滑到底自动加载下一批 = 2 行骨架（旧行全保留）；不放页码', pageM({ h: { n: 286, up: 24, bars: BARSM }, many: true, stk: 'ok', list: listM(rowL(LONGM) + P.slice(1).map(row).join('') + SK + SK, 3) })],
+  ['D1-N-6 · 出错（无旧内容）+ 超时', '关键区读不出：主数字「—」、柱位空；名单卡槽内「読み込めませんでした · 再試行」（槽高 = ③ 骨架 5 行 305）；関係の強さ 段（可选）1.5s 未到 = 槽内一句 + 再試行，槽高 65 不变', pageM({ h: 'err', many: true, stk: 'timeout', list: listM(`<div class="il-slot" style="height:305px">${st('読み込めませんでした')}</div>`) })],
+  ['D1-N-7 · 刷新失败（有旧内容）+ 页尾加载失败', '旧内容原位；页名行右端「更新できませんでした · 再試行」（不加行）；滑到底下一批失败 = 页尾一行「続きを読み込めませんでした · 再試行」，旧行全保留', pageM({ h: { n: 286, up: 24, bars: BARSM }, many: true, stk: 'ok', stale: true, list: listM(P.map(row).join('') + `<div class="il-st">続きを読み込めませんでした${RT}</div>`) })],
+  ['D1-N-8 · ③ 骨架（框架快照：<10 人）', '与 D1-N-1 同一套，只是框架快照说 <10 人：主卡不留関係の強さ段（主卡 145 高），解锁进度卡（68 高）预留在加人入口下面，环与一句画骨架；名单 y = 520', pageM({ h: 'bone', many: false, unl: 'bone', list: listM(SKR.repeat(5)) })],
+);
+}
 const render = () => {
   document.getElementById('boards').innerHTML = BOARDS.map(([t, n, h], i) => `<div class="brd" id="b${i + 1}"><div class="bh"><b>${i + 1} · ${t}</b><span>${n}</span></div><div class="mw-pair"><div class="m3 norail refined f1 mw" data-theme="light">${h}</div><div class="m3 norail refined f1 mw dkB dkB2" data-theme="dark">${h}</div></div></div>`).join('');
   document.getElementById('toc').innerHTML = BOARDS.map(([t], i) => `<a href="#b${i + 1}">${i + 1} ${t}</a>`).join('');

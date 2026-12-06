@@ -13,6 +13,7 @@
 <link rel="stylesheet" href="../../kit/ns.css?v=106">
 <link rel="stylesheet" href="../../kit/ns-mobile.css?v=92">
 <link rel="stylesheet" href="../../kit/ns-mobile-ext-mwc.css?v=3">
+<link rel="stylesheet" href="../../kit/ns-ext-il.css?v=1">
 <style>
   .doc { min-width: 980px; }
   .toc { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; margin: 0 0 18px; }
@@ -149,6 +150,56 @@ const BOARDS = [
   ['連絡先 · コピーした直後', '入口：人物ページ › 资料卡 › LINE 行右侧的复制图标。LINE / WeChat 只复制；Toast 浮在底部 1 秒后消失。画面已滚到页面下半', copied()],
   ['人物ページ · 読み込み中', '入口：同 1（打开时数据未到）。骨架与真实布局同形：头卡（两行 + 三格）→ 四个动作块先画出但半透明不可点 → 提醒卡 → 时间线', loading()],
 ];
+/* ===== D1 · 秒开状态（2026-12-07 补画）：只追加，往 BOARDS 末尾 push。规格 STATE-MATRIX §0；本页表 parts/contact.md =====
+   ⚑ 顺序调整（待用户过目）：时间线（B，条数无上限）挪到页面最后一块（列尾），资料卡 / 联系方式卡上移；
+   固定槽：头卡 139 · 动作块 76（框架·真）· 提醒槽（次の一手 / なぜ / 当てはまる？共用）238 · 资料卡 5 行 330 · 联系方式 4 行 216；时间线 = 列尾。 */
+{
+const Bn = (w, h = 12, ex = '') => `<span class="bone" style="width:${w};height:${h}px;${ex}"></span>`;
+const RT = `<span class="btn3 xs">再試行</span>`;
+const st = (t, retry = true) => `<div class="il-st">${t}${retry ? RT : ''}</div>`;
+const slot = (h, inner, ex = '') => `<div class="il-slot" style="height:${h}px;${ex}">${inner}</div>`;
+const LONGCO = '株式会社グローバルイノベーションパートナーズ 事業開発本部 シニアマネージャー';
+const navS = (stale) => stale ? NAV(false).replace('<span class="sp"></span>', `<span class="sp"></span><span class="il-stale">更新できませんでした${RT}</span>`) : NAV(false);
+/* 头卡（关键）：三格 = やりとり（关键）/ 共通の知人 / 関係の強さ（列表卡片 · 可选）；读不出的格写「—」，格子不删 */
+const hd = (h) => h === 'bone' ? `<div class="card mw-hd c" style="height:139px"><div class="id" style="display:grid;justify-items:center;gap:8px;width:100%">${Bn('46%', 22)}${Bn('64%', 14)}</div><div class="mw-nums">${['やりとり', '共通の知人', '関係の強さ'].map((l) => `<div><span>${l}</span><b>${Bn('40px', 18, 'display:inline-block;vertical-align:middle')}</b></div>`).join('')}</div></div>`
+  : h === 'err' ? `<div class="card mw-hd c" style="height:139px">${slot(111, st('読み込めませんでした'))}</div>`
+  : `<div class="card mw-hd c" style="height:139px"><div class="id" style="min-width:0;width:100%"><h2 class="il-1l" style="max-width:100%" title="${h.name}">${h.name}</h2><span class="il-1l" style="max-width:100%" title="${h.co}">${h.co}</span></div>${h.stats}</div>`;
+const statsD = (talk, mutual, rel) => `<div class="mw-nums"><div><span>やりとり</span><b>${talk}<small>回</small></b></div><div><span>共通の知人</span><b>${mutual}${mutual === '—' ? '' : '<small>人</small>'}</b></div><div><span>関係の強さ</span>${rel === '—' ? '<b>—</b>' : meter(rel)}</div></div>`;
+/* 动作块（框架·真）：メール / 電話 在 detail 回来前 = off；没有该方式时保持 off */
+const act = (mail, phone) => `<div class="mw-add raised c q4">${[['send', '連絡する', 1], ['mail', 'メール', mail], ['phone', '電話', phone], ['plus', '記録', 1]].map(([i, t, ok]) => `<div${ok ? '' : ' class="off"'}><span class="ai">${I(i)}</span><b>${t}</b></div>`).join('')}</div>`;
+/* 提醒槽 238：next / why / fit 共用一个槽；没有 = 槽内「まだありません」，槽保留到下次导航 */
+const ctxRow = (icon, title) => `<div class="ctx"><span class="th ic">${I(icon)}</span><div class="m"><b>${title}</b></div><span></span></div>`;
+const nudge = (n) => n === 'bone' ? `<div class="card mw-nudge" style="height:238px;align-content:start"><div class="ctx"><span class="bone th"></span><div class="mw-bones">${Bn('40%')}${Bn('64%')}</div><span></span></div><div class="mw-bones">${Bn('80%', 18)}${Bn('96%')}${Bn('88%')}${Bn('56%')}</div></div>`
+  : n === 'none' ? `<div class="card mw-nudge" style="height:238px;grid-template-rows:auto 1fr">${ctxRow('flag', '次の一手')}${slot(0, st('まだありません', false), 'height:auto')}</div>`
+  : n === 'timeout' ? `<div class="card mw-nudge" style="height:238px;grid-template-rows:auto 1fr">${ctxRow('flag', '次の一手')}${slot(0, st('読み込みに時間がかかっています'), 'height:auto')}</div>`
+  : n === 'blank' ? `<div class="card mw-nudge" style="height:238px"></div>`
+  : n === 'fit' ? `<div class="card mw-fit" style="height:238px;align-content:start"><span class="ic">${I('target')}</span><div class="m"><b>「VC・投資家」に当てはまりますか？</b><span>プラン「シリーズA 資金調達」· 会社と役職から</span></div><div class="mw-btns"><span class="btn3 xs">違う</span><span class="btn3 xs p">当てはまる</span></div></div>`
+  : NEXT.replace('<div class="card mw-nudge">', '<div class="card mw-nudge" style="height:238px;align-content:start">');
+/* 资料卡（关键 + つながり 行可选）：5 行槽 330，行顶对齐 */
+const info = (rows) => `<div class="card" style="height:330px;align-content:start">${rows === 'bone' ? [0, 1, 2, 3, 4].map(() => `<div class="mw-kv st i"><span class="bone c" style="width:28px;height:28px"></span><span class="l">${Bn('72px')}</span><span></span><div class="v">${Bn('70%')}</div></div>`).join('') : rows === 'err' ? '' : rows.map(([l, v, s]) => KV(l, v, s)).join('')}</div>`;
+/* 联系方式（关键 + 共有 可选）：4 行槽 216 */
+const ctc = (rows) => `<div class="card" style="height:216px;align-content:start">${rows === 'bone' ? [0, 1, 2, 3].map(() => `<div class="mw-li nr"><span class="bone c" style="width:28px;height:28px"></span><div class="m">${Bn('62%')}</div></div>`).join('') : rows === 'err' ? '' : !rows.length ? slot(192, st('まだありません', false)) : rows.map(([i, v]) => CTR(i, v)).join('')}</div>`;
+/* 时间线（关键 B，列尾）：0 = 一行；1 / 3 / 4+ = 自身变高（下方无元素） */
+const TLR = [['mail', 'メール：資料のお礼', 'ピッチ資料を送付。「DD は 10/20 までに」と返信あり。', '10/14'], ['msg', 'オンライン面談 · 30 分', 'シリーズA の進め方。製造業の PoC 実績を聞かれた。次は数字を持って再面談。', '9/28'], ['ticket', '第4回 中日创业交流会で名刺交換', '同じテーブル（3 番）。SaaS の投資テーマについて話した。', '6/21']];
+const TLM = [['phone', '電話 · 10 分', '面談の日程を調整。', '11/30'], ['mail', 'メール：面談の日程', '12/10 14:00 で確定。', '11/28'], ['msg', '面談 · 45 分', '製造業 PoC の数字を共有。次は DD 資料。', '11/20'], ['note', 'メモ', '投資委員会は月末。', '11/18'], ['mail', 'メール：追加資料', 'KPI シートを送付。', '11/02']];
+const tlM = (t) => t === 'bone' ? `<div class="card"><div class="mw-tl">${[0, 1, 2].map(() => `<div><span class="bone c ic"></span><div class="mw-bones">${Bn('58%')}${Bn('86%')}</div></div>`).join('')}</div></div>`
+  : t === 'err' ? '' : !t.length ? `<div class="card"><div class="mw-empty inl"><span>まだやりとりの記録はありません</span></div></div>`
+  : `<div class="card"><div class="mw-tl">${t.map(([i, b, s, d]) => `<div><span class="ic">${I(i)}</span><div class="m"><b>${b}</b>${s ? `<span>${s}</span>` : ''}</div><time>${d}</time></div>`).join('')}</div></div>`;
+const pgM = (o) => SB + `<div class="mw-v">${navS(o.stale)}${o.deny ? `<div class="card mw-hd c" style="height:139px">${slot(111, st('表示できません', false))}</div>` : `${hd(o.hd)}${act(o.mail, o.phone)}${nudge(o.nudge)}${info(o.info)}${ctc(o.ctc)}${tlM(o.tl)}`}</div>`;
+const TAKI = [['力になれること', 'シード〜シリーズA の資金調達、SaaS の事業計画レビュー', '本人'], ['求めていること', '製造業 × SaaS のスタートアップ', '本人'], ['会社 · 役職', '青葉ベンチャーズ · パートナー', '名刺'], ['業界', '投資・金融', '本人'], ['つながり', '招待コード K7Q-29M · 2026/6/21<small>共通の知人：松井 遥、伊藤 直子</small>', '']];
+const TAKC = [['mail', 'm.takahashi@aoba-vc.jp'], ['phone', '090-xxxx-2841'], ['lineapp', 'misaki_aoba'], ['wechat', 'misaki_tk']];
+const TAKH = { name: '高橋 美咲', co: '青葉ベンチャーズ · パートナー（VC）', stats: statsD(3, 2, 2) };
+BOARDS.push(
+  ['D1-P-1 · ③ 骨架', '⚑ 顺序调整：时间线挪到最后（列尾）。返回 / ⋯ / 动作块 4 格 = 框架·真（メール / 電話 未知时 off）；头卡 139（名字 / 会社 · 役職 / 三格数）、提醒槽 238、资料卡 5 行 330、联系方式 4 行 216 = 固定槽；时间线骨架 3 行（列尾）。改现行画板 7：其头卡骨架 122 ≠ 真实 139', pgM({ hd: 'bone', mail: 0, phone: 0, nudge: 'bone', info: 'bone', ctc: 'bone', tl: 'bone' })],
+  ['D1-P-2 · ① やりとり 0（名刺だけ · 鈴木 大輔）', '提醒槽：没有次の一手、也没有理由 = 槽内「まだありません」（槽高 238 不变，保留到下次导航）；资料卡 4 行顶对齐（5 行槽）；联系方式 2 行（4 行槽）；时间线 = 列尾一行「まだやりとりの記録はありません」', pgM({ hd: { name: '鈴木 大輔', co: '北辰製作所', stats: statsD(0, 0, 1) }, mail: 1, phone: 1, nudge: 'none', info: [['会社', '北辰製作所', '名刺'], ['役職', '未入力'], ['求めていること', '未入力'], ['つながり', '名刺交換 · 2026/9/12', '']], ctc: [['mail', 'd.suzuki@hokushin-mfg.co.jp'], ['phone', '03-xxxx-5120']], tl: [] })],
+  ['D1-P-3 · ① やりとり 1 + プランの確認待ち（小林 誠）', '确认条占提醒槽（同一个 238 槽，卡内顶对齐；点「当てはまる」后换成该人的次の一手）；电话没有 = 动作块「電話」off；时间线 1 条', pgM({ hd: { name: '小林 誠', co: 'K2 パートナーズ', stats: statsD(1, 0, 1) }, mail: 1, phone: 0, nudge: 'fit', info: [['会社', 'K2 パートナーズ', '名刺'], ['求めていること', '未入力'], ['つながり', '名刺交換 · 2026/6/21', '']], ctc: [['mail', 'm.kobayashi@k2-partners.jp']], tl: [['ticket', '第4回 中日创业交流会で名刺交換', '投資先の探し方について少し話した。', '6/21']] })],
+  ['D1-P-4 · ① やりとり 3 + 长名', '头卡名字 / 会社 · 役職单行截断（完整文字进 aria-label）；资料卡 5 行恰好填满；时间线 3 条', pgM({ hd: { name: 'Alexandria Montgomery-Fitzgerald', co: LONGCO, stats: statsD(3, 2, 2) }, mail: 1, phone: 1, nudge: 'next', info: [TAKI[0], TAKI[1], ['会社 · 役職', LONGCO, '名刺'], TAKI[3], TAKI[4]], ctc: TAKC, tl: TLR })],
+  ['D1-P-5 · ① やりとり 4+（8 件）', '时间线是列尾：全部列出，自身变高（产品不分页；下方无元素，CLS 不计）；上方各槽高度不变', pgM({ hd: { ...TAKH, stats: statsD(8, 2, 2) }, mail: 1, phone: 1, nudge: 'next', info: TAKI, ctc: TAKC, tl: [...TLM, ...TLR] })],
+  ['D1-P-6 · 出错（无旧内容）', '关键区只在头卡槽内说一次「読み込めませんでした · 再試行」；动作块保持 off；提醒槽 / 资料卡 / 联系方式保留槽高、不重复报错；可选块依赖 detail，失败时不发请求', pgM({ hd: 'err', mail: 0, phone: 0, nudge: 'blank', info: 'err', ctc: 'err', tl: 'err' })],
+  ['D1-P-7 · 刷新失败（有旧内容）+ 可选块超时', '旧内容原位；返回行右侧「更新できませんでした · 再試行」（不加行）；提醒槽（理由来自可选块）1.5s 未到 = 槽内一句 + 再試行；関係の強さ（列表卡片 · 可选）读不出 =「—」，格子不删', pgM({ stale: true, hd: { ...TAKH, stats: statsD(3, 2, '—') }, mail: 1, phone: 1, nudge: 'timeout', info: TAKI.slice(0, 4), ctc: TAKC.slice(0, 2), tl: TLR })],
+  ['D1-P-8 · 403 / 404', '主区「表示できません」，不给再試行，立即撤掉旧数据；返回 ‹ 人脈 照常', pgM({ deny: true })],
+);
+}
 const render = () => {
   document.getElementById('boards').innerHTML = BOARDS.map(([t, n, h], i) => `<div class="brd" id="b${i + 1}"><div class="bh"><b>${i + 1} · ${t}</b><span>${n}</span></div><div class="mw-pair"><div class="m3 norail refined f1 mw" data-theme="light">${h}</div><div class="m3 norail refined f1 mw dkB dkB2" data-theme="dark">${h}</div></div></div>`).join('');
   document.getElementById('toc').innerHTML = BOARDS.map(([t], i) => `<a href="#b${i + 1}">${i + 1} ${t}</a>`).join('');

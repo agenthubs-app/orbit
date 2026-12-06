@@ -13,6 +13,7 @@
 <link rel="stylesheet" href="../../kit/ns.css?v=106">
 <link rel="stylesheet" href="../../kit/ns-mobile.css?v=92">
 <link rel="stylesheet" href="../../kit/ns-mobile-ext-mwe.css?v=3">
+<link rel="stylesheet" href="../../kit/ns-ext-il.css?v=1">
 <style>
   .doc { min-width: 980px; }
   .toc { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; margin: 0 0 18px; }
@@ -97,6 +98,59 @@ const BOARDS = [
   ['イベント · 絞り込み（底部面板）', '入口：搜索框右侧「絞り込み」图标按钮（按下态）。电脑版页签行右侧的「これから · 開催済み」「場所：すべて」「テーマ」三个控件，在手机上合成一个底部面板：時期 / 場所 / テーマ / 形式 四组 chip（32 高，文案照产品 eventsJourney），底部「クリア」+「5件を表示」（实时件数）等宽撑满、推荐在右；有条件时图标按钮带数字（テーマ 2 个 → 2）', sheetPage()],
   ['イベント · 新用户（参加 0）', '入口：注册 + 引导后第一次点底部「イベント」。没有报名的活动 → 不出现「参加予定」区，页面直接从搜索开始；活动卡照常；フォロー中の主催 = 一句说明 + 两行淡色示例', page(true)],
 ];
+/* ===== D1 · 秒开状态（2026-12-07 补画，只往 BOARDS 末尾追加）=====
+   规则 = docs/handoff/instant-load-2026-12/STATE-MATRIX.md §0；本页表 = parts/events.md。
+   骨架 = 真页面 + .il-tx / .il-img（数据位保留真实盒子）。「参加予定」区（E）有无由框架快照定，预留 区标题 + 一张活动卡；
+   活动列表夹在页面中间（下面还有 URL で評価 / フォロー中）→ 列表槽最小高 = 一张活动卡 274，0 件 / 出错都在这个高度里；1 张以上向下长（只推首屏外的块）。 */
+{
+const LONG_EV = '株式会社グローバルイノベーションパートナーズ主催 日中クロスボーダー投資・事業開発カンファレンス 2027';
+const LONG_HOST = '株式会社グローバルイノベーションパートナーズ 事業開発本部';
+const CARD_H = 274;
+const retry = '<span class="btn3 xs">再試行</span>';
+const st = (t, b = true) => `<div class="il-st">${t}${b ? retry : ''}</div>`;
+const stale = `<span class="il-stale">更新できませんでした${retry}</span>`;
+const mcard = ([img, m, d, t, w, sc, stt, fx, n, host], sk = false) => `<div class="card mw-cover il-fit"><div class="cv${sk ? ' il-img' : ''}" style="background-image:url('${PX(img)}')"><span class="dtc"><small>${m}月</small><b>${d}</b></span>${stt && !sk ? `<span class="st">${stt}</span>` : ''}</div>
+  <div class="bd${sk ? ' il-tx' : ''}"><b class="il-1l" title="${t}">${t}</b><p class="mw-p s">${w}</p>
+    <p class="mw-p s">${fx.map(([i, l, v]) => `${l} <b>${v}</b> 人`).join(' · ')}</p>
+    <div class="mw-line"><span style="flex:none">参加 ${n} 名</span><span class="sp"></span><span class="il-1l" style="min-width:0" title="${host}">${host}</span></div></div></div>`;
+const MORE_UP = [[31558042, '1', '24', '日中創業交流会 Vol.6 · 新年会', '1/24（土）14:00 · 新橋', '', '', [['users', 'あなたの業界の人', 3]], 0, '日中创新创业协会'], [29241211, '2', '7', 'クロスボーダー M&A 勉強会', '2/7（土）10:00 · オンライン', '', '', [['target', '投資家', 5], ['users', 'あなたの業界の人', 2]], 24, 'M&A Lab']];
+/* 参加予定区（E）：mode = 'ok' | 'sk' | 'stale' | 'none'（快照说有、读回 0）| false（快照说没有 → 不画） */
+const going = (mode = 'ok') => mode === false ? '' : `<div class="mw-sec"><b>参加予定</b>${mode === 'sk' ? '<span class="il-tx">99件</span>' : mode === 'none' ? '<span>0件</span>' : '<span>1件</span>'}<span class="sp"></span>${mode === 'stale' ? stale : `<a>参加イベント${I('right')}</a>`}</div>${mode === 'none' ? `<div class="card il-fixh il-col" style="height:${CARD_H}px">${st('参加予定のイベントはありません', false)}</div>` : mcard(UP[0], mode === 'sk')}`;
+const PERIOD = `<div class="mw-tabs"><span class="seg3"><span class="on">これから</span><span>開催済み</span><span>すべて</span></span></div>`;
+const ASSESS = `<div class="card"><div class="ch"><b>URL で評価</b><span class="sp"></span></div>
+    <div class="mw-stack"><div class="mw-inb"><span class="inp">${I('link')}<span>Peatix・connpass の URL を貼る</span></span><span class="btnP">評価</span></div>
+    <div class="mw-note"><span>日時・参加費・テーマを読み取り、あなたの予定と目標に照らします。</span></div></div></div>`;
+const FOL = [['日', '日中创新创业协会', '次回 12/6 · 申込受付中'], ['C', 'CFO Night 実行委員会', '次回 12/11 · 申込受付中'], ['G', LONG_HOST, '次回 1/20 · 申込受付中'], ['S', 'SaaS Summit', '次回は未定']];
+const frow = ([a, n, sub], sk = false) => `<div class="mw-row${sk ? ' il-tx' : ''}"><span class="avM m">${a}</span><div class="m"><b class="il-1l" title="${n}">${n}</b><div class="s"><span>${sub}</span></div></div><span class="r">${I('right')}</span></div>`;
+/* フォロー中の主催（列尾）：rows = 'sk' | 'to' | 0 | n；total > 3 → 卡头「すべて N ›」只出 3 行 */
+const FOLLOW = (rows, total = rows) => `<div class="card mw-list"><div class="ch"><b>フォロー中の主催</b><span class="sp"></span>${rows === 'sk' ? '<span class="il-more-bone"></span>' : total > 3 ? `<a>すべて ${total}${I('right')}</a>` : rows > 0 ? `<a>すべて見る${I('right')}</a>` : ''}</div>
+  ${rows === 'sk' ? FOL.slice(0, 2).map((r) => frow(r, true)).join('')
+    : rows === 'to' ? `<div class="il-slot" style="height:120px">${st('読み込みに時間がかかっています')}</div>`
+    : rows === 0 ? `<div class="mw-note"><span>主催をフォローすると、次回の告知がここに出ます</span></div><div class="mw-smp">${[['日', '主催の名前', '次回 · 申込受付中'], ['C', '主催の名前', '次回は未定']].map(([a, n, s2]) => `<div class="mw-row"><span class="avM m">${a}</span><div class="m"><b>${n}</b><div class="s"><span>${s2}</span></div></div><span class="r">${I('right')}</span></div>`).join('')}</div>`
+    : (rows === 1 ? [FOL[2]] : FOL.slice(0, Math.min(rows, 3))).map((r) => frow(r)).join('')}</div>`;
+const EMPTY = `<div class="card mw-list il-fixh" style="height:${CARD_H}px"><div class="mw-empty"><span class="mw-ic">${I('search')}</span><b>該当するイベントはありません</b><span>条件を広げると、もっと見つかります</span></div>
+  ${[['calendar', '期間を「来月まで」に', '+9件', '変更'], ['pin', '場所に「東京」を追加', '+2件', '追加']].map(([i, t, n, b]) => `<div class="mw-row"><span class="mw-ic">${I(i)}</span><div class="m"><b>${t}</b><div class="s"><span>${n}</span></div></div><span class="r"><span class="btn3 xs">${b}</span></span></div>`).join('')}</div>`;
+const LIST_ERR = `<div class="card il-fixh il-col" style="height:${CARD_H}px">${st('読み込めませんでした')}</div>`;
+const pageD1 = (g, list, fol) => SB + `<div class="mw-v">
+  ${SHELL}
+  <div class="mw-top"><h2>イベント</h2></div>
+  ${going(g)}
+  ${TOOL(0)}
+  ${PERIOD}
+  ${list}
+  ${ASSESS}
+  ${FOLLOW(...[].concat(fol))}
+</div>` + TAB('calendar');
+const longCard = [19020778, '12', '11', LONG_EV, '12/11（木）19:00 · 丸の内', '', '', [['target', '投資家', 9], ['users', 'あなたの業界の人', 6]], 62, LONG_HOST];
+BOARDS.push(
+  ['D1-E-1 · ③ 骨架（框架快照 = 有参加予定）', '秒开 D1。框架真：壳层 / 页名 / 区标题「参加予定」/ 搜索 + 絞り込み / 时期页签 / URL で評価。数据槽：参加予定 区 = 区标题 + 一张活动卡（E，快照说有才预留）；活动列表 = 一张卡骨架（首屏到这里为止，下面不多画行）；フォロー中 = 2 行骨架（列尾）', pageD1('sk', mcard(UP[1], true), 'sk')],
+  ['D1-E-2 · ① 0（新用户 · 条件 0 件）', '快照说没有参加予定 → 不预留，页面从搜索开始（同原稿 #3，不另换布局）；0 件空态在列表槽 274 里（一句 + 两条放宽，卡高 = 一张活动卡）；フォロー中 0 = 一句 + 淡色示例', pageD1(false, EMPTY, 0)],
+  ['D1-E-3 · ① 1 · 长名单行截断', '参加予定 1 场 + 列表 1 张（向下长，只推首屏外的块）；活动名 / 主催名单行截断（完整名进 title）；3 张 = 原稿 #1；フォロー中 1 行', pageD1('ok', mcard(longCard), 1)],
+  ['D1-E-4 · ① 4+ · 滑到底', '列表 4 张（discover 一次返回，无分页，滑到底）；フォロー中 4+ = 3 行 + 卡头「すべて 5 ›」', pageD1('ok', [UP[1], UP[2], ...MORE_UP].map((c) => mcard(c)).join(''), [3, 5])],
+  ['D1-E-5 · 出错 + 超时', '参加予定 有旧内容 → 区标题右侧「更新できませんでした · 再試行」，卡不动；活动列表（关键，无旧内容）= 槽 274 内一句 + 再試行；フォロー中（可选）1.5s 超时 = 槽内一句 + 再試行，槽高 = ③ 两行', pageD1('stale', LIST_ERR, 'to')],
+  ['D1-E-6 · 特有 · 快照说有参加予定、读回 0', '参加予定 区（E）保留到下次导航：区标题「0件」+ 卡槽 274 内一句，不收起、不把下面推上来', pageD1('none', UP.slice(1).map((c) => mcard(c)).join(''), 2)],
+);
+}
 const render = () => {
   document.getElementById('boards').innerHTML = BOARDS.map(([t, n, h], i) => `<div class="brd" id="b${i + 1}"><div class="bh"><b>${i + 1} · ${t}</b><span>${n}</span></div><div class="mw-pair"><div class="m3 norail refined f1 mw" data-theme="light">${h}</div><div class="m3 norail refined f1 mw dkB dkB2" data-theme="dark">${h}</div></div></div>`).join('');
   document.getElementById('toc').innerHTML = BOARDS.map(([t], i) => `<a href="#b${i + 1}">${i + 1} ${t}</a>`).join('');

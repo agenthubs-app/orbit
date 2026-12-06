@@ -13,6 +13,7 @@
 <link rel="stylesheet" href="../../kit/ns.css?v=106">
 <link rel="stylesheet" href="../../kit/ns-mobile.css?v=92">
 <link rel="stylesheet" href="../../kit/ns-mobile-ext-mwi.css?v=3">
+<link rel="stylesheet" href="../../kit/ns-ext-il.css?v=1">
 <style>
   .doc { min-width: 980px; }
   .toc { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; margin: 0 0 18px; }
@@ -426,6 +427,85 @@ NEW.forEach(([t, n, kind, a, demo], j) => {
   const i = base + j + 1, h = kind === 'fresh' ? fresh(...a) : kind === 'chat' ? chat() : drawer();
   const lang = kind === 'fresh' ? a[0] : 'ja';
   boards.insertAdjacentHTML('beforeend', `<div class="brd${demo ? ' mwdemo' : ''}" id="b${i}" data-lang="${lang}"><div class="bh"><b>${i} · ${t}</b><span>${n}</span></div><div class="mw-pair"><div class="m3 norail refined f1 mw" data-theme="light">${h}</div><div class="m3 norail refined f1 mw dkB dkB2" data-theme="dark">${h}</div></div></div>`);
+  toc.insertAdjacentHTML('beforeend', `<a href="#b${i}">${i} ${t}</a>`);
+});
+}
+</script>
+<!-- ===== D1 · 秒开状态（2026-12-07 补画，受信箱 画板 27–35，只追加在末尾；规则 = STATE-MATRIX §0，本页表 = parts/inbox.md）===== -->
+<script>
+{
+const I = (n) => ic(n);
+const SB = `<div class="mw-sb"><span>9:41</span><i></i></div>`;
+const TAB = `<nav class="mw-tab">${[['home', 'ホーム'], ['users', '人脈'], ['sparkle', 'iOrbit'], ['calendar', 'イベント'], ['task', 'タスク']].map(([i, l]) => `<a>${I(i)}${l}</a>`).join('')}</nav>`;
+const SHELL = `<div class="mw-shell"><span class="lg">O</span><span class="sp"></span><span class="ib3">${I('search')}</span><span class="ib3 on">${I('inbox')}</span><span class="avM xs self">佐</span></div>`;
+const bn = (w, h = 12) => `<span class="bone" style="display:inline-block;vertical-align:middle;width:${typeof w === 'number' ? w + 'px' : w};height:${h}px"></span>`;
+const retry = `<span class="btn3 xs">再試行</span>`;
+const LONG = '株式会社グローバルイノベーションパートナーズ 事業開発本部 シニアマネージャー';
+/* 名单卡（列尾）骨架行：铺到首屏底（844 − 名单 y），行高 = 真行 60 */
+const sk = (n) => Array.from({ length: n }, () => `<div class="mw-sk" style="min-height:60px"><span class="bone c"></span><div><span class="bone"></span><span class="bone"></span></div><span class="bone"></span></div>`).join('');
+const thread = ([a, n, last, t, unread]) => `<div class="mw-row"><span class="avM m">${a}</span><div class="m"><b title="${n}">${n}</b><div class="s"><span title="${last}">${last}</span></div></div><span class="r">${unread ? `<b>${t}</b><span class="ub">${unread}</span>` : `<span>${t}</span>`}</span></div>`;
+const N = (ico, title, sub, kind, kc, t, unread) => `<div class="mw-row"><span class="mw-ic">${I(ico)}</span><div class="m"><b title="${title}">${title}</b><div class="s"><span class="ptag ${kc}">${kind}</span><span title="${sub}">${sub}</span></div></div><span class="r"><span>${t}</span>${unread ? '<i class="ud"></i>' : ''}</span></div>`;
+const THREADS = [
+  ['高', '高橋 美咲', 'DD 資料は 10/20 までにいただけると助かります', '10:42', 2],
+  ['伊', '伊藤 直子', 'ありがとうございました！販路の件、資料を送ります', '昨日', 0],
+  ['松', '松井 遥', '伊藤さんのご紹介、ぜひお願いします', '11/26', 0],
+  ['王', '王 浩然', '日程の候補を送りました', '11/24', 0],
+  ['鈴', '鈴木 大輔', '名刺交換ありがとうございました', '11/20', 0],
+  ['山', '山本 彩', 'DD 資料の件、改めてご連絡します', '11/05', 0],
+  ['中', '中村 健', '第4回 交流会でお話しした件です', '10/28', 0],
+];
+const LONGT = ['A', 'Alexandria Montgomery-Fitzgerald', LONG + 'としてご挨拶させていただきます', '10:51', 1];
+const NOTIFS = [
+  ['clock', '高橋 美咲さんとの面談まで 30 分', 'オンライン · 14:00 から', 'リマインダー', 'todo', '13:30', 1],
+  ['sparkle', '伊藤 直子さんにお礼を送りませんか', '3 日前の面談 · 下書きあり', '提案', 'goal', '09:12', 1],
+  ['refresh', '名刺の取り込みが終わりました', '3 枚 · 新しい人 2', '更新', 'plain', '08:40', 1],
+  ['ticket', 'CFO Night の申込は 12/5 まで', '早割あと 2 日', 'リマインダー', 'todo', '18:00', 0],
+  ['refresh', '第4回 交流会の参加者リストが公開されました', '48 名 · 合う人 6', '更新', 'plain', '12:05', 0],
+  ['sparkle', '松井 遥さんに伊藤さんを紹介できそうです', '共通の関心：製造業の販路', '提案', 'goal', '11/26', 0],
+  ['clock', '山本 彩さんに資料を再送する期限です', '約束 · DD 資料', 'リマインダー', 'todo', '11/25', 0],
+];
+const NLONG = ['sparkle', 'Alexandria Montgomery-Fitzgerald さんに高橋 美咲さんを紹介できそうです', LONG + ' · 共通の関心：製造業の販路', '提案', 'goal', '09:40', 1];
+/* 页头摘要：u = 未読（null = 骨架；'—' = 读不出）；week = 今週（false = 不写） */
+const sub = (u, week) => `<div class="mw-sub">${u === 0 ? '未読はありません' : `未読 <b>${u === null ? bn(16, 14) : u}</b> 件${week === false ? '' : ` · 今週 ${week === null ? bn(16, 12) : week} 件`}`}</div>`;
+const tabs = (notif, mc, nc) => `<div class="mw-tabs"><span class="seg3"><span class="${notif ? '' : 'on'}">メッセージ <i>${mc === null ? bn(8, 10) : mc}</i></span><span class="${notif ? 'on' : ''}">通知 <i>${nc === null ? bn(8, 10) : nc}</i></span></span></div>`;
+const tool = (notif, extra = '') => notif
+  ? `<div class="mw-tool"><span class="btn3">種類：すべて${I('down')}</span><span class="sp"></span>${extra}<span class="btn3">${I('check')}すべて既読</span></div>`
+  : `<div class="mw-tool"><span class="lsrch">${I('search')}<span>スレッドを検索</span></span>${extra}</div>`;
+const decSec = (n, extra = '') => `<div class="mw-sec"><b>確認待ち</b><span>${n === null ? bn(24, 12) : n + ' 件'}</span>${extra}</div>`;
+const decBone = `<div class="card mw-nudge" style="height:144px;box-sizing:border-box"><h4>${bn('80%', 18)}</h4><p class="mw-p s">${bn('60%')}</p><div class="ft"><span class="sp"></span><span class="btn3 xs">${bn(40)}</span><span class="btn3 xs p">${bn(56)}</span></div></div>`;
+const decReal = `<div class="card mw-nudge"><h4>「VC・投資家」リストに高橋 美咲さんを追加</h4><p class="mw-p s">iOrbit の変更案 · 11/26 のやり取りから · あと 20 時間</p><div class="ft"><span class="sp"></span><span class="btn3 xs">見送る</span><span class="btn3 xs p">確認する</span></div></div>`;
+/* 快照说有、读回 0：卡保留（同高 144）到下次导航，卡内一句 */
+const decNone = `<div class="card mw-nudge il-slot" style="height:144px;box-sizing:border-box"><div class="il-st">確認待ちはありません</div></div>`;
+const newBar = (n) => `<span class="il-new">新着 ${n} 件</span>`;
+const page = (body) => SB + `<div class="mw-v">${SHELL}<div class="mw-top"><h2>受信箱</h2></div>${body}</div>` + TAB;
+const mMore = `<div class="mw-sk"><span class="bone c"></span><div><span class="bone"></span><span class="bone"></span></div><span class="bone"></span></div>`;
+const loadFail = `<div class="il-st">続きを読み込めませんでした${retry}</div>`;
+
+const NEW = [
+  ['D1-I-m1 · ③ 骨架 · メッセージ', '入口：顶部壳层「受信箱」图标（无 ?tab = 固定默认 メッセージ；不读 localStorage，读到身份后不切页签）。框架真：页名 / 页签 / 搜索行；数字 = 骨架；名单卡 = 列尾，骨架行铺到首屏底（(844 − 266) / 60 → 10 行），揭开后按实际条数长短（下方无元素，底部 Tab 是覆盖层）',
+    page(sub(null, null) + tabs(false, null, null) + tool(false) + `<div class="card mw-list">${sk(10)}</div>`)],
+  ['D1-I-m2 · ③ 骨架 · 通知（?tab=notifications · 確認待ち 快照 > 0）', '入口：通知推送 / 邮件链接带 ?tab=notifications。工具行真；確認待ち 区头 + 提醒卡 144 高骨架（有无 = 框架快照；快照 0 → 不画，名单直接从工具行下开始）；名单卡列尾骨架铺到首屏底',
+    page(sub(null, null) + tabs(true, null, null) + tool(true) + decSec(null) + decBone + `<div class="card mw-list">${sk(7)}</div>`)],
+  ['D1-I-m3 · ① メッセージ 1 件 · 长名截断', '名单卡按实际条数定高（列尾，下方无元素）；名字 / 最后一句单行截断，完整文字进 title。0 件 = 画板 6（サンプル 3 行 + 一句 + 按钮，列尾）',
+    page(sub(1, 1) + tabs(false, 1, 0) + tool(false) + `<div class="card mw-list">${thread(LONGT)}</div>`)],
+  ['D1-I-m4 · ① メッセージ 3 件', '3 行 = 名单卡 3 行高；不出「滑到底」骨架行（没有下一批）',
+    page(sub(2, 5) + tabs(false, 1, 3) + tool(false) + `<div class="card mw-list">${THREADS.slice(0, 3).map(thread).join('')}</div>`)],
+  ['D1-I-m5 · ① メッセージ 4+ · 新着浮条', '多 = 一直滑到底，末尾 1 行骨架自动读下一批；实时新增 → 名单卡顶「新着 2 件」浮条（覆盖层，不占流，点了才插入并滚到顶）',
+    page(sub(7, 14) + tabs(false, 3, 3) + tool(false) + `<div class="card mw-list il-anchor">${newBar(2)}${[LONGT, ...THREADS].map(thread).join('')}${mMore}</div>`)],
+  ['D1-I-m6 · ① 通知 3 件 · 確認待ち 快照 > 0 但读回 0', '確認待ち 区头 + 卡保留到下次导航（卡高 144 不变），卡内「確認待ちはありません」；名单 3 行（列尾）。通知 0 件 = 画板 12',
+    page(sub(1, 3) + tabs(true, 2, 1) + tool(true) + decSec(0) + decNone + `<div class="card mw-list">${NOTIFS.slice(0, 3).map((r) => N(...r)).join('')}</div>`)],
+  ['D1-I-m7 · ① 通知 4+ · 確認待ち 1 · 长名截断 · 新着浮条', '确认待ち 1 件 = 提醒卡；名单滑到底自动读下一批（末尾骨架行）；新着浮条盖在名单卡顶',
+    page(sub(5, 12) + tabs(true, 2, 4) + tool(true) + decSec(1) + decReal + `<div class="card mw-list il-anchor">${newBar(1)}${[NLONG, ...NOTIFS].map((r) => N(...r)).join('')}${mMore}</div>`)],
+  ['D1-I-m8 · 出错 · メッセージ（无旧内容）', '名单槽 = ③ 骨架同高（铺到首屏底），槽内居中「読み込めませんでした」+ 再試行；摘要数字「—」、页签计数「—」；搜索行（框架）照常',
+    page(sub('—', false) + tabs(false, '—', '—') + tool(false) + `<div class="card mw-list il-slot" style="height:572px;box-sizing:border-box"><div class="il-st">読み込めませんでした${retry}</div></div>`)],
+  ['D1-I-m9 · 出错 · 通知（有旧内容刷新失败 + 页尾续读失败）', '策略②：旧内容原位不动；確認待ち 区头右侧「更新できませんでした · 再試行」（不加行）；滑到底读下一批失败 = 页尾一行「続きを読み込めませんでした」+ 再試行，旧行全保留',
+    page(sub(5, 12) + tabs(true, 2, 3) + tool(true) + decSec(1, `<span class="il-stale">更新できませんでした${retry}</span>`) + decReal + `<div class="card mw-list">${NOTIFS.map((r) => N(...r)).join('')}${loadFail}</div>`)],
+];
+const boards = document.getElementById('boards'), toc = document.getElementById('toc');
+const base = boards.querySelectorAll('.brd').length;
+NEW.forEach(([t, n, h], j) => {
+  const i = base + j + 1;
+  boards.insertAdjacentHTML('beforeend', `<div class="brd" id="b${i}"><div class="bh"><b>${i} · ${t}</b><span>${n}</span></div><div class="mw-pair"><div class="m3 norail refined f1 mw" data-theme="light">${h}</div><div class="m3 norail refined f1 mw dkB dkB2" data-theme="dark">${h}</div></div></div>`);
   toc.insertAdjacentHTML('beforeend', `<a href="#b${i}">${i} ${t}</a>`);
 });
 }

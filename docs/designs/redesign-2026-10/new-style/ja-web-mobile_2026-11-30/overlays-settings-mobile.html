@@ -13,6 +13,7 @@
 <link rel="stylesheet" href="../../kit/ns.css?v=106">
 <link rel="stylesheet" href="../../kit/ns-mobile.css?v=92">
 <link rel="stylesheet" href="../../kit/ns-mobile-ext-mwg.css?v=6">
+<link rel="stylesheet" href="../../kit/ns-ext-il.css?v=1">
 <style>
   .doc { min-width: 980px; }
   .toc { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; margin: 0 0 18px; }
@@ -640,6 +641,62 @@ const syncPick = () => { const r = document.documentElement, a = r.dataset.accen
   document.querySelectorAll('[data-acc]').forEach((e) => e.classList.toggle('on', e.dataset.acc === a));
   document.querySelectorAll('[data-bgk]').forEach((e) => e.classList.toggle('on', e.dataset.bgk === b)); };
 syncPick(); new MutationObserver(syncPick).observe(document.documentElement, { attributes: true, attributeFilter: ['data-accent', 'data-bg'] });
+
+/* ===== D1 · 秒开状态（2026-12-07 补画，画板 92–98，只追加在 BOARDS 末尾）：設定 一覧 + プロフィール（手机）=====
+   规则见 docs/handoff/instant-load-2026-12/STATE-MATRIX.md §0；本页表 = parts/settings.md。
+   /app/settings 手机 = 固定一覧：第一帧就是真的（自己一行 = 框架快照 actor），只有「プラン」右侧档位 = 可选（usage）。
+   プロフィール：关键 = /api/profile 一次揭开；横幅、主催卡的有无 = 框架快照；参加 / 主催 = 摘要卡固定 2 行高（177）。 */
+{
+const bn = (w, h = 12, r) => `<span class="bone" style="display:inline-block;vertical-align:middle;width:${typeof w === 'number' ? w + 'px' : w};height:${h}px${r ? `;border-radius:${r}` : ''}"></span>`;
+const retry = B('再試行');
+const stOne = (t = '読み込めませんでした', rt = true) => `<div class="il-st">${t}${rt ? retry : ''}</div>`;
+const stale = `<span class="il-stale">更新できませんでした${retry}</span>`;
+const LONG = '株式会社グローバルイノベーションパートナーズ 事業開発本部 シニアマネージャー';
+const EV_H = 177;
+const idx = (tier) => SB + V(NAV('ホーム') + TOP('設定') + objCard(av('佐', 'self'), '佐藤 健', 'k.sato@minatolink.example', I('right'))
+  + MENU.map((g) => card('', '', g.map(([i, l, x]) => li(i, l, x ? tier : '')).join(''))).join('') + card('', '', `<div class="mw-li nr"><span class="mw-ic sq">${I('out')}</span><div class="m t">ログアウト</div><em></em></div>`), 'p0');
+const edit = `<div class="mw-sec"><b>Orbit 名刺</b><span class="sp"></span>${B('プロフィールを編集').replace('">', `">${I('pen')}`)}</div>`;
+const bnrReal = `<div class="bnr">${I('refresh')}<span>プロフィールの更新の提案が 2件あります（新しい名刺 · iOrbit との会話）</span>${B('確認する')}</div>`;
+const bnrBone = `<div class="bnr" style="min-height:80px;box-sizing:border-box">${I('refresh')}<span style="display:grid;gap:6px;flex:1">${bn('100%')}${bn('60%')}</span>${B(bn(40))}</div>`;
+const paperBone = `<div class="mw-paper" style="height:225px;box-sizing:border-box"><div class="pc"><div class="co"><i></i>${bn('10em')}</div><div class="nm"><small>${bn('4em', 10)}</small><b>${bn('5em', 22)}</b><span>${bn('9em', 10)}</span></div><div class="ct">${bn('12em', 10)}</div></div></div>`;
+const cmplBone = card('プロフィール完成度', '', `<div class="mw-band sp2"><div class="say"><p>${bn('10em')}</p><div class="mw-chk i">${['会社・役職', '力になれること', '求めていること', '自己紹介'].map((l) => `<div><i></i><span>${l}</span></div>`).join('')}</div></div><div class="mw-ring" style="--p:0"><span>${bn(28)}</span></div></div><div class="mw-btns">${B(bn(96))}</div>`, 'il-fix" style="height:171px');
+const v = () => bn('10em');
+const chipB = `<div class="mw-choice">${bn(88, 28, '14px')}${bn(72, 28, '14px')}</div>`;
+const fieldsBone = card('名前・会社・役職', '', fr('名前', v(), '') + `<div class="mw-kv st"><span class="l">プロフィール画像</span>${B('変更').replace('">', `">${I('pen')}`)}<div class="v"><span class="avM" style="background:var(--well);box-shadow:none"></span></div></div>` + fr('会社', v(), '') + fr('役職', v(), ''), 'il-fix" style="height:294px')
+  + card('提供・求めていること', '', fr('力になれること', chipB, '') + fr('求めていること', chipB, ''), 'il-fix" style="height:217px')
+  + card('自己紹介', '', fr('本文', `<div style="display:grid;gap:8px">${bn('100%')}${bn('100%')}${bn('70%')}</div>`, ''), 'il-fix" style="height:156px')
+  + card('連絡先', '', fr('LINE', v(), '') + fr('WeChat', v(), '') + fr('メール', v(), '') + fr('電話', v(), ''), 'il-fix" style="height:295px');
+const pvBone = card('公開プレビュー', '<span>相手からの見え方</span>', `${pvCap('イベントの参加者一覧 · 人物ページ')}<div class="mw-pvc"><div class="hd"><span class="avM" style="background:var(--well);box-shadow:none"></span><div style="display:grid;gap:6px">${bn('6em')}${bn('10em', 10)}</div></div><div class="tg">${bn(88, 28, '14px')}${bn(72, 28, '14px')}</div><span class="hid">${I('lock')}自己紹介（表示されません）</span></div><div class="mw-grp">公開する項目</div>` + ['名前', '会社・役職', '提供・求めていること', '自己紹介', '連絡先'].map((l) => sr(l, '', bn(48))).join(''), 'il-fix" style="height:511px');
+const evRowB = `<div class="mw-row"><span class="mw-ic sq" style="background:var(--well);box-shadow:none"></span><div class="m" style="display:grid;gap:6px">${bn('12em', 14)}${bn('9em', 10)}</div><span class="r">${bn(40)}</span></div>`;
+const ev = (title, right, inner, slot) => `<div class="card mw-list il-fix${slot ? ' il-slot' : ''}" style="height:${EV_H}px"><div class="ch"><b>${title}</b><span class="sp"></span>${right || ''}</div>${inner}</div>`;
+const evR = (t, s, stt, k, icon) => sr(t, s, st(stt, k), { ld: lic(icon) });
+const ATT = [['CFO Night Tokyo vol.19', '12月11日（木）19:00 · 渋谷'], ['第5回 中日创业交流会', '12月20日（土）14:00 · 東京']];
+const attRows = (n) => ATT.slice(0, n).map(([t, s]) => evR(t, s, '参加予定', 'acc', 'ticket')).join('');
+const all = (n) => `<a>すべて ${n}${I('right')}</a>`;
+const invite = card('招待コード', B('コードを作る').replace('">', `">${I('plus')}`), '<p class="mw-p s">リンク・QR · 登録するとお互いの人脈に追加</p>');
+const prof = (parts, topR = '') => PG('プロフィール', '', parts.join(''), { topR });
+const NEWB = [
+  '十 · D1 秒开状态（2026-12-07 补画：設定 一覧 / プロフィール）',
+  ['D1-S-m1 · ③ 設定 · 一覧（第一帧）', '入口：头像菜单 ›「設定」（/app/settings 手机）。固定菜单不等数据：自己一行 = 框架快照（actor 名字 / 邮箱），分区 4 组 + ログアウト 都是真的；只有「プラン」右侧档位 = 可选（usage），骨架 28×12，右对齐、不推动任何东西', idx(bn(28))],
+  ['D1-S-m2 · 設定 · 一覧 · プラン 档位读不到', '1.5s 超时或失败：档位位置不写（空），不出「—」也不出再試行（只是个提示字，进 プラン 页才看用量）；读到了原位补上', idx('')],
+  ['D1-S-m3 · ③ プロフィール 骨架', '入口：設定 › プロフィール。框架快照：有「更新の提案」→ 横幅位（80 高）第一帧就在；是主催 → 主催卡位在；标题 / 分区卡头 / 编辑按钮 / 招待コード 真；名刺 225、完成度 171、公開プレビュー 511 固定；参加 / 主催 = 2 行骨架（177），不先画「なし」',
+    prof([bnrBone, edit, paperBone, cmplBone, fieldsBone, pvBone, ev('参加するイベント', '', evRowB + evRowB), ev('主催したイベント', '', evRowB + evRowB), invite])],
+  ['D1-S-m4 · ① プロフィール · 参加 0 · 非主催 · 无提案', '参加卡 177 不变、一句居中；主催卡 / 横幅不出（快照说没有，第一帧就没有，不后插）',
+    prof([edit, meishi(false), cmpl(false), fields(false), pvCard(false), ev('参加するイベント', '', `<div class="il-st">${I('calendar')}参加予定のイベントはありません。</div>`, 1), invite])],
+  ['D1-S-m5 · ① プロフィール · 参加 1 · 主催 3（すべて 3 ›）· 长名截断', '1 行顶对齐、下方留白（177 不变）；主催 total 3 > 2 → 卡头「すべて 3 ›」；活动名 / 日期 · 场所 单行截断',
+    prof([bnrReal, edit, meishi(false), cmpl(false), fields(false), pvCard(false), ev('参加するイベント', '', evR('株式会社グローバルイノベーションパートナーズ 主催 製造業 DX カンファレンス 2026 冬', '12月11日（木）19:00 · ' + LONG, '参加予定', 'acc', 'ticket')),
+      ev('主催したイベント', '<span>運営中 1件</span>' + all(3), evR('ミナトリンク 製造業 DX 勉強会', '12月18日（木）19:00 · 申込 24人', '運営中', 'acc', 'brief') + evR('第2回 ミナトリンク 工場見学会', '11月20日（木）14:00 · 申込 12人', '終了', '', 'brief')), invite])],
+  ['D1-S-m6 · 出错（无旧内容）+ 可选块超时 / 失败', '快照：无提案、是主催。关键：名刺 / 完成度 / 公開プレビュー 槽内一句 + 再試行（槽高同 ③）；資料 4 卡 = 标签照常、值「—」（卡高同 ③：294 / 217 / 156 / 295）；参加 1.5s 超时 = 一句 + 再試行；主催 失败 = 一句 + 再試行（177 不变）',
+    prof([edit, `<div class="mw-paper" style="height:225px;box-sizing:border-box"><div class="pc" style="display:flex;align-items:center;justify-content:center">${stOne()}</div></div>`, card('プロフィール完成度', '', stOne(), 'il-slot il-fix" style="height:171px'),
+      card('名前・会社・役職', '', fr('名前', '—', '') + fr('会社', '—', '') + fr('役職', '—', ''), 'il-fix" style="height:294px') + card('提供・求めていること', '', fr('力になれること', '—', '') + fr('求めていること', '—', ''), 'il-fix" style="height:217px') + card('自己紹介', '', fr('本文', '—', ''), 'il-fix" style="height:156px') + card('連絡先', '', fr('LINE', '—', '') + fr('WeChat', '—', '') + fr('メール', '—', '') + fr('電話', '—', ''), 'il-fix" style="height:295px'),
+      card('公開プレビュー', '<span>相手からの見え方</span>', stOne(), 'il-slot il-fix" style="height:511px'), ev('参加するイベント', '', stOne('読み込みに時間がかかっています'), 1), ev('主催したイベント', '', stOne(), 1), invite])],
+  ['D1-S-m7 · 有旧内容刷新失败', '策略②：旧内容原位；关键（/api/profile）刷新失败 = 页名行右侧「更新できませんでした · 再試行」（手机「Orbit 名刺」区头已有编辑按钮放不下，放页名行，不加行）；参加（可选）刷新失败 = 参加卡头右侧',
+    prof([bnrReal, edit, meishi(false), cmpl(false), fields(false), pvCard(false), ev('参加するイベント', stale, attRows(2)), invite], stale)],
+];
+BOARDS.push(...NEWB);
+render();
+syncPick();
+}
 }
 </script>
 </body>

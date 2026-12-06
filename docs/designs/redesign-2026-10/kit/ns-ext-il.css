@@ -1,0 +1,101 @@
+/* 秒开 D1（2026-12-07）：区块原位状态的共用写法。只给各页末尾的「D1 · 秒开状态」画板用；
+   落地时并入 Web 组件（W/ns-loading*.tsx）与 App 骨架件（A/components.tsx）。规格见
+   docs/handoff/instant-load-2026-12/STATE-MATRIX.md §0。字号只用 12，字重 400/600。 */
+
+/* 区块原位一句话（出错 / 超时 / 无权限）：在槽位里垂直居中，槽位高度不变 */
+html .m3 .il-st { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px; font-size: 12px; line-height: 18px; color: var(--ink-2); text-align: center; }
+html .m3 .il-st > svg { width: 16px; height: 16px; flex: none; color: var(--ink-2); }
+html .m3 .il-st.l { justify-content: flex-start; text-align: left; }
+html .m3 .il-st .btn3.xs { flex: none; }
+
+/* 固定槽位：高度写在 style 里（= STATE-MATRIX 的 ③ 槽位高度），里面的一句话 / 空态居中 */
+html .m3 .il-slot { display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
+html .m3 .il-slot > .il-st { flex: 1; }
+html .m3 .il-slot.top { justify-content: flex-start; }
+
+/* 有旧内容（策略②）时刷新失败：卡标题行右侧一句 + XS 再試行，不加行、不改高 */
+html .m3 .ch .il-stale { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--ink-2); white-space: nowrap; }
+html .m3 .ch .il-stale > svg { width: 14px; height: 14px; }
+
+/* 单行截断（名字 / 标题 / 公司 · 职位）；完整文字放 title / aria-label */
+html .m3 .il-1l { display: block; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+
+/* 「新着 N 件」浮条：覆盖在列表卡顶部，不占文档流；点了才插入 */
+html .m3 .il-anchor { position: relative; }
+html .m3 .il-new { position: absolute; top: 8px; left: 50%; transform: translateX(-50%); z-index: 3; display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 12px; border-radius: 14px; background: var(--card, #fff); border: 1px solid var(--line); box-shadow: var(--sh-card); font-size: 12px; font-weight: 600; color: var(--acc, var(--brand)); white-space: nowrap; }
+html .m3 .il-new > svg { width: 14px; height: 14px; }
+html .m3[data-theme="dark"] .il-new { background: var(--d2, #202024); box-shadow: none; }
+
+/* 权限未知时的中性占位：保留特权按钮的宽高，不画东西 */
+html .m3 .il-hold { display: inline-block; visibility: hidden; }
+
+/* 骨架里的「すべて N ›」入口位（策略③）：卡标题行右侧 56×12 */
+html .m3 .ch .il-more-bone { display: inline-block; width: 56px; height: 12px; border-radius: 6px; background: var(--well); }
+html .m3[data-theme="dark"] .ch .il-more-bone { background: var(--d2, var(--well)); }
+
+/* 人脈（D1-N，组 A）：名单卡没有 .ch —— 电脑把「更新できませんでした · 再試行」放在常驻分页条里（.sp 之后、页码之前），
+   手机放在页名行（.mw-top）右端；人物页（D1-P，二级页无页名行）放在返回行（.mw-nav）⋯ 左侧；都不加行、不改高 */
+html .m3 :is(.pager, .mw-top, .mw-nav) .il-stale { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 400; color: var(--ink-2); white-space: nowrap; }
+html .m3 .mw-top .il-stale { margin-left: auto; }
+html .m3 :is(.pager, .mw-top, .mw-nav) .il-stale .btn3.xs { flex: none; }
+
+/* —— 组 C（タスク / 計画 用；别页也可用）——
+   .il-in    行内骨架条（页头数字、页签计数、按钮位）：宽高写在 style
+   .il-fixh  固定高卡（高度写在 style = STATE-MATRIX ③ 槽位）；.il-col = 槽内一句话垂直居中
+   .listcard.il-fixh 主列表卡（B 类电脑）：卡高固定，lbody 撑满，空 / 出错一句居中，分页条常驻卡底
+   .pager / .mw-sec 里的 .il-stale 同卡头写法（有旧内容时刷新失败） */
+html .m3 .il-in { display: inline-block; vertical-align: middle; flex: none; }
+html .m3 .card.il-fixh { box-sizing: border-box; overflow: hidden; }
+html .m3 .card.il-fixh.il-col { display: flex; flex-direction: column; }
+html .m3 .card.il-fixh.il-col > .il-st { flex: 1; }
+html .m3 .listcard.il-fixh > .lbody { flex: 1 1 auto; min-height: 0; max-height: none; display: flex; flex-direction: column; }
+html .m3 .listcard.il-fixh > .lbody > :not(.il-st) { flex: none; }
+html .m3 .listcard.il-fixh > .lbody > .il-st { flex: 1; }
+html .m3 :is(.pager, .mw-sec) .il-stale { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--ink-2); white-space: nowrap; }
+
+/* —— 组 B（イベント / イベント詳細，D1-E / D1-V）——
+   .il-tx   版面骨架：元素保留真实盒子（= 槽位尺寸），文字透明，每行画一条骨架条（下划线画法）；头像 = 骨架圆。
+            用在「真页面 + 数据位」上，保证骨架与揭开后同位同高（open / going / ended / 主催 各一版）
+   .il-img  封面 / 缩略图：去掉图片，保留盒子与状态牌（状态由框架快照的身份决定，是真的）
+   .il-void 出错 / 超时时槽内原有内容让位：保留盒子、不画（一句话由 .il-st 覆盖在槽中央）
+   .ev3-hd / .mw-k 区块头右侧的 .il-stale 同卡头写法 */
+html .m3 .il-tx:not(#_), html .m3 .il-tx :not(#_) { color: transparent !important; text-decoration-line: underline !important; text-decoration-color: var(--well) !important; text-decoration-thickness: .72em !important; text-underline-offset: -.6em !important; text-decoration-skip-ink: none !important; border-color: transparent !important; box-shadow: none !important; background: transparent !important; filter: none !important; }
+html .m3 .il-tx svg:not(#_) { visibility: hidden; }
+html .m3 .il-tx :is(.avM, .ev3-bar, .mw-pb, .mw-ring):not(#_) { background: var(--well) !important; }
+html .m3[data-theme="dark"] .il-tx:not(#_), html .m3[data-theme="dark"] .il-tx :not(#_) { text-decoration-color: var(--d2, var(--well)) !important; }
+html .m3[data-theme="dark"] .il-tx :is(.avM, .ev3-bar, .mw-pb, .mw-ring):not(#_) { background: var(--d2, var(--well)) !important; }
+html .m3 .il-img:not(#_) { background-image: none !important; background-color: var(--well) !important; filter: none !important; }
+html .m3[data-theme="dark"] .il-img:not(#_) { background-color: var(--d2, var(--well)) !important; }
+html .m3 .il-img > :not(.st, .ev2-badge) { visibility: hidden; }
+html .m3 .il-void { position: relative; }
+html .m3 .il-void > :not(.ch, .ev3-hd, .il-st) { visibility: hidden; }
+html .m3 .il-void > .il-st { position: absolute; left: 0; right: 0; bottom: 0; top: var(--il-top, 0px); }
+html .m3 :is(.ev3-hd, .mw-band) .il-stale { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 400; color: var(--ink-2); white-space: nowrap; flex: none; }
+html .m3 :is(.ev3-hd, .mw-band) .il-stale > svg { width: 14px; height: 14px; }
+
+/* 受信箱 / 設定 手机（D1 组 D 补）：卡外分区标题 .mw-sec 右侧的刷新失败（手机受信箱 確認待ち、設定 プロフィール 分区头），同 .ch .il-stale，不加行 */
+html .m3.mw .mw-sec .il-stale { display: inline-flex; align-items: center; gap: 6px; margin-left: auto; font-size: 12px; color: var(--ink-2); white-space: nowrap; }
+/* 卡里整块的固定高槽位（受信箱 名单槽、設定 参加するイベント 2 行槽）：高度写在 style，内容顶对齐 */
+html .m3 .il-fix { box-sizing: border-box; overflow: hidden; }
+/* イベント 一级页（events-new-style-proposal 不引 ns-ext-events.css）：空态卡里的「条件を広げると」三行，同 events-detail 的 .ev2-widen */
+html .m3 .il-widen { display: grid; width: 100%; max-width: 520px; margin-top: 18px; text-align: left; }
+html .m3 .il-widen > div { display: flex; align-items: center; gap: 10px; min-height: 44px; border-top: 1px solid var(--line); font-size: 14px; color: var(--ink); }
+html .m3 .il-widen > div > svg.i { width: 15px; height: 15px; color: var(--ink-2); }
+html .m3 .il-widen > div > em { margin-left: auto; font: 400 12px var(--num); font-style: normal; color: var(--ink-2); }
+html .m3 .il-widen > div > .btn3 { flex: none; }
+/* 手机活动卡（.mw-cover）里放长名单行截断时：卡与 .bd 不被长文本撑宽 */
+html .m3 .il-fit { min-width: 0; }
+html .m3 .il-fit > .bd { grid-template-columns: minmax(0, 1fr); }
+/* 手机区标题（.mw-sec 21 高）里的刷新失败：XS 按钮 24 高溢出 1.5px，不把区标题撑高 */
+html .m3.mw .mw-sec .il-stale { height: 18px; align-self: center; }
+html .m3 .listcard.il-fixh { display: flex; flex-direction: column; }
+/* 手机区块头（.mw-k 16 高）右侧放「更新できませんでした · 再試行」：同一行，不加高（events-detail-mobile D1-V-8） */
+html .m3 .il-kh { display: flex; align-items: center; gap: 8px; height: 16px; }
+html .m3 .il-kh > .sp { flex: 1; }
+html .m3 .il-kh .il-stale { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 400; color: var(--ink-2); white-space: nowrap; height: 16px; }
+/* .il-tx 里的完成度环：画成骨架色圆环（不显示进度）；.mw-ring 背景留空 */
+html .m3 .il-tx .mw-ring:not(#_) { background: transparent !important; }
+html .m3 .il-tx .mw-ring::before { background: var(--well) !important; }
+html .m3[data-theme="dark"] .il-tx .mw-ring::before { background: var(--d2, var(--well)) !important; }
+/* 首页（D1-H，协调者）：骨架里任务种类 Tag 的彩色圆点不显示 */
+html .m3 .il-tx .ptag::before, html .m3 .il-tx .ptag::after { visibility: hidden; }

@@ -11,6 +11,7 @@
 <script src="../../kit/ns.js?v=21"></script>
 <script src="../../kit/ns-check.js?v=36"></script>
 <link rel="stylesheet" href="../../kit/ns.css?v=106">
+<link rel="stylesheet" href="../../kit/ns-ext-il.css?v=1">
 </head>
 <body>
 <div class="doc">
@@ -43,6 +44,31 @@
   <div style="height:18px"></div>
   <div class="lab n">人物ページ · プランなし · 深色（B+）</div>
   <div class="m3 norail refined dkB dkB2 f1" id="cNPD" data-theme="dark"></div>
+  <div class="section-title"><h2>D1 · 秒开状态（2026-12-07 补画）</h2><span>加载 / 空 / 少 / 满 / 出错 / 超时 / 无权限；规格见 docs/handoff/instant-load-2026-12/STATE-MATRIX.md</span></div>
+  <div class="lab">D1-P-1 · ③ 骨架 · 返回 / 卡头 / 按钮 = 框架·真；头卡 130、なぜ 177、やりとり 260、次の一手 204、連絡先 241 各自固定槽，右栏不空；プロフィール / つながり方 = 两列列尾</div>
+  <div class="m3 norail refined f1" id="d1p1" data-theme="light"></div>
+  <div style="height:18px"></div>
+  <div class="lab">D1-P-2 · ① やりとり 0（名刺だけ · 鈴木 大輔）· なぜ / 次の一手 没有内容 = 槽内「まだありません」（槽高不变）；やりとり 卡高不变、空态居中</div>
+  <div class="m3 norail refined f1" id="d1p2" data-theme="light"></div>
+  <div style="height:18px"></div>
+  <div class="lab">D1-P-3 · ① やりとり 1 + プランの確認待ち（小林 誠）· 适合度确认占用「なぜ」同一个槽（同手机：确认后换成理由）；電話なし = 按钮位 il-hold</div>
+  <div class="m3 norail refined f1" id="d1p3" data-theme="light"></div>
+  <div style="height:18px"></div>
+  <div class="lab">D1-P-4 · ① やりとり 3 + 长名 · 名字 / 会社 · 役職 / 连络方式单行截断（完整文字进 title）；3 条恰好填满 260</div>
+  <div class="m3 norail refined f1" id="d1p4" data-theme="light"></div>
+  <div style="height:18px"></div>
+  <div class="lab">D1-P-5 · ① やりとり 4+（12 件）· 卡高不变、卡内滚动；计数 ≥100 写 99+</div>
+  <div class="m3 norail refined f1" id="d1p5" data-theme="light"></div>
+  <div style="height:18px"></div>
+  <div class="lab">D1-P-6 · 出错（无旧内容）· 关键区只在头卡槽内说一次「読み込めませんでした · 再試行」；其余卡保留卡头与槽高、不重复报错，卡内按钮位 il-hold；可选块依赖 detail，detail 失败时不发请求（空槽）</div>
+  <div class="m3 norail refined f1" id="d1p6" data-theme="light"></div>
+  <div style="height:18px"></div>
+  <div class="lab">D1-P-7 · 刷新失败（有旧内容）+ 可选块超时 · 旧内容原位，やりとり 卡头「更新できませんでした · 再試行」；なぜ / つながり方 1.5s 未到 = 槽内一句 + 再試行（槽高不变）；連絡先 2 行 = 4 行槽顶对齐</div>
+  <div class="m3 norail refined f1" id="d1p7" data-theme="light"></div>
+  <div style="height:18px"></div>
+  <div class="lab">D1-P-8 · 403 / 404 · 主区「表示できません」，不给再試行，立即撤掉旧数据；返回链接照常</div>
+  <div class="m3 norail refined f1" id="d1p8" data-theme="light"></div>
+  <div style="height:18px"></div>
 </div>
 <script>
 {
@@ -110,6 +136,69 @@ const htmlNP = html.replace('<span class="ptag goal">プラン Step 3</span>', '
   .replace('プラン「シリーズA 資金調達」', 'あなたの「求めていること」');
 document.getElementById('cNP').innerHTML = htmlNP;
 document.getElementById('cNPD').innerHTML = htmlNP;
+/* ===== D1 · 秒开状态（2026-12-07 补画）：只追加。规格 STATE-MATRIX §0；本页表 parts/contact.md =====
+   关键区 = 头卡 + やりとり + プロフィール + 次の一手 + 連絡先（同一份 detail，一次揭开）；
+   可选块（F）= なぜ◯◯さんか（valueLine / goalRelated / fit）、つながり方（page 卡片 / connection），各自 1.5s 超时、原位失败。
+   固定槽：头卡 130 · なぜ 177 · やりとり 260（卡内滚动）· 次の一手 204 · 連絡先 241；プロフィール = 左列列尾、つながり方 = 右列列尾。右栏骨架不空。 */
+{
+const B = (w, h = 12, ex = '') => `<span class="bone" style="width:${w};height:${h}px;${ex}"></span>`;
+const RT = `<span class="btn3 xs">再試行</span>`;
+const st = (t, retry = true) => `<div class="il-st">${t}${retry ? RT : ''}</div>`;
+const slot = (h, inner, ex = '') => `<div class="il-slot" style="height:${h}px;${ex}">${inner}</div>`;
+const ch = (t, right = '') => `<div class="ch"><b>${t}</b><span class="sp"></span>${right}</div>`;
+const LONGCO = '株式会社グローバルイノベーションパートナーズ 事業開発本部 シニアマネージャー';
+/* 头卡（关键）：h = 'bone' | 'err' | { a, mc, name, co, dots, tags, mail, phone } */
+const acts = (mail, phone) => `<div class="acts"><span class="ib3${mail ? '' : ' il-hold'}">${I('mail')}</span><span class="ib3${phone ? '' : ' il-hold'}">${I('phone')}</span><span class="ib3">${I('more')}</span><span class="btnP">${I('send')}連絡する</span></div>`;
+const head = (h) => h === 'bone' ? `<div class="card pf" style="height:130px"><span class="bone c" style="width:72px;height:72px"></span><div class="m" style="display:grid;gap:10px">${B('220px', 22)}${B('300px')}<div style="display:flex;gap:6px">${B('96px', 22)}${B('150px', 22)}</div></div>${acts(false, false)}</div>`
+  : h === 'err' ? `<div class="card pf" style="height:130px">${slot(90, st('読み込めませんでした'), 'flex:1')}</div>`
+  : `<div class="card pf" style="height:130px"><span class="avM ${h.mc} xl">${h.a}</span><div class="m"><h2 title="${h.name}"><span class="il-1l">${h.name}</span> <span class="dots" style="font-size:9px;letter-spacing:2px">${'●'.repeat(h.dots)}<em>${'●'.repeat(3 - h.dots)}</em></span></h2><div class="co il-1l" title="${h.co}">${h.co}</div>
+      <div class="tg">${h.tags.map(([i, t, self]) => `<span class="chipS${self ? ' self' : ''}">${I(i)}${t}</span>`).join('')}</div></div>${acts(h.mail, h.phone)}</div>`;
+/* なぜ◯◯さんか（可选 F，177 槽）：w = 'bone' | 'none' | 'timeout' | 'err' | { title, tags, text, basis } | { fit, basis } */
+const why = (w, title) => {
+  if (w === 'bone') return `<div class="card why2" style="height:177px">${ch(B('140px', 14, 'display:inline-block'))}<div style="display:grid;gap:10px">${'<div style="display:flex;gap:6px">' + B('76px', 20) + B('64px', 20) + '</div>'}${B('96%')}${B('72%')}${B('44%')}</div></div>`;
+  if (w === 'blank') return `<div class="card why2" style="height:177px"></div>`;
+  if (typeof w === 'string') return `<div class="card why2" style="height:177px;display:flex;flex-direction:column">${ch(title)}${slot(0, w === 'none' ? st('まだありません', false) : w === 'timeout' ? st('読み込みに時間がかかっています') : st('読み込めませんでした'), 'flex:1')}</div>`;
+  if (w.fit) return `<div class="card why2" style="height:177px">${ch(`プランの「${w.fit}」に当てはまりそうです`, '<span class="btn3 xs">違う</span><span class="btn3 xs p">当てはまる</span>')}<div class="basis">根拠：<span>${w.basis}</span></div></div>`;
+  return `<div class="card why2" style="height:177px">${ch(title)}<div class="pts">${w.tags.map(([k, t]) => `<span class="ptag ${k}">${t}</span>`).join('')}</div><p>${w.text}</p><div class="basis">根拠：${w.basis}</div></div>`;
+};
+/* やりとり（关键 B，260 固定、卡内滚动）：t = 'bone' | 'err' | [] | entries */
+const TE = [['mail', 'メール：資料のお礼', 'ピッチ資料を送付。「DD は 10/20 までに」と返信あり。', '10/14'], ['msg', 'オンライン面談 · 30 分', 'シリーズA の進め方。製造業の PoC 実績を聞かれた。次は数字を持って再面談。', '9/28'], ['ticket', '第4回 中日创业交流会で名刺交換', '同じテーブル（3 番）。SaaS の投資テーマについて話した。', '6/21']];
+const TMORE = [['phone', '電話 · 10 分', '面談の日程を調整。', '11/30'], ['mail', 'メール：面談の日程', '12/10 14:00 で確定。', '11/28'], ['msg', '面談 · 45 分', '製造業 PoC の数字を共有。次は DD 資料。', '11/20'], ['note', 'メモ', '投資委員会は月末。', '11/18'], ['mail', 'メール：追加資料', 'KPI シートを送付。', '11/02'], ['ticket', '第5回 交流会で再会', '同じセッションに参加。', '10/25'], ['phone', '電話 · 5 分', '資料受領の連絡。', '10/16'], ['card', '名刺をスキャン', '', '6/21'], ['note', 'メモ', '紹介は松井さん経由。', '6/20']];
+const tiRow = ([i, b, p, d]) => `<div class="ti"><span class="ic">${I(i)}</span><div style="min-width:0"><b class="il-1l" title="${b}">${b}</b>${p ? `<p>${p}</p>` : ''}</div><span class="d">${d}</span></div>`;
+const tiSk = `<div class="ti"><span class="bone c" style="width:32px;height:32px"></span><div style="display:grid;gap:8px">${B('42%')}${B('78%')}</div>${B('32px')}</div>`;
+const tl = (t, stale = false) => `<div class="card" style="height:260px;display:flex;flex-direction:column">${ch('やりとり', '')
+  .replace('<span class="sp"></span>', `${Array.isArray(t) && t.length ? `<span style="font:600 12px var(--num);color:var(--ink-3)">${t.length > 99 ? '99+' : t.length}</span>` : t === 'bone' ? B('14px', 12, 'display:inline-block') : ''}<span class="sp"></span>${stale ? `<span class="il-stale">更新できませんでした${RT}</span>` : ''}<span class="btn3 xs${t === 'err' ? ' il-hold' : ''}">${I('plus')}交流を記録</span>`)}
+  ${t === 'bone' ? `<div class="tl" style="overflow:hidden">${tiSk.repeat(3)}</div>` : t === 'err' ? '' : !t.length ? slot(0, st('まだやりとりの記録はありません', false), 'flex:1') : `<div class="tl" style="flex:1;min-height:0;overflow-y:auto">${t.map(tiRow).join('')}</div>`}</div>`;
+/* プロフィール（关键，左列列尾）：p = 'bone' | 'err' | rows */
+const kv = ([l, src, v]) => `<div class="kv2"><div class="l"><span>${l}</span>${src ? `<span class="chipS${src === '本人' ? ' self' : ''}">${src}</span>` : ''}</div><div class="v"${v === '未入力' ? ' style="color:var(--ink-3)"' : ''}>${v}</div></div>`;
+const prof = (p) => `<div class="card">${ch('プロフィール', `<span class="btn3 xs${p === 'err' ? ' il-hold' : ''}">${I('pen')}編集</span>`)}${p === 'bone' ? [0, 1, 2].map(() => `<div class="kv2"><div class="l">${B('84px')}</div><div class="v">${B('70%')}</div></div>`).join('') : p === 'err' ? '' : p.map(kv).join('')}</div>`;
+/* 次の一手（关键，204 槽）：n = 'bone' | 'none' | 'err' | { title, sub } */
+const next = (n) => `<div class="card nx" style="height:204px;display:flex;flex-direction:column">${ch('次の一手')}${n === 'bone' ? `<div class="sg" style="display:grid;gap:8px">${B('76%', 14)}${B('46%')}</div><div class="bt"><span class="btnP il-hold">${I('pen')}下書きを作成</span><span class="btnS il-hold">${I('calendar')}予定を追加</span></div>`
+  : n === 'none' ? slot(0, st('まだありません', false), 'flex:1') : n === 'err' ? '' : `<div class="sg"><b>${n.title}</b><span>${n.sub}</span></div><div class="bt"><span class="btnP">${I('pen')}下書きを作成</span><span class="btnS">${I('calendar')}予定を追加</span></div><div class="ns">${I('lock')}</div>`}</div>`;
+/* 連絡先（关键 + 共有された連絡先 F，241 槽 = 4 行） */
+const M4 = [['mail', 'm.takahashi@aoba-vc.jp', 1], ['phone', '090-xxxx-2841'], ['lineapp', 'misaki_aoba'], ['wechat', 'misaki_tk']];
+const meth = (m) => `<div class="card" style="height:241px;display:flex;flex-direction:column">${ch('連絡先')}${m === 'bone' ? [0, 1, 2, 3].map(() => `<div class="ct"><span class="bone c" style="width:26px;height:26px"></span>${B('58%')}</div>`).join('') : m === 'err' ? '' : !m.length ? slot(0, st('まだありません', false), 'flex:1') : m.map(([i, v, mail]) => `<div class="ct"><span class="cm">${I(i)}</span><span class="v il-1l" style="flex:1">${v}</span>${mail ? '<span class="btn3 xs">メール</span>' : ''}<span class="btn3 xs">コピー</span></div>`).join('')}</div>`;
+/* つながり方（可选 F，右列列尾） */
+const via = (v) => v === null ? '' : `<div class="card via"${typeof v === 'string' ? ' style="height:136px;display:flex;flex-direction:column"' : ''}>${ch('つながり方')}${v === 'blank' ? '' : v === 'bone' ? `<div style="display:grid;gap:10px">${B('62%')}<div style="display:flex;gap:8px;align-items:center"><span class="bone c" style="width:24px;height:24px"></span>${B('54%')}</div></div>` : v === 'timeout' ? slot(0, st('読み込みに時間がかかっています'), 'flex:1') : v === 'err' ? slot(0, st('読み込めませんでした'), 'flex:1') : `<div>${v.text}</div>${v.mut ? `<div class="mut"><span class="avs2"><span class="avM mc2">松</span><span class="avM mc4">伊</span></span><span>共通の知人 · 松井 遥、伊藤 直子</span></div>` : ''}`}</div>`;
+const pg = (o) => side + `<section class="main3"><a class="back">${I('left')}人脈</a>${o.deny ? `<div class="card pf" style="height:130px">${slot(90, st('表示できません', false), 'flex:1')}</div>` : `${head(o.head)}
+  <div class="grid p2"><div class="col">${why(o.why, o.whyT)}${tl(o.tl, o.stale)}${prof(o.prof)}</div><div class="col">${next(o.next)}${meth(o.meth)}${via(o.via)}</div></div>`}</section>`;
+const TAK = { a: '高', mc: 'mc1', name: '高橋 美咲', co: '青葉ベンチャーズ · パートナー（VC）', dots: 2, tags: [['building', '投資・金融'], ['ticket', '第4回 中日创业交流会で'], ['check', '本人が入力 · 自動で更新', 1]], mail: 1, phone: 1 };
+const WHY = { tags: [['goal', 'プラン Step 3'], ['offer', 'SaaS 投資'], ['ask', '紹介 2']], text: 'シリーズA の投資先を探していて、あなたのプラン「シリーズA で 3 億円を調達」の Step 3「投資家リスト」に合います。第4回の交流会で同じテーブルでした。', basis: `<span>${I('card')}名刺</span>·<span>${I('flag')}プラン「シリーズA 資金調達」</span>·<span>${I('note')}メモ「6/21 交流会」</span>` };
+const PT = [['力になれること', '本人', 'シード〜シリーズA の資金調達、SaaS の事業計画レビュー'], ['求めていること', '本人', '製造業 × SaaS のスタートアップ'], ['会社 · 役職', '名刺', '青葉ベンチャーズ · パートナー']];
+const NX = { title: 'DD 資料を送る（10/20 まで）', sub: '面談で約束 · あと 3 日' };
+const VIA = { text: '招待コード K7Q-29M · 2026/6/21', mut: 1 };
+const D1P = {
+  d1p1: pg({ head: 'bone', why: 'bone', tl: 'bone', prof: 'bone', next: 'bone', meth: 'bone', via: 'bone' }),
+  d1p2: pg({ head: { a: '鈴', mc: 'mc5', name: '鈴木 大輔', co: '北辰製作所', dots: 1, tags: [['card', '名刺']], mail: 1, phone: 1 }, why: 'none', whyT: 'なぜ鈴木さんか', tl: [], prof: [['求めていること', '', '未入力'], ['会社 · 役職', '名刺', '北辰製作所']], next: 'none', meth: [['mail', 'd.suzuki@hokushin-mfg.co.jp', 1], ['phone', '03-xxxx-5120']], via: { text: '名刺 · 2026/9/12' } }),
+  d1p3: pg({ head: { a: '小', mc: 'mc3', name: '小林 誠', co: 'K2 パートナーズ', dots: 1, tags: [['ticket', '第4回 中日创业交流会で']], mail: 1, phone: 0 }, why: { fit: 'VC・投資家', basis: 'プラン「シリーズA 資金調達」· 会社と役職から' }, tl: [TE[2]].map(([i, b, , d]) => [i, b, '投資先の探し方について少し話した。', d]), prof: [['求めていること', '', '未入力'], ['会社 · 役職', '名刺', 'K2 パートナーズ']], next: 'none', meth: [['mail', 'm.kobayashi@k2-partners.jp', 1]], via: { text: '名刺 · 2026/6/21' } }),
+  d1p4: pg({ head: { ...TAK, a: 'A', name: 'Alexandria Montgomery-Fitzgerald', co: LONGCO }, why: WHY, whyT: 'なぜ Alexandria さんか', tl: TE, prof: [PT[0], PT[1], ['会社 · 役職', '名刺', LONGCO]], next: NX, meth: M4, via: VIA }),
+  d1p5: pg({ head: TAK, why: WHY, whyT: 'なぜ高橋さんか', tl: [...TMORE, ...TE], prof: PT, next: NX, meth: M4, via: VIA }),
+  d1p6: pg({ head: 'err', why: 'blank', tl: 'err', prof: 'err', next: 'err', meth: 'err', via: 'blank' }),
+  d1p7: pg({ head: TAK, why: 'timeout', whyT: 'なぜ高橋さんか', tl: TE, stale: true, prof: PT, next: NX, meth: M4.slice(0, 2), via: 'timeout' }),
+  d1p8: pg({ deny: true }),
+};
+Object.entries(D1P).forEach(([id, h]) => { const el = document.getElementById(id); if (el) el.innerHTML = h; });
+}
 }
 </script>
 </body>
