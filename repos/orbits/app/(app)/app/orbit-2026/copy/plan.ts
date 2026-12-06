@@ -6,10 +6,10 @@ import type { OrbitCopyTable } from "./types";
 // from shared/compute/plan-template-copy.ts (planCopy), not from here.
 export const planFlowCopy = {
   // ① 目標入力
-  goalTitle: { ja: "何を達成したいですか？", zh: "想达成什么目标？", en: "What do you want to achieve?", kind: "label" },
-  goalLead: { ja: "うまく言葉にならなくても大丈夫。iOrbit が、あなたとチームのことを確認しながら具体的にします。", zh: "说不清楚也没关系。iOrbit 会一边确认你和团队的情况，一边把它变具体。", en: "It does not need to be precise. iOrbit checks your situation and your team with you and makes it concrete.", kind: "sentence" },
+  goalTitle: { ja: "事業で何を実現したいですか？", zh: "你的业务想实现什么？", en: "What do you want to achieve in your business?", kind: "label" },
+  goalLead: { ja: "今の仕事と、実現したいことを一文で。iOrbit が質問しながら具体的にします。", zh: "用一句话写下你在做的工作和想实现的事，iOrbit 会通过提问帮你细化。", en: "In one sentence: what you do and what you want to achieve. iOrbit asks questions to make it concrete.", kind: "sentence" },
   goalInputLabel: { ja: "目標", zh: "目标", en: "Goal", kind: "label" },
-  goalPlaceholder: { ja: "例：新しいサービスを有料にして黒字化したい", zh: "例：把新服务做成付费并实现盈利", en: "e.g. Turn the new service into a paying business", kind: "label" },
+  goalExample: { ja: "例：越境 EC をしています。今年中に日本の小売3社と取引を始めたい", zh: "例：我在做跨境电商，希望今年和3家日本零售商开始合作", en: "e.g. I run a cross-border e-commerce business. I want to start selling through 3 Japanese retailers this year", kind: "label" },
   kindLabel: { ja: "目標タイプ", zh: "目标类型", en: "Goal type", kind: "label" },
   kindHint: { ja: "目標タイプは文から推測 · 変えられます", zh: "目标类型按文字推测 · 可以修改", en: "Guessed from your words · you can change it", kind: "label" },
   start: { ja: "iOrbit と具体化する", zh: "和 iOrbit 一起细化", en: "Shape it with iOrbit", kind: "fullButton" },

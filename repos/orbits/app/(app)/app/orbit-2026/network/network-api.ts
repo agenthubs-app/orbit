@@ -8,6 +8,8 @@ import { contactCardPageSchema, contactCardSummarySchema } from "../../../../../
 import { contactDeleteResultSchema, contactRestoreResultSchema } from "../../../../../shared/api-schema/contact-delete";
 import { contactFieldsUpdateResultSchema } from "../../../../../shared/api-schema/contact-fields";
 import { contactGoalRelatedIdsSchema } from "../../../../../shared/api-schema/contact-goal-related";
+import { contactEventOriginResponseSchema } from "../../../../../shared/api-schema/contact-event-origin";
+import type { ContactEventOrigin } from "../../../../../shared/contract/contact-event-origin";
 import { inviteConnectionViewSchema, inviteUnlinkResultSchema } from "../../../../../shared/api-schema/invite-codes";
 import type { ContactCardPageDTO, ContactCardSummaryDTO } from "../../../../../shared/contract/contact-card-page";
 import type { ContactDeleteResult, ContactRestoreResult } from "../../../../../shared/contract/contact-delete";
@@ -182,6 +184,11 @@ export const networkApi = {
     }
     if (!contactId.startsWith("contact:event-consent:")) return { ok: true, data: null };
     return call<unknown>(`/api/contacts/${id(contactId)}/shared-contact-methods`, { cache: "no-store" }, anything as ZodType<unknown>);
+  },
+  /** 12-06 出会ったイベント：在活动上认识的人 → 当时的推荐理由 / 同桌 / 申込回答 / メモ（读时现算）；不是 → null。设计 fixture 联系人不问服务器。 */
+  eventOrigin: async (contactId: string): Promise<NetworkApiResult<ContactEventOrigin | null>> => {
+    if (designId(contactId)) return { ok: true, data: null };
+    return call<ContactEventOrigin | null>(`/api/contacts/${id(contactId)}/event-origin`, { cache: "no-store" }, contactEventOriginResponseSchema as unknown as ZodType<ContactEventOrigin | null>);
   },
   restore: (contactId: string) => call<ContactRestoreResult>(`/api/contacts/${id(contactId)}/restore`, { method: "POST" }, contactRestoreResultSchema as unknown as ZodType<ContactRestoreResult>),
 };

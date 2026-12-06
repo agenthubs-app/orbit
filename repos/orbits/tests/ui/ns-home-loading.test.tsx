@@ -46,6 +46,38 @@ test("home releases ready cards while unrelated resources still load; failures a
   } finally { delete store.__nsHomeReadState; }
 });
 
+test("getting-started guide: contacts step not done opens add-contact (scan); done opens the plan", async () => {
+  const result = await build({
+    stdin: { contents: `export {useNsHomeLive} from './app/(app)/app/orbit-ns/home/home-live';export {ADD_SCAN_HREF} from './app/(app)/app/orbit-2026/add/AddContactDoors';`, resolveDir: process.cwd(), loader: "tsx" },
+    outfile: "/private/tmp/orbit-L3/home-guide-test.cjs", bundle: true, packages: "external", format: "cjs", write: false, loader: { ".css": "empty" }, jsx: "automatic", logLevel: "silent",
+    plugins: [{ name: "home-guide-boundaries", setup(b) {
+      b.onResolve({ filter: /(?:use-home-resource|HomeCards|orbit-language-context|next-auth\/react)$/ }, args => ({ path: args.path, namespace: "home-test" }));
+      b.onLoad({ filter: /.*/, namespace: "home-test" }, args => ({ contents:
+        args.path.endsWith("use-home-resource") ? `export const useHomeResource=(path)=>path==='/api/guide/state'?{kind:'ready',data:{bannerCollapsed:false}}:{kind:'loading'};` :
+        args.path.endsWith("HomeCards") ? `export const useSecretaryPreview=()=>({kind:'loading'});export const useGuideProgress=()=>globalThis.__nsHomeGuide;` :
+        args.path.endsWith("orbit-language-context") ? `export const useOrbitLanguage=()=>({language:'ja'});` : `export const useSession=()=>({data:{user:{name:'Session name'}}});`, loader: "js" }));
+    } }],
+  });
+  const require = createRequire(resolve("package.json"));
+  const mod = { exports: {} as { ADD_SCAN_HREF: string; useNsHomeLive: () => { vm: Parameters<typeof nsHomeFrame>[0] } } };
+  new Function("require", "module", "exports", result.outputFiles[0]!.text)(require, mod, mod.exports);
+  const store = globalThis as typeof globalThis & { __nsHomeGuide?: unknown };
+  const guideOf = (steps: { contacts: boolean; plan: boolean }) => {
+    store.__nsHomeGuide = { kind: "ready", data: { kind: "progress", steps } };
+    let answer: ReturnType<typeof nsHomeFrame> | undefined;
+    function Sample() { answer = nsHomeFrame(mod.exports.useNsHomeLive().vm); return null; }
+    renderToStaticMarkup(createElement(Sample));
+    return answer!.vm.guide;
+  };
+  try {
+    assert.equal(mod.exports.ADD_SCAN_HREF, "/app/contacts/new/scan");
+    assert.deepEqual(guideOf({ contacts: false, plan: false }), { done: 0, href: mod.exports.ADD_SCAN_HREF });
+    assert.deepEqual(guideOf({ contacts: false, plan: true }), { done: 1, href: mod.exports.ADD_SCAN_HREF });
+    assert.deepEqual(guideOf({ contacts: true, plan: false }), { done: 1, href: "/app/tasks?tab=plan" });
+    assert.equal(guideOf({ contacts: true, plan: true }), null);
+  } finally { delete store.__nsHomeGuide; }
+});
+
 test("home omits the name and its punctuation while loading or when the ready name is empty", async () => {
   const result = await build({
     stdin: { contents: `export {NsHomeScreen,NsHomeLoading} from './app/(app)/app/orbit-ns/home/NsHomeScreen';`, resolveDir: process.cwd(), loader: "tsx" },

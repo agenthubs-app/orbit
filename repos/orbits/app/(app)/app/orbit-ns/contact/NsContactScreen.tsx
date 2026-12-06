@@ -100,6 +100,16 @@ function NsContactView({ vm, state, live, initialSheet, initialToast, overlayFix
   const openLog = () => actions.log(contactForLog, () => live?.reload());
   const kvValue = (row: NsContactKv) => (row.via ? t(row.via) : row.value);
 
+  /* ——— 出会ったイベント（电脑 / 手机共用的行；用语同 会場の記録） ——— */
+  const met = vm.met ?? null;
+  const metRows: { icon: string; label: string; value: string; small?: string }[] = met ? [
+    ...(met.why ? [{ icon: "target", label: t(CX.metReason), value: met.why, ...(met.whyDetail ? { small: met.whyDetail } : {}) }] : []),
+    ...met.tables.map((r) => ({ icon: "users", label: t(CX.metTable), value: t(CX.metTableRow, { r: r.round, t: r.table }) })),
+    ...(met.intro ? [{ icon: "user", label: t(CX.metIntro), value: met.intro }] : []),
+    ...met.answers.map((a) => ({ icon: "flag", label: a.q, value: a.a })),
+    ...(met.memo ? [{ icon: "note", label: t(CX.metMemo), value: met.memo }] : []),
+  ] : [];
+
   /* ——— 电脑 ——— */
   const why = vm.why;
   const desktop = (
@@ -167,6 +177,13 @@ function NsContactView({ vm, state, live, initialSheet, initialToast, overlayFix
               {vm.via.mutual ? <div className="mut"><span className="avs2">{vm.via.mutual.avatars.map((a, k) => <Av key={k} cls={`avM ${a.tone}`} t={a.initial} />)}</span><span>{t(CX.mutual, { names: vm.via.mutual.names })}</span></div> : null}
             </div>
           ) : null}
+          {met ? (
+            <div className="card" data-ns-contact-met="">
+              <div className="ch"><b>{t(CX.met)}</b><span className="sp" /></div>
+              <div className="kv2"><div className="l"><span>{t(CX.met)}</span></div><div className="v"><Link href={`/app/events/${encodeURIComponent(met.eventId)}`}>{met.title}</Link>{met.date ? ` · ${met.date}` : ""}</div></div>
+              {metRows.map((row, k) => <div key={k} className="kv2"><div className="l"><span>{row.label}</span></div><div className="v">{row.value}{row.small ? <small style={{ display: "block", color: "var(--ink-3)" }}>{row.small}</small> : null}</div></div>)}
+            </div>
+          ) : null}
         </div>
       </div>
       {sheet === "menu" && !mobile ? (
@@ -213,6 +230,12 @@ function NsContactView({ vm, state, live, initialSheet, initialToast, overlayFix
           return <div key={k} className="mw-kv st i"><span className="ic"><I n={row.icon} /></span><span className="l">{t(row.label)}</span>{row.src ? <span className={`mw-src${row.own ? " own" : ""}`}>{t(row.src)}</span> : <span />}<div className={`v${value ? "" : " none"}`}>{value || t(CX.none)}{row.small ? <small>{row.small}</small> : null}</div></div>;
         })}
       </div>
+      {met ? (
+        <div className="card" data-ns-contact-met="">
+          <div className="mw-kv st i"><span className="ic"><I n="ticket" /></span><span className="l">{t(CX.met)}</span><span /><div className="v"><Link href={`/app/events/${encodeURIComponent(met.eventId)}`}>{met.title}</Link>{met.date ? <small>{met.date}</small> : null}</div></div>
+          {metRows.map((row, k) => <div key={k} className="mw-kv st i"><span className="ic"><I n={row.icon} /></span><span className="l">{row.label}</span><span /><div className="v">{row.value}{row.small ? <small>{row.small}</small> : null}</div></div>)}
+        </div>
+      ) : null}
       {vm.methods.length ? (
         <div className="card">{vm.methods.map((m) => (
           <div key={m.icon} className="mw-li nr" {...go(() => (m.icon === "mail" ? (window.location.href = `mailto:${m.value}`) : m.icon === "phone" ? (window.location.href = `tel:${m.value}`) : copy(m.value, m.name)))}>

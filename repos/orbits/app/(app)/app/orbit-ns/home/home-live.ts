@@ -21,6 +21,7 @@ import type { OrbitLanguage } from "../../../../../shared/contract/language";
 import type { SecretaryPreviewDTO } from "../../../../../shared/contract/secretary-preview";
 import type { TodoPageContract } from "../../../../../shared/contract/todo-page";
 import { useOrbitLanguage } from "../../orbit-language-context";
+import { ADD_SCAN_HREF } from "../../orbit-2026/add/AddContactDoors";
 import { useGuideProgress, useSecretaryPreview } from "../../orbit-2026/home/HomeCards";
 import { homeTodoPagePath } from "../../orbit-2026/home/home-model";
 import { visibleSecretaryItems } from "../../orbit-2026/home/secretary-model";
@@ -268,7 +269,7 @@ export function useNsHomeLive(): NsHomeLive {
       greeting: hour < 11 ? "morning" : hour < 18 ? "day" : "evening",
       surname: me.name.split(/\s+/u)[0] ?? me.name, fullName: me.name, date: headDate(now, lang),
       kpis,
-      guide: guide.kind !== "loading" && guideState.kind !== "loading" && done < 2 && !collapsed ? { done, href: g?.steps?.contacts ? "/app/tasks?tab=plan" : "/app/contacts" } : null,
+      guide: guide.kind !== "loading" && guideState.kind !== "loading" && done < 2 && !collapsed ? { done, href: g?.steps?.contacts ? "/app/tasks?tab=plan" : ADD_SCAN_HREF } : null,
       events, mobileEvents: events,
       todo: todoView && todoView.rows.length ? todoView : null, mobileTodo: todoView?.rows ?? [],
       hasContacts: (s?.total ?? 0) > 0,

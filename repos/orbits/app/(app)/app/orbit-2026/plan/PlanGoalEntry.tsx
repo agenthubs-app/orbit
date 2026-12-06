@@ -209,8 +209,9 @@ function GoalInput({ t }: { t: Translate }) {
       <div className={`${k.card} ${k.span7} ${k.guide} ${k.goalCard}`}>
         <h2 className={k.goalTitle}>{t(planFlowCopy.goalTitle)}</h2>
         <div className={`${k.sub} ${k.goalSub}`}>{t(planFlowCopy.goalLead)}</div>
-        <input ref={inputRef} aria-label={t(planFlowCopy.goalInputLabel)} className={k.goalIn} value={text} placeholder={t(planFlowCopy.goalPlaceholder)} maxLength={2000}
+        <input ref={inputRef} aria-label={t(planFlowCopy.goalInputLabel)} className={k.goalIn} value={text} maxLength={2000}
           onChange={(event) => { touched.current = true; setText(event.target.value); }} onKeyDown={(event) => { if (event.key === "Enter" && !event.nativeEvent.isComposing) void start(); }} />
+        <div className={`${k.lbl} ${k.goalEx}`}>{t(planFlowCopy.goalExample)}</div>
         <div className={k.kinds} role="group" aria-label={t(planFlowCopy.kindLabel)}>
           {KIND_ORDER.map((key) => (
             <button key={key} type="button" aria-pressed={kind === key} className={`btn ${k.fopt} ${kind === key ? k.on : ""}`}

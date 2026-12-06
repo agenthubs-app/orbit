@@ -65,4 +65,13 @@ export const CX = {
   loadFailed: { ja: "連絡先を読み込めませんでした", zh: "联系人暂时无法加载", en: "Couldn't load this contact" },
   notFound: { ja: "この連絡先は見つかりません", zh: "找不到这位联系人", en: "This contact isn't here" },
   deleted: { ja: "削除しました", zh: "已删除", en: "Deleted" },
+  // 12-06 出会ったイベント（会場の記録で見ていた情報を、人脈に追加した後もここで見られる；用語は会場の記録と同じ）。
+  met: { ja: "出会ったイベント", zh: "认识的活动", en: "Where you met" },
+  metReason: { ja: "おすすめの理由", zh: "推荐理由", en: "Why recommended" },
+  metTable: { ja: "同席", zh: "同桌", en: "Same table" },
+  metTableRow: { ja: "Round {r} · テーブル {t}", zh: "Round {r} · {t} 桌", en: "Round {r} · Table {t}" },
+  metIntro: { ja: "自己紹介", zh: "自我介绍", en: "Intro" },
+  metSignup: { ja: "申込内容", zh: "报名内容", en: "Sign-up answers" },
+  metMemo: { ja: "自分だけのメモ", zh: "只有自己可见的备忘", en: "Private notes" },
+  metOpen: { ja: "会場の記録", zh: "会场记录", en: "Event record" },
 } as const satisfies Record<string, NsText>;
