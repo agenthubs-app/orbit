@@ -12,7 +12,7 @@ test("API proxy defaults personal endpoints to authenticated access", () => {
   assert.match(proxySource, /!request\.auth\?\.user\?\.id/);
   assert.match(proxySource, /code:\s*"UNAUTHORIZED"/);
   assert.match(proxySource, /status:\s*401/);
-  assert.match(proxySource, /matcher:\s*\["\/app\/:path\*",\s*"\/api\/:path\*"\]/);
+  assert.ok(proxySource.includes('matcher: ["/app/:path*", "/api/((?!rum/?$).*)"]'));
 });
 
 test("API proxy permits data-free CORS preflight before authenticating the real request", () => {

@@ -6,6 +6,7 @@
 import { orbitHtmlLang, resolveRequestOrbitLanguage, type OrbitLanguage } from "./(app)/app/orbit-language-core";
 import "./(app)/app/orbit-2026/tokens.css";
 import { ORBIT_THEME_INIT_SCRIPT } from "./(app)/app/orbit-theme-init";
+import RumReporter from "./rum/rum";
 import {
   ACCOUNT_APPEARANCE_COOKIE,
   accountAppearanceHtmlAttributes,
@@ -325,6 +326,7 @@ export default async function RootLayout({ children }) {
       <body>
         <style>{globalStyles}</style>
         {children}
+        <RumReporter />
       </body>
     </html>
   );

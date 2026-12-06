@@ -35,6 +35,7 @@ import { PROFILE_ONBOARDING_FLOW_ROUTE } from "./app/(app)/app/profile/profile-o
 function isPublicApiPath(pathname: string): boolean {
   return (
     pathname === "/api/health" ||
+    pathname === "/api/rum" ||
     pathname === "/api/health/error" ||
     pathname.startsWith("/api/events/public") ||
     // 注册前聚类预览只返回阈值保护后的聚合桶（无任何个人数据），供匿名
@@ -280,5 +281,5 @@ export const proxy = auth(async (request) => {
 
 export const config = {
   // 个人产品页面和 API 默认走统一会话边界；公开 API 由上面的窄白名单放行。
-  matcher: ["/app/:path*", "/api/:path*"],
+  matcher: ["/app/:path*", "/api/((?!rum/?$).*)"],
 };
