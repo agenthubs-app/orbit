@@ -64,11 +64,11 @@ export default async function AppTasksPage({ searchParams }: { searchParams?: Pr
     const { nsPlanGoalDesignFixture } = await import("../../../../shared/mock/ns-design/tasks-plan-flow");
     return <NsPlanGoalScreen fixture={nsPlanGoalDesignFixture()} />;
   }
-  // NSW4-E part 2（プラン）：ORBIT_NS 含 taskPlan 时 ?tab=plan 走新页面（?new=1 目標入力仍旧页面）；门禁 ?nsfx=none|fresh|progress，&nsov= 选浮层。
+  // NSW4-E part 2（プラン）：ORBIT_NS 含 taskPlan 时 ?tab=plan 走新页面（?new=1 目標入力仍旧页面）；门禁 ?nsfx=none|fresh|progress|long（long = 长目标名防回归），&nsov= 选浮层。
   if (nsPages.includes("taskPlan") && !nsKeepsOld("taskPlan", nsQuery)) {
     if (!nsDesignFixtureOn("taskPlan")) return <NsPlanScreen planId={typeof params?.plan === "string" && params.plan ? params.plan : null} />;
     const fx = nsfxOf(params);
-    const variant = fx === "none" ? "none" : fx === "fresh" ? "fresh" : "progress";
+    const variant = fx === "none" ? "none" : fx === "fresh" ? "fresh" : fx === "long" ? "long" : "progress";
     const rawOv = (params as { nsov?: string | string[] } | undefined)?.nsov;
     const ov = (Array.isArray(rawOv) ? rawOv[0] : rawOv) ?? null;
     const overlay = (["prep", "switch", "edit", "review", "used", "achieve"] as const).find((o) => o === ov) ?? null;

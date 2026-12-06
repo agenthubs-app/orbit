@@ -311,6 +311,9 @@ html .m3 .tk2-p2 { display: flex; align-items: center; gap: 24px; }
 html .m3 .tk2-p2 .m { display: grid; gap: 2px; padding-left: 24px; border-left: 1px solid var(--line); }
 html .m3 .tk2-p2 .m b { font-size: 14px; font-weight: 600; } html .m3 .tk2-p2 .m span { font-size: 12px; color: var(--ink-2); }
 html .m3 .tk2-p2 + .tk2-sbar { margin-top: 14px; }
+/* 长完成标准 / 长 Step 名时分数块不被挤成三行（52 / 100 / 点）：分数块不收缩，文字列自己折行（PLAN-OVF 12-06） */
+html .m3 .tk2-p2 > .tk2-score { flex: none; }
+html .m3 .tk2-p2 > .m { min-width: 0; }
 html .m3 .tk2-dq { display: grid; gap: 4px; padding: 12px 0; border-bottom: 1px solid var(--line); }
 html .m3 .tk2-dq:last-child { border-bottom: 0; padding-bottom: 0; }
 html .m3 .tk2-dq .src { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--ink-2); } html .m3 .tk2-dq .src svg.i { width: 12px; height: 12px; }

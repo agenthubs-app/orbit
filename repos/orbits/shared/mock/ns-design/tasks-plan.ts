@@ -9,7 +9,11 @@ import { PX, monthText } from "../../../app/(app)/app/orbit-ns/tasks/plan/plan-v
 import type { NsPlanDoneVM } from "../../../app/(app)/app/orbit-ns/tasks/plan/NsPlanDoneScreen";
 import { nsTasksDesignFixture } from "./tasks";
 
-export type NsPlanFixtureVariant = "none" | "fresh" | "progress";
+export type NsPlanFixtureVariant = "none" | "fresh" | "progress" | "long";
+
+// 防回归（PLAN-OVF 12-06）：真实用户的目标名可以是一整句、完成标准也很长。手机目标条曾因此把整列撑宽、所有卡片出屏。
+const LONG_GOAL = "投資先を探す：AI 人脈アシスタント Orbit を日本市場に広げ、エンジェルラウンドの準備をすべて終える";
+const LONG_CRITERIA = "財務モデルの資料を確定してチーム 3 人が確認し、法務と手続きの ToDo リストを一つずつ終えて共有フォルダに保存した";
 
 const row = (letter: string, name: string, step: number, role: string, seats: string, n: number, m: number, p: number, allocation: number, earned: number, skipped = false): NsPlanTypeRow => ({
   allocation, earned, itemId: `type-${letter}`, letter, name, seats, sub: { j: [`Step ${step}`, role] },
@@ -85,6 +89,12 @@ export function nsPlanDesignFixture(variant: NsPlanFixtureVariant, overlay: stri
   b.actions = b.actions.map(action => action.kind === "event" ? { ...action, mobileTag: { ja: "参加", ...mobileDictionary["参加"] } } : action);
   const summaries = ["名刺 · 11/27 に登録 · 名刺の肩書き：元 CFO（上場準備）", "面談メモ · 11/27 · +10 点", "Step 1 の目安 · 候補 20 社をリストにした"] as const;
   b.decisions = b.decisions.map((decision, i) => ({ ...decision, mobileSub: { ja: summaries[i]!, ...mobileDictionary[summaries[i]!] } }));
+  if (variant === "long") Object.assign(b, {
+    criteria: LONG_CRITERIA, goal: LONG_GOAL, goalCount: 1, goalIndex: 1,
+    goalSelector: { en: `Goal 1 / 1: ${LONG_GOAL}`, ja: `目標 1 / 1：${LONG_GOAL}`, zh: `目标 1 / 1：${LONG_GOAL}` },
+    goals: { ...b.goals, active: [{ current: true, goal: LONG_GOAL, planId: "p1", total: 52 }] },
+    stepTitle: "財務モデルと法務手続きの準備を終えて、リード投資家候補と条件の話をする",
+  });
   if (overlay === "achieve") Object.assign(b, { achieveScore: 82 });
   if (overlay === "used") Object.assign(b, { quota: { ...b.quota, reviewLeft: 0 } });
   return withFixtureLocales<NsPlanVM>({ designOnly: true, legacy: true, none: null, now: "2026-11-29T12:00:00", plan: b, side, state: "plan" }, dictionary);

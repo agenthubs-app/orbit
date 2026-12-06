@@ -63,6 +63,9 @@ html .m3.mw[data-theme="dark"] .mwt2-lt { background: transparent; box-shadow: i
    d 大数字校验错误（合計 95，红色唯一用处）  e 一行控件整体不可用（AI 不可用时的語調）  f 一行里长文字 + 右侧文字链接（链接不折行） */
 html .m3.mw .mw-tool > .sel:only-child { flex: 1; min-width: 0; }
 html .m3.mw .mw-tool > .sel:only-child > span { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* a 续：工具行是 .mw-v（单列 grid、列宽 auto）的直接子项；不清掉它的 min-width:auto，不折行的长目标名会按整句宽度撑宽整列，
+   页面所有卡片一起出屏（12-06 生产 iPhone 实测）。清掉后整列按视口宽，长目标名在选择器里省略号。 */
+html .m3.mw .mw-tool:has(> .sel:only-child) { min-width: 0; }
 html .m3.mw .mw-row > .mw-line { grid-column: 2 / -1; white-space: nowrap; }
 html .m3.mw .mw-nums > div:last-child:nth-child(odd) { grid-column: 1 / -1; }
 html .m3.mw .mw-big.bad b { color: var(--bad); }
