@@ -43,6 +43,9 @@ services:
   postgres:
     # Verified source is PostgreSQL 18.7; never import into another major.
     image: postgres:18
+    # B0a: 3 long-lived app processes x 83 + migration 3 = 252 < 300 - 32 reserve.
+    # See README's per-pool inventory; 100 cannot cover the worst case.
+    command: [postgres, -c, max_connections=300]
     env_file: .env.selfhost
     environment:
       PGDATA: /var/lib/postgresql/18/docker
@@ -65,6 +68,7 @@ services:
     networks: [backend]
     volumes:
       - ./caddy:/etc/caddy:ro
+      - ${ORBIT_SELFHOST_DIR:?absolute selfhost directory required}/static/merged:/srv/orbit-static:ro
       - caddy-data:/data
       - caddy-config:/config
     depends_on: [web-blue]

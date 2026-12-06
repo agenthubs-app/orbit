@@ -29,7 +29,7 @@ const PROFILES: Record<DatabaseRuntimeKind, DatabaseRuntimeProfile> = {
   // A page fires about a dozen API reads at once on one Fluid instance; 2 connections made them
   // queue. The Neon pooler (pgbouncer) takes far more clients than these per-instance pools.
   serverless: { kind: "serverless", poolMax: 5, transactionalPoolMax: 3, connectionTimeoutMillis: 10_000, idleTimeoutMillis: 60_000, queryTimeoutMillis: 15_000, statementTimeoutMillis: null },
-  selfhost: { kind: "selfhost", poolMax: 4, transactionalPoolMax: 3, connectionTimeoutMillis: 5_000, idleTimeoutMillis: 300_000, queryTimeoutMillis: 30_000, statementTimeoutMillis: 30_000 },
+  selfhost: { kind: "selfhost", poolMax: 12, transactionalPoolMax: 5, connectionTimeoutMillis: 5_000, idleTimeoutMillis: 300_000, queryTimeoutMillis: 30_000, statementTimeoutMillis: 30_000 },
   worker: { kind: "worker", poolMax: 4, transactionalPoolMax: 4, connectionTimeoutMillis: 10_000, idleTimeoutMillis: 30_000, queryTimeoutMillis: 60_000, statementTimeoutMillis: 60_000 },
   local: { kind: "local", poolMax: 4, transactionalPoolMax: 4, connectionTimeoutMillis: 10_000, idleTimeoutMillis: 10_000, queryTimeoutMillis: 30_000, statementTimeoutMillis: 30_000 },
 };

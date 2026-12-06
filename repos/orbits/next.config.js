@@ -31,6 +31,8 @@ const reportOnlyCsp = [
 ].join("; ");
 
 const nextConfig = {
+  // Selfhost delegates compression to Caddy; dev and other deployments keep Next's default.
+  ...(process.env.ORBIT_RUNTIME_TARGET === "selfhost" && process.env.NODE_ENV === "production" ? { compress: false } : {}),
   ...(process.env.ORBIT_RUNTIME_TARGET === "selfhost" ? { output: "standalone" } : {}),
   env: {
     ORBIT_BUILD_AT: orbitBuildAt,

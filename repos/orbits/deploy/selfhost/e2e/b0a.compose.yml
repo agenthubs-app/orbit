@@ -1,0 +1,24 @@
+name: orbit-il-b0a
+services:
+  web-blue: &web
+    image: orbit-selfhost:selfhost-02-tools
+    entrypoint: [node, /fixture/upstream.mjs]
+    environment:
+      VERSION: blue
+      KEEP_ALIVE_TIMEOUT: '130000'
+    volumes: ['${ORBIT_B0A_WORK:?}/upstream.mjs:/fixture/upstream.mjs:ro']
+  web-green:
+    <<: *web
+    environment:
+      VERSION: green
+      KEEP_ALIVE_TIMEOUT: '130000'
+  caddy:
+    image: caddy:2-alpine
+    environment:
+      ORBIT_DOMAIN: orbit-b0a.localhost
+      ACME_EMAIL: fixture@example.test
+    ports: ['127.0.0.1::80', '127.0.0.1::443']
+    volumes:
+      - ${ORBIT_B0A_WORK}/caddy:/etc/caddy:ro
+      - ${ORBIT_B0A_WORK}/static/merged:/srv/orbit-static:ro
+    depends_on: [web-blue, web-green]

@@ -44,6 +44,11 @@ previous=$ORBIT_ACTIVE_SLOT
 next=green; [[ "$previous" == green ]] && next=blue
 image="orbit-selfhost:$sha"
 docker build --build-arg "ORBIT_RELEASE_SHA=$sha" --build-arg "NEXT_PUBLIC_APP_URL=${NEXT_PUBLIC_APP_URL:-}" -t "$image" -f "$script/Dockerfile" "$source_dir"
+# Publish before starting/switching the new web slot. Old chunks are never removed.
+mkdir -p "$root/static"
+docker run --rm --network none --user 0:0 --entrypoint node \
+  --mount "type=bind,src=$root/static,dst=/export" "$image" \
+  deploy/selfhost/publish-static.mjs /app/.next/static /export "$sha" </dev/null
 cp "$root/release.env" "$release/previous.env"
 cp "$root/caddy/upstream.caddy" "$release/previous-upstream.caddy"
 rollback() {
@@ -64,7 +69,7 @@ printf '%s\n' "ORBIT_ACTIVE_SLOT=$next" "ORBIT_BLUE_IMAGE=$ORBIT_BLUE_IMAGE" "OR
 mv "$root/release.env.new" "$root/release.env"
 dc --profile rollout run --rm --no-deps "web-$next" node --import tsx deploy/selfhost/migrate.ts </dev/null
 dc --profile rollout up -d --no-build --wait --wait-timeout 180 "web-$next"
-printf 'reverse_proxy web-%s:3000 {\n  header_up X-Real-IP {client_ip}\n  header_up X-Forwarded-For {client_ip}\n}\n' "$next" > "$root/caddy/upstream.caddy.new"
+printf 'reverse_proxy web-%s:3000 {\n  header_up X-Real-IP {client_ip}\n  header_up X-Forwarded-For {client_ip}\n  transport http {\n    keepalive 120s\n    compression off\n  }\n}\n' "$next" > "$root/caddy/upstream.caddy.new"
 mv "$root/caddy/upstream.caddy.new" "$root/caddy/upstream.caddy"
 dc exec -T caddy caddy validate --config /etc/caddy/Caddyfile </dev/null
 dc exec -T caddy caddy reload --config /etc/caddy/Caddyfile </dev/null

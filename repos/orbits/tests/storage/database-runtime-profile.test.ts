@@ -3,6 +3,19 @@ import test from "node:test";
 import { resolveDatabaseRuntimeProfile } from "../../shared/storage/database-runtime-profile";
 
 // Pool sizes and timeouts follow the runtime, never a global constant.
+test("selfhost keeps wider direct pools even when Vercel or worker flags coexist", () => {
+  for (const env of [{ ORBIT_RUNTIME_TARGET: "selfhost" }, { ORBIT_RUNTIME_TARGET: "selfhost", VERCEL: "1", ORBIT_DB_RUNTIME: "worker" }]) {
+    assert.deepEqual(resolveDatabaseRuntimeProfile(env), {
+      kind: "selfhost", poolMax: 12, transactionalPoolMax: 5,
+      connectionTimeoutMillis: 5_000, idleTimeoutMillis: 300_000,
+      queryTimeoutMillis: 30_000, statementTimeoutMillis: 30_000,
+    });
+  }
+  const overridden = resolveDatabaseRuntimeProfile({ ORBIT_RUNTIME_TARGET: "selfhost", ORBIT_DB_POOL_MAX: "7", ORBIT_DB_TX_POOL_MAX: "3" });
+  assert.equal(overridden.poolMax, 7);
+  assert.equal(overridden.transactionalPoolMax, 3);
+});
+
 test("Vercel resolves to the serverless profile: small pool, client-side query timeout, no server GUC through the pooler", () => {
   const profile = resolveDatabaseRuntimeProfile({ VERCEL: "1" });
   assert.equal(profile.kind, "serverless");
