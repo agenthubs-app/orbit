@@ -150,6 +150,8 @@
 | PERF-14 | 生产「設定›iOrbit」两次进入都显示加载失败，但接口都 200，要查 | 主机会话（12-07 扫描） | 待定 | 待做 | SHIFT-SWEEP.md 顺带发现 | |
 | PERF-15 | 活动参加者「符合目标 2」页签下只列 1 人，徽标与列表不一致 | 同上 | 待定 | 待做 | 同上 | |
 | PERF-16 | 手机人脈筛选底部面板按 Esc 关不掉；手机首页骨架持续 3.4s+ | 同上 | 待定 | 待做 | 同上 | |
+| PERF-17 | 秒开 B0a 已上生产（12-07 01:05 JST，0b3050b47=IL-B0a f29ac763e）：Caddy zstd/gzip、静态预压 br+immutable、蓝绿静态并存、www→apex 301、keep-alive 130s、池 12/5、PG max_connections 300（重启 PG 停机约 25s）；首访 JS −17%、CSS −35%、HTML −8～45%，电脑热缓存时间无显著变化 | 主机会话 | 主机会话 | 待验 | RESULTS.md；服务器备份 /srv/orbit-selfhost/backups/IL-B0a-20261206-155331 | f29ac763e |
+| PERF-18 | 服务器磁盘只增不减：static/ 每次部署约 +75MB 永不清理（B0a 设计），且 docker build cache 43GB、旧镜像各 4.8GB 也不清；B0a 部署后剩 35GB（部署前 47GB）。做法：deploy.sh 成功后保留最近 N 版镜像/静态并 `docker builder prune` | 主机会话（B0a 复核） | 待定 | 待做 | `df -h`、`docker system df` | |
 
 ### 已完成
 
