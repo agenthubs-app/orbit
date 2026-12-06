@@ -539,7 +539,7 @@ export function useAiConversationController({ scopeKey, isScopeCurrent = () => t
       if (limited) setSaveNotice(locale.t("aiConversation.savedTruncated"));
       pendingSaveRef.current = null; setPendingSave(null);
       if (pending.canonicalize && !pending.waitForTask && !limited && !saveNotice && draftRevision.current === pending.revision && !draftValue.current.trim()) {
-        router.replace({ params: { id: saved.id, source: "session" }, pathname: "/ai/[id]" });
+        router.replace({ params: { id: saved.id, source: "session", layer: "swap" }, pathname: "/ai/[id]" });
       }
     } else {
       setSaveError(result.success ? locale.t("aiConversation.generatedUnsaved") : locale.t("aiConversation.saveFailure", { error: result.error.message }));
@@ -618,7 +618,7 @@ export function useAiConversationController({ scopeKey, isScopeCurrent = () => t
         setSessionSnapshot(session);
         pendingSaveRef.current = null; setPendingSave(null);
         if (isDraftConversation && !nextThread.taskInteraction?.state && draftRevision.current === request.revision && !draftValue.current.trim()) {
-          router.replace({ params: { id: session.id, source: "session" }, pathname: "/ai/[id]" });
+          router.replace({ params: { id: session.id, source: "session", layer: "swap" }, pathname: "/ai/[id]" });
         }
       } else if (isDraftConversation || isStoredAgentSession || previousSession) {
         const turnStart = payload.messages.findLastIndex(item => item.role === "user");
@@ -871,7 +871,7 @@ export function useAiConversationController({ scopeKey, isScopeCurrent = () => t
     if (receipt) {
       setAcceptedTaskId(receipt.taskId);
       setTaskInteractionResolution(action === "accept" ? "accepted" : "dismissed");
-      if (savedSessionId && !saveNotice && !draftValue.current.trim()) router.replace({ params: { id: savedSessionId, source: "session" }, pathname: "/ai/[id]" });
+      if (savedSessionId && !saveNotice && !draftValue.current.trim()) router.replace({ params: { id: savedSessionId, source: "session", layer: "swap" }, pathname: "/ai/[id]" });
     } else setActionError(result.success ? locale.t("aiConversation.operationUnconfirmed") : result.error.message);
     requests.current.delete(controller); taskOperation.current = null; setTaskInteractionBusy(false);
   }

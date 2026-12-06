@@ -80,6 +80,11 @@
 | 9b | **旧「我的」屏迁移删除**：`src/screens/me/**`（AccountSettingsContent、MyPageContent 等）已无路由（G2 切到 NS），但约 11 个 me-* 测试（语言、外观、定期タスク、权限）还引用，内容已散到你的 D3a/D3b 页 → 逐个改到新屏测试，把 `useAccountPermissions` / `account-api` 引用的两个类型迁出，impact + rg 后删旧屏。 | G2/G2b 已提交，可碰 `src/screens/me/**` 与相关 tests |
 | 9c | **会场旧功能 App 落地**：名刺交換の承認/無視、自分だけのメモ、関係マップ、予定页签——设计稿已补画（`events-detail-mobile.html` 末尾新增画板，23f8a0c06），旧实现在 `src/screens/events/v2/VenuePage.tsx` 一带、接口层还在（B2/B3 报告 deviations）。按画板做进 B2/B3 的 `src/ns/pages/events-venue*`，浅深门禁全过。Web 端主机另派。 | 可碰 `src/ns/pages/events-venue*`、`app/events/[id]/live.tsx` |
 | — | **12-05 13:40 主机 P2 顺手改你的两处**：`src/i18n/{ja,zh}/taskPlanNs.ts` 的 `EXTRA.back` 跟上 Task 改名；iOrbit 输入坞随 Tab 胶囊下移（胶囊 42→21pt，8a14e087f）保持 6pt 间距——这两处文件请先别动，P2 推送后再合。画板 77 和 E2 `/help` 哪个为准，请你定（你的范围）。 | |
+| — | **12-05 晚 主机全部做完，请你打 TestFlight 包**（用户要今晚进 TestFlight）。主机已推 4b122bfaa：P2（C5 切路由、D4 39、iOrbit 坞、EXTRA.back）+ **AIO：iOrbit 改全屏临时界面（inbox-iorbit-mobile.html 画板 19–26，底栏 iOrbit=打开按钮不高亮）+ 全站浅色换纸白 #F8F8F6**（tokens.ts 等 26 文件，深色不动；app.json/根栈背景一并换）。步骤：拉 chat-agent 最新 → 合你手上未推的 → `pod install` → 重编 release 包上传。**打包前**请在真机/包上手点：①底栏 iOrbit 从下推上、× / 下滑 / 系统返回回原页原位置；②发问后进会话；③回答生成中关掉再开回到该会话；④长列表（人脈、イベント）滑动有无卡顿（N1 省略号 JS 测量的性能隐患）。有问题在 ISSUES 记并告诉李。 | |
+| — | **12-05 22:45 打包请稍等**：用户真机发现 iOrbit 额度圈 100 挤、历史抽屉顶部空白，主机正在修（App 同修），推送后会再写一行「可以打包」再动手。 | |
+| — | **12-05 深夜 可以打包了**：iOrbit 额度圈（8541c0f8e）与历史抽屉（2c31e3d90）已修并推送，请拉 chat-agent 最新打 TestFlight，打包前按上面 4 条手点。 | |
+| — | **12-05 23:20 再请稍等打包**：用户要 iOrbit 输入条像 Claude App（贴键盘、多行增高最多 6 行、静止离底 安全区+8），主机正在改，推送后会再写「可以打包」。 | |
+| — | **12-06 可以打包了**：iOrbit 输入条（67ea34670：静止离底 安全区+8、贴键盘、1–6 行增高）已推。请拉 chat-agent 最新打 TestFlight；手点清单加一条⑤：输入框聚焦后贴在键盘上方、输入多行会长高、会话里回车=换行。 | |
 | — | ~~NFC~~ **12-05 用户撤回：先不做**（没有硬件、对这部分不满意）；F 的 NFC 画面只留 showcase，不挂入口。 | |
 
 主机合并完 C4 / A3 / 你的 E1–E2 并推上 `chat-agent` 后会通知李；之后你**可以直接往 `chat-agent` 推**（先 `git fetch && git merge --no-edit origin/chat-agent`，不 rebase、不强推），不必再走 `app-ns-colleague` 分支。

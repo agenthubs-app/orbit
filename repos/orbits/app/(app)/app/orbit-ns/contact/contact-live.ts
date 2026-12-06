@@ -9,6 +9,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 
 import type { ContactCardDTO } from "../../../../../shared/contract/contact-card-page";
+import type { ContactEventOrigin } from "../../../../../shared/contract/contact-event-origin";
 import type { ContactGoalRelatedLinkDTO } from "../../../../../shared/contract/contact-goal-related";
 import type { InviteConnectionView } from "../../../../../shared/contract/invite-codes";
 import type { PlanContactFit } from "../../../../../shared/contract/plan-v2";
@@ -71,6 +72,21 @@ function basisOf(label: string): { icon: string; text: NsMsg } {
 interface Raw {
   contact: DrawerContact; payload: Record<string, unknown>; card: ContactCardDTO | null; link: ContactGoalRelatedLinkDTO | null; goalBasis?: "plan" | "profile" | "none";
   valueLine: ValueLine | null; fit: PlanContactFit | null; connection: InviteConnectionView | null; shared: ProfileContactMethods | null;
+  origin?: ContactEventOrigin | null;
+}
+
+/** 出会ったイベント：活动名 + 日期；对方资料可见时带上当时的推荐理由 / 同桌 / 自己紹介 / 申込回答 / 自分だけのメモ。 */
+export function metFromOrigin(origin: ContactEventOrigin | null | undefined): NsContactVM["met"] {
+  if (!origin) return null;
+  const a = origin.attendee;
+  return {
+    eventId: origin.eventId, title: origin.title, date: tokyoYmd(origin.startsAt),
+    why: a?.why?.trim() || null, whyDetail: a?.whyDetail?.trim() || null,
+    tables: a ? a.sharedRounds.map((r) => ({ round: r.round, table: r.table })) : [],
+    intro: a?.intro?.trim() || null,
+    answers: a ? a.answers.filter((x) => x.q.trim() && x.a.trim()) : [],
+    memo: a?.memo?.trim() || null,
+  };
 }
 
 function build(r: Raw, t: NetworkT): NsContactVM {
@@ -144,6 +160,7 @@ function build(r: Raw, t: NetworkT): NsContactVM {
     profile, mobileProfile: viaText ? [...mobileProfile, { label: CX.link, icon: "link", value: "", via: viaText, src: null }] : mobileProfile,
     methods,
     via: viaText ? { text: viaText, mutual: null } : null,
+    met: metFromOrigin(r.origin),
   };
 }
 
@@ -170,12 +187,13 @@ export function useNsContactLive(contactId: string, on: boolean): NsContactLive 
       if (!detail.ok || !contact) { const reason = "reason" in detail ? detail.reason : null; setState(!reason || reason === "not_found" || reason === "invalid" ? "not_found" : "failed"); return; }
       // 同一个人的列表卡（出どころ / 関係の強さ / 加入日期 / 要点用）：按名字搜，取 id 相同的那张；搜不到就不显示这几项。
       const lang = valueLineLang(language);
-      const [page, links, valueLine, fit, shared] = await Promise.all([
+      const [page, links, valueLine, fit, shared, origin] = await Promise.all([
         networkApi.page(new URLSearchParams({ query: contact.displayName.slice(0, 80), limit: "20" }).toString()),
         networkApi.goalRelated(),
         networkApi.valueLine(contactId, lang),
         networkApi.fit(contactId),
         networkApi.sharedMethods(contactId),
+        networkApi.eventOrigin(contactId),
       ]);
       const card = page.ok ? page.data.items.find((item) => item.id === contactId) ?? null : null;
       // 招待コードでつながった人（出どころ = 本人入力）才读连接（普通联系人这个接口回 404）。
@@ -188,6 +206,7 @@ export function useNsContactLive(contactId: string, on: boolean): NsContactLive 
         fit: fit.ok && Array.isArray(fit.data?.fits) ? fit.data : null,
         connection: connection?.ok ? connection.data : null,
         shared: shared.ok && shared.data != null ? profileContactMethods(shared.data) : null,
+        origin: origin.ok ? origin.data : null,
       });
       setState("ready");
     })();

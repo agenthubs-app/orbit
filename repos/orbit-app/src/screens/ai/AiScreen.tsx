@@ -53,8 +53,12 @@ import { localAiSessionPage } from "../../view-models/ai-sessions-local";
 import { buildOfflineAiSessionDelete, buildOfflineAiSessionMutation } from "../../data/sync/ai-session-outbox-mutation";
 import { NsIOrbitConversationActions } from "../../ns/pages/iorbit/NsIOrbitConversationActions";
 import { useNsToastSurface } from "../../ns/pages/global-states/toast-surface";
-import { NsIOrbitHomeView, NsIOrbitListView, NsIOrbitNoticeView } from "../../ns/pages/iorbit/NsIOrbitViews";
-import { NS_SUGGESTION_ICONS, nsConvGroups, nsRecentConvs } from "../../ns/pages/iorbit/ns-iorbit-model";
+import { NsIOrbitFsHomeView, NsIOrbitNoticeView } from "../../ns/pages/iorbit/NsIOrbitViews";
+import { nsConvGroups } from "../../ns/pages/iorbit/ns-iorbit-model";
+import { NsIOrbitHistoryDrawer } from "../../ns/iorbit-fullscreen";
+import { fsFill, iorbitFsCopy } from "../../ns/pages/iorbit/iorbit-fs-copy";
+import { nsSuggestCards, useNsIOrbitSuggestions } from "../../ns/pages/iorbit/ns-iorbit-suggest";
+import { closeIOrbitLayer, rememberIOrbitResume, takeIOrbitResumeDraft, useIOrbitLayerExitAnimation, useIOrbitLayerIsAlone, useIOrbitLayerSwap } from "../../ns/pages/iorbit/iorbit-layer";
 import { useNsChatUsage } from "../../ns/pages/iorbit/ns-iorbit-usage";
 import { useNsSelfAvatar } from "../../ns/self-avatar";
 import { useToast } from "../../components/ui";
@@ -166,13 +170,20 @@ function useStableKeyboardBottomInset(): number {
 /** LF3: how long the AI tab shows its saved plan answers without re-reading them. */
 const AI_PLAN_COPY_FRESH_MS = 3 * 60_000;
 
-export function AiScreen({ scopeKey, isScopeCurrent = () => true }: { scopeKey?: string; isScopeCurrent?: () => boolean } = {}) {
+export function AiScreen({ scopeKey, isScopeCurrent = () => true, drawerHost }: { scopeKey?: string; isScopeCurrent?: () => boolean;
+  /** 12-05 全屏层的会話中（画板 24）：只画「会話の履歴」左抽屉（+ 行菜单），数据与新会话页同一套。 */
+  drawerHost?: { visible: boolean; onClose: () => void; currentId: string | null };
+} = {}) {
   const toast = useToast();
   const locale = useOrbitLocale();
   const router = useRouter();
   const auth = useOrbitAuthSession();
   const { baseUrl } = useOrbitApiBaseUrl();
-  const params = useLocalSearchParams<{ drawer?: string | string[]; menu?: string | string[]; entryPointId?: string | string[] }>();
+  const params = useLocalSearchParams<{ drawer?: string | string[]; menu?: string | string[]; entryPointId?: string | string[]; layer?: string | string[] }>();
+  // 12-05 全屏临时界面：根栈上单独一层时，层内切换原地替换；换进来的一层关掉时往下滑走。
+  const layerAlone = useIOrbitLayerIsAlone();
+  useIOrbitLayerExitAnimation(drawerHost ? undefined : params.layer, layerAlone);
+  const layerSwap = useIOrbitLayerSwap();
   const keyboardBottomInset = useStableKeyboardBottomInset();
   const [refreshIndex, setRefreshIndex] = useState(0);
   const [historyAttempt, setHistoryAttempt] = useState(0);
@@ -280,7 +291,9 @@ export function AiScreen({ scopeKey, isScopeCurrent = () => true }: { scopeKey?:
   const [initialGroupId, setInitialGroupId] = useState<string | null>(null);
   const [composerMenuOpen, setComposerMenuOpen] = useState(false);
   const [startedNewChat, setStartedNewChat] = useState(false);
-  const [draftMessage, setDraftMessage] = useState("");
+  // 每次打开 = 新会话；上次关掉时输入框里有未发文字 → 带回来。
+  const [draftMessage, setDraftMessage] = useState(() => takeIOrbitResumeDraft(null) ?? "");
+  useEffect(() => { rememberIOrbitResume({ session: null, generating: false, draft: draftMessage }); }, [draftMessage]);
   const [nsSelected, setNsSelected] = useState<AiDrawerHistoryItem | null>(null);
   const selfAvatar = useNsSelfAvatar();
   // 页头「今月の会話」：发出去回到这页时重读（GET /api/account/usage 的 agent_chat）。
@@ -514,14 +527,13 @@ export function AiScreen({ scopeKey, isScopeCurrent = () => true }: { scopeKey?:
     });
     setSendError(null);
     navigationLock.current = true;
-    router.push({
-      params: { id: "new", initialMessage: message, sendIntent },
-      pathname: "/ai/[id]"
-    });
+    setDraftMessage("");
+    layerSwap.toConversation({ id: "new", initialMessage: message, sendIntent }, layerAlone);
   }
 
   function startNewChat(groupId: string | null = null) {
     if (!owns()) return;
+    if (drawerHost) { drawerHost.onClose(); layerSwap.toNewChat(); return; }
     navigationLock.current = false;
     setComposerMenuOpen(false);
     setHistoryOpen(false);
@@ -651,15 +663,8 @@ export function AiScreen({ scopeKey, isScopeCurrent = () => true }: { scopeKey?:
     setHistoryOpen(false);
     setDrawerOpen(false);
 
-    if (item.source === "session") {
-      router.push({
-        params: { id: item.id, source: "session" },
-        pathname: "/ai/[id]"
-      });
-      return;
-    }
-
-    router.push(`/ai/${encodeURIComponent(item.id)}` as Href);
+    if (drawerHost) { if (item.id === drawerHost.currentId) { drawerHost.onClose(); return; } drawerHost.onClose(); }
+    layerSwap.toConversation(item.source === "session" ? { id: item.id, source: "session" } : { id: item.id }, drawerHost ? true : layerAlone);
   }
 
   async function deleteHistoryItem(item: AiDrawerHistoryItem) {
@@ -747,7 +752,7 @@ export function AiScreen({ scopeKey, isScopeCurrent = () => true }: { scopeKey?:
   // 分页、ピン / 名前 / 削除 + 取り消し、离线）。旧 IOrbitStartView 里的プラン入口（続ける / レビュー / 新しい目標）新稿没有 → 不画（プラン 在 Task）。
   const nsError = sendError ?? historyDeleteError ?? organizationError ?? (failedAiWrite ? failedAiWrite.lastErrorCode === "PIN_LIMIT" ? iorbitR21Copy[locale.language].pinLimit : iorbitR21Copy[locale.language].syncConflict : null) ?? activeHistoryPageError ?? (serverSearchActive && serverSearchState.kind === "failure" ? serverSearchState.error.message : null);
   const nsItems = historyItems.map((item) => ({ id: item.id, title: item.title, updatedAt: item.updatedAt, pinned: item.pinned }));
-  const nsGroups = nsConvGroups(nsItems, locale.t, locale.language);
+  const nsGroups = nsConvGroups(nsItems, locale.t, locale.language, new Date(), drawerHost?.currentId ?? null);
   const nsFind = (id: string) => historyItems.find((item) => item.id === id) ?? null;
   const meName = auth.user?.name?.trim() || auth.user?.email?.trim() || "";
   // 离线：「オフライン · 11/30 10:12 時点の履歴」（同旧页，东京时间）。
@@ -768,28 +773,33 @@ export function AiScreen({ scopeKey, isScopeCurrent = () => true }: { scopeKey?:
       confirmDelete={confirmDelete} deleting={deletingHistoryId !== null}
       onConfirmDelete={() => { if (confirmDelete) void deleteHistoryItem(confirmDelete); }} onCancelDelete={() => { if (!deleteOperation.current) setConfirmDelete(null); }} />
   );
-  if (historyOpen) {
-    return (
-      <>
-        <NsIOrbitListView onBack={() => setHistoryOpen(false)} onNew={() => startNewChat()} query={historyQuery} onQuery={setHistoryQuery}
-          groups={nsGroups} onOpen={(id) => { const item = nsFind(id); if (item) openHistoryItem(item); }} onActions={(id) => setNsSelected(nsFind(id))}
-          more={historyHasMore && historyQuerySettled} onEndReached={historyHasMore && historyQuerySettled && !historyPaging ? () => { void loadMoreHistory(); } : undefined}
-          empty={!nsGroups.length && historyQuery.trim() && historyKind !== "loading" ? locale.t("ai.ns.noMatch") : null} notice={nsNotice} />
-        {actions}
-      </>
-    );
-  }
+  // 12-05 全屏临时界面（画板 19–24）：历史 = 左抽屉（取代整页会话列表），新会话 = 问候 + 建议叠放。
+  const fs = iorbitFsCopy[locale.language];
+  const suggestions = useNsIOrbitSuggestions(JSON.stringify([auth.actorId, baseUrl, readScope]), String(refreshIndex), !drawerHost);
+  const drawerVisible = drawerHost ? drawerHost.visible : historyOpen;
+  const closeDrawer = drawerHost ? drawerHost.onClose : () => setHistoryOpen(false);
+  const suggestionCards = suggestions ? nsSuggestCards(suggestions, fs, (key) => {
+    if (key === "plan") { if (owns()) router.push(planNewGoalHref("app") as Href); return; }
+    sendMessage(key === "follow" ? fs.qFollow : key === "tasks" ? fs.qTasks : fs.qEvents);
+  }) : null;
+  const meFirst = auth.user?.name?.trim() || null;
+  const drawer = (
+    <NsIOrbitHistoryDrawer visible={drawerVisible} onClose={closeDrawer} title={fs.historyTitle} closeLabel={fs.close}
+      query={historyQuery} onQuery={setHistoryQuery} searchLabel={fs.search} newLabel={fs.newChat} onNew={() => startNewChat()}
+      groups={nsGroups} onOpen={(id) => { const item = nsFind(id); if (item) openHistoryItem(item); }} onActions={(id) => setNsSelected(nsFind(id))}
+      more={historyHasMore && historyQuerySettled} onEndReached={historyHasMore && historyQuerySettled && !historyPaging ? () => { void loadMoreHistory(); } : undefined}
+      empty={!nsGroups.length && historyKind !== "loading" ? (historyQuery.trim() ? locale.t("ai.ns.noMatch") : locale.t("ai.ns.emptyTitle")) : null} notice={drawerVisible ? nsNotice : null} />
+  );
+  if (drawerHost) return <>{drawer}{actions}</>;
   return (
     <>
-      <NsIOrbitHomeView
-        shell={{ searchLabel: locale.t("network.ns.shellSearch"), onSearch: () => router.push("/search" as Href), inboxLabel: locale.t("network.ns.shellInbox"), inboxUnread: Boolean(inboxBadge),
-          onInbox: () => router.push("/inbox" as Href), meLabel: locale.t("network.ns.shellMe"), meInitial: Array.from(meName)[0]?.toUpperCase() ?? "", meSeed: auth.actorId ? `user:${auth.actorId}` : null, meChoice: selfAvatar,
-          onMe: () => router.push("/profile" as Href) }}
-        onList={() => setHistoryOpen(true)} usage={chatUsage} name={auth.user?.name?.trim() || null}
+      <NsIOrbitFsHomeView
+        head={{ title: fs.newChat, historyLabel: fs.history, onHistory: () => setHistoryOpen(true), closeLabel: fs.close, onClose: () => closeIOrbitLayer(router),
+          ring: chatUsage ? { left: Math.max(0, chatUsage.limit - chatUsage.used), total: chatUsage.limit, label: fsFill(fs.leftMonth, { n: Math.max(0, chatUsage.limit - chatUsage.used) }), onPress: () => router.push("/settings/plan" as Href) } : null }}
+        hello={meFirst ? fsFill(fs.helloName, { name: meFirst }) : fs.hello} foldLabel={fs.fold} suggestions={suggestionCards}
         composer={{ value: draftMessage, onChangeText: (value) => { if (owns()) { navigationLock.current = false; setDraftMessage(value); } }, onSend: () => sendMessage(), sendDisabled: !draftMessage.trim() || aiOffline }}
-        suggestions={suggestedPrompts.slice(0, 4).map((item, index) => ({ key: String(item.kind), icon: NS_SUGGESTION_ICONS[index] ?? "sparkle", label: item.label, onPress: () => sendMessage(item.label) }))}
-        recent={historyKind === "loading" && !historyItems.length ? [] : nsRecentConvs(nsGroups).length ? nsRecentConvs(nsGroups) : nsGroups.length ? [] : null}
-        onOpen={(id) => { const item = nsFind(id); if (item) openHistoryItem(item); }} onActions={(id) => setNsSelected(nsFind(id))} onAll={() => setHistoryOpen(true)} notice={nsNotice} />
+        placeholder={fs.placeholder} sendLabel={fs.ask} plusLabel={locale.t("ai.ns.addContext")}
+        notice={historyOpen ? null : nsNotice} overlay={drawer} />
       {actions}
     </>
   );

@@ -15,6 +15,7 @@ import "../kit/ns-mobile-ext-mwg.css";
 import "../kit/ns-ext-iost.css";
 import "./iorbit-fullscreen.css";
 import { NS_IORBIT_FROM, useNsIOrbitSlideUp } from "./iorbit-open";
+import { useIofKeyboard } from "./iorbit-keyboard";
 
 import { Orbit2026Scope } from "../../orbit-2026/ui";
 import { useOrbitLanguage } from "../../orbit-language-context";
@@ -154,7 +155,11 @@ function ComposerInput({ c, placeholder }: { c: NsComposer; placeholder: string 
     const el = own.current;
     if (!el) return;
     if (el.offsetParent !== null) c.inputRef.current = el;
-    el.style.height = "0px"; el.style.height = `${Math.min(el.scrollHeight, 160)}px`; el.style.overflowY = el.scrollHeight > 160 ? "auto" : "hidden";
+    // 12-05：从 1 行随内容长高，最多 6 行；再多就固定高度、框内滚动（照 Claude / ChatGPT）。
+    const cs = getComputedStyle(el);
+    const lh = parseFloat(cs.lineHeight) || 20;
+    const max = lh * 6 + (parseFloat(cs.paddingTop) || 0) + (parseFloat(cs.paddingBottom) || 0);
+    el.style.height = "0px"; el.style.height = `${Math.min(el.scrollHeight, max)}px`; el.style.overflowY = el.scrollHeight > max + 1 ? "auto" : "hidden";
   }, [c.value, c.inputRef]);
   return <textarea ref={own} onFocus={(e) => { c.inputRef.current = e.currentTarget; }} className="ta ns-ta" rows={1} aria-label={placeholder} placeholder={placeholder} value={c.value} disabled={c.disabled}
     onChange={(e) => c.set(e.target.value, e.target.selectionStart ?? e.target.value.length)}
@@ -170,7 +175,7 @@ function Composer({ c, t, placeholder, mobile, fs = false }: { c: NsComposer; t:
   const ib = mobile ? "ib3" : "ib3 xs";
   const canSend = !c.disabled && Boolean(c.value.trim());
   return (
-    <div className={`${mobile ? "mw-cmp" : "cmpz"}${(c.atLimit || c.unavailable) ? mobile ? " off" : " gl-off" : ""} ns-cmp`}>
+    <div className={`${mobile ? "mw-cmp" : "cmpz"}${(c.atLimit || c.unavailable) ? mobile ? " off" : " gl-off" : ""} ns-cmp${!mobile || fs ? " io-cmp" : ""}`}>
       {c.plus ? <span className={`${ib}${c.plus.expanded ? " on" : ""}`} title={t(IO_TX.addContext)} aria-label={t(IO_TX.addContext)} aria-expanded={c.plus.expanded} {...go(c.plus.onClick, c.disabled)}><I n="plus" /></span> : null}
       <ComposerInput c={c} placeholder={t(placeholder)} />
       {c.mic?.supported === null ? <span className={ib} aria-hidden style={{ visibility: "hidden" }}><I n="mic" /></span> : null}
@@ -237,11 +242,39 @@ function SuggestStack({ items, t, page, disabled, onPick, initialOpen = false }:
   );
 }
 
-/** 额度圈（画板 19）：数字 = 本月剩余次数；弧 = 剩余比例；剩 ≤ 10 次 = 警示色；点开 = 现有用量面板。 */
+/** 历史抽屉（画板 24）：从左滑出 220ms + 遮罩淡入，关闭反向（播完才卸载）；减少动效 / 一打开就是开着的（直开、门禁）不播。 */
+function IofDrawer({ open, onClose, label, children }: { open: boolean; onClose(): void; label: string; children: ReactNode }) {
+  const [shown, setShown] = useState(open);
+  const first = useRef(open);
+  const openRef = useRef(open);
+  openRef.current = open;
+  const ovl = useRef<HTMLDivElement>(null);
+  const dr = useRef<HTMLDivElement>(null);
+  useEffect(() => { if (open) setShown(true); }, [open]);
+  useLayoutEffect(() => {
+    if (!shown) return;
+    if (first.current) { first.current = false; if (open) return; }
+    const still = typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const play = (el: HTMLElement | null, frames: Keyframe[]) => (!still && el && typeof el.animate === "function" ? el.animate(frames, { duration: 220, easing: EASE_STD, direction: open ? "normal" : "reverse", fill: "both" }) : null);
+    const a = play(dr.current, [{ transform: "translateX(-100%)" }, { transform: "none" }]);
+    play(ovl.current, [{ opacity: 0 }, { opacity: 1 }]);
+    if (open) return;
+    if (!a) { setShown(false); return; }
+    const done = () => { if (!openRef.current) setShown(false); };
+    a.finished.then(done, done);
+  }, [open, shown]);
+  if (!shown) return null;
+  return <>
+    <div ref={ovl} className="iof-ovl" aria-hidden="true" onClick={onClose} />
+    <div ref={dr} className="iof-dr" role="dialog" aria-modal="true" aria-label={label}>{children}</div>
+  </>;
+}
+
+/** 额度圈（画板 19）：数字 = 本月剩余次数；弧 = 剩余比例；剩 ≤ 10 次 = 警示色；点开 = 现有用量面板。3 位起加 d3/d4 缩字（frame.css）。 */
 function QuotaRing({ left, total, t, onOpen, anchor }: { left: number; total: number; t: T; onOpen(): void; anchor: React.RefObject<HTMLSpanElement | null> }) {
   const r = 12.5, c = 2 * Math.PI * r, p = total > 0 ? Math.max(0, Math.min(1, left / total)) : 0;
   return (
-    <span ref={anchor} className={`ib3 iof-ring${left <= 10 ? " low" : ""}`} title={t(IO_TX.leftMonth, { n: left })} aria-label={t(IO_TX.leftMonth, { n: left })} {...go(onOpen)}>
+    <span ref={anchor} className={`ib3 iof-ring${left <= 10 ? " low" : ""}${String(left).length > 2 ? ` d${Math.min(String(left).length, 4)}` : ""}`} title={t(IO_TX.leftMonth, { n: left })} aria-label={t(IO_TX.leftMonth, { n: left })} {...go(onOpen)}>
       <svg className="rg" viewBox="0 0 28 28" aria-hidden="true"><circle className="tr" cx="14" cy="14" r={r} /><circle className="ar" cx="14" cy="14" r={r} strokeDasharray={`${(c * p).toFixed(1)} ${c.toFixed(1)}`} /></svg>
       <b>{left}</b>
     </span>
@@ -670,6 +703,8 @@ export function NsIOrbitView({ vm: ownerVM, act: ownerAct, autoMore = true, init
   const lastKey = vm.turns.length ? `${vm.turns.length}:${vm.turns[vm.turns.length - 1]!.who === "ai" ? (vm.turns[vm.turns.length - 1] as { parts: NsPart[] }).parts.length : 0}` : "";
   const thread = useRef<HTMLDivElement>(null);
   const mThread = useRef<HTMLDivElement>(null);
+  const dockRef = useRef<HTMLDivElement>(null);
+  useIofKeyboard(dockRef, !vm.inChat);
   useEffect(() => {
     if (!lastKey || (vm.secondary && !autoMore)) return;
     const el = window.matchMedia("(min-width: 1024px)").matches ? thread.current : vm.secondary ? document.querySelector(".ns-m .mw-v") : mThread.current;
@@ -807,9 +842,8 @@ export function NsIOrbitView({ vm: ownerVM, act: ownerAct, autoMore = true, init
     : <div className="card io" data-orbit-iorbit-thread><div className="thr2" ref={mThread}>{earlier}{vm.turns.map((turn) => <Turn key={turn.key} turn={turn} t={t} m />)}</div></div>}</>
     : <>{fsHead}<div className="iom-b" data-ns-iorbit-loading={initialLoading ? "initial" : undefined} aria-busy={initialLoading || undefined}><div className="iom-h"><LoadingText loading={initialLoading}>{greet}</LoadingText></div>{stack(true)}</div></>;
   const closeDrawer = () => act.setMobileList(false);
-  const fsDrawer = act.mobileList ? <>
-    <div className="iof-ovl" aria-hidden="true" onClick={closeDrawer} />
-    <div className="iof-dr" role="dialog" aria-modal="true" aria-label={t(IO_TX.history)}>
+  const fsDrawer = (
+    <IofDrawer open={act.mobileList} onClose={closeDrawer} label={t(IO_TX.history)}>
       <div className="dh"><b>{t(IO_TX.conv)}</b><span className="sp" /><span className="ib3" aria-label={t(IO_TX.close)} {...go(closeDrawer)}><I n="x" /></span></div>
       <SearchBox cls="lsrch" wrapText value={act.search} placeholder={t(IO_TX.search)} onChange={act.setSearch} />
       <div className="nw" {...go(() => { closeDrawer(); act.newChat(); })}><span className="ic"><I n="plus" /></span>{t(IO_TX.newChat)}</div>
@@ -822,9 +856,9 @@ export function NsIOrbitView({ vm: ownerVM, act: ownerAct, autoMore = true, init
         ))}</Fragment>)}
         {vm.hasMore || vm.loadingMore ? (autoMore ? <MoreSentinel onMore={act.more} /> : null) : null}
       </div>
-    </div>
-  </> : null;
-  const fsDock = <div className="mw-dock lo">{limitBanner(true)}{c.chipsMobile ?? c.chips}<Composer c={c} t={t} placeholder={c.atLimit || c.unavailable ? IO_TX.placeholder : vm.inChat ? IO_TX.placeholderMore : IO_TX.placeholder} mobile fs />{context}</div>;
+    </IofDrawer>
+  );
+  const fsDock = <div ref={dockRef} className="mw-dock lo">{limitBanner(true)}{c.chipsMobile ?? c.chips}<Composer c={c} t={t} placeholder={c.atLimit || c.unavailable ? IO_TX.placeholder : vm.inChat ? IO_TX.placeholderMore : IO_TX.placeholder} mobile fs />{context}</div>;
   if (fs) {
     return (
       <>

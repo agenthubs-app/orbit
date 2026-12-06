@@ -124,7 +124,7 @@ export function NsHostOverviewView({ data, copy, t, language, now, sample, link,
       detail={draft ? copy("hostNs.console.draftExplain") : sample && live ? copy("hostNs.console.publishedExplain")
         : data.matching.state !== "published" && publishAt ? copy("hostNs.console.autoExplain", { at: publishAt }) : undefined}>
       <View style={styles.stepTrack}>{STEP_ORDER.map((step) => <View key={step} style={[styles.step, {
-        backgroundColor: step === data.currentStep || data.completedSteps.includes(step) ? c.acc : dark ? "rgba(193,203,245,0.19)" : "#d9d3c8",
+        backgroundColor: step === data.currentStep || data.completedSteps.includes(step) ? c.acc : dark ? "rgba(193,203,245,0.19)" : "#D8D8D3",
       }]} />)}</View>
       <View style={[styles.between, { minHeight: 20, alignItems: "center" }]}>
         <OpsText>{copy("hostNs.console.now")} <OpsText kind="strong">{current}</OpsText>{draft ? ` · ${copy("hostNs.console.unpublished")}` : ""}</OpsText>
@@ -212,7 +212,7 @@ function Trend({ data, copy, draft }: { data: HostOverviewResponse; copy: Operat
     </View>
     <View>
       <View style={styles.bars}>{series.values.map((value, index) => <View key={index} style={{ flex: 1, borderRadius: 3,
-        backgroundColor: value > 0 && index === peakIndex ? c.acc : value > 0 ? dark ? "#2a2a2f" : "#e9e6ec" : c.well,
+        backgroundColor: value > 0 && index === peakIndex ? c.acc : value > 0 ? dark ? "#2a2a2f" : "#EBEBE7" : c.well,
         height: Math.max(0.04, value / Math.max(series.peak, 1)) * 56 }} />)}</View>
       {series.from ? <View style={[styles.between, { marginTop: 3, transform: [{ translateY: 1 }] }]}><OpsText kind="small" style={styles.label}>{series.from}</OpsText><OpsText kind="small" style={styles.label}>{series.to}</OpsText></View> : null}
     </View>

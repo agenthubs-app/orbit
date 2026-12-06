@@ -1,4 +1,4 @@
-/* GENERATED from docs/designs/redesign-2026-10/new-style/ja-web-mobile_2026-11-30/inbox-iorbit-mobile.html 画板 19–26 的页内 <style>（sha256:c90c6d1901c9b3dd），转换同 scripts/design/sync-ns-kit.mjs（:where(.ns-root) 作用域 + 主题 + ns-x-iof 区）。改稿后重跑 W4 的 gen-iof。 */
+/* GENERATED from docs/designs/redesign-2026-10/new-style/ja-web-mobile_2026-11-30/inbox-iorbit-mobile.html 画板 19–26 的页内 <style>（sha256:8a442389f1e4bfcd），转换同 scripts/design/sync-ns-kit.mjs（:where(.ns-root) 作用域 + 主题 + ns-x-iof 区）。改稿后重跑 W4 的 gen-iof。 */
 /* iof = iOrbit 全屏临时界面：没有底栏、没有壳层（logo / 検索 / 受信箱 / 头像）行；顶栏 = 历史 · 会话名 · 额度圈 · × */
   html :where(.ns-root) .m3.mw .iof-hd:where(.ns-x-iof, .ns-x-iof *) { position: relative; display: flex; align-items: center; gap: 8px; height: 52px; padding: 0 16px; }
   html :where(.ns-root) .m3.mw .iof-hd .ib3:where(.ns-x-iof, .ns-x-iof *) { width: 36px; height: 36px; flex: none; }
@@ -20,9 +20,11 @@
   html :where(.ns-root) .m3.mw .iof .iom-h:where(.ns-x-iof, .ns-x-iof *) { padding: 0 14px; font-size: 18px; line-height: 24px; font-weight: 600; color: var(--ink); }
   html :where(.ns-root) .m3.mw .iof .thr2:where(.ns-x-iof, .ns-x-iof *) { display: grid; gap: 14px; }
   /* 历史抽屉：从左边推出，宽 320，右侧露出半透明遮罩 */
-  html :where(.ns-root) .m3.mw .iof-dr:where(.ns-x-iof, .ns-x-iof *) { position: absolute; left: 0; top: 0; bottom: 0; width: 320px; z-index: 31; background: var(--pg); display: grid; grid-template-rows: auto auto auto 1fr; gap: 12px; padding: 52px 16px 24px; box-sizing: border-box; box-shadow: 0 0 0 1px var(--line), 12px 0 30px -18px rgba(30, 20, 50, .35); }
+  html :where(.ns-root) .m3.mw .iof-dr:where(.ns-x-iof, .ns-x-iof *) { position: absolute; left: 0; top: 0; bottom: 0; width: 320px; z-index: 31; background: var(--pg); display: grid; grid-template-rows: auto auto auto 1fr; gap: 12px; padding: 0 16px 24px; box-sizing: border-box; box-shadow: 0 0 0 1px var(--line), 12px 0 30px -18px rgba(30, 20, 50, .35); }
+  /* 12-05 深夜 用户：抽屉标题行与全屏层顶栏同一行——抽屉 padding-top = 0（与顶栏同一起点），标题行高 52 = 顶栏高，中线对齐顶栏中线。状态栏/安全区交给实现层：Web 0，App 安全区顶。稿里画了假状态栏 .mw-sb 时才让出它的 44 */
+  html :where(.ns-root) .m3.mw .mw-sb ~ .iof-dr:where(.ns-x-iof, .ns-x-iof *) { padding-top: 44px; }
   html :where(.ns-root) .m3.mw:is([data-theme="dark"], :where(html[data-theme="dark"]) *) .iof-dr:where(.ns-x-iof, .ns-x-iof *) { background: var(--d0, var(--pg)); }
-  html :where(.ns-root) .m3.mw .iof-dr .dh:where(.ns-x-iof, .ns-x-iof *) { display: flex; align-items: center; gap: 8px; height: 36px; }
+  html :where(.ns-root) .m3.mw .iof-dr .dh:where(.ns-x-iof, .ns-x-iof *) { display: flex; align-items: center; gap: 8px; height: 52px; }
   html :where(.ns-root) .m3.mw .iof-dr .dh b:where(.ns-x-iof, .ns-x-iof *) { font-size: 18px; line-height: 24px; font-weight: 600; }
   html :where(.ns-root) .m3.mw .iof-dr .dh .sp:where(.ns-x-iof, .ns-x-iof *) { flex: 1; }
   html :where(.ns-root) .m3.mw .iof-dr .nw:where(.ns-x-iof, .ns-x-iof *) { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 14px; border-radius: 12px; background: var(--card); box-shadow: var(--sh-card); font-size: 14px; font-weight: 600; color: var(--ink); }

@@ -534,10 +534,10 @@ export function NsEventsVenueView(p: {
                   gap: 2,
                   padding: 3,
                   borderRadius: 10,
-                  backgroundColor: dark ? "#000000" : "#E9E5DD",
+                  backgroundColor: dark ? "#000000" : "#EDEDEA",
                   boxShadow: dark
                     ? "inset 0 0 0 1px rgba(255,255,255,.08)"
-                    : "inset 0 1px 2px rgba(59,39,20,.10)",
+                    : "inset 0 1px 2px rgba(24,24,28,.10)",
                 }}
               >
                 {[

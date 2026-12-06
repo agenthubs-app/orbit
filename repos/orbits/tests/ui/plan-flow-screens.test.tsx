@@ -79,7 +79,8 @@ test("goal input: the guess fills the chip once per text, a hand-picked chip is 
     { method: "GET", replies: [ok({ activeGoalLimit: 2, activeGoals: 0, intakes: [], newGoalsLeftThisMonth: 9 })], url: "/intakes$" },
     { method: "POST", replies: [ok({ goalKind: "fundraising", source: "rule" })], url: "/goal-kind$" },
   ], view: "goal" });
-  await page.getByText("何を達成したいですか？").waitFor();
+  await page.getByText("事業で何を実現したいですか？").waitFor();
+  await page.getByText("例：越境 EC をしています。今年中に日本の小売3社と取引を始めたい").waitFor();
   await page.locator("[data-plan-sample]").getByText("サンプル").waitFor();
   assert.deepEqual((await fetches(page)).map((call) => `${call.method} ${path(call)}`), ["GET /intakes"], "only the quota read on open (the sample card is static)");
   const input = page.getByLabel("目標", { exact: true });

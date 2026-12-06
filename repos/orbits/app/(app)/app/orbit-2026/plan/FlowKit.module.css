@@ -75,11 +75,12 @@
 .goalTitle { font-size: var(--fs-number); font-weight: var(--fw-heavy); }
 .goalSub { margin: 4px 0 16px; }
 .goalIn {
-  width: 100%; height: 50px; border-radius: var(--r-md); background: var(--surface); display: block; padding: 0 14px; font: inherit; font-size: var(--fs-body); color: var(--ink);
+  width: 100%; height: 50px; border-radius: var(--r-md); background: var(--surface-2); display: block; padding: 0 14px; font: inherit; font-size: var(--fs-body); color: var(--ink);
   border: 1.5px solid transparent; outline: none;
 }
 .goalIn:focus { border-color: var(--plum-500); }
 .goalIn::placeholder { color: var(--ink-4); }
+.goalEx { display: block; margin-top: 6px; line-height: 1.5; }
 .kinds { display: flex; gap: 6px; margin-top: 12px; flex-wrap: wrap; }
 .goalGo { gap: 12px; margin-top: 18px; }
 .goalNote { margin-top: 12px; }

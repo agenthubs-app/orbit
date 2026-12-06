@@ -98,26 +98,28 @@ export function NsHello({ title, line }: { title: string; line: string }) {
 
 /** .mw-cmp（iOrbit 输入条）：＋（参照）· 一行输入 · 音声 · 「質問する」。dock = 悬浮胶囊（圆角 22 + 投影，图标按钮不浮起）。
  *  App 没有可用的 ＋ / 音声 时只占位不画（同 Web：不支持的按钮不画、位置保留）。 */
-export function NsComposer({ value, onChangeText, placeholder, sendLabel, onSend, sendDisabled = false, editable = true, dock = false, onPlus, plusLabel, onMic, micLabel, testID = "ns-iorbit-input" }: {
+export function NsComposer({ value, onChangeText, placeholder, sendLabel, onSend, sendDisabled = false, editable = true, dock = false, round = false, onPlus, plusLabel, onMic, micLabel, testID = "ns-iorbit-input" }: {
   value: string; onChangeText: (text: string) => void; placeholder: string; sendLabel: string; onSend: () => void; sendDisabled?: boolean; editable?: boolean; dock?: boolean;
+  /** iOrbit 全屏层（画板 19–26）：发送 = 36 正圆只图标（12-05 晚 用户），占位字 = ink-3。 */
+  round?: boolean;
   onPlus?: (() => void) | undefined; plusLabel?: string; onMic?: (() => void) | undefined; micLabel?: string; testID?: string;
 }) {
   const { s, c } = useStyles();
   const ib = (icon: IconName, label: string | undefined, onPress: (() => void) | undefined) => onPress
-    ? <UiPressable accessibilityRole="button" accessibilityLabel={label} onPress={onPress} style={({ pressed }) => [s.cib, !dock && s.cibLift, pressed && s.pressed]}><Icon name={icon} size={px(16)} color={c.ink2} /></UiPressable>
-    : <View style={[s.cib, !dock && s.cibLift, s.hidden]} />;
+    ? <UiPressable accessibilityRole="button" accessibilityLabel={label} onPress={onPress} style={({ pressed }) => [s.cib, s.lastLine, !dock && s.cibLift, pressed && s.pressed]}><Icon name={icon} size={px(16)} color={c.ink2} /></UiPressable>
+    : <View style={[s.cib, s.lastLine, !dock && s.cibLift, s.hidden]} />;
   return (
     <View style={[s.cmp, dock && s.cmpDock]}>
       {ib("plus", plusLabel, onPlus)}
-      <View style={s.grow}>
-        {value ? null : <View pointerEvents="none" style={s.ph}><NsText maxFontSizeMultiplier={1} numberOfLines={1} style={s.phText}>{placeholder}</NsText></View>}
+      <View style={[s.grow, s.lastLine]}>
+        {value ? null : <View pointerEvents="none" style={s.ph}><NsText maxFontSizeMultiplier={1} numberOfLines={1} style={[s.phText, round && s.phRound]}>{placeholder}</NsText></View>}
         <TextInput testID={testID} value={value} onChangeText={onChangeText} editable={editable} multiline accessibilityLabel={placeholder} maxFontSizeMultiplier={1} style={s.input} />
       </View>
       {ib("mic", micLabel, onMic)}
       <UiPressable testID={`${testID}-send`} accessibilityRole="button" accessibilityLabel={sendLabel} accessibilityState={{ disabled: sendDisabled }} disabled={sendDisabled} onPress={onSend}
-        style={[s.send, sendDisabled && s.sendOff]}>
+        style={[s.send, s.lastLine, round && s.sendRound, sendDisabled && s.sendOff]}>
         <Icon name="send" size={px(16)} color="#FFFFFF" />
-        <NsText maxFontSizeMultiplier={1} style={s.sendText}>{sendLabel}</NsText>
+        {round ? null : <NsText maxFontSizeMultiplier={1} style={s.sendText}>{sendLabel}</NsText>}
       </UiPressable>
     </View>
   );
@@ -310,15 +312,20 @@ const useStyles = createNsStyles((c, dark) => StyleSheet.create({
   hello: { gap: 4, paddingTop: 12, paddingHorizontal: 2, paddingBottom: 4 },
   helloTitle: { color: c.ink, fontSize: 18, lineHeight: 26, fontWeight: "600" },
   helloLine: { color: c.ink2, fontSize: 14, lineHeight: 22 },
-  cmp: { minHeight: 44, flexDirection: "row", alignItems: "center", gap: 4, paddingTop: 4, paddingBottom: 4, paddingLeft: 12, paddingRight: 6, borderRadius: 12,
+  // 多行（12-05 用户，对标 Claude）：输入框 1 行起随内容长高，最多 6 行（6 × 20 + 上下 6 = 132）后框内滚动；
+  // 行尾对齐：+ / 麦克风 / 发送贴最后一行（flex-end）。32 高的件下留 2，和 36 发送钮在单行时仍同一中线（与改前 center 逐像素相同）。
+  cmp: { minHeight: 44, flexDirection: "row", alignItems: "flex-end", gap: 4, paddingTop: 4, paddingBottom: 4, paddingLeft: 12, paddingRight: 6, borderRadius: 12,
     backgroundColor: dark ? c.well : c.card, boxShadow: `inset 0 0 0 1px ${dark ? "rgba(255, 255, 255, 0.12)" : c.line2}` },
   cmpDock: { borderRadius: 22, boxShadow: dark ? "inset 0 0 0 1px rgba(255, 255, 255, 0.12)" : `inset 0 0 0 1px ${c.line2}, 0 12px 30px -14px rgba(29, 20, 49, 0.35)` },
   cib: { width: 32, height: 32, borderRadius: 10, alignItems: "center", justifyContent: "center" },
   cibLift: { backgroundColor: c.ctlBg, boxShadow: c.liftSm },
   ph: { position: "absolute", left: 0, right: 0, top: 6, height: 20 },
   phText: { color: c.ink2, fontSize: 14, lineHeight: 20 },
-  input: { minHeight: 32, maxHeight: 120, paddingTop: 6, paddingBottom: 6, paddingLeft: 0, paddingRight: 0, color: c.ink, fontSize: 14, lineHeight: 20, fontFamily: "NotoSansJP-Regular" },
+  lastLine: { marginBottom: 2 },
+  input: { minHeight: 32, maxHeight: 132, paddingTop: 6, paddingBottom: 6, paddingLeft: 0, paddingRight: 0, color: c.ink, fontSize: 14, lineHeight: 20, fontFamily: "NotoSansJP-Regular" },
   send: { height: 32, flexDirection: "row", alignItems: "center", gap: 5, paddingHorizontal: 12, borderRadius: 8, backgroundColor: c.acc, ...(c.primaryShadow ? { boxShadow: c.primaryShadow } : {}) },
+  sendRound: { width: 36, height: 36, paddingHorizontal: 0, gap: 0, borderRadius: 18, justifyContent: "center", marginBottom: 0 },
+  phRound: { color: c.ink3 },
   sendOff: { opacity: 0.85 },
   sendText: { color: "#FFFFFF", fontSize: 14, lineHeight: 20, fontWeight: "600" },
   q: { height: 44, flexDirection: "row", alignItems: "center", gap: 10 },
@@ -347,7 +354,7 @@ const useStyles = createNsStyles((c, dark) => StyleSheet.create({
   io: { padding: 14 },
   thr: { gap: 14 },
   qRow: { flexDirection: "row", justifyContent: "flex-end" },
-  qb: { maxWidth: "86%", paddingVertical: 9, paddingHorizontal: 12, borderRadius: 12, backgroundColor: dark ? "rgba(109, 96, 138, 0.24)" : c.accSoft },
+  qb: { maxWidth: "86%", paddingVertical: 9, paddingHorizontal: 12, borderRadius: 12, backgroundColor: c.accSoft }, // 12-05 画板 23 深色 = --acc-soft（旧 rgba(109,96,138,.24)）
   qbText: { color: c.ink, fontSize: 14, lineHeight: 22 },
   ans: { gap: 12 },
   concl: { color: c.ink, fontSize: 14, lineHeight: 22 },
@@ -355,7 +362,7 @@ const useStyles = createNsStyles((c, dark) => StyleSheet.create({
   att: { borderRadius: 12, overflow: "hidden", backgroundColor: dark ? "transparent" : c.card },
   attRing: { position: "absolute", left: 0, top: 0, right: 0, bottom: 0, borderRadius: 12, boxShadow: `inset 0 0 0 1px ${dark ? "rgba(255, 255, 255, 0.12)" : c.line2}` },
   // 同 qLine：40 高 + 底线 1 → 内容区 39 居中落在 .5，上补 4/3。
-  ah: { height: 40, flexDirection: "row", alignItems: "center", gap: 6, paddingHorizontal: 12, paddingTop: 4 / 3, borderBottomWidth: 1, borderBottomColor: c.line },
+  ah: { height: 40, flexDirection: "row", alignItems: "center", gap: 6, paddingHorizontal: 12, paddingTop: 2 / 3, borderBottomWidth: 1, borderBottomColor: c.line },
   ahTitle: { color: c.ink, fontSize: 14, lineHeight: 20, fontWeight: "600" },
   ab: { paddingHorizontal: 12 },
   ati: { height: 52, flexDirection: "row", alignItems: "center", gap: 8 },

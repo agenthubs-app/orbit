@@ -54,3 +54,22 @@ test("import API rejects client-supplied profile data and binds the single add t
  const response=await handler(req({eventId:event.eventId,attendeeId:profile.attendeeId}));assert.equal(response.status,200);assert.deepEqual(calls,[["actor-a",event.eventId,profile.attendeeId]]);assert.equal((await response.json()).data.contactId,"real-contact");
  }finally{if(prev===undefined)delete process.env.ORBIT_MODULE_MODE;else process.env.ORBIT_MODULE_MODE=prev;}
 });
+test("a second actor adding the same attendee gets their own contact (draft rows are per actor, not shared)",async()=>{
+ // Production shares one orbit_records table: before the fix both actors staged the same draft id
+ // event-draft:live:<event>:<attendee>, so the second actor's contact was written but confirmation
+ // ran into the first actor's row ("追加できませんでした" while the person was already in the network).
+ const store=createMemoryLiveRecordStore<Record<string,unknown>>();
+ const mk=(actorId:string)=>{const saved=new Map<string,ContactDTO>();const deps:SingleAttendeeImportDeps={actorId,now:()=>new Date("2026-12-03T00:00:00Z"),ports:{registered:async()=>true,event:async()=>event as never,attendeeProfile:async()=>profile},drafts:createStorageContactAcquisitionDraftProvider({actorId,store,workspaceId:"test",atomicContactDraftConfirmer:async({actorId:owner,draft,workspaceId})=>{
+   // Same rule as the Postgres confirmer: only the owner's pending row may move to confirmed.
+   const row=store.getRecord({workspaceId,collectionName:"contactDrafts",recordId:draft.id});
+   if(!row||row.userId!==owner)throw new Error(`Contact draft ${draft.id} could not be confirmed for this actor.`);
+   if(row.payload.status!=="pending_confirmation")return {draft:row.payload as never,transitionApplied:false};
+   store.upsertRecord({...row,payload:draft as never});return {draft,transitionApplied:true};
+  }}),contacts:{getContact:async id=>saved.get(id)??null,listContacts:async()=>[...saved.values()],saveContact:async c=>{saved.set(c.id,c);return c;}}};return {deps,saved};};
+ const a=mk("actor-a"),b=mk("actor-b");
+ const ra=await importSingleEventAttendee(a.deps,event.eventId,profile.attendeeId);
+ const rb=await importSingleEventAttendee(b.deps,event.eventId,profile.attendeeId);
+ assert.ok(a.saved.has(ra.contactId));assert.ok(b.saved.has(rb.contactId));assert.notEqual(ra.contactId,rb.contactId);
+ assert.equal(rb.attendeeId,profile.attendeeId);assert.equal(b.saved.get(rb.contactId)!.metEventId,event.eventId);
+ assert.deepEqual(await importSingleEventAttendee(b.deps,event.eventId,profile.attendeeId),rb);
+});

@@ -149,7 +149,7 @@ for (const [path, active, other, otherHref] of [["/home", "首页", "活动", "/
     await page.getByRole("tab", { name: active!, exact: true }).click();
     await page.getByRole("tab", { name: other!, exact: true }).click();
     // iOrbit opens its full-screen page; the current tab does nothing; another tab replaces.
-    assert.deepEqual(await page.evaluate(() => (window as any).fixture.navigation), [{ method: "push", href: "/ai" }, { method: "replace", href: otherHref }]);
+    assert.deepEqual(await page.evaluate(() => (window as any).fixture.navigation), [{ method: "push", href: { pathname: "/ai", params: { layer: "open" } } }, { method: "replace", href: otherHref }], "iOrbit opens the full-screen layer (the harness router has no container: falls back to push with layer=open)");
   });
 }
 

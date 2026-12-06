@@ -83,17 +83,17 @@ const useStyles = createNsStyles((c, dark) => {
   const ink = dark ? c.ink : "#1D1D20";
   const sub = "#8A8A91";
   const gap = c.card;
-  const edge = dark ? "rgba(255, 255, 255, 0.10)" : "rgba(60, 40, 20, 0.08)";
-  const swEdge = dark ? "rgba(255, 255, 255, 0.14)" : "rgba(60, 40, 20, 0.12)";
+  const edge = dark ? "rgba(255, 255, 255, 0.10)" : "rgba(24, 24, 28, 0.08)";
+  const swEdge = dark ? "rgba(255, 255, 255, 0.14)" : "rgba(24, 24, 28, 0.12)";
   return StyleSheet.create({
     sheet: { borderTopLeftRadius: 24, borderTopRightRadius: 24, paddingTop: 10, paddingHorizontal: PAD_X, paddingBottom: 22, backgroundColor: c.card, boxShadow: c.lift },
-    grab: { backgroundColor: dark ? "#3A3A3F" : "#D9D4CA" },
+    grab: { backgroundColor: dark ? "#3A3A3F" : "#D8D8D3" },
     hd: { height: 27.2, marginBottom: 16, flexDirection: "row", alignItems: "center" },
     // 稿里标题 / 名字 700：内置只有 600，叠一层右移 1/3pt 的同色字影（无模糊）补到 700 的笔画宽度（3x 原图墨迹量对齐，2026-11-30）。
     h2: { color: ink, fontSize: 17, lineHeight: 27.2, fontWeight: "600", ...bold700(ink) },
     pv: { height: 84, flexDirection: "row", alignItems: "center", gap: 16, marginBottom: 18 },
     // 预览大头像：稿里整圆（外圈细边与人像）比 App 低 2 个设备像素（3x 原图逐行量过），下移对齐。
-    big: { width: 84, height: 84, borderRadius: 42, boxShadow: `0 0 0 1px ${edge}, 0 6px 16px -6px rgba(60, 40, 20, 0.3)`, transform: [{ translateY: 2 / 3 }] },
+    big: { width: 84, height: 84, borderRadius: 42, boxShadow: `0 0 0 1px ${edge}, 0 6px 16px -6px rgba(24, 24, 28, 0.3)`, transform: [{ translateY: 2 / 3 }] },
     pvText: { flex: 1 },
     // 小数行高（16/25.6、12/19.2、14/22.4）的行：Chrome 的基线比 App 低 2 个设备像素（按钮字 1 个），3x 原图量过（2026-11-30），整行下移对齐。
     name: { color: ink, fontSize: 16, lineHeight: 25.6, fontWeight: "600", transform: [{ translateY: 2 / 3 }], ...bold700(ink) },

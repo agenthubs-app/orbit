@@ -118,19 +118,28 @@ async function holdRow(p: Page, title: string) { const row = p.getByRole("button
 async function scrollList(p: Page) { await p.mouse.move(160, 500); for (let i = 0; i < 8; i++) await p.mouse.wheel(0, 800); await settle(p); }
 async function twice(p: Page, label: string) { await p.evaluate(label => { const fn = (window as any).fixture.presses[label]; fn(); fn(); }, label); await settle(p); }
 
-test("R21 start shows four direct-send suggestions, an editable composer, and no implicit write", async t => {
-  const p = await open(t);
-  await p.getByText(/需要我帮什么？/).first().waitFor();
-  for (const name of ["今天先处理哪些事？", "最近有哪些活动适合我？", "回看与某位人脉的讨论", "帮我规划新目标"]) {
-    assert.equal(await p.getByRole("button", { name, exact: true }).count(), 1);
-  }
+// 12-05 全屏层（画板 19–26）：问候 + 数据建议叠放（四个计数读完才画）+ 贴底输入条；历史 = 顶栏「对话记录」→ 左抽屉。
+const suggestPayloads = {
+  "/api/contacts/summary": { tabCounts: { needsFollowUp: 3 } },
+  "/api/tasks/page": { counts: { open: 5 } },
+  "/api/events/discover": { total: 2 },
+  "/api/agent/plans/v2/summary": { current: null, goals: [] },
+};
+
+test("full-screen new chat shows the greeting, the data suggestion stack and an editable composer, with no implicit write", async t => {
+  const p = await open(t, { payloads: { ...aiReadPayloads, ...suggestPayloads } });
+  await p.getByText(/程川，需要我帮你做什么？/).first().waitFor();
+  await p.getByRole("button", { name: /^现在该联系谁？/ }).first().waitFor();
+  assert.equal(await p.getByText("待跟进 3 人").count(), 1);
   assert.equal(await p.getByRole("textbox", { name: "输入问题或请求" }).count(), 1);
+  for (const name of ["对话记录", "关闭"]) assert.equal(await p.getByRole("button", { name, exact: true }).count(), 1);
+  assert.equal(await p.getByText("今天先处理哪些事？").count(), 0, "the old Today-signal starters are gone");
   assert.deepEqual(await writes(p), []);
 });
 
-test("R21 start title and composer remain inside a narrow viewport at large text", async t => {
+test("full-screen title and composer remain inside a narrow viewport at large text", async t => {
   const p = await open(t, { width: 320, fontScale: 1.8 });
-  for (const item of [p.getByRole("heading", { name: "iOrbit" }).first(), p.getByText(/需要我帮什么？/).first(), p.getByRole("textbox", { name: "输入问题或请求" })]) {
+  for (const item of [p.getByRole("heading", { name: "新对话" }).first(), p.getByText(/需要我帮你做什么？/).first(), p.getByRole("textbox", { name: "输入问题或请求" })]) {
     const box = await item.boundingBox();
     assert.ok(box);
     assert.ok(box.x >= -1 && box.x + box.width <= 321, `control stays inside 320px: ${await item.getAttribute("aria-label") ?? await item.textContent()}`);
@@ -138,11 +147,14 @@ test("R21 start title and composer remain inside a narrow viewport at large text
   assert.deepEqual(await writes(p), []);
 });
 
-test("R21 starter sends one explicit intent even when tapped twice", async t => {
-  const p = await open(t);
-  await p.getByRole("button", { name: "今天先处理哪些事？" }).waitFor();
-  await twice(p, "今天先处理哪些事？");
-  assert.deepEqual(await navigation(p), [{ pathname: "/ai/[id]", params: { id: "new", initialMessage: "今天先处理哪些事？", sendIntent: "test-send-intent" } }]);
+test("a suggestion card sends one explicit intent even when tapped twice", async t => {
+  const p = await open(t, { payloads: { ...aiReadPayloads, ...suggestPayloads } });
+  // 收起时点叠放 = 展开（不发）；展开后点卡才发。
+  await p.getByRole("button", { name: "现在该联系谁？ +3", exact: true }).click(); await settle(p);
+  assert.deepEqual(await navigation(p), []);
+  await p.getByRole("button", { name: "收起", exact: true }).waitFor();
+  await twice(p, "现在该联系谁？ 待跟进 3 人");
+  assert.deepEqual(await navigation(p), [{ pathname: "/ai/[id]", params: { id: "new", initialMessage: "现在该联系谁？告诉我原因和下一步。", sendIntent: "test-send-intent", layer: "swap" } }]);
   assert.deepEqual(await writes(p), []);
 });
 
@@ -152,8 +164,9 @@ test("R21 composer keeps an edited draft and submits it only after a user action
   await input.fill("  我自己修改的问题  ");
   assert.deepEqual(await navigation(p), []);
   await twice(p, "提问");
-  assert.equal(await input.inputValue(), "  我自己修改的问题  ");
-  assert.deepEqual(await navigation(p), [{ pathname: "/ai/[id]", params: { id: "new", initialMessage: "我自己修改的问题", sendIntent: "test-send-intent" } }]);
+  // 发出后输入框清空（层内换成会话；下次打开不带回已发出的文字）。
+  assert.equal(await input.inputValue(), "");
+  assert.deepEqual(await navigation(p), [{ pathname: "/ai/[id]", params: { id: "new", initialMessage: "我自己修改的问题", sendIntent: "test-send-intent", layer: "swap" } }]);
   assert.deepEqual(await writes(p), []);
 });
 
@@ -180,7 +193,7 @@ test("R21 history requests one page and loads its cursor only when asked", async
   const initial = await p.evaluate(() => (window as any).fixture.requests.filter((request: any) => request.path === "/api/ai/conversations/sessions"));
   assert.equal(initial.length, 1);
   assert.equal(new URL(initial[0].url).searchParams.get("limit"), "20");
-  await p.getByRole("button", { name: "对话", exact: true }).first().click(); await settle(p);
+  await p.getByRole("button", { name: "对话记录", exact: true }).first().click(); await settle(p);
   await scrollList(p);
   await p.waitForFunction(() => (window as any).fixture.requests.some((request: any) => new URL(request.url).searchParams.get("cursor") === "page-two"));
   assert.ok(await p.getByRole("button", { name: /^第 51 条会话/ }).count() >= 1);
@@ -188,7 +201,7 @@ test("R21 history requests one page and loads its cursor only when asked", async
 
 test("R21 history search sends the final query to the server", async t => {
   const p = await open(t);
-  await p.getByRole("button", { name: "对话", exact: true }).first().click(); await settle(p);
+  await p.getByRole("button", { name: "对话记录", exact: true }).first().click(); await settle(p);
   await p.getByRole("textbox", { name: "搜索对话" }).pressSequentially("产品试点", { delay: 25 });
   await p.waitForFunction(() => (window as any).fixture.requests.some((request: any) => new URL(request.url).searchParams.get("q") === "产品试点"));
   const queries = await p.evaluate(() => (window as any).fixture.requests.filter((request: any) => request.path === "/api/ai/conversations/sessions").map((request: any) => new URL(request.url).searchParams.get("q")).filter(Boolean));
@@ -198,7 +211,7 @@ test("R21 history search sends the final query to the server", async t => {
 
 test("R21 a failed history read stays retryable instead of claiming an empty list", async t => {
   const p = await open(t, { failPaths: ["/api/ai/conversations/sessions"] });
-  await p.getByRole("button", { name: "对话", exact: true }).first().click(); await settle(p);
+  await p.getByRole("button", { name: "对话记录", exact: true }).first().click(); await settle(p);
   await p.getByText("历史记录未能读取").waitFor();
   assert.equal(await p.getByText("还没有会话").count(), 0);
   await update(p, { failPaths: [] });
@@ -208,7 +221,7 @@ test("R21 a failed history read stays retryable instead of claiming an empty lis
 
 test("R21 history deletion requires confirmation and starts one server write", async t => {
   const p = await open(t, { holdWrites: true });
-  await p.getByRole("button", { name: "对话", exact: true }).first().click(); await settle(p);
+  await p.getByRole("button", { name: "对话记录", exact: true }).first().click(); await settle(p);
   await holdRow(p, "产品试点讨论");
   await press(p, "删除");
   assert.deepEqual(await writes(p), []);
@@ -219,7 +232,7 @@ test("R21 history deletion requires confirmation and starts one server write", a
 
 test("R21 stale session deletion keeps the history row and shows a conflict", async t => {
   const p = await open(t, { holdWrites: true });
-  await p.getByRole("button", { name: "对话", exact: true }).first().click(); await settle(p);
+  await p.getByRole("button", { name: "对话记录", exact: true }).first().click(); await settle(p);
   await holdRow(p, "产品试点讨论");
   await press(p, "删除");
   await press(p, "删除会话");
@@ -236,7 +249,7 @@ test("R21 stale session deletion keeps the history row and shows a conflict", as
 
 test("R21 undo button expires at the server deadline after a delayed DELETE reply", async t => {
   const p = await open(t, { holdWrites: true });
-  await p.getByRole("button", { name: "对话", exact: true }).first().click(); await settle(p);
+  await p.getByRole("button", { name: "对话记录", exact: true }).first().click(); await settle(p);
   await holdRow(p, "产品试点讨论");
   await press(p, "删除");
   await press(p, "删除会话");
@@ -257,7 +270,7 @@ test("R21 undo button expires at the server deadline after a delayed DELETE repl
 
 test("R21 long-pressing a stored history row opens its actions without writing", async t => {
   const p = await open(t);
-  await p.getByRole("button", { name: "对话", exact: true }).first().click(); await settle(p);
+  await p.getByRole("button", { name: "对话记录", exact: true }).first().click(); await settle(p);
   await holdRow(p, "产品试点讨论");
   await p.getByRole("heading", { name: "产品试点讨论", exact: true }).waitFor();
   assert.ok(await p.getByRole("button", { name: "置顶" }).count());
@@ -266,7 +279,7 @@ test("R21 long-pressing a stored history row opens its actions without writing",
 
 test("renaming a stored conversation submits the new title against its current revision", async t => {
   const p = await open(t, { holdWrites: true });
-  await p.getByRole("button", { name: "对话", exact: true }).first().click();
+  await p.getByRole("button", { name: "对话记录", exact: true }).first().click();
   await holdRow(p, "产品试点讨论");
   await press(p, "重命名");
   await p.getByRole("textbox", { name: "会话名称", exact: true }).fill("产品试点后续");
@@ -279,7 +292,7 @@ test("renaming a stored conversation submits the new title against its current r
 
 test("the deletion undo uses the receipt for the conversation just deleted", async t => {
   const p = await open(t, { holdWrites: true });
-  await p.getByRole("button", { name: "对话", exact: true }).first().click();
+  await p.getByRole("button", { name: "对话记录", exact: true }).first().click();
   await holdRow(p, "产品试点讨论");
   await press(p, "删除");
   await press(p, "删除会话");
@@ -298,7 +311,7 @@ test("the deletion undo uses the receipt for the conversation just deleted", asy
 
 test("R21 sixth pin shows the distinct server PIN_LIMIT message", async t => {
   const p = await open(t, { holdWrites: true });
-  await p.getByRole("button", { name: "对话", exact: true }).first().click(); await settle(p);
+  await p.getByRole("button", { name: "对话记录", exact: true }).first().click(); await settle(p);
   await holdRow(p, "产品试点讨论");
   await press(p, "置顶");
   const patch = await writes(p);

@@ -17,8 +17,8 @@ export function VenueViewToggle({ map, onChange }: { map: boolean; onChange: (ma
   const { c, dark } = useEventDetailStyles();
   return (
     <View style={[styles.seg, {
-      backgroundColor: dark ? "#000000" : "#E9E5DD",
-      boxShadow: dark ? "inset 0 0 0 1px rgba(255,255,255,.08)" : "inset 0 1px 2px rgba(59,39,20,.10)",
+      backgroundColor: dark ? "#000000" : "#EDEDEA",
+      boxShadow: dark ? "inset 0 0 0 1px rgba(255,255,255,.08)" : "inset 0 1px 2px rgba(24,24,28,.10)",
     }]}>
       {([false, true] as const).map(value => {
         const selected = map === value;

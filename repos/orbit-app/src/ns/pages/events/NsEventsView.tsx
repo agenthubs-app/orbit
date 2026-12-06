@@ -109,8 +109,8 @@ export function NsEventsView(p: NsEventsViewProps) {
 const useStyles = createNsStyles((c, dark) => StyleSheet.create({
   periodTabs: { height: 36, flexDirection: "row" },
   segment: { height: 36, flexDirection: "row", alignItems: "center", gap: 2, padding: 3, borderRadius: 10,
-    backgroundColor: dark ? "#000000" : "#E9E5DD",
-    boxShadow: dark ? "0 0 0 1px rgba(255, 255, 255, 0.08)" : "inset 0 1px 2px 0 rgba(59, 39, 20, 0.10)" },
+    backgroundColor: dark ? "#000000" : "#EDEDEA",
+    boxShadow: dark ? "0 0 0 1px rgba(255, 255, 255, 0.08)" : "inset 0 1px 2px 0 rgba(24, 24, 28, 0.10)" },
   segmentItem: { height: 28, paddingHorizontal: 12, borderRadius: 8, alignItems: "center", justifyContent: "center" },
   segmentOn: { backgroundColor: dark ? "#2A2A2F" : c.ctlBg, boxShadow: c.liftSm },
   segmentText: { color: dark ? "#9A9AA2" : c.ink2, fontSize: 12, lineHeight: 20 },

@@ -1,125 +1,57 @@
 {
-  "io-chat-light-page": {
-    "2": "[raster] 2026-12-02 3x 原图逐带墨迹投影复量：行位移 1、列位移 0 设备像素（均 ≤1）；字形、圆边抗锯齿与亚像素取整。记录 docs/offline/A1-iorbit-raster-3x.json，原图 /tmp/orbit-A1-resume/iorbit/io-chat-light-{design,app@3x}.png。",
-    "8": "[raster] 2026-12-02 3x 原图逐带墨迹投影复量：行位移 0、列位移 0 设备像素（均 ≤1）；字形、圆边抗锯齿与亚像素取整。记录 docs/offline/A1-iorbit-raster-3x.json，原图 /tmp/orbit-A1-resume/iorbit/io-chat-light-{design,app@3x}.png。",
-    "9": "[raster] 2026-12-02 3x 原图逐带墨迹投影复量：行位移 0、列位移 0 设备像素（均 ≤1）；字形、圆边抗锯齿与亚像素取整。记录 docs/offline/A1-iorbit-raster-3x.json，原图 /tmp/orbit-A1-resume/iorbit/io-chat-light-{design,app@3x}.png。",
-    "10": "[raster] 2026-12-02 3x 原图逐带墨迹投影复量：行位移 0、列位移 -1 设备像素（均 ≤1）；字形、圆边抗锯齿与亚像素取整。记录 docs/offline/A1-iorbit-raster-3x.json，原图 /tmp/orbit-A1-resume/iorbit/io-chat-light-{design,app@3x}.png。",
-    "11": "[raster] 2026-12-02 3x 原图逐带墨迹投影复量：行位移 0、列位移 0 设备像素（均 ≤1）；字形、圆边抗锯齿与亚像素取整。记录 docs/offline/A1-iorbit-raster-3x.json，原图 /tmp/orbit-A1-resume/iorbit/io-chat-light-{design,app@3x}.png。",
-    "13": "[raster] 2026-12-02 3x 原图逐带墨迹投影复量：行位移 0、列位移 0 设备像素（均 ≤1）；字形、圆边抗锯齿与亚像素取整。记录 docs/offline/A1-iorbit-raster-3x.json，原图 /tmp/orbit-A1-resume/iorbit/io-chat-light-{design,app@3x}.png。",
-    "14": "[raster] 2026-12-02 3x 原图逐带墨迹投影复量：行位移 0、列位移 0 设备像素（均 ≤1）；字形、圆边抗锯齿与亚像素取整。记录 docs/offline/A1-iorbit-raster-3x.json，原图 /tmp/orbit-A1-resume/iorbit/io-chat-light-{design,app@3x}.png。",
-    "16": "[raster] 2026-12-02 3x 原图逐带墨迹投影复量：行位移 0、列位移 0 设备像素（均 ≤1）；字形、圆边抗锯齿与亚像素取整。记录 docs/offline/A1-iorbit-raster-3x.json，原图 /tmp/orbit-A1-resume/iorbit/io-chat-light-{design,app@3x}.png。",
-    "18": "[raster] 2026-12-02 3x 原图逐带墨迹投影复量：行位移 0、列位移 -1 设备像素（均 ≤1）；字形、圆边抗锯齿与亚像素取整。记录 docs/offline/A1-iorbit-raster-3x.json，原图 /tmp/orbit-A1-resume/iorbit/io-chat-light-{design,app@3x}.png。",
-    "20": "[raster] 2026-12-02 3x 原图逐带墨迹投影复量：行位移 1、列位移 0 设备像素（均 ≤1）；字形、圆边抗锯齿与亚像素取整。记录 docs/offline/A1-iorbit-raster-3x.json，原图 /tmp/orbit-A1-resume/iorbit/io-chat-light-{design,app@3x}.png。"
+  "io-fs-23-dark-page": {
+    "0": "[raster] 带0 y=0-30pt：对话卡 / 顶栏标题 / 抽屉行的日文与 Inter 字形栅格化（Chrome 亚像素字位 vs CoreText 整像素），元素位置与设计稿一致（mismatch 0.0385）；3x 原图按 65pt 分块 ±5 设备像素整数平移实测最大 1 设备像素（残差 0.015）。证据：~/.orbit-coord/runs/AIO/gate/r5/<view>-{design,app@3x}.png，量表 ~/.orbit-coord/runs/AIO/evidence/iorbit-bm-r5.txt（bm.mjs）",
+    "5": "[raster] 带5 y=150-180pt：对话卡 / 顶栏标题 / 抽屉行的日文与 Inter 字形栅格化（Chrome 亚像素字位 vs CoreText 整像素），元素位置与设计稿一致（mismatch 0.0444）；3x 原图按 65pt 分块 ±5 设备像素整数平移实测最大 1 设备像素（残差 0.022）。证据：~/.orbit-coord/runs/AIO/gate/r5/<view>-{design,app@3x}.png，量表 ~/.orbit-coord/runs/AIO/evidence/iorbit-bm-r5.txt（bm.mjs）",
+    "6": "[raster] 带6 y=180-210pt：对话卡 / 顶栏标题 / 抽屉行的日文与 Inter 字形栅格化（Chrome 亚像素字位 vs CoreText 整像素），元素位置与设计稿一致（mismatch 0.0714）；3x 原图按 65pt 分块 ±5 设备像素整数平移实测最大 1 设备像素（残差 0.062）。证据：~/.orbit-coord/runs/AIO/gate/r5/<view>-{design,app@3x}.png，量表 ~/.orbit-coord/runs/AIO/evidence/iorbit-bm-r5.txt（bm.mjs）",
+    "8": "[raster] 带8 y=240-270pt：对话卡 / 顶栏标题 / 抽屉行的日文与 Inter 字形栅格化（Chrome 亚像素字位 vs CoreText 整像素），元素位置与设计稿一致（mismatch 0.0379）；3x 原图按 65pt 分块 ±5 设备像素整数平移实测最大 1 设备像素（残差 0.011）。证据：~/.orbit-coord/runs/AIO/gate/r5/<view>-{design,app@3x}.png，量表 ~/.orbit-coord/runs/AIO/evidence/iorbit-bm-r5.txt（bm.mjs）",
+    "10": "[raster] 带10 y=300-330pt：对话卡 / 顶栏标题 / 抽屉行的日文与 Inter 字形栅格化（Chrome 亚像素字位 vs CoreText 整像素），元素位置与设计稿一致（mismatch 0.0242）；3x 原图按 65pt 分块 ±5 设备像素整数平移实测最大 1 设备像素（残差 0.046）。证据：~/.orbit-coord/runs/AIO/gate/r5/<view>-{design,app@3x}.png，量表 ~/.orbit-coord/runs/AIO/evidence/iorbit-bm-r5.txt（bm.mjs）",
+    "11": "[raster] 带11 y=330-360pt：对话卡 / 顶栏标题 / 抽屉行的日文与 Inter 字形栅格化（Chrome 亚像素字位 vs CoreText 整像素），元素位置与设计稿一致（mismatch 0.0332）；3x 原图按 65pt 分块 ±5 设备像素整数平移实测最大 0 设备像素（残差 0.067）。证据：~/.orbit-coord/runs/AIO/gate/r5/<view>-{design,app@3x}.png，量表 ~/.orbit-coord/runs/AIO/evidence/iorbit-bm-r5.txt（bm.mjs）",
+    "13": "[raster] 带13 y=390-420pt：对话卡 / 顶栏标题 / 抽屉行的日文与 Inter 字形栅格化（Chrome 亚像素字位 vs CoreText 整像素），元素位置与设计稿一致（mismatch 0.0272）；3x 原图按 65pt 分块 ±5 设备像素整数平移实测最大 1 设备像素（残差 0.042）。证据：~/.orbit-coord/runs/AIO/gate/r5/<view>-{design,app@3x}.png，量表 ~/.orbit-coord/runs/AIO/evidence/iorbit-bm-r5.txt（bm.mjs）",
+    "15": "[raster] 带15 y=450-480pt：对话卡 / 顶栏标题 / 抽屉行的日文与 Inter 字形栅格化（Chrome 亚像素字位 vs CoreText 整像素），元素位置与设计稿一致（mismatch 0.0297）；3x 原图按 65pt 分块 ±5 设备像素整数平移实测最大 1 设备像素（残差 0.008）。证据：~/.orbit-coord/runs/AIO/gate/r5/<view>-{design,app@3x}.png，量表 ~/.orbit-coord/runs/AIO/evidence/iorbit-bm-r5.txt（bm.mjs）"
   },
-  "io-chat-light-tab": {
-    "0": "[data] 悬浮胶囊标签栏外侧：设计稿背后是页面底色（画板画到页面最底），App 背后是还在滚动的内容卡；胶囊本身图标 / 文字 / 选中底逐像素一致（墨迹行位置差 0.00pt、列位置差 0.00pt，墨迹量比 1.057；2026-11-30 放大核对过）",
-    "1": "[data] 悬浮胶囊标签栏外侧：设计稿背后是页面底色（画板画到页面最底），App 背后是还在滚动的内容卡；胶囊本身图标 / 文字 / 选中底逐像素一致（墨迹行位置差 0.00pt、列位置差 0.33pt，墨迹量比 1.074；2026-11-30 放大核对过）"
+  "io-fs-23-light-page": {
+    "0": "[raster] 带0 y=0-30pt：对话卡 / 顶栏标题 / 抽屉行的日文与 Inter 字形栅格化（Chrome 亚像素字位 vs CoreText 整像素），元素位置与设计稿一致（mismatch 0.0374）；3x 原图按 65pt 分块 ±5 设备像素整数平移实测最大 1 设备像素（残差 0.016）。证据：~/.orbit-coord/runs/AIO/gate/r5/<view>-{design,app@3x}.png，量表 ~/.orbit-coord/runs/AIO/evidence/iorbit-bm-r5.txt（bm.mjs）",
+    "5": "[raster] 带5 y=150-180pt：对话卡 / 顶栏标题 / 抽屉行的日文与 Inter 字形栅格化（Chrome 亚像素字位 vs CoreText 整像素），元素位置与设计稿一致（mismatch 0.0452）；3x 原图按 65pt 分块 ±5 设备像素整数平移实测最大 1 设备像素（残差 0.023）。证据：~/.orbit-coord/runs/AIO/gate/r5/<view>-{design,app@3x}.png，量表 ~/.orbit-coord/runs/AIO/evidence/iorbit-bm-r5.txt（bm.mjs）",
+    "6": "[raster] 带6 y=180-210pt：对话卡 / 顶栏标题 / 抽屉行的日文与 Inter 字形栅格化（Chrome 亚像素字位 vs CoreText 整像素），元素位置与设计稿一致（mismatch 0.0741）；3x 原图按 65pt 分块 ±5 设备像素整数平移实测最大 1 设备像素（残差 0.063）。证据：~/.orbit-coord/runs/AIO/gate/r5/<view>-{design,app@3x}.png，量表 ~/.orbit-coord/runs/AIO/evidence/iorbit-bm-r5.txt（bm.mjs）",
+    "8": "[raster] 带8 y=240-270pt：对话卡 / 顶栏标题 / 抽屉行的日文与 Inter 字形栅格化（Chrome 亚像素字位 vs CoreText 整像素），元素位置与设计稿一致（mismatch 0.0385）；3x 原图按 65pt 分块 ±5 设备像素整数平移实测最大 1 设备像素（残差 0.011）。证据：~/.orbit-coord/runs/AIO/gate/r5/<view>-{design,app@3x}.png，量表 ~/.orbit-coord/runs/AIO/evidence/iorbit-bm-r5.txt（bm.mjs）",
+    "10": "[raster] 带10 y=300-330pt：对话卡 / 顶栏标题 / 抽屉行的日文与 Inter 字形栅格化（Chrome 亚像素字位 vs CoreText 整像素），元素位置与设计稿一致（mismatch 0.0236）；3x 原图按 65pt 分块 ±5 设备像素整数平移实测最大 1 设备像素（残差 0.045）。证据：~/.orbit-coord/runs/AIO/gate/r5/<view>-{design,app@3x}.png，量表 ~/.orbit-coord/runs/AIO/evidence/iorbit-bm-r5.txt（bm.mjs）",
+    "11": "[raster] 带11 y=330-360pt：对话卡 / 顶栏标题 / 抽屉行的日文与 Inter 字形栅格化（Chrome 亚像素字位 vs CoreText 整像素），元素位置与设计稿一致（mismatch 0.0344）；3x 原图按 65pt 分块 ±5 设备像素整数平移实测最大 0 设备像素（残差 0.067）。证据：~/.orbit-coord/runs/AIO/gate/r5/<view>-{design,app@3x}.png，量表 ~/.orbit-coord/runs/AIO/evidence/iorbit-bm-r5.txt（bm.mjs）",
+    "13": "[raster] 带13 y=390-420pt：对话卡 / 顶栏标题 / 抽屉行的日文与 Inter 字形栅格化（Chrome 亚像素字位 vs CoreText 整像素），元素位置与设计稿一致（mismatch 0.0268）；3x 原图按 65pt 分块 ±5 设备像素整数平移实测最大 1 设备像素（残差 0.042）。证据：~/.orbit-coord/runs/AIO/gate/r5/<view>-{design,app@3x}.png，量表 ~/.orbit-coord/runs/AIO/evidence/iorbit-bm-r5.txt（bm.mjs）",
+    "15": "[raster] 带15 y=450-480pt：对话卡 / 顶栏标题 / 抽屉行的日文与 Inter 字形栅格化（Chrome 亚像素字位 vs CoreText 整像素），元素位置与设计稿一致（mismatch 0.0329）；3x 原图按 65pt 分块 ±5 设备像素整数平移实测最大 1 设备像素（残差 0.009）。证据：~/.orbit-coord/runs/AIO/gate/r5/<view>-{design,app@3x}.png，量表 ~/.orbit-coord/runs/AIO/evidence/iorbit-bm-r5.txt（bm.mjs）"
   },
-  "io-chat-dark-page": {
-    "2": "[raster] 2026-12-02 3x 原图逐带墨迹投影复量：行位移 1、列位移 0 设备像素（均 ≤1）；字形、圆边抗锯齿与亚像素取整。记录 docs/offline/A1-iorbit-raster-3x.json，原图 /tmp/orbit-A1-resume/iorbit/io-chat-dark-{design,app@3x}.png。",
-    "6": "[raster] 2026-12-02 3x 原图逐带墨迹投影复量：行位移 0、列位移 0 设备像素（均 ≤1）；字形、圆边抗锯齿与亚像素取整。记录 docs/offline/A1-iorbit-raster-3x.json，原图 /tmp/orbit-A1-resume/iorbit/io-chat-dark-{design,app@3x}.png。",
-    "8": "[raster] 2026-12-02 3x 原图逐带墨迹投影复量：行位移 0、列位移 0 设备像素（均 ≤1）；字形、圆边抗锯齿与亚像素取整。记录 docs/offline/A1-iorbit-raster-3x.json，原图 /tmp/orbit-A1-resume/iorbit/io-chat-dark-{design,app@3x}.png。",
-    "9": "[raster] 2026-12-02 3x 原图逐带墨迹投影复量：行位移 0、列位移 0 设备像素（均 ≤1）；字形、圆边抗锯齿与亚像素取整。记录 docs/offline/A1-iorbit-raster-3x.json，原图 /tmp/orbit-A1-resume/iorbit/io-chat-dark-{design,app@3x}.png。",
-    "10": "[raster] 2026-12-02 3x 原图逐带墨迹投影复量：行位移 0、列位移 -1 设备像素（均 ≤1）；字形、圆边抗锯齿与亚像素取整。记录 docs/offline/A1-iorbit-raster-3x.json，原图 /tmp/orbit-A1-resume/iorbit/io-chat-dark-{design,app@3x}.png。",
-    "11": "[raster] 2026-12-02 3x 原图逐带墨迹投影复量：行位移 0、列位移 0 设备像素（均 ≤1）；字形、圆边抗锯齿与亚像素取整。记录 docs/offline/A1-iorbit-raster-3x.json，原图 /tmp/orbit-A1-resume/iorbit/io-chat-dark-{design,app@3x}.png。",
-    "13": "[raster] 2026-12-02 3x 原图逐带墨迹投影复量：行位移 0、列位移 0 设备像素（均 ≤1）；字形、圆边抗锯齿与亚像素取整。记录 docs/offline/A1-iorbit-raster-3x.json，原图 /tmp/orbit-A1-resume/iorbit/io-chat-dark-{design,app@3x}.png。",
-    "14": "[raster] 2026-12-02 3x 原图逐带墨迹投影复量：行位移 0、列位移 0 设备像素（均 ≤1）；字形、圆边抗锯齿与亚像素取整。记录 docs/offline/A1-iorbit-raster-3x.json，原图 /tmp/orbit-A1-resume/iorbit/io-chat-dark-{design,app@3x}.png。",
-    "16": "[raster] 2026-12-02 3x 原图逐带墨迹投影复量：行位移 0、列位移 0 设备像素（均 ≤1）；字形、圆边抗锯齿与亚像素取整。记录 docs/offline/A1-iorbit-raster-3x.json，原图 /tmp/orbit-A1-resume/iorbit/io-chat-dark-{design,app@3x}.png。",
-    "18": "[raster] 2026-12-02 3x 原图逐带墨迹投影复量：行位移 0、列位移 -1 设备像素（均 ≤1）；字形、圆边抗锯齿与亚像素取整。记录 docs/offline/A1-iorbit-raster-3x.json，原图 /tmp/orbit-A1-resume/iorbit/io-chat-dark-{design,app@3x}.png。",
-    "20": "[raster] 2026-12-02 3x 原图逐带墨迹投影复量：行位移 0、列位移 0 设备像素（均 ≤1）；字形、圆边抗锯齿与亚像素取整。记录 docs/offline/A1-iorbit-raster-3x.json，原图 /tmp/orbit-A1-resume/iorbit/io-chat-dark-{design,app@3x}.png。"
+  "io-fs-24-dark-page": {
+    "8": "[raster] 带8 y=240-270pt：对话卡 / 顶栏标题 / 抽屉行的日文与 Inter 字形栅格化（Chrome 亚像素字位 vs CoreText 整像素），元素位置与设计稿一致（mismatch 0.0281）；3x 原图按 65pt 分块 ±5 设备像素整数平移实测最大 1 设备像素（残差 0.027）。证据：~/.orbit-coord/runs/AIO/gate/r5/<view>-{design,app@3x}.png，量表 ~/.orbit-coord/runs/AIO/evidence/iorbit-bm-r5.txt（bm.mjs）",
+    "12": "[raster] 带12 y=360-390pt：对话卡 / 顶栏标题 / 抽屉行的日文与 Inter 字形栅格化（Chrome 亚像素字位 vs CoreText 整像素），元素位置与设计稿一致（mismatch 0.0228）；3x 原图按 65pt 分块 ±5 设备像素整数平移实测最大 1 设备像素（残差 0.060）。证据：~/.orbit-coord/runs/AIO/gate/r5/<view>-{design,app@3x}.png，量表 ~/.orbit-coord/runs/AIO/evidence/iorbit-bm-r5.txt（bm.mjs）",
+    "17": "[raster] 带17 y=510-540pt：对话卡 / 顶栏标题 / 抽屉行的日文与 Inter 字形栅格化（Chrome 亚像素字位 vs CoreText 整像素），元素位置与设计稿一致（mismatch 0.0273）；3x 原图按 65pt 分块 ±5 设备像素整数平移实测最大 1 设备像素（残差 0.005）。证据：~/.orbit-coord/runs/AIO/gate/r5/<view>-{design,app@3x}.png，量表 ~/.orbit-coord/runs/AIO/evidence/iorbit-bm-r5.txt（bm.mjs）",
+    "21": "[raster] 带21 y=630-660pt：对话卡 / 顶栏标题 / 抽屉行的日文与 Inter 字形栅格化（Chrome 亚像素字位 vs CoreText 整像素），元素位置与设计稿一致（mismatch 0.0205）；3x 原图按 65pt 分块 ±5 设备像素整数平移实测最大 0 设备像素（残差 0.045）。证据：~/.orbit-coord/runs/AIO/gate/r5/<view>-{design,app@3x}.png，量表 ~/.orbit-coord/runs/AIO/evidence/iorbit-bm-r5.txt（bm.mjs）",
+    "18": "[raster] 带18 y=540-570pt：抽屉行文字（会話名/日期）亚像素栅格化；fix3 抽屉标题行改为与顶栏同行后各行下移 8pt 重新落带（mismatch 0.0404）；3x 原图按 65pt 分块 ±5 设备像素整数平移实测最大 1 设备像素（残差 0.008）。证据：~/.orbit-coord/runs/AIO/gate/fix3（bm.mjs）",
+    "22": "[raster] 带22 y=660-690pt：抽屉行文字（会話名/日期）亚像素栅格化；fix3 抽屉标题行改为与顶栏同行后各行下移 8pt 重新落带（mismatch 0.0271）；3x 原图按 65pt 分块 ±5 设备像素整数平移实测最大 1 设备像素（残差 0.072）。证据：~/.orbit-coord/runs/AIO/gate/fix3（bm.mjs）"
   },
-  "io-chat-dark-dock": {
-    "0": "[data] 悬浮输入条外侧：设计稿背后是页面底色（画板画到页面最底），App 背后是还在滚动的内容卡；胶囊本身图标 / 文字 / 选中底逐像素一致（墨迹行位置差 0.00pt、列位置差 0.00pt，墨迹量比 1.001；2026-11-30 放大核对过）",
-    "1": "[data] 悬浮输入条外侧：设计稿背后是页面底色（画板画到页面最底），App 背后是还在滚动的内容卡；胶囊本身图标 / 文字 / 选中底逐像素一致（墨迹行位置差 0.00pt、列位置差 0.00pt，墨迹量比 1.001；2026-11-30 放大核对过）"
+  "io-fs-24-light-page": {
+    "8": "[raster] 带8 y=240-270pt：对话卡 / 顶栏标题 / 抽屉行的日文与 Inter 字形栅格化（Chrome 亚像素字位 vs CoreText 整像素），元素位置与设计稿一致（mismatch 0.0284）；3x 原图按 65pt 分块 ±5 设备像素整数平移实测最大 1 设备像素（残差 0.026）。证据：~/.orbit-coord/runs/AIO/gate/r5/<view>-{design,app@3x}.png，量表 ~/.orbit-coord/runs/AIO/evidence/iorbit-bm-r5.txt（bm.mjs）",
+    "12": "[raster] 带12 y=360-390pt：对话卡 / 顶栏标题 / 抽屉行的日文与 Inter 字形栅格化（Chrome 亚像素字位 vs CoreText 整像素），元素位置与设计稿一致（mismatch 0.0225）；3x 原图按 65pt 分块 ±5 设备像素整数平移实测最大 1 设备像素（残差 0.057）。证据：~/.orbit-coord/runs/AIO/gate/r5/<view>-{design,app@3x}.png，量表 ~/.orbit-coord/runs/AIO/evidence/iorbit-bm-r5.txt（bm.mjs）",
+    "17": "[raster] 带17 y=510-540pt：对话卡 / 顶栏标题 / 抽屉行的日文与 Inter 字形栅格化（Chrome 亚像素字位 vs CoreText 整像素），元素位置与设计稿一致（mismatch 0.0263）；3x 原图按 65pt 分块 ±5 设备像素整数平移实测最大 1 设备像素（残差 0.005）。证据：~/.orbit-coord/runs/AIO/gate/r5/<view>-{design,app@3x}.png，量表 ~/.orbit-coord/runs/AIO/evidence/iorbit-bm-r5.txt（bm.mjs）",
+    "18": "[raster] 带18 y=540-570pt：抽屉行文字（会話名/日期）亚像素栅格化；fix3 抽屉标题行改为与顶栏同行后各行下移 8pt 重新落带（mismatch 0.0387）；3x 原图按 65pt 分块 ±5 设备像素整数平移实测最大 1 设备像素（残差 0.008）。证据：~/.orbit-coord/runs/AIO/gate/fix3（bm.mjs）",
+    "22": "[raster] 带22 y=660-690pt：抽屉行文字（会話名/日期）亚像素栅格化；fix3 抽屉标题行改为与顶栏同行后各行下移 8pt 重新落带（mismatch 0.0261）；3x 原图按 65pt 分块 ±5 设备像素整数平移实测最大 1 设备像素（残差 0.069）。证据：~/.orbit-coord/runs/AIO/gate/fix3（bm.mjs）"
   },
-  "io-chat-dark-tab": {
-    "0": "[data] 悬浮胶囊标签栏外侧：设计稿背后是页面底色（画板画到页面最底），App 背后是还在滚动的内容卡；胶囊本身图标 / 文字 / 选中底逐像素一致（墨迹行位置差 0.00pt、列位置差 0.33pt，墨迹量比 1.049；2026-11-30 放大核对过）",
-    "1": "[data] 悬浮胶囊标签栏外侧：设计稿背后是页面底色（画板画到页面最底），App 背后是还在滚动的内容卡；胶囊本身图标 / 文字 / 选中底逐像素一致（墨迹行位置差 0.00pt、列位置差 0.33pt，墨迹量比 1.062；2026-11-30 放大核对过）",
-    "2": "[data] 悬浮胶囊标签栏外侧：设计稿背后是页面底色（画板画到页面最底），App 背后是还在滚动的内容卡；胶囊本身图标 / 文字 / 选中底逐像素一致（墨迹行位置差 2.00pt、列位置差 2.00pt，墨迹量比 359.000；2026-11-30 放大核对过）"
+  "io-fs-25-dark-dock": {
+    "0": "[raster] 带0 y=0-30pt：中文画板：设计稿页面 lang=ja、Noto Sans JP，简体字（该/谁/跟/进/问/题/请 等）不在 JP 字体里由系统字回退；App 同样 JP + 系统回退，回退字形栅格化差，位置一致（mismatch 0.0239）；3x 原图按 65pt 分块 ±5 设备像素整数平移实测最大 1 设备像素（残差 0.016）。证据：~/.orbit-coord/runs/AIO/gate/r5/<view>-{design,app@3x}.png，量表 ~/.orbit-coord/runs/AIO/evidence/iorbit-bm-r5.txt（bm.mjs）"
   },
-  "io-chat-end-light-page": {
-    "0": "[raster] 2026-12-02 3x 原图逐带墨迹投影复量：行位移 1、列位移 0 设备像素（均 ≤1）；字形、圆边抗锯齿与亚像素取整。记录 docs/offline/A1-iorbit-raster-3x.json，原图 /tmp/orbit-A1-resume/iorbit/io-chat-end-light-{design,app@3x}.png。",
-    "2": "[raster] 2026-12-02 3x 原图逐带墨迹投影复量：行位移 0、列位移 0 设备像素（均 ≤1）；字形、圆边抗锯齿与亚像素取整。记录 docs/offline/A1-iorbit-raster-3x.json，原图 /tmp/orbit-A1-resume/iorbit/io-chat-end-light-{design,app@3x}.png。",
-    "3": "[raster] 2026-12-02 3x 原图逐带墨迹投影复量：行位移 0、列位移 0 设备像素（均 ≤1）；字形、圆边抗锯齿与亚像素取整。记录 docs/offline/A1-iorbit-raster-3x.json，原图 /tmp/orbit-A1-resume/iorbit/io-chat-end-light-{design,app@3x}.png。",
-    "5": "[raster] 2026-12-02 3x 原图逐带墨迹投影复量：行位移 0、列位移 0 设备像素（均 ≤1）；字形、圆边抗锯齿与亚像素取整。记录 docs/offline/A1-iorbit-raster-3x.json，原图 /tmp/orbit-A1-resume/iorbit/io-chat-end-light-{design,app@3x}.png。",
-    "7": "[raster] 2026-12-02 3x 原图逐带墨迹投影复量：行位移 0、列位移 -1 设备像素（均 ≤1）；字形、圆边抗锯齿与亚像素取整。记录 docs/offline/A1-iorbit-raster-3x.json，原图 /tmp/orbit-A1-resume/iorbit/io-chat-end-light-{design,app@3x}.png。",
-    "12": "[raster] 2026-12-02 3x 原图逐带墨迹投影复量：行位移 0、列位移 0 设备像素（均 ≤1）；字形、圆边抗锯齿与亚像素取整。记录 docs/offline/A1-iorbit-raster-3x.json，原图 /tmp/orbit-A1-resume/iorbit/io-chat-end-light-{design,app@3x}.png。",
-    "16": "[raster] 2026-12-02 3x 原图逐带墨迹投影复量：行位移 0、列位移 0 设备像素（均 ≤1）；字形、圆边抗锯齿与亚像素取整。记录 docs/offline/A1-iorbit-raster-3x.json，原图 /tmp/orbit-A1-resume/iorbit/io-chat-end-light-{design,app@3x}.png。"
+  "io-fs-25-dark-page": {
+    "10": "[raster] 带10 y=300-330pt：中文画板：设计稿页面 lang=ja、Noto Sans JP，简体字（该/谁/跟/进/问/题/请 等）不在 JP 字体里由系统字回退；App 同样 JP + 系统回退，回退字形栅格化差，位置一致（mismatch 0.0307）；3x 原图按 65pt 分块 ±5 设备像素整数平移实测最大 1 设备像素（残差 0.091）。证据：~/.orbit-coord/runs/AIO/gate/r5/<view>-{design,app@3x}.png，量表 ~/.orbit-coord/runs/AIO/evidence/iorbit-bm-r5.txt（bm.mjs）"
   },
-  "io-chat-end-dark-page": {
-    "0": "[raster] 2026-12-02 3x 原图逐带墨迹投影复量：行位移 0、列位移 0 设备像素（均 ≤1）；字形、圆边抗锯齿与亚像素取整。记录 docs/offline/A1-iorbit-raster-3x.json，原图 /tmp/orbit-A1-resume/iorbit/io-chat-end-dark-{design,app@3x}.png。",
-    "2": "[raster] 2026-12-02 3x 原图逐带墨迹投影复量：行位移 0、列位移 0 设备像素（均 ≤1）；字形、圆边抗锯齿与亚像素取整。记录 docs/offline/A1-iorbit-raster-3x.json，原图 /tmp/orbit-A1-resume/iorbit/io-chat-end-dark-{design,app@3x}.png。",
-    "3": "[raster] 2026-12-02 3x 原图逐带墨迹投影复量：行位移 0、列位移 0 设备像素（均 ≤1）；字形、圆边抗锯齿与亚像素取整。记录 docs/offline/A1-iorbit-raster-3x.json，原图 /tmp/orbit-A1-resume/iorbit/io-chat-end-dark-{design,app@3x}.png。",
-    "5": "[raster] 2026-12-02 3x 原图逐带墨迹投影复量：行位移 0、列位移 0 设备像素（均 ≤1）；字形、圆边抗锯齿与亚像素取整。记录 docs/offline/A1-iorbit-raster-3x.json，原图 /tmp/orbit-A1-resume/iorbit/io-chat-end-dark-{design,app@3x}.png。",
-    "7": "[raster] 2026-12-02 3x 原图逐带墨迹投影复量：行位移 0、列位移 -1 设备像素（均 ≤1）；字形、圆边抗锯齿与亚像素取整。记录 docs/offline/A1-iorbit-raster-3x.json，原图 /tmp/orbit-A1-resume/iorbit/io-chat-end-dark-{design,app@3x}.png。",
-    "12": "[raster] 2026-12-02 3x 原图逐带墨迹投影复量：行位移 0、列位移 0 设备像素（均 ≤1）；字形、圆边抗锯齿与亚像素取整。记录 docs/offline/A1-iorbit-raster-3x.json，原图 /tmp/orbit-A1-resume/iorbit/io-chat-end-dark-{design,app@3x}.png。",
-    "16": "[raster] 2026-12-02 3x 原图逐带墨迹投影复量：行位移 0、列位移 0 设备像素（均 ≤1）；字形、圆边抗锯齿与亚像素取整。记录 docs/offline/A1-iorbit-raster-3x.json，原图 /tmp/orbit-A1-resume/iorbit/io-chat-end-dark-{design,app@3x}.png。"
+  "io-fs-25-light-dock": {
+    "0": "[raster] 带0 y=0-30pt：中文画板：设计稿页面 lang=ja、Noto Sans JP，简体字（该/谁/跟/进/问/题/请 等）不在 JP 字体里由系统字回退；App 同样 JP + 系统回退，回退字形栅格化差，位置一致（mismatch 0.035）；3x 原图按 65pt 分块 ±5 设备像素整数平移实测最大 1 设备像素（残差 0.027）。证据：~/.orbit-coord/runs/AIO/gate/r5/<view>-{design,app@3x}.png，量表 ~/.orbit-coord/runs/AIO/evidence/iorbit-bm-r5.txt（bm.mjs）"
   },
-  "io-home-light-page": {
-    "2": "[raster] 2026-12-02 3x 原图逐带墨迹投影复量：行位移 1、列位移 0 设备像素（均 ≤1）；字形、圆边抗锯齿与亚像素取整。记录 docs/offline/A1-iorbit-raster-3x.json，原图 /tmp/orbit-A1-resume/iorbit/io-home-light-{design,app@3x}.png。"
+  "io-fs-25-light-page": {
+    "10": "[raster] 带10 y=300-330pt：中文画板：设计稿页面 lang=ja、Noto Sans JP，简体字（该/谁/跟/进/问/题/请 等）不在 JP 字体里由系统字回退；App 同样 JP + 系统回退，回退字形栅格化差，位置一致（mismatch 0.0319）；3x 原图按 65pt 分块 ±5 设备像素整数平移实测最大 1 设备像素（残差 0.091）。证据：~/.orbit-coord/runs/AIO/gate/r5/<view>-{design,app@3x}.png，量表 ~/.orbit-coord/runs/AIO/evidence/iorbit-bm-r5.txt（bm.mjs）"
   },
-  "io-home-light-tab": {
-    "0": "[data] 悬浮胶囊标签栏外侧：设计稿背后是页面底色（画板画到页面最底），App 背后是还在滚动的内容卡；胶囊本身图标 / 文字 / 选中底逐像素一致（墨迹行位置差 0.00pt、列位置差 0.00pt，墨迹量比 1.063；2026-11-30 放大核对过）",
-    "1": "[data] 悬浮胶囊标签栏外侧：设计稿背后是页面底色（画板画到页面最底），App 背后是还在滚动的内容卡；胶囊本身图标 / 文字 / 选中底逐像素一致（墨迹行位置差 0.00pt、列位置差 0.33pt，墨迹量比 1.076；2026-11-30 放大核对过）"
+  "io-fs-26-dark-page": {
+    "8": "[raster] 带8 y=240-270pt：英文画板：Inter 拉丁字形在 Chrome 亚像素字位与 CoreText 整像素字位的栅格化差（词内个别字母左右 1 设备像素），行宽与位置一致（mismatch 0.0327）；3x 原图按 65pt 分块 ±5 设备像素整数平移实测最大 0 设备像素（残差 0.050）。证据：~/.orbit-coord/runs/AIO/gate/r5/<view>-{design,app@3x}.png，量表 ~/.orbit-coord/runs/AIO/evidence/iorbit-bm-r5.txt（bm.mjs）",
+    "10": "[raster] 带10 y=300-330pt：英文画板：Inter 拉丁字形在 Chrome 亚像素字位与 CoreText 整像素字位的栅格化差（词内个别字母左右 1 设备像素），行宽与位置一致（mismatch 0.0369）；3x 原图按 65pt 分块 ±5 设备像素整数平移实测最大 0 设备像素（残差 0.080）。证据：~/.orbit-coord/runs/AIO/gate/r5/<view>-{design,app@3x}.png，量表 ~/.orbit-coord/runs/AIO/evidence/iorbit-bm-r5.txt（bm.mjs）"
   },
-  "io-home-dark-page": {
-    "2": "[raster] 2026-12-02 3x 原图逐带墨迹投影复量：行位移 1、列位移 0 设备像素（均 ≤1）；字形、圆边抗锯齿与亚像素取整。记录 docs/offline/A1-iorbit-raster-3x.json，原图 /tmp/orbit-A1-resume/iorbit/io-home-dark-{design,app@3x}.png。",
-    "14": "[raster] 2026-12-02 3x 原图逐带墨迹投影复量：行位移 0、列位移 0 设备像素（均 ≤1）；字形、圆边抗锯齿与亚像素取整。记录 docs/offline/A1-iorbit-raster-3x.json，原图 /tmp/orbit-A1-resume/iorbit/io-home-dark-{design,app@3x}.png。"
-  },
-  "io-home-dark-tab": {
-    "0": "[data] 悬浮胶囊标签栏外侧：设计稿背后是页面底色（画板画到页面最底），App 背后是还在滚动的内容卡；胶囊本身图标 / 文字 / 选中底逐像素一致（墨迹行位置差 0.00pt、列位置差 0.33pt，墨迹量比 1.049；2026-11-30 放大核对过）",
-    "1": "[data] 悬浮胶囊标签栏外侧：设计稿背后是页面底色（画板画到页面最底），App 背后是还在滚动的内容卡；胶囊本身图标 / 文字 / 选中底逐像素一致（墨迹行位置差 0.00pt、列位置差 0.33pt，墨迹量比 1.062；2026-11-30 放大核对过）",
-    "2": "[data] 悬浮胶囊标签栏外侧：设计稿背后是页面底色（画板画到页面最底），App 背后是还在滚动的内容卡；胶囊本身图标 / 文字 / 选中底逐像素一致（墨迹行位置差 2.00pt、列位置差 2.00pt，墨迹量比 358.000；2026-11-30 放大核对过）"
-  },
-  "io-home-end-light-page": {
-    "15": "[raster] 2026-12-02 3x 原图逐带墨迹投影复量：行位移 0、列位移 0 设备像素（均 ≤1）；字形、圆边抗锯齿与亚像素取整。记录 docs/offline/A1-iorbit-raster-3x.json，原图 /tmp/orbit-A1-resume/iorbit/io-home-end-light-{design,app@3x}.png。",
-    "19": "[raster] 2026-12-02 3x 原图逐带墨迹投影复量：行位移 0、列位移 0 设备像素（均 ≤1）；字形、圆边抗锯齿与亚像素取整。记录 docs/offline/A1-iorbit-raster-3x.json，原图 /tmp/orbit-A1-resume/iorbit/io-home-end-light-{design,app@3x}.png。"
-  },
-  "io-home-end-dark-page": {
-    "15": "[raster] 2026-12-02 3x 原图逐带墨迹投影复量：行位移 0、列位移 0 设备像素（均 ≤1）；字形、圆边抗锯齿与亚像素取整。记录 docs/offline/A1-iorbit-raster-3x.json，原图 /tmp/orbit-A1-resume/iorbit/io-home-end-dark-{design,app@3x}.png。",
-    "19": "[raster] 2026-12-02 3x 原图逐带墨迹投影复量：行位移 0、列位移 0 设备像素（均 ≤1）；字形、圆边抗锯齿与亚像素取整。记录 docs/offline/A1-iorbit-raster-3x.json，原图 /tmp/orbit-A1-resume/iorbit/io-home-end-dark-{design,app@3x}.png。"
-  },
-  "io-list-light-page": {
-    "6": "[raster] 2026-12-02 3x 原图逐带墨迹投影复量：行位移 0、列位移 0 设备像素（均 ≤1）；字形、圆边抗锯齿与亚像素取整。记录 docs/offline/A1-iorbit-raster-3x.json，原图 /tmp/orbit-A1-resume/iorbit/io-list-light-{design,app@3x}.png。",
-    "9": "[raster] 2026-12-02 3x 原图逐带墨迹投影复量：行位移 0、列位移 0 设备像素（均 ≤1）；字形、圆边抗锯齿与亚像素取整。记录 docs/offline/A1-iorbit-raster-3x.json，原图 /tmp/orbit-A1-resume/iorbit/io-list-light-{design,app@3x}.png。",
-    "14": "[raster] 2026-12-02 3x 原图逐带墨迹投影复量：行位移 0、列位移 -1 设备像素（均 ≤1）；字形、圆边抗锯齿与亚像素取整。记录 docs/offline/A1-iorbit-raster-3x.json，原图 /tmp/orbit-A1-resume/iorbit/io-list-light-{design,app@3x}.png。",
-    "17": "[raster] 2026-12-02 3x 原图逐带墨迹投影复量：行位移 0、列位移 0 设备像素（均 ≤1）；字形、圆边抗锯齿与亚像素取整。记录 docs/offline/A1-iorbit-raster-3x.json，原图 /tmp/orbit-A1-resume/iorbit/io-list-light-{design,app@3x}.png。"
-  },
-  "io-list-light-tab": {
-    "0": "[data] 悬浮胶囊标签栏外侧：设计稿背后是页面底色（画板画到页面最底），App 背后是还在滚动的内容卡；胶囊本身图标 / 文字 / 选中底逐像素一致（墨迹行位置差 0.00pt、列位置差 0.00pt，墨迹量比 0.925；2026-11-30 放大核对过）",
-    "1": "[data] 悬浮胶囊标签栏外侧：设计稿背后是页面底色（画板画到页面最底），App 背后是还在滚动的内容卡；胶囊本身图标 / 文字 / 选中底逐像素一致（墨迹行位置差 0.00pt、列位置差 0.33pt，墨迹量比 0.977；2026-11-30 放大核对过）"
-  },
-  "io-list-dark-page": {
-    "6": "[raster] 2026-12-02 3x 原图逐带墨迹投影复量：行位移 0、列位移 0 设备像素（均 ≤1）；字形、圆边抗锯齿与亚像素取整。记录 docs/offline/A1-iorbit-raster-3x.json，原图 /tmp/orbit-A1-resume/iorbit/io-list-dark-{design,app@3x}.png。",
-    "9": "[raster] 2026-12-02 3x 原图逐带墨迹投影复量：行位移 0、列位移 0 设备像素（均 ≤1）；字形、圆边抗锯齿与亚像素取整。记录 docs/offline/A1-iorbit-raster-3x.json，原图 /tmp/orbit-A1-resume/iorbit/io-list-dark-{design,app@3x}.png。",
-    "14": "[raster] 2026-12-02 3x 原图逐带墨迹投影复量：行位移 0、列位移 -1 设备像素（均 ≤1）；字形、圆边抗锯齿与亚像素取整。记录 docs/offline/A1-iorbit-raster-3x.json，原图 /tmp/orbit-A1-resume/iorbit/io-list-dark-{design,app@3x}.png。",
-    "17": "[raster] 2026-12-02 3x 原图逐带墨迹投影复量：行位移 0、列位移 0 设备像素（均 ≤1）；字形、圆边抗锯齿与亚像素取整。记录 docs/offline/A1-iorbit-raster-3x.json，原图 /tmp/orbit-A1-resume/iorbit/io-list-dark-{design,app@3x}.png。"
-  },
-  "io-list-dark-tab": {
-    "0": "[data] 悬浮胶囊标签栏外侧：设计稿背后是页面底色（画板画到页面最底），App 背后是还在滚动的内容卡；胶囊本身图标 / 文字 / 选中底逐像素一致（墨迹行位置差 0.00pt、列位置差 0.33pt，墨迹量比 0.988；2026-11-30 放大核对过）",
-    "1": "[data] 悬浮胶囊标签栏外侧：设计稿背后是页面底色（画板画到页面最底），App 背后是还在滚动的内容卡；胶囊本身图标 / 文字 / 选中底逐像素一致（墨迹行位置差 0.00pt、列位置差 0.33pt，墨迹量比 1.010；2026-11-30 放大核对过）"
-  },
-  "io-fresh-light-page": {
-    "2": "[raster] 2026-12-02 3x 原图逐带墨迹投影复量：行位移 1、列位移 0 设备像素（均 ≤1）；字形、圆边抗锯齿与亚像素取整。记录 docs/offline/A1-iorbit-raster-3x.json，原图 /tmp/orbit-A1-resume/iorbit/io-fresh-light-{design,app@3x}.png。"
-  },
-  "io-fresh-light-tab": {
-    "0": "[data] 悬浮胶囊标签栏外侧：设计稿背后是页面底色（画板画到页面最底），App 背后是还在滚动的内容卡；胶囊本身图标 / 文字 / 选中底逐像素一致（墨迹行位置差 0.00pt、列位置差 0.00pt，墨迹量比 1.062；2026-11-30 放大核对过）",
-    "1": "[data] 悬浮胶囊标签栏外侧：设计稿背后是页面底色（画板画到页面最底），App 背后是还在滚动的内容卡；胶囊本身图标 / 文字 / 选中底逐像素一致（墨迹行位置差 0.00pt、列位置差 0.33pt，墨迹量比 1.076；2026-11-30 放大核对过）"
-  },
-  "io-fresh-dark-page": {
-    "2": "[raster] 2026-12-02 3x 原图逐带墨迹投影复量：行位移 1、列位移 0 设备像素（均 ≤1）；字形、圆边抗锯齿与亚像素取整。记录 docs/offline/A1-iorbit-raster-3x.json，原图 /tmp/orbit-A1-resume/iorbit/io-fresh-dark-{design,app@3x}.png。",
-    "14": "[raster] 2026-12-02 3x 原图逐带墨迹投影复量：行位移 0、列位移 0 设备像素（均 ≤1）；字形、圆边抗锯齿与亚像素取整。记录 docs/offline/A1-iorbit-raster-3x.json，原图 /tmp/orbit-A1-resume/iorbit/io-fresh-dark-{design,app@3x}.png。"
-  },
-  "io-fresh-dark-tab": {
-    "0": "[data] 悬浮胶囊标签栏外侧：设计稿背后是页面底色（画板画到页面最底），App 背后是还在滚动的内容卡；胶囊本身图标 / 文字 / 选中底逐像素一致（墨迹行位置差 0.00pt、列位置差 0.33pt，墨迹量比 1.049；2026-11-30 放大核对过）",
-    "1": "[data] 悬浮胶囊标签栏外侧：设计稿背后是页面底色（画板画到页面最底），App 背后是还在滚动的内容卡；胶囊本身图标 / 文字 / 选中底逐像素一致（墨迹行位置差 0.00pt、列位置差 0.33pt，墨迹量比 1.062；2026-11-30 放大核对过）",
-    "2": "[data] 悬浮胶囊标签栏外侧：设计稿背后是页面底色（画板画到页面最底），App 背后是还在滚动的内容卡；胶囊本身图标 / 文字 / 选中底逐像素一致（墨迹行位置差 2.00pt、列位置差 2.00pt，墨迹量比 358.000；2026-11-30 放大核对过）"
-  },
-  "io-fresh-end-light-page": {
-    "17": "[raster] 2026-12-02 3x 原图逐带墨迹投影复量：行位移 0、列位移 0 设备像素（均 ≤1）；字形、圆边抗锯齿与亚像素取整。记录 docs/offline/A1-iorbit-raster-3x.json，原图 /tmp/orbit-A1-resume/iorbit/io-fresh-end-light-{design,app@3x}.png。"
-  },
-  "io-fresh-end-dark-page": {
-    "11": "[raster] 2026-12-02 3x 原图逐带墨迹投影复量：行位移 0、列位移 0 设备像素（均 ≤1）；字形、圆边抗锯齿与亚像素取整。记录 docs/offline/A1-iorbit-raster-3x.json，原图 /tmp/orbit-A1-resume/iorbit/io-fresh-end-dark-{design,app@3x}.png。",
-    "17": "[raster] 2026-12-02 3x 原图逐带墨迹投影复量：行位移 0、列位移 -1 设备像素（均 ≤1）；字形、圆边抗锯齿与亚像素取整。记录 docs/offline/A1-iorbit-raster-3x.json，原图 /tmp/orbit-A1-resume/iorbit/io-fresh-end-dark-{design,app@3x}.png。"
+  "io-fs-26-light-page": {
+    "8": "[raster] 带8 y=240-270pt：英文画板：Inter 拉丁字形在 Chrome 亚像素字位与 CoreText 整像素字位的栅格化差（词内个别字母左右 1 设备像素），行宽与位置一致（mismatch 0.0306）；3x 原图按 65pt 分块 ±5 设备像素整数平移实测最大 0 设备像素（残差 0.049）。证据：~/.orbit-coord/runs/AIO/gate/r5/<view>-{design,app@3x}.png，量表 ~/.orbit-coord/runs/AIO/evidence/iorbit-bm-r5.txt（bm.mjs）",
+    "10": "[raster] 带10 y=300-330pt：英文画板：Inter 拉丁字形在 Chrome 亚像素字位与 CoreText 整像素字位的栅格化差（词内个别字母左右 1 设备像素），行宽与位置一致（mismatch 0.0374）；3x 原图按 65pt 分块 ±5 设备像素整数平移实测最大 0 设备像素（残差 0.081）。证据：~/.orbit-coord/runs/AIO/gate/r5/<view>-{design,app@3x}.png，量表 ~/.orbit-coord/runs/AIO/evidence/iorbit-bm-r5.txt（bm.mjs）"
   }
 }

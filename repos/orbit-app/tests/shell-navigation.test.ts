@@ -79,7 +79,7 @@ test("every auth change resets the stack instead of replacing one page", () => {
   assert.match(read("src/screens/public/WelcomeScreen.tsx"), /resetStackTo\(router, signedInHref\(/u, "Google from the welcome page");
 });
 
-test("first-level pages open by tap only: tab pages and iOrbit appear at once, other pages keep their slide", async () => {
+test("first-level pages open by tap only: tab pages appear at once, iOrbit slides up as a full-screen layer, other pages keep their slide", async () => {
   const shell = await import("../src/components/shell-navigation");
   const { isIOrbitRoute, isTabPageRoute, rootStackScreenOptions } = shell;
   assert.equal(isTabPageRoute({ name: "home" }), true);
@@ -93,9 +93,13 @@ test("first-level pages open by tap only: tab pages and iOrbit appear at once, o
   assert.deepEqual(rootStackScreenOptions({ key: "events-1", name: "(app)", params: { screen: "events" } }), { animation: "none" });
   assert.equal(isIOrbitRoute({ name: "(app)", params: { screen: "ai" } }), true);
   assert.equal(isIOrbitRoute({ name: "ai" }), true, "inside the (app) stack");
-  assert.equal(isIOrbitRoute({ name: "ai/[id]", params: { id: "1" } }), false, "a conversation keeps the slide");
-  assert.deepEqual(rootStackScreenOptions({ key: "ai-1", name: "(app)", params: { screen: "ai" } }), { animation: "none", gestureEnabled: false }, "no slide in, no edge swipe back");
-  assert.deepEqual(rootStackScreenOptions({ key: "ai-2", name: "ai/[id]", params: { id: "1" } }), {});
+  assert.equal(isIOrbitRoute({ name: "ai/[id]", params: { id: "1" } }), false);
+  const up = { animation: "slide_from_bottom", animationDuration: 300, gestureEnabled: false };
+  assert.deepEqual(rootStackScreenOptions({ key: "ai-1", name: "(app)", params: { screen: "ai", params: { layer: "open" } } }), up, "tab bar opens the layer: slides up 300ms, no edge swipe back");
+  assert.deepEqual(rootStackScreenOptions({ key: "ai-3", name: "(app)", params: { screen: "ai", params: { layer: "swap" } } }), { animation: "none", gestureEnabled: false }, "swapped in place inside the layer");
+  assert.deepEqual(rootStackScreenOptions({ key: "ai-4", name: "ai/[id]", params: { id: "1", layer: "swap" } }), { animation: "none", gestureEnabled: false });
+  assert.deepEqual(rootStackScreenOptions({ key: "ai-5", name: "ai/[id]", params: { id: "1", layer: "open" } }), up, "reopening a generating / drafted conversation");
+  assert.deepEqual(rootStackScreenOptions({ key: "ai-2", name: "ai/[id]", params: { id: "1" } }), {}, "a conversation reached from elsewhere keeps the slide");
   for (const gone of ["swipeToMainTab", "swipeDirection", "adjacentTabPath"]) assert.equal(gone in shell, false, `${gone} is gone: no swipe between first-level pages`);
 });
 
@@ -108,5 +112,5 @@ test("no sideways swipe leaves a first-level page", () => {
   assert.doesNotMatch(read("src/screens/events/v2/EventsHome.tsx"), /onSwipePastEdge|swipeToMainTab/u);
   assert.doesNotMatch(read("src/screens/task/TaskScreen.tsx"), /onSwipePastEdge|swipeToMainTab/u);
   assert.doesNotMatch(read("src/ns/pages/iorbit/NsIOrbitViews.tsx"), /edgeExit/u, "iOrbit has no left-edge swipe");
-  assert.match(read("app/(app)/_layout.tsx"), /isIOrbitRoute\(route\)/u);
+  assert.match(read("app/(app)/_layout.tsx"), /iorbitLayerScreenOptions\(route\)/u);
 });

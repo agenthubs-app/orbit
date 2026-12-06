@@ -39,7 +39,7 @@ test("AI conversation persists a consumed initial message before canonical navig
   assert.match(screenSource, /aiSessionReceiptMatches\(result\.data, posted\)/u);
   assert.match(
     screenSource,
-    /params: \{ id: saved\.id, source: "session" \}/u
+    /params: \{ id: saved\.id, source: "session", layer: "swap" \}/u
   );
   assert.match(
     screenSource,

@@ -14,6 +14,20 @@ export interface NsContactKv { label: NsText; icon: string; value: string | null
 /** 连絡先一行：图标 + 值；mail = 有「メール」按钮（mailto）；name = Toast「{name} をコピーしました」。 */
 export interface NsContactMethod { icon: string; value: string; mail: boolean; name: NsText }
 
+/** 12-06 出会ったイベント：会場の記録で見ていた情報（读时按 contact ↔ 报名者现算；不是在活动上认识的人 = 不画）。 */
+export interface NsContactMet {
+  eventId: string;
+  title: string;
+  /** 东京日期 YYYY/M/D */
+  date: string;
+  why: string | null;
+  whyDetail: string | null;
+  tables: { round: number; table: string }[];
+  intro: string | null;
+  answers: { q: string; a: string }[];
+  memo: string | null;
+}
+
 export interface NsContactVM {
   id: string;
   name: string;
@@ -51,6 +65,8 @@ export interface NsContactVM {
   methods: NsContactMethod[];
   /** Overlay specimen has fewer desktop contact rows than the full mobile page. */
   desktopMethods?: NsContactMethod[];
+  /** 出会ったイベント；没有 = 不画（示例数据不带） */
+  met?: NsContactMet | null;
   /** 电脑 つながり方 卡；null = 不画 */
   via: { text: NsMsg; mutual: { names: string; avatars: { initial: string; tone: NsAvatarTone }[] } | null } | null;
 }

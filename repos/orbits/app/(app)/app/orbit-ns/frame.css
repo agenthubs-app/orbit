@@ -52,11 +52,30 @@ html .ns-root > .m3.mw.ns-m > .mw-dock { position: fixed; left: max(14px, calc(5
 
 /* 12-05 晚 · iOrbit 手机全屏临时界面（inbox-iorbit-mobile.html 画板 19–26；样式本体见 iorbit/iorbit-fullscreen.css）：
    设计稿 absolute 贴画框，产品按窗口 fixed —— 输入条贴底 24（没有底栏），历史抽屉 / 遮罩盖满窗口，抽屉列表可滚动。 */
-html .ns-root > .m3.mw.ns-m > .mw-dock.lo { bottom: calc(24px + env(safe-area-inset-bottom, 0px)); }
+html .ns-root > .m3.mw.ns-m > .mw-dock.lo { bottom: max(calc(24px + env(safe-area-inset-bottom, 0px)), calc(var(--iof-kb, 0px) + 8px)); }
+/* 12-05 输入框照 Claude / ChatGPT App（iorbit-keyboard.ts 写 --iof-kb / --iof-extra）：键盘弹出 → 输入条贴键盘上方 8；
+   输入条长高 / 上移多出的高度 → 消息区底部留白跟着加，最后一条不被挡。 */
+html .ns-root > .m3.mw.ns-m > .mw-v.iof { padding-bottom: calc(96px + var(--iof-extra, 0px)); }
 html .ns-root > .m3.mw.ns-m > :is(.iof-ovl, .iof-dr) { position: fixed; }
 html .ns-root > .m3.mw.ns-m > .iof-dr { padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px)); }
+/* 12-05 深夜（画板 24 7e5f86d30）：抽屉标题行（高 52）与全屏层顶栏同一行，画板 padding-top 0、状态栏 / 安全区交给实现：
+   网页里抽屉顶 = 安全区顶（浏览器里通常为 0），标题行与顶栏中线都在 26。 */
+html .ns-root > .m3.mw.ns-m > .iof-dr { padding-top: env(safe-area-inset-top, 0px); }
 html .ns-root > .m3.mw.ns-m > .iof-dr .gl { overflow-y: auto; overscroll-behavior: contain; }
+/* 额度圈位数自适应（12-05 真机反馈：100 顶到圈边）：圈不变（28，线宽 2.5，内径 23）；1–2 位保持 12px（最宽「88」≈15.4）；
+   3 位 9px / 字距 -0.2（「100」≈15.1），4 位 6.75px，数字与圈内边的空隙不小于 2 位数时。 */
+html .ns-root > .m3.mw.ns-m .iof-hd .iof-ring.d3 b { font-size: 9px; letter-spacing: -0.2px; }
+html .ns-root > .m3.mw.ns-m .iof-hd .iof-ring.d4 b { font-size: 6.75px; letter-spacing: -0.2px; }
 /* 12-05 纸白 A：手机回弹（iOS Safari 橡皮筋）露出的 html 底色与页面底一致；深色不动。 */
 @media (max-width: 1023.98px) {
   html:not([data-theme="dark"]):has(.ns-root > .m3.mw.ns-m) { background: #F8F8F6; }
 }
+
+/* 12-05 输入框多行（电脑 .cmpz / 手机全屏层 .mw-cmp，只限 iOrbit 的 .io-cmp；手机旧二级态的 .go 发送不在内）：textarea 1→6 行自动长高（NsIOrbitScreen ComposerInput），
+   按钮贴底对齐。做法：一律 flex-end，单行时用 margin 把各件摆回原来的居中位置（几何与单行设计稿一致），多行时按钮就停在最后一行旁。
+   手机：内容区 36（44 − 上下 4）：输入框 20 → 上下 8；32 图标钮 → 下 2；发送 36 → 0。电脑：内容区 32（48 − 上下 8）：输入框 → 6；24 图标钮 → 4；32 按钮 → 0。 */
+html .ns-root .m3 .io-cmp.mw-cmp, html .ns-root .m3 .io-cmp.cmpz { align-items: flex-end; }
+html .ns-root .m3 .io-cmp.mw-cmp > textarea { margin-block: 8px; }
+html .ns-root .m3 .io-cmp.mw-cmp > .ib3 { margin-bottom: 2px; }
+html .ns-root .m3 .io-cmp.cmpz > textarea { margin-block: 6px; }
+html .ns-root .m3 .io-cmp.cmpz > .ib3 { margin-bottom: 4px; }

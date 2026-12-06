@@ -128,7 +128,7 @@ const useStyles = createNsStyles((c, dark) => StyleSheet.create({
   menu: { width: 32, height: 32, marginRight: -6, borderRadius: 10, backgroundColor: c.ctlBg, boxShadow: c.liftSm, alignItems: "center", justifyContent: "center" },
   group: { minHeight: 30, flexDirection: "row", alignItems: "baseline", gap: 6, paddingTop: 10 },
   groupLabel: { color: c.ink2, fontSize: 12, lineHeight: 18 },
-  segments: { flexDirection: "row", flexWrap: "wrap", alignSelf: "flex-start", borderRadius: 10, padding: 3, minHeight: 36, backgroundColor: dark ? "#000000" : "#e9e5dd", alignItems: "center", boxShadow: dark ? "0 0 0 1px rgba(255,255,255,0.08)" : "inset 0 1px 2px rgba(59,39,20,0.10)" },
+  segments: { flexDirection: "row", flexWrap: "wrap", alignSelf: "flex-start", borderRadius: 10, padding: 3, minHeight: 36, backgroundColor: dark ? "#000000" : "#EDEDEA", alignItems: "center", boxShadow: dark ? "0 0 0 1px rgba(255,255,255,0.08)" : "inset 0 1px 2px rgba(24,24,28,0.10)" },
   segment: { flexDirection: "row", alignItems: "center", paddingHorizontal: 10, height: 28, borderRadius: 6, gap: 6, transform: [{ translateY: 1 }] },
   segmentLabel: { fontSize: 14, fontWeight: "400", color: dark ? "#9a9aa2" : c.ink2 },
   selectedLabel: { fontWeight: "600", color: c.ink },

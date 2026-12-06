@@ -1,199 +1,268 @@
 {
- "_note": "NS iOrbit（inbox-iorbit-mobile.html 画板 7–10）。App 状态栏 47（16e）比画板 44 多 3：页面区 app = design + 3。标签栏：画板离底 14，App 离底 安全区 34 + 8 → y 740；画板 7 悬浮输入条 .mw-dock 在胶囊上方 6（App y 690）。顶栏固定：滚动后 App 顶栏到 y 149，区从 151 起，design = app − 3 + 滚动量。画板 9 二级整页（.mw-nav 固定）。开发包从 Metro 拉 11 MB 字体，等 20 s。",
+ "_note": "NS iOrbit 全屏层（inbox-iorbit-mobile.html 画板 19–26，12-05 晚定稿）。App 状态栏 47（16e）比画板 44 多 3：页面区 app = design + 3。输入条位置是已批准偏离（deviation，见 deviations；不是 [raster]）：12-05 用户定对标 Claude / ChatGPT App，App 输入条底边 = 安全区底 + 8（16e 42pt，顶 758），画板 bottom 24（顶 776）；设计稿 designCss 把输入条挪到 bottom 45 后再比（dock 区 design 755 ↔ app 758），页面区截到 711 高（不含输入条）。画板 24 抽屉盖住整屏（含状态栏区），只比状态栏以下。画板 25 中文、26 英文由 showcase 按画板取文案。开发包从 Metro 拉 11 MB 字体，等 20 s。",
+ "deviations": [
+  {
+   "what": "iOrbit 全屏层输入条静止位置",
+   "design": "bottom 24（输入条顶 y 776）",
+   "app": "安全区底 + 8 = 42pt（16e，输入条顶 y 758），键盘弹出时贴键盘顶 + 8",
+   "decidedBy": "用户 2026-12-05（经协调会话转达：输入条做成 Claude / ChatGPT App 那样）",
+   "gate": "设计稿用 designCss 把输入条挪到 bottom 45（= App 42 + 状态栏差 3，和页面区 +3 对位同一套坐标），dock 区 design [755,44] ↔ app [758,44]、不带 tabBar；page 区高 720→711 让出输入条。画板 24 输入条那一条里还有抽屉列表，同样 +3 对位"
+  }
+ ],
  "attribution": "iorbit-attribution.json",
  "views": [
   {
-   "id": "io-chat",
+   "id": "io-fs-19",
    "design": "inbox-iorbit-mobile.html",
-   "board": "b7",
-   "path": "/showcase/ns/iorbit?board=7",
+   "board": "b19",
+   "path": "/showcase/ns/iorbit?board=19",
    "wait": 20000,
+   "designCss": "html .m3.mw .mw-dock.lo{top:auto !important;bottom:45px !important}",
    "regions": [
     {
      "name": "page",
      "design": [
       44,
-      640
+      711
      ],
      "app": [
       47,
-      640
+      711
      ]
     },
     {
      "name": "dock",
      "design": [
-      939,
+      755,
       44
      ],
      "app": [
-      690,
+      758,
+      44
+     ]
+    }
+   ]
+  },
+  {
+   "id": "io-fs-20",
+   "design": "inbox-iorbit-mobile.html",
+   "board": "b20",
+   "path": "/showcase/ns/iorbit?board=20",
+   "wait": 20000,
+   "designCss": "html .m3.mw .mw-dock.lo{top:auto !important;bottom:45px !important}",
+   "regions": [
+    {
+     "name": "page",
+     "design": [
+      44,
+      711
+     ],
+     "app": [
+      47,
+      711
+     ]
+    },
+    {
+     "name": "dock",
+     "design": [
+      755,
       44
      ],
-     "tabBar": true
-    },
-    {
-     "name": "tab",
-     "design": [
-      989,
-      62
-     ],
      "app": [
-      740,
-      62
+      758,
+      44
      ]
     }
    ]
   },
   {
-   "id": "io-chat-end",
+   "id": "io-fs-21",
    "design": "inbox-iorbit-mobile.html",
-   "board": "b7",
-   "path": "/showcase/ns/iorbit?board=7&y=230",
+   "board": "b21",
+   "path": "/showcase/ns/iorbit?board=21",
    "wait": 20000,
-   "regions": [
-    {
-     "name": "page",
-     "design": [
-      378,
-      530
-     ],
-     "app": [
-      151,
-      530
-     ]
-    }
-   ]
-  },
-  {
-   "id": "io-home",
-   "design": "inbox-iorbit-mobile.html",
-   "board": "b8",
-   "path": "/showcase/ns/iorbit?board=8",
-   "wait": 20000,
+   "designCss": "html .m3.mw .mw-dock.lo{top:auto !important;bottom:45px !important}",
    "regions": [
     {
      "name": "page",
      "design": [
       44,
-      690
+      711
      ],
      "app": [
       47,
-      690
+      711
      ]
     },
     {
-     "name": "tab",
+     "name": "dock",
      "design": [
-      1288,
-      62
+      755,
+      44
      ],
      "app": [
-      740,
-      62
+      758,
+      44
      ]
     }
    ]
   },
   {
-   "id": "io-home-end",
+   "id": "io-fs-22",
    "design": "inbox-iorbit-mobile.html",
-   "board": "b8",
-   "path": "/showcase/ns/iorbit?board=8&y=500",
+   "board": "b22",
+   "path": "/showcase/ns/iorbit?board=22",
    "wait": 20000,
-   "regions": [
-    {
-     "name": "page",
-     "design": [
-      648,
-      582
-     ],
-     "app": [
-      151,
-      582
-     ]
-    }
-   ]
-  },
-  {
-   "id": "io-list",
-   "design": "inbox-iorbit-mobile.html",
-   "board": "b9",
-   "path": "/showcase/ns/iorbit?board=9",
-   "wait": 20000,
+   "designCss": "html .m3.mw .mw-dock.lo{top:auto !important;bottom:45px !important}",
    "regions": [
     {
      "name": "page",
      "design": [
       44,
-      650
+      711
      ],
      "app": [
       47,
-      650
+      711
      ]
     },
     {
-     "name": "tab",
+     "name": "dock",
      "design": [
-      768,
-      62
+      755,
+      44
      ],
      "app": [
-      740,
-      62
+      758,
+      44
      ]
     }
    ]
   },
   {
-   "id": "io-fresh",
+   "id": "io-fs-23",
    "design": "inbox-iorbit-mobile.html",
-   "board": "b10",
-   "path": "/showcase/ns/iorbit?board=10",
+   "board": "b23",
+   "path": "/showcase/ns/iorbit?board=23",
    "wait": 20000,
+   "designCss": "html .m3.mw .mw-dock.lo{top:auto !important;bottom:45px !important}",
    "regions": [
     {
      "name": "page",
      "design": [
       44,
-      690
+      711
      ],
      "app": [
       47,
-      690
+      711
      ]
     },
     {
-     "name": "tab",
+     "name": "dock",
      "design": [
-      1220,
-      62
+      755,
+      44
      ],
      "app": [
-      740,
-      62
+      758,
+      44
      ]
     }
    ]
   },
   {
-   "id": "io-fresh-end",
+   "id": "io-fs-24",
    "design": "inbox-iorbit-mobile.html",
-   "board": "b10",
-   "path": "/showcase/ns/iorbit?board=10&y=450",
+   "board": "b24",
+   "path": "/showcase/ns/iorbit?board=24",
    "wait": 20000,
+   "designCss": "html .m3.mw .mw-dock.lo{top:auto !important;bottom:45px !important}",
    "regions": [
     {
      "name": "page",
      "design": [
-      598,
-      582
+      44,
+      711
      ],
      "app": [
-      151,
-      582
+      47,
+      711
+     ]
+    },
+    {
+     "name": "dock",
+     "design": [
+      755,
+      44
+     ],
+     "app": [
+      758,
+      44
+     ]
+    }
+   ]
+  },
+  {
+   "id": "io-fs-25",
+   "design": "inbox-iorbit-mobile.html",
+   "board": "b25",
+   "path": "/showcase/ns/iorbit?board=25",
+   "wait": 20000,
+   "designCss": "html .m3.mw .mw-dock.lo{top:auto !important;bottom:45px !important}",
+   "regions": [
+    {
+     "name": "page",
+     "design": [
+      44,
+      711
+     ],
+     "app": [
+      47,
+      711
+     ]
+    },
+    {
+     "name": "dock",
+     "design": [
+      755,
+      44
+     ],
+     "app": [
+      758,
+      44
+     ]
+    }
+   ]
+  },
+  {
+   "id": "io-fs-26",
+   "design": "inbox-iorbit-mobile.html",
+   "board": "b26",
+   "path": "/showcase/ns/iorbit?board=26",
+   "wait": 20000,
+   "designCss": "html .m3.mw .mw-dock.lo{top:auto !important;bottom:45px !important}",
+   "regions": [
+    {
+     "name": "page",
+     "design": [
+      44,
+      711
+     ],
+     "app": [
+      47,
+      711
+     ]
+    },
+    {
+     "name": "dock",
+     "design": [
+      755,
+      44
+     ],
+     "app": [
+      758,
+      44
      ]
     }
    ]
