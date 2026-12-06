@@ -18,6 +18,7 @@ import type { NsCalendarFixtureVariant } from "../orbit-ns/tasks/calendar/calend
 import { NsMemoScreen } from "../orbit-ns/tasks/memo/NsMemoScreen";
 import { NsTaskDetailLayer } from "../orbit-ns/tasks/detail/NsTaskDetail";
 import { NsPlanScreen } from "../orbit-ns/tasks/plan/NsPlanScreen";
+import { NsPlanGoalScreen } from "../orbit-ns/tasks/plan-flow/NsPlanGoalScreen";
 import type { NsPlanOverlay } from "../orbit-ns/tasks/plan/plan-vm";
 
 export const dynamic = "force-dynamic";
@@ -57,6 +58,12 @@ export default async function AppTasksPage({ searchParams }: { searchParams?: Pr
   }
   const nsPages = nsEnabledPages();
   const nsQuery = params as Record<string, string | string[] | undefined> | undefined;
+  // PF-WEB（プランを作る ① 目標）：ORBIT_NS 含 planGoal 时 ?tab=plan&new=1 走新页面（&legacy=1 = 旧页面）；门禁示例 ORBIT_REDESIGN_MOCK=ns-planGoal。
+  if (nsPages.includes("planGoal") && !nsKeepsOld("planGoal", nsQuery)) {
+    if (!nsDesignFixtureOn("planGoal")) return <NsPlanGoalScreen />;
+    const { nsPlanGoalDesignFixture } = await import("../../../../shared/mock/ns-design/tasks-plan-flow");
+    return <NsPlanGoalScreen fixture={nsPlanGoalDesignFixture()} />;
+  }
   // NSW4-E part 2（プラン）：ORBIT_NS 含 taskPlan 时 ?tab=plan 走新页面（?new=1 目標入力仍旧页面）；门禁 ?nsfx=none|fresh|progress，&nsov= 选浮层。
   if (nsPages.includes("taskPlan") && !nsKeepsOld("taskPlan", nsQuery)) {
     if (!nsDesignFixtureOn("taskPlan")) return <NsPlanScreen planId={typeof params?.plan === "string" && params.plan ? params.plan : null} />;
