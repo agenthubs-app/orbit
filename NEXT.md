@@ -143,6 +143,7 @@
 | PERF-8 | 切换后观察一周（约 12-13），无问题再列清单请 Xin 确认：退订 Vercel Pro、删 Neon 项目、删试运行库 orbit_selfhost_02 | 主机会话 | 主机会话 | 待做 | 同上 | |
 | PERF-9 | 每周恢复演练私钥只在本机（~/.orbit-secrets/backup-gpg），服务器定时器会跳过；改为本机定期手动跑 restore-drill.sh | 主机会话 | 主机会话 | 待做 | TRIAL-REPORT「systemd 与密钥保管」 | |
 | PERF-7 | 首次访问约 2 MB 中日文字体 | 同上 | 待定 | 待做 | findings G | |
+| PERF-10 | 真实用户测速 /api/rum 已上线（12-06 selfhost 部署 feba4e307，日志 `[rum]` 行 + `scripts/report-rum.mjs` 汇总）；web_vitals 表待授权（要生产迁移） | 主机会话 | 主机会话 | 待验 | `app/api/rum/route.ts`；真实上报 TTFB/FCP/LCP/CLS/INP/route-change 已在 web-green 日志看到 | c6c7e8c78 |
 
 ### 已完成
 
