@@ -591,5 +591,30 @@
     "4": "[raster] 带 4，区域 y=360–450 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 3805/4387。逐项结果见 task-plan-flow-raster-3x-pfapp3.json。",
     "5": "[raster] 带 5，区域 y=450–540 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 6047/6021。逐项结果见 task-plan-flow-raster-3x-pfapp3.json。",
     "16": "[raster] 带 16，区域 y=1440–1530 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 4431/4418。逐项结果见 task-plan-flow-raster-3x-pfapp3.json。"
+  },
+  "edit-65-light-sheet": {
+    "2": "[raster] 带 2，区域 y=180–270 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 3124/3127。逐项结果见 task-plan-flow-raster-3x-pfapp3.json。",
+    "5": "[data] 带5 原稿 y=150–180pt：类型选项第二行。原稿「資本政策と投資契約を見てもらう · おすすめ 1人」含模板用途说明，模板数据（plan-templates / plan-template-copy）没有用途字段，App 只显示「おすすめ 1人」；字号 12、颜色 ink-2、缩进与原稿一致。",
+    "14": "[raster] 带 14，区域 y=1260–1350 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 5721/5643。逐项结果见 task-plan-flow-raster-3x-pfapp3.json。",
+    "16": "[raster] 带 16，区域 y=1440–1530 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 44571/44565。逐项结果见 task-plan-flow-raster-3x-pfapp3.json。"
+  },
+  "edit-69-light-toast": {
+    "0": "[raster] 带 0，区域 y=0–90 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 14841/14798。逐项结果见 task-plan-flow-raster-3x-pfapp3.json。"
+  },
+  "edit-75-scroll-light-changes": {
+    "7": "[raster] 带 7，区域 y=630–720 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 3141/3265。逐项结果见 task-plan-flow-raster-3x-pfapp3.json。",
+    "10": "[raster] 带 10，区域 y=900–990 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 4125/4186。逐项结果见 task-plan-flow-raster-3x-pfapp3.json。",
+    "11": "[raster] 带 11，区域 y=990–1080 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 5658/5762。逐项结果见 task-plan-flow-raster-3x-pfapp3.json。",
+    "13": "[raster] 带 13，区域 y=1170–1260 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 3632/3723。逐项结果见 task-plan-flow-raster-3x-pfapp3.json。"
+  },
+  "rev-72-light-page": {
+    "7": "[raster] 带 7，区域 y=630–720 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 5355/5357。逐项结果见 task-plan-flow-raster-3x-pfapp3.json。",
+    "10": "[raster] 带 10，区域 y=900–990 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 4234/4078。逐项结果见 task-plan-flow-raster-3x-pfapp3.json。"
+  },
+  "rev-72-light-toast": {
+    "0": "[raster] 带 0，区域 y=0–90 设备像素；原始 3x 无对齐校正，核心墨迹↔对侧墨迹对称 Chebyshev 最大偏差 1 设备像素（≤1），两侧墨迹量 14036/14017。逐项结果见 task-plan-flow-raster-3x-pfapp3.json。"
+  },
+  "edit-65-dark-sheet": {
+    "5": "[data] 带5 原稿 y=150–180pt：类型选项第二行。原稿「資本政策と投資契約を見てもらう · おすすめ 1人」含模板用途说明，模板数据（plan-templates / plan-template-copy）没有用途字段，App 只显示「おすすめ 1人」；字号 12、颜色 ink-2、缩进与原稿一致。"
   }
 }
