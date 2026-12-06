@@ -1,6 +1,7 @@
 import { OrbitTimeZoneProvider } from "../src/time/OrbitTimeZoneProvider";
 import { StatusBar } from "expo-status-bar";
 import Constants from "expo-constants";
+import * as ExpoRouter from "expo-router";
 import { usePathname, useRootNavigationState } from "expo-router";
 import type { ReactNode } from "react";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
@@ -40,7 +41,7 @@ import { MaintenanceContent } from "../src/screens/public/MaintenanceContent";
 import { validAppStoreUrl } from "../src/view-models/force-update-view";
 import { formatMaintenanceUntil } from "../src/view-models/maintenance-view";
 import { ShellTabBar } from "../src/components/OrbitTabBar";
-import { trackRootNavigationState } from "../src/components/shell-navigation";
+import { trackRootNavigation, trackRootNavigationState } from "../src/components/shell-navigation";
 import { mainTabForPath } from "../src/view-models/app-navigation";
 import { useMobileViewport } from "../src/platform/use-mobile-viewport";
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -124,6 +125,9 @@ export function ErrorBoundary({
   return <AppErrorScreen error={error} onRetry={() => void retry()} />;
 }
 
+// 12-06 TAB-NOANIM: openMainTab resets the stack through the container (a router stub in tests may not have it).
+const useRootContainer = (ExpoRouter as unknown as { useNavigationContainerRef?: () => never }).useNavigationContainerRef ?? (() => null);
+
 // R04: one root host for overlays (dialogs, sheets, toasts) instead of RN <Modal>;
 // the toast provider wraps the portal host so a toast shows above an open dialog
 // or sheet; toasts sit above the tab bar on the main tab pages.
@@ -131,6 +135,7 @@ export function ErrorBoundary({
 function UiRoot({ children, blocked = false }: { children: ReactNode; blocked?: boolean }) {
   // Tracked signed in or out: the stack resets on sign-in and sign-out need the current stack depth.
   trackRootNavigationState(useRootNavigationState());
+  trackRootNavigation(useRootContainer());
   const pathname = usePathname();
   const auth = useOrbitAuthSession();
   // The bar hides while the keyboard is up; the toast then drops to its no-bar place (R05 review m6).

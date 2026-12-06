@@ -5,6 +5,7 @@ import { nsTaskDetailData } from "./ns-task-detail-model";
 import { notePath, taskActivitiesPath } from "../../../api/endpoints";
 import { useOrbitTimeZone } from "../../../time/OrbitTimeZoneProvider";
 import { localParts } from "../../../time/date-time";
+import { usePullRefresh } from "../../pull-refresh";
 import * as Crypto from "expo-crypto";
 import { type Href, useLocalSearchParams, useNavigation, useRouter } from "expo-router";
 import { usePreventRemove } from "expo-router/react-navigation";
@@ -531,6 +532,7 @@ export function NsTaskDetailScreen() {
   const payload = (state: typeof contactState) => state.kind === "success" || state.kind === "empty" ? state.data : null;
   const nsData = detail ? nsTaskDetailData({ task: detail, language: locale.language, timeZone,
     contact: payload(contactState), event: payload(eventState), source: payload(sourceState), activities: payload(activityState), reminder: reminders[0]?.label ?? null }) : null;
+  const pull = usePullRefresh(Boolean(detailState.refreshing || remindersState.refreshing), refresh);
   if (first(params.edit) !== "1") return <NsTaskDetailView data={nsData}
     onBack={() => { if (router.canGoBack()) router.back(); else router.replace(taskListReturnHref); }}
     onEdit={() => router.push({ pathname: "/tasks/[id]", params: { id: taskId, edit: "1" } } as Href)}
@@ -539,7 +541,7 @@ export function NsTaskDetailScreen() {
     onContact={() => { if (detail?.relatedContactId) router.push(`/contacts/${encodeURIComponent(detail.relatedContactId)}` as Href); }}
     onSource={() => { if (detail?.sourceNoteId) router.push(`/notes/${encodeURIComponent(detail.sourceNoteId)}` as Href); }}
     confirmDelete={confirmDelete} onShowDelete={() => setConfirmDelete(true)} onCloseDelete={() => { if (!saving) setConfirmDelete(false); }} busy={locked} completeDisabled={detail?.status === "cancelled"}
-    refreshControl={<RefreshControl onRefresh={refresh} refreshing={detailState.refreshing || remindersState.refreshing} tintColor={colors.accentText} />}
+    refreshControl={<RefreshControl onRefresh={pull.onRefresh} refreshing={pull.refreshing} tintColor={colors.accentText} />}
     notice={<>
       {detailState.kind === "loading" || followingAlias ? <LoadingState /> : null}
       {offline ? <OfflineNotice lastSyncedAt={taskMirror.lastSyncedAt} reason={reach === "unreachable" || detailState.kind === "offline" ? "unreachable" : "unavailable"} queues="tasks" /> : null}
@@ -566,7 +568,7 @@ export function NsTaskDetailScreen() {
     <AppScreen
       backAccessibilityLabel={locale.t("common.backToNamed", { name: locale.t("tasks.title") })}
       backLabel={locale.t("tasks.title")}
-      refreshControl={<RefreshControl onRefresh={refresh} refreshing={detailState.refreshing || remindersState.refreshing} tintColor={colors.accentText} />}
+      refreshControl={<RefreshControl onRefresh={pull.onRefresh} refreshing={pull.refreshing} tintColor={colors.accentText} />}
       title={locale.t("taskDetail.title")}
     >
       {detailState.kind === "loading" || followingAlias ? <LoadingState /> : null}

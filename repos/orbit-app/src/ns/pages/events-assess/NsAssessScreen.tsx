@@ -22,6 +22,7 @@ import { NsGoingScreen } from '../events-going/NsGoingScreen';
 import { secondaryCopy } from '../events-going/ns-events-going-model';
 import { SecondaryTitle, SecondaryReadNotice } from '../events-going/events-secondary-components';
 import { NsAssessView } from './NsAssessView';
+import { usePullRefresh } from '../../pull-refresh';
 import { NsAssessFillView } from './NsAssessFillView';
 import { assessmentClash, assessmentFill, assessmentFillInput, assessmentHost, assessmentPanel, assessmentRow, type AssessFill, type AssessPanel } from './ns-events-assess-model';
 const first = (v: string | string[] | undefined) => Array.isArray(v) ? v[0] : v;
@@ -38,6 +39,7 @@ function AssessSession({ ownTabBar }: {
     const api = useEventsApi(), router = useRouter(), { t, language } = useOrbitLocale(), cp = secondaryCopy[language], toast = useToast(), rt = useRelevanceT(), auth = useOrbitAuthSession(), server = useOrbitApiBaseUrl();
     const params = useLocalSearchParams<Record<string, string | string[]>>(), id = first(params.id), mode = first(params.mode);
     const list = usePageCopyResource<unknown>('/api/events/assessments', () => false, { copy: { id: 'event-assessments' }, freshForMs: EVENTS_COPY_FRESH_MS, accept: v => eventAssessmentListSchema.safeParse(v).success });
+    const pull = usePullRefresh(Boolean(list.refreshing), list.refresh);
     const [items, setItems] = useState<EventAssessmentContract[]>([]), [selected, setSelected] = useState<string | null>(id ?? null), [url, setUrl] = useState(first(params.url) ?? ''), [search, setSearch] = useState(''), [busy, setBusy] = useState(false), [availability, setAvailability] = useState<EventAssessmentAvailability | null>(null), [quotaText, setQuotaText] = useState<string | null>(null), [flow, setFlow] = useState<{
         host: string;
         step: number;
@@ -287,7 +289,7 @@ function AssessSession({ ownTabBar }: {
                 void start({ sourceKind: 'url', url: v, idempotencyKey: newIdempotencyKey() });
             } else
                 setFill(assessmentFill(null, language));
-        }} ownTabBar={ownTabBar} onRefresh={list.refresh} refreshing={list.refreshing} notice={<>{list.copy?.offline ? <EventsOfflineNotice lastSyncedAt={list.copy.lastSyncedAt} reason={list.copy.reason}/> : null}<SecondaryReadNotice loading={list.kind === 'loading'} message={list.kind === 'failure' || list.kind === 'offline' ? list.error.message : null} onRetry={list.refresh}/></>} navActions={current ? [{ key: 'more', icon: 'more', label: t('eventsV2.moreActions'), onPress: () => setMenu(true) }] : []}/>
+        }} ownTabBar={ownTabBar} onRefresh={pull.onRefresh} refreshing={pull.refreshing} notice={<>{list.copy?.offline ? <EventsOfflineNotice lastSyncedAt={list.copy.lastSyncedAt} reason={list.copy.reason}/> : null}<SecondaryReadNotice loading={list.kind === 'loading'} message={list.kind === 'failure' || list.kind === 'offline' ? list.error.message : null} onRetry={list.refresh}/></>} navActions={current ? [{ key: 'more', icon: 'more', label: t('eventsV2.moreActions'), onPress: () => setMenu(true) }] : []}/>
  <ActionSheet visible={menu} title={current?.facts.title ?? cp.assess} onClose={() => setMenu(false)} onSelect={key => {
             setMenu(false);
             if (key === 'delete')

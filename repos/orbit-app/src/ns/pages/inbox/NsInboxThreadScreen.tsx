@@ -27,6 +27,7 @@ import { conversationOutboxMessages } from "../../../view-models/relationship-ou
 import { localConversationSummaryPage, localRelationshipMessagePage } from "../../../view-models/relationship-local";
 import { decodeConversationSummaryPage, decodeRelationshipMessagePage } from "../../../view-models/relationship-pages";
 import { NsText } from "../../NsText";
+import { usePullRefresh } from "../../pull-refresh";
 import { NsToast } from "../../task-components";
 import { useNsTheme } from "../../theme";
 import { NsNotificationThreadSheet } from "./NsNotificationViews";
@@ -124,6 +125,7 @@ function ScopedNsThread({ actorId, conversationId, scopeKey, appointmentId, onBa
   }, [localThread.available, localThreadRefresh, isCurrent]);
   const refresh = useCallback(() => { setHistoryCursor(null); if (localThread.available) void localThreadRefresh(); else { summaryState.refresh(); messageState.refresh(); } },
     [localThread.available, localThreadRefresh, summaryState.refresh, messageState.refresh]); // eslint-disable-line react-hooks/exhaustive-deps
+  const pull = usePullRefresh(Boolean(summaryState.refreshing || messageState.refreshing), refresh);
   const summary = decodeConversationSummaryPage(summaryState.kind === "success" ? summaryState.data : null, actorId)?.items[0];
   const failing = summaryState.kind === "failure" || summaryState.kind === "offline" ? summaryState : messageState.kind === "failure" || messageState.kind === "offline" ? messageState : null;
   const stateData = messageState.kind === "success" || messageState.kind === "empty" ? messageState.data : null;
@@ -190,7 +192,7 @@ function ScopedNsThread({ actorId, conversationId, scopeKey, appointmentId, onBa
       who={name ? { initial: nsInitial(name), seed: contactId || conversationId, name, sub: known?.sub || null } : null}
       bell={valid && !offline && mute.ready ? { label: t(mute.muted ? "inbox.ns.bellOff" : "inbox.ns.bellOn"), muted: mute.muted, onPress: () => setMuteOpen(true) } : null}
       tags={[]} facts={[]} profile={known && contactId ? { label: t("inbox.ns.profile"), onPress: () => router.push(`/contacts/${encodeURIComponent(contactId)}` as Href) } : null}
-      refreshControl={<RefreshControl onRefresh={refresh} refreshing={summaryState.refreshing || messageState.refreshing} />}
+      refreshControl={<RefreshControl onRefresh={pull.onRefresh} refreshing={pull.refreshing} />}
       before={<>
         {pinned ? <NsAppointmentCard appointmentId={pinned} offline={offline} /> : null}
         {localGone ? <Line alert text={t("inbox.conversationGone")} /> : null}

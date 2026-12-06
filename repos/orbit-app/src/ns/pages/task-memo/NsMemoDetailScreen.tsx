@@ -15,6 +15,7 @@ import { useNoteContactSummaries } from "../../../screens/notes/useNoteContactSu
 import { noteFromPayload } from "../../../view-models/notes";
 import { NsCard, NsSkeletonRow } from "../../components";
 import { NsButton } from "../../controls";
+import { usePullRefresh } from "../../pull-refresh";
 import { MemoText, useMemoStyles } from "../../task-memo-components";
 import { NsMemoDetailView } from "./NsMemoViews";
 import { memoBodyParts, memoDate, memoMentionLink, type MemoLink } from "./ns-task-memo-model";
@@ -153,8 +154,9 @@ export function NsMemoDetailScreen({ actorId, noteId, scopeKey }: { actorId: str
   </>;
   const footer = note && !note.id.startsWith("local:")
     ? <View><NsButton label={t("notes.deleteNote")} disabled={busy || source.offline} onPress={() => { void remove(); }} /></View> : null;
+  const pull = usePullRefresh(source.refreshing, source.refresh);
   return <NsMemoDetailView title={note?.title ?? copy.title} sub={sub} ownTab notice={notice} footer={footer} onBack={back}
-    refresh={{ refreshing: source.refreshing, onRefresh: source.refresh }} links={links} onOpenLink={openLink}
+    refresh={{ refreshing: pull.refreshing, onRefresh: pull.onRefresh }} links={links} onOpenLink={openLink}
     {...(note ? { parts: memoBodyParts(note.title, note.body, note.mentions) } : {})}
     {...(kind === "meeting" && note ? { plan: { checked: Boolean(note.usedForPlan), ...(note.contactIds.length === 1 ? {} : { sub: copy.planRequirements }) } } : {})}
     {...(note && !(source.offline && Platform.OS === "web") ? { onEdit: () => router.push(`/notes/${encodeURIComponent(note.id)}/edit` as Href) } : {})} />;

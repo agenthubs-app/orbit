@@ -17,6 +17,7 @@ import { inboxSummarySchema } from "../../../api/schema/inbox-summary";
 import { relationshipUnreadSummarySchema } from "../../../api/schema/relationship-unread-summary";
 import { UnsentEndedNotice } from "../../../components/RelationshipOutboxViews";
 import { openMainTab } from "../../../components/shell-navigation";
+import { usePullRefresh } from "../../pull-refresh";
 import { useLocalContacts } from "../../../hooks/useLocalContacts";
 import { useLocalRelationshipConversations } from "../../../hooks/useLocalRelationshipMessages";
 import { useOrbitApiClient } from "../../../hooks/useOrbitApiClient";
@@ -281,6 +282,7 @@ function ScopedNsInbox({ actorId, scopeKey, openId, requestedTab, requestedFilte
   const [kindOpen, setKindOpen] = useState(false);
   const pickKind = (f: NsNotifFilter) => { typedInbox.setFilter(f); router.setParams({ filter: f }); };
   const refreshAll = () => { if (!isCurrent()) return; state.refresh(); setCursor(null); setEarlier([]); unreadState.refresh(); typedInbox.refresh(); };
+  const pull = usePullRefresh(state.refreshing || typedInbox.busy, refreshAll);
   const notif = tab === "notif";
   const notice = notif
     ? (typedInbox.offline ? <NsOfflineLine lastSyncedAt={typedInbox.lastSyncedAt} t={t as never} language={language} /> : null)
@@ -311,7 +313,7 @@ function ScopedNsInbox({ actorId, scopeKey, openId, requestedTab, requestedFilte
       notice={notice}
       msgState={state.kind === "loading" && !earlier.length ? { kind: "loading" } : state.kind === "failure" || state.kind === "offline" ? { kind: "error", message: state.error.message, retryLabel: t("common.retry"), onRetry: refreshAll } : undefined}
       notifState={!typedInbox.data ? typedInbox.error ? { kind: "error", message: typedInbox.error, retryLabel: t("common.retry"), onRetry: typedInbox.refresh } : { kind: "loading" } : undefined}
-      refreshControl={<RefreshControl onRefresh={refreshAll} refreshing={state.refreshing || typedInbox.busy} />}
+      refreshControl={<RefreshControl onRefresh={pull.onRefresh} refreshing={pull.refreshing} />}
       sheet={<>
         {kindOpen && notif ? <NsNotificationKindPicker actorId={actorId} visible value={typedInbox.filter as NsNotifFilter} onPick={pickKind} onClose={() => setKindOpen(false)} /> : null}
         <NsNotificationAboutSheet visible={aboutOpen} onClose={() => setAboutOpen(false)} />

@@ -5,6 +5,7 @@ import { NsText as Text, useNsFontsReady } from "../../NsText";
 import { NsAnswerCard, NsQuestionBubble, NsAnswer } from "../../iorbit-components";
 import { NsIOrbitFsHeader, nsIofDockBottom, useNsIofKeyboard } from "../../iorbit-fullscreen";
 import { createNsStyles } from "../../theme";
+import { usePullRefresh } from "../../pull-refresh";
 import { nsSize, type NsPalette } from "../../tokens";
 import { colors as legacyLightColors, darkColors as legacyDarkColors } from "../../../design/tokens";
 import { type Href, useLocalSearchParams, useRouter } from "expo-router";
@@ -285,6 +286,7 @@ function ConversationThread({
     if (message.role === "user" || !messageGroups.length) messageGroups.push([message]);
     else messageGroups[messageGroups.length - 1]!.push(message);
   }
+  const pull = usePullRefresh(refreshing, onRefresh);
   if (!fontsReady) return <View testID="ns-iorbit-chat" style={ns.root} />;
   return (
     <View testID="ns-iorbit-chat" style={ns.root}>
@@ -295,7 +297,7 @@ function ConversationThread({
       </View>
       <ScrollView ref={historyScroll} testID="conversation-history" style={ns.fill} contentContainerStyle={[ns.content, { paddingTop: nsSize.gap, paddingBottom: 96 + Math.max(0, dockBottom - 24) + composerExtra }]}
         keyboardDismissMode="interactive" keyboardShouldPersistTaps="handled" scrollEventThrottle={100}
-        refreshControl={<RefreshControl onRefresh={onRefresh} refreshing={refreshing} tintColor={colors.accentText} />}
+        refreshControl={<RefreshControl onRefresh={pull.onRefresh} refreshing={pull.refreshing} tintColor={colors.accentText} />}
         onScrollBeginDrag={() => { userDragged.current = true; settlingAnchor.current = null; }}
         onScroll={(event) => {
           const { contentOffset, contentSize, layoutMeasurement } = event.nativeEvent;

@@ -33,6 +33,7 @@ test("the root shell omits tab navigation and tab-height toast placement until s
     export function usePathname() { return globalThis.__rootShellAuthFixture.pathname; }
     export function useRootNavigationState() { return { type: "stack", index: 0, routes: [{}] }; }
     export function trackRootNavigationState(state) { globalThis.__rootShellAuthFixture.tracked = state; }
+    export function trackRootNavigation() {}
     export function mainTabForPath(pathname) { return pathname === "/home" ? "home" : null; }
     export function useOrbitAuthSession() { return globalThis.__rootShellAuthFixture; }
     export function useOrbitLocale() { return { language: "ja", t: (key) => key }; }

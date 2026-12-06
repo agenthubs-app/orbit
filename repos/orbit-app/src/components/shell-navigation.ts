@@ -1,7 +1,8 @@
 // R05 review M1: the four tab pages always sit alone at the bottom of the stack
 // (NAV-V3: five equal tabs). Opening one — from the tab bar, a shortcut, a
 // notification or an old Task address pushed by an old screen — first pops every
-// stack on the focused path back to its first page, then replaces that page.
+// stack on the focused path back to its first page, then replaces that page
+// (12-06: one RESET of the root stack instead, so nothing slides).
 // Pushing a tab page instead would pile tab pages up under each other.
 // No expo-router import here: page code (and the tests that bundle pages) can use it.
 
@@ -56,8 +57,66 @@ export function resetStackTo(router: ResetRouter, href: string): void {
   router.replace(href as never);
 }
 
+type RootNavigation = { dispatch: (action: { type: "RESET"; payload: object; target: string }) => void; isReady?: () => boolean };
+let rootNavigation: RootNavigation | null = null;
+
+/** The root layout hands over the navigation container (expo-router's useNavigationContainerRef). */
+export function trackRootNavigation(container: RootNavigation | null | undefined): void {
+  rootNavigation = container ?? null;
+}
+
+type TabRoute = { name: string; params?: Record<string, unknown> };
+
+/** The root-stack route of a tab page: /home and /task are root routes, /contacts and /events the (app) group's. */
+export function tabPageRoute(href: string): TabRoute | null {
+  if (!isTabPageHref(href)) return null;
+  const [path = "", rest = ""] = href.split("#")[0]!.split("?");
+  const query: Record<string, string> = {};
+  for (const pair of rest.split("&")) {
+    if (!pair) continue;
+    const [k = "", v = ""] = pair.split("=");
+    try { query[decodeURIComponent(k)] = decodeURIComponent(v.replace(/\+/gu, " ")); } catch { query[k] = v; }
+  }
+  const name = path.slice(1);
+  const params = Object.keys(query).length ? query : undefined;
+  if (name === "home" || name === "task") return params ? { name, params } : { name };
+  return { name: "(app)", params: { screen: name, ...(params ? { params } : {}) } };
+}
+
+type StackNode = { key?: string; type?: string; index?: number; stale?: boolean; routeNames?: readonly string[]; routes?: readonly { state?: unknown }[] };
+
+/** The outermost stack on the focused path that has a route called `name` (the root stack for the tab pages). */
+export function stackHolding(state: unknown, name: string): StackNode | null {
+  let node = state as StackNode | undefined;
+  while (node && Array.isArray(node.routes)) {
+    if (node.type === "stack" && node.key && node.routeNames?.includes(name)) return node;
+    node = node.routes[node.index ?? node.routes.length - 1]?.state as StackNode | undefined;
+  }
+  return null;
+}
+
+/**
+ * 12-06 TAB-NOANIM: a tab page appears at once, from another tab page or from a page with a tab bar
+ * (event prep, add-a-person…). The root stack is reset to that one page: the new page is on top
+ * with no animation (rootStackScreenOptions) and the dropped pages go without one. Popping back
+ * first (dismissAll) would play the page's own back slide; a replace inside the (app) stack
+ * (人脈 ↔ イベント) slid sideways, and giving those pages no animation there took the slide away
+ * from every page pushed over them. Without a container (tests, not ready yet) it falls back.
+ */
 export function openMainTab(router: ResetRouter, href: string): void {
+  if (resetToTab(href)) return;
   resetStackTo(router, href);
+}
+
+function resetToTab(href: string): boolean {
+  const route = tabPageRoute(href);
+  const nav = rootNavigation;
+  if (!route || !nav || !(nav.isReady?.() ?? true)) return false;
+  const stack = stackHolding(latestRootState, route.name);
+  if (!stack?.key) return false;
+  // A complete state (stale: false) keeps the stack's key and shape, so the next tap finds it again.
+  nav.dispatch({ type: "RESET", payload: { ...stack, index: 0, routes: [route], preloadedRoutes: [], stale: false }, target: stack.key });
+  return true;
 }
 
 type StackRoute = { key?: string; name: string; params?: object | undefined };
@@ -112,11 +171,10 @@ export function rootStackScreenOptions(route: StackRoute): StackOptions {
 }
 
 /**
- * The (app) group's own stack. /contacts and /events are its bottom page, so 人脈 ↔ イベント is a
- * REPLACE inside this stack (openMainTab): without this the replace slid in from the side (12-06).
- * iOrbit pushed into this stack keeps the full-screen layer; every other page keeps the slide.
+ * The (app) group's own stack: iOrbit pushed into it keeps the full-screen layer, every other page
+ * keeps the slide. 人脈 / イベント keep the default here (12-06: "none" on them made every page
+ * pushed over them appear without its slide); switching to them goes through openMainTab's reset.
  */
 export function appGroupScreenOptions(route: StackRoute): StackOptions {
-  if (route.name === "contacts" || route.name === "events") return TAB_PAGE_OPTIONS;
   return iorbitLayerScreenOptions(route) ?? {};
 }
